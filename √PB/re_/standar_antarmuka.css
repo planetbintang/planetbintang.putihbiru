@@ -1,0 +1,8 @@
+/* Standar antarmuka PlanetBintang PutihBiru */
+:root{color-scheme:light;--pb_biru:#1769aa;--pb_tinta:#183653;--pb_garis:#c7d9e8;--pb_latar:#f4f8fc}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,canvas{max-width:100%;height:auto}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid #4d91c7;outline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
