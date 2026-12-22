@@ -131,3 +131,55 @@ a:hover{color:#0b4e88}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Penyamaan ukuran huruf seluruh antarmuka berdasarkan ukuran teks kartu */
+:root{
+  --ukuran_judul:17px;
+  --ukuran_isi:13px;
+}
+body,body *{
+  font-size:var(--ukuran_isi)!important;
+}
+h1,h2,h3,h4,h5,h6,
+.kartu h2,
+.bagian h2,.isi_dokumen h2,.panel_sumber h2,
+.dasbor_kepala h2,.kepala_pusat h2,
+.panel_pusat h3{
+  font-size:var(--ukuran_judul)!important;
+  line-height:1.45;
+}
+.merek{
+  font-size:var(--ukuran_judul)!important;
+  line-height:1.4;
+}
+.kartu .nomor,.kategori,.label,.pengenal,
+.ringkasan,.pill,.catatan,
+.kartu p,.bagian p,.isi_dokumen p,.panel_sumber p,
+.isi_dokumen li,.panel_pusat p,
+.grid_metrik span,.grid_metrik small,
+.kartu_metrik span,.kartu_metrik small{
+  font-size:var(--ukuran_isi)!important;
+  line-height:1.65;
+}
+button,input,select,textarea,
+.controles input,.controles select,
+.masukan_pusat,.akses_dasbor button,
+.aksi_pusat,.tab_pusat button,
+.repo_item,.berkas_item,.tautan_dokumen a{
+  font-size:var(--ukuran_isi)!important;
+}
+button,.tombol_pusat{line-height:1.5}
+.pratinjau_berkas{font-size:var(--ukuran_isi)!important;line-height:1.65}
+.tutup_pusat{font-size:var(--ukuran_judul)!important}
+.kartu_metrik strong,.grid_metrik strong{
+  font-size:var(--ukuran_isi)!important;
+  line-height:1.5;
+}
+@media(max-width:560px){
+  body,body *{font-size:var(--ukuran_isi)!important}
+  h1,h2,h3,h4,h5,h6,.kartu h2,
+  .bagian h2,.isi_dokumen h2,.panel_sumber h2,
+  .dasbor_kepala h2,.kepala_pusat h2,.panel_pusat h3,
+  .merek{font-size:var(--ukuran_judul)!important}
+}
