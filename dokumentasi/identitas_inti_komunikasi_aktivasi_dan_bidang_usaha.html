@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Identitas inti PlanetBintang PutihBiru, komunikasi aktivasi sistem, katalog ciptaan, manfaat, dan ruang lingkup jenis usaha.">
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+<title>Identitas Inti, Aktivasi Sistem, Ciptaan, dan Bidang Usaha · PLANETBINTANG PUTIHBIRU</title>
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">PLANETBINTANG <span>PUTIHBIRU</span></a><a class="tautan" href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="halaman">
+<p class="label">DOKUMENTASI INDUK · IDENTITAS DAN KOMUNIKASI SISTEM</p>
+<h1>Identitas Inti PlanetBintang PutihBiru</h1>
+<p class="pengantar">PlanetBintang PutihBiru ditetapkan dalam rancangan dokumentasi ini sebagai lapisan identitas inti dan tata komunikasi untuk mengenali, menghubungkan, meminta aktivasi, memantau, serta mencatat status seluruh sistem PlanetBintang. Identitas yang konsisten menjadi acuan bersama bagi aplikasi, protokol, layanan, repositori, data, dan kegiatan usaha.</p>
+
+<section class="isi_dokumen">
+<h2>1. Kedudukan identitas inti</h2>
+<ol>
+<li><strong>Nama identitas.</strong> Nama sistem induk adalah PLANETBINTANG PUTIHBIRU, dengan sebutan ringkas PlanetBintang PutihBiru.</li>
+<li><strong>Fungsi identitas.</strong> Identitas inti menyediakan nama kanonis, pengenal sistem, ruang alamat, aturan komunikasi, dan rujukan dokumentasi yang konsisten.</li>
+<li><strong>Ruang lingkup.</strong> Identitas berlaku sebagai rancangan induk lintas sistem dan repositori PlanetBintang; penerapan pada setiap repositori tetap memerlukan konfigurasi, izin, dan pengujian masing-masing.</li>
+<li><strong>Pemisahan identitas dan autentikasi.</strong> Nama atau alamat sistem mengidentifikasi tujuan, sedangkan autentikasi membuktikan pihak yang mengakses. Keduanya tidak boleh dianggap sebagai hal yang sama.</li>
+<li><strong>Pemisahan rancangan dan status aktif.</strong> Pencantuman suatu sistem dalam dokumen tidak membuktikan layanan sudah berjalan. Status aktif hanya boleh diberikan setelah pemeriksaan layanan, koneksi, izin, dan hasil uji.</li>
+</ol>
+
+<h2>2. Protokol komunikasi kanonis PB://</h2>
+<p><strong>PB:// adalah ejaan protokol yang benar dan kanonis.</strong> Penulisan skema menggunakan dua garis miring setelah titik dua. Penulisan tiga garis miring bukan bentuk alamat PB yang ditetapkan.</p>
+<pre><code>Skema        = "PB://"
+Alamat       = "PB://" + tujuan
+Contoh       = "PB://PEBE"
+               "PB://PENCARIAN"
+               "PB://DOKUMENTASI"
+               "PB://REPOSITORI/planetbintang.putihbiru"</code></pre>
+<ol>
+<li><strong>Skema.</strong> PB:// merupakan awalan alamat protokol PlanetBintang, bukan nama domain publik dan bukan pengganti HTTPS.</li>
+<li><strong>Tujuan.</strong> Bagian setelah skema menunjukkan nama layanan, aplikasi, sumber data, atau rute yang dikenali oleh pengarah alamat PB.</li>
+<li><strong>Normalisasi.</strong> Mesin pengarah harus mempertahankan satu ejaan skema kanonis, memeriksa karakter, mengurai tujuan, dan menolak alamat yang tidak sesuai aturan.</li>
+<li><strong>Resolusi.</strong> Alamat PB diterjemahkan melalui daftar layanan yang diizinkan menjadi tujuan internal yang terdaftar. Tujuan yang tidak dikenal harus menghasilkan pesan gagal yang tercatat.</li>
+<li><strong>Keamanan.</strong> Setiap permintaan diperiksa berdasarkan identitas pemanggil, izin, asal permintaan, kebijakan lintas asal, dan validasi jalur. Rahasia akses tidak ditulis ke berkas publik.</li>
+<li><strong>Transportasi.</strong> PB:// adalah skema alamat. Pengangkutan data antarlayanan harus menggunakan saluran yang benar-benar tersedia dan diamankan, misalnya HTTPS/TLS ketika memakai jaringan web.</li>
+<li><strong>Komunikasi balik.</strong> Layanan mengembalikan status terstruktur: diterima, berjalan, berhasil, ditolak, atau gagal; disertai identitas permintaan dan catatan waktu.</li>
+</ol>
+
+<h2>3. Komunikasi aktivasi dan pengendalian seluruh sistem</h2>
+<p>Lapisan identitas inti bertindak sebagai pengatur komunikasi dan pencatatan permintaan aktivasi. Perintah aktivasi tidak boleh menyalakan layanan secara otomatis tanpa pemeriksaan prasyarat dan kewenangan.</p>
+<pre><code>PERMINTAAN_AKTIVASI
+  → IDENTIFIKASI_PEMANGGIL
+  → PEMERIKSAAN_IZIN
+  → PEMERIKSAAN_KONFIGURASI
+  → PEMERIKSAAN_KETERGANTUNGAN
+  → PENGIRIMAN_PERINTAH_KE_LAYANAN
+  → PEMERIKSAAN_KESEHATAN
+  → PENCATATAN_HASIL
+  → STATUS_AKTIVASI</code></pre>
+<ol>
+<li><strong>Pendaftaran sistem.</strong> Setiap sistem memiliki nama, pengenal unik, versi, pemilik pengelola, repositori sumber, dan daftar ketergantungan.</li>
+<li><strong>Penemuan layanan.</strong> Pusat identitas membaca daftar layanan yang terdaftar, bukan menganggap seluruh repositori otomatis menjadi layanan aktif.</li>
+<li><strong>Pemeriksaan prasyarat.</strong> Memeriksa konfigurasi wajib, ketersediaan penyimpanan, koneksi, sertifikat, izin, dan kecocokan versi.</li>
+<li><strong>Permintaan aktivasi.</strong> Permintaan dikirim ke pengelola layanan yang bersangkutan dengan identitas permintaan yang dapat ditelusuri.</li>
+<li><strong>Persetujuan.</strong> Tindakan yang mengubah data, konfigurasi produksi, hak akses, atau infrastruktur memerlukan kewenangan yang sesuai.</li>
+<li><strong>Urutan ketergantungan.</strong> Komponen dasar harus siap sebelum komponen yang bergantung kepadanya dinyalakan.</li>
+<li><strong>Pemeriksaan kesehatan.</strong> Sistem memeriksa respons layanan, kesiapan antarmuka, akses data, dan hasil uji yang relevan.</li>
+<li><strong>Penghentian aman.</strong> Jika pemeriksaan gagal, aktivasi dihentikan atau dibatalkan sesuai kebijakan; sistem tidak menyatakan berhasil.</li>
+<li><strong>Pencatatan.</strong> Catatan memuat siapa yang meminta, sistem tujuan, waktu, versi, hasil pemeriksaan, status, dan alasan kegagalan.</li>
+<li><strong>Sinkronisasi status.</strong> Status lintas repositori diperbarui berdasarkan bukti terbaru dan tidak disamakan dengan keberadaan berkas konfigurasi.</li>
+</ol>
+
+<h2>4. Daftar ciptaan dan sistem PlanetBintang</h2>
+<p>Daftar berikut mengikuti nama dan keterangan pada gambar daftar ciptaan yang diberikan. Penjelasan manfaat merupakan uraian fungsi yang diturunkan dari keterangan tersebut; tingkat kesiapan implementasi setiap ciptaan perlu dinilai secara terpisah.</p>
+<ol>
+<li><strong>PBKI.</strong> Bahasa kode Indonesia untuk pemrograman dan pengembangan sistem. Manfaat: memudahkan penulisan instruksi sistem dengan istilah Indonesia, membantu pembelajaran, dan mendukung standardisasi istilah teknis.</li>
+<li><strong>Protokol PB.</strong> Protokol internet baru dengan skema PB:// sebagai penghubung sistem PlanetBintang. Manfaat: menyediakan ruang alamat internal yang konsisten dan jalur pengarah antarlayanan.</li>
+<li><strong>Ekstensi Internal PB.</strong> Keluarga ekstensi .aeea, .ae, .ea, .ieje, dan .nz sebagai format khusus PlanetBintang. Manfaat: memberi penanda jenis berkas dan aturan pemrosesan yang dapat distandardisasi.</li>
+<li><strong>Sistem REIC.</strong> Kelompok REIC, REICSS, REICJS, REICDB, dan REICG untuk pengelolaan sistem terpadu. Manfaat: memisahkan tanggung jawab antarkomponen dan memudahkan integrasi yang terukur.</li>
+<li><strong>ROOT BUS AEEA.</strong> Arsitektur penghubung inti semua sistem. Manfaat: menyediakan pola komunikasi dan pertukaran perintah antarkomponen.</li>
+<li><strong>√ OS.</strong> Rancangan sistem operasi modern PlanetBintang. Manfaat: menjadi lingkungan terpadu bagi aplikasi, pengelolaan sumber daya, dan antarmuka sistem apabila runtime dan perangkat pendukung telah tersedia.</li>
+<li><strong>RILE Manager.</strong> Pengelola aplikasi dan komponen sistem. Manfaat: mengatur daftar aplikasi, status, konfigurasi, dan siklus hidup komponen.</li>
+<li><strong>VMDESKTOPREIC.</strong> Lingkungan desktop virtual. Manfaat: menyatukan jendela aplikasi dan ruang kerja dalam satu antarmuka.</li>
+<li><strong>PB Central Directory.</strong> Direktori pusat ekosistem digital. Manfaat: menyediakan indeks layanan, aplikasi, dan sumber daya agar dapat ditemukan secara teratur.</li>
+<li><strong>PBPUSAT.</strong> Pusat pengelolaan layanan utama. Manfaat: menjadi titik kendali dan rujukan pengelolaan layanan PlanetBintang.</li>
+<li><strong>PB Pencarian.</strong> Mesin pencari internal terintegrasi. Manfaat: mempercepat penemuan dokumen, aplikasi, repositori, dan informasi yang diizinkan.</li>
+<li><strong>PB Dokumentasi Sistem.</strong> Dokumentasi teknis dan standar. Manfaat: menjaga pengetahuan sistem, prosedur, definisi, dan perubahan agar dapat ditelusuri.</li>
+<li><strong>VendorDomain.</strong> Pengelolaan domain dan DNS cerdas. Manfaat: membantu inventaris domain, pencatatan konfigurasi DNS, dan pemantauan status domain.</li>
+<li><strong>Penyimpanan Data PB.</strong> Penyimpanan data perusahaan, pengguna, aplikasi, admin, trafik, dan log. Manfaat: menata data berdasarkan fungsi, menerapkan kontrol akses, dan mendukung audit.</li>
+</ol>
+
+<h2>5. Manfaat lintas sistem</h2>
+<ol>
+<li><strong>Kemajuan teknologi Indonesia.</strong> Mendorong pengembangan perangkat lunak dan kemampuan rekayasa digital dalam negeri.</li>
+<li><strong>Keamanan sistem.</strong> Memusatkan aturan identitas, otorisasi, validasi alamat, pencatatan, dan pengawasan akses.</li>
+<li><strong>Efisiensi dan produktivitas.</strong> Mengurangi pengulangan pengelolaan melalui integrasi layanan dan prosedur yang konsisten.</li>
+<li><strong>Akses digital.</strong> Mempermudah penemuan informasi dan layanan melalui direktori serta protokol internal.</li>
+<li><strong>Ekosistem bisnis dan industri.</strong> Menyediakan landasan untuk layanan perusahaan, aplikasi, pengelolaan domain, dan penyimpanan data.</li>
+<li><strong>Pendidikan dan pengetahuan.</strong> Menyediakan dokumentasi dan kerangka pembelajaran teknis yang dapat dikembangkan.</li>
+<li><strong>Kemandirian teknologi.</strong> Memperluas kemampuan membangun, mengelola, dan memelihara sistem sendiri.</li>
+<li><strong>Manfaat lintas wilayah.</strong> Arsitektur dapat dikembangkan untuk penggunaan lebih luas setelah keamanan, kapasitas, kepatuhan, dan keandalan diuji.</li>
+</ol>
+
+<h2>6. Jenis perusahaan dan bidang bisnis</h2>
+<p>Daftar berikut merupakan pengelompokan bidang usaha yang relevan dengan ciptaan pada gambar, bukan pernyataan bahwa badan usaha tertentu telah dibentuk atau memiliki izin usaha.</p>
+<ol>
+<li><strong>Perusahaan teknologi informasi.</strong> Pengembangan perangkat lunak, sistem operasi, aplikasi, integrasi, dan pemeliharaan teknologi.</li>
+<li><strong>Perusahaan pengembangan perangkat lunak.</strong> Pembuatan aplikasi, alat pemrograman, lingkungan kerja, dan solusi khusus.</li>
+<li><strong>Perusahaan layanan protokol dan jaringan.</strong> Pengelolaan pengalamatan internal, pengarah layanan, konektivitas, dan infrastruktur jaringan.</li>
+<li><strong>Perusahaan pusat data dan penyimpanan.</strong> Pengelolaan penyimpanan, pencadangan, pemulihan, dan tata kelola data.</li>
+<li><strong>Perusahaan keamanan siber.</strong> Audit keamanan, pengendalian akses, pemantauan, pengujian, dan respons insiden.</li>
+<li><strong>Perusahaan domain dan layanan internet.</strong> Pengelolaan domain, DNS, sertifikat, dan layanan pendukung web.</li>
+<li><strong>Perusahaan mesin pencari dan pengelolaan informasi.</strong> Pengindeksan, pencarian, direktori, dan penemuan konten.</li>
+<li><strong>Perusahaan dokumentasi dan standardisasi digital.</strong> Penyusunan standar teknis, dokumentasi, pengelolaan pengetahuan, dan pelatihan.</li>
+<li><strong>Perusahaan pendidikan dan pelatihan teknologi.</strong> Pembelajaran pemrograman, literasi digital, dan pengembangan kompetensi.</li>
+<li><strong>Perusahaan konsultasi dan integrasi sistem.</strong> Perancangan arsitektur, integrasi antarlayanan, migrasi, dan tata kelola teknologi.</li>
+<li><strong>Perusahaan layanan digital dan platform bisnis.</strong> Penyediaan aplikasi dan layanan digital untuk perusahaan, organisasi, dan pengguna.</li>
+<li><strong>Perusahaan riset dan pengembangan.</strong> Penelitian bahasa pemrograman, protokol, format data, algoritma, dan teknologi baru.</li>
+</ol>
+
+<h2>7. Standar status implementasi</h2>
+<ol>
+<li><strong>Direncanakan.</strong> Fungsi telah didefinisikan tetapi belum ada bukti implementasi.</li>
+<li><strong>Dikonfigurasi.</strong> Berkas atau parameter konfigurasi tersedia, tetapi layanan belum tentu berjalan.</li>
+<li><strong>Terpasang.</strong> Komponen tersedia pada lingkungan sasaran.</li>
+<li><strong>Berjalan.</strong> Proses layanan aktif dan memberikan respons.</li>
+<li><strong>Terverifikasi.</strong> Pengujian fungsi, keamanan, dan ketergantungan telah lulus dengan bukti.</li>
+<li><strong>Beroperasi.</strong> Layanan dipantau dan dikelola dalam lingkungan operasional dengan prosedur pemulihan.</li>
+</ol>
+<p class="catatan">Status setiap sistem harus ditampilkan berdasarkan bukti aktual. Gambar daftar ciptaan dan dokumentasi ini menjelaskan nama, rancangan, serta manfaat; keduanya tidak dengan sendirinya membuktikan kebaruan hukum, kepemilikan hak eksklusif, sertifikasi, izin perusahaan, atau kesiapan produksi.</p>
+
+<h2>8. Rumusan identitas dan komunikasi</h2>
+<pre><code>IDENTITAS_INDUK = "PLANETBINTANG PUTIHBIRU"
+SKEMA_KANONIS   = "PB://"
+PUSAT_IDENTITAS = "PENGENALAN + DIREKTORI + KEBIJAKAN"
+AKTIVASI        = "PERMINTAAN + IZIN + PEMERIKSAAN + HASIL"
+STATUS_AKTIF    = "BUKTI_LAYANAN_BERJALAN"
+STATUS_VALID    = "HASIL_UJI_LULUS"</code></pre>
+</section>
+
+<section class="panel_sumber">
+<h2>Sumber dan batas verifikasi</h2>
+<p>Sumber visual: gambar “Daftar Ciptaan PlanetBintang Indonesia” yang diberikan dalam percakapan ini.</p>
+<p>Repositori dokumentasi: <a href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io">planetbintang/planetbintang.putihbiru · cabang io</a>.</p>
+<p>Dokumen terkait: <a href="./pebe_dan_protokol_pb.html">PEBE dan Protokol PB</a>, <a href="./arsitektur_direktori_akar_lintas_repositori.html">Arsitektur Direktori √</a>, dan <a href="./integrasi_repositori_dan_pencatatan.html">Integrasi Repositori dan Pencatatan</a>.</p>
+</section>
+<nav class="navigasi_bawah"><a href="../index.html">← Indeks dokumentasi</a><a href="./pebe_dan_protokol_pb.html">PEBE dan Protokol PB →</a></nav>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · IDENTITAS INTI · CABANG io</footer>
+</body>
+</html>
