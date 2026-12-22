@@ -1,7 +1,7 @@
 "use strict";
 const kelompok=[["navigasi_utama","Navigasi Utama"],["menu_repositori","Menu Repositori"],["pengaturan_repositori","Pengaturan Repositori"],["profil_pengguna","Profil Pengguna"],["pengaturan_akun","Pengaturan Akun"],["pengelolaan_kode","Pengelolaan Kode"],["pengelolaan_keamanan","Pengelolaan Keamanan"],["pengelolaan_integrasi","Pengelolaan Integrasi"],["dokumentasi","Dokumentasi"],["pemantauan_sistem","Pemantauan Sistem"],["pengelolaan_organisasi","Pengelolaan Organisasi"],["pengembangan_lanjutan","Pengembangan dan Pengaturan Lanjutan"],["pengelolaan_publikasi","Pengelolaan Publikasi"],["pengelolaan_akun_dan_akses","Pengelolaan Akun dan Akses"]].map(([folder,judul])=>({folder,judul}));
-const wadah=document.getElementById("kelompok"),isi=document.getElementById("isi"),judul=document.getElementById("judul"),jumlah=document.getElementById("jumlah");
-let aktif=null,berkasAktif=null,semua=[];
+const wadah=document.getElementById("kelompok"),judul=document.getElementById("judul"),jumlah=document.getElementById("jumlah");
+let isi=document.getElementById("isi"),aktif=null,berkasAktif=null;
 function aman(teks){return String(teks??"").replace(/[&<>"']/g,k=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[k]))}
 function hitung(data){return data.reduce((total,item)=>total+1+(Array.isArray(item.submenu)?item.submenu.length:0),0)}
 function gambarIsi(){
