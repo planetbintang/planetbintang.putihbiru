@@ -1,0 +1,2338 @@
+[
+  {
+    "path": "√PB/re_/halaman/navigasi_utama.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Navigasi Utama",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "navigasi_utama"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_beranda.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Beranda",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_beranda"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_beranda_dasbor.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Dasbor",
+    "induk": "Beranda",
+    "jenis": "submenu",
+    "id": "navigasi_utama_beranda_dasbor"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_beranda_linimasa.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Linimasa",
+    "induk": "Beranda",
+    "jenis": "submenu",
+    "id": "navigasi_utama_beranda_linimasa"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_beranda_aktivitas.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Aktivitas",
+    "induk": "Beranda",
+    "jenis": "submenu",
+    "id": "navigasi_utama_beranda_aktivitas"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_repositori.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Repositori",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_repositori_repositori_saya.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Repositori Saya",
+    "induk": "Repositori",
+    "jenis": "submenu",
+    "id": "navigasi_utama_repositori_repositori_saya"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_repositori_repositori_kontribusi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Repositori Kontribusi",
+    "induk": "Repositori",
+    "jenis": "submenu",
+    "id": "navigasi_utama_repositori_repositori_kontribusi"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_repositori_repositori_cabang.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Repositori Cabang",
+    "induk": "Repositori",
+    "jenis": "submenu",
+    "id": "navigasi_utama_repositori_repositori_cabang"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_repositori_akses_repositori.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Akses Repositori",
+    "induk": "Repositori",
+    "jenis": "submenu",
+    "id": "navigasi_utama_repositori_akses_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_masalah.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Masalah",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_masalah"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_masalah_masalah_dibuat.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Masalah Dibuat",
+    "induk": "Masalah",
+    "jenis": "submenu",
+    "id": "navigasi_utama_masalah_masalah_dibuat"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_masalah_masalah_ditugaskan.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Masalah Ditugaskan",
+    "induk": "Masalah",
+    "jenis": "submenu",
+    "id": "navigasi_utama_masalah_masalah_ditugaskan"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_masalah_masalah_disebut.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Masalah Disebut",
+    "induk": "Masalah",
+    "jenis": "submenu",
+    "id": "navigasi_utama_masalah_masalah_disebut"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_masalah_masalah_ditutup.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Masalah Ditutup",
+    "induk": "Masalah",
+    "jenis": "submenu",
+    "id": "navigasi_utama_masalah_masalah_ditutup"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_permintaan_tarik.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Permintaan Tarik",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_permintaan_tarik"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_permintaan_tarik_dibuat.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Dibuat",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "navigasi_utama_permintaan_tarik_dibuat"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_permintaan_tarik_ditugaskan.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Ditugaskan",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "navigasi_utama_permintaan_tarik_ditugaskan"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_permintaan_tarik_permintaan_tinjauan.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Permintaan Tinjauan",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "navigasi_utama_permintaan_tarik_permintaan_tinjauan"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_permintaan_tarik_digabungkan.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Digabungkan",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "navigasi_utama_permintaan_tarik_digabungkan"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_permintaan_tarik_ditutup.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Ditutup",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "navigasi_utama_permintaan_tarik_ditutup"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_diskusi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Diskusi",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_diskusi"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_diskusi_diskusi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Diskusi",
+    "induk": "Diskusi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_diskusi_diskusi"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_diskusi_kategori.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Kategori",
+    "induk": "Diskusi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_diskusi_kategori"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_diskusi_pertanyaan.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Pertanyaan",
+    "induk": "Diskusi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_diskusi_pertanyaan"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_diskusi_jawaban.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Jawaban",
+    "induk": "Diskusi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_diskusi_jawaban"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_proyek.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Proyek",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_proyek"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_proyek_proyek_saya.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Proyek Saya",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "navigasi_utama_proyek_proyek_saya"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_proyek_proyek_organisasi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Proyek Organisasi",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "navigasi_utama_proyek_proyek_organisasi"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_proyek_papan.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Papan",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "navigasi_utama_proyek_papan"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_proyek_tabel.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Tabel",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "navigasi_utama_proyek_tabel"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_proyek_peta_jalan.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Peta Jalan",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "navigasi_utama_proyek_peta_jalan"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_jelajahi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Jelajahi",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_jelajahi"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_jelajahi_tren.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Tren",
+    "induk": "Jelajahi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_jelajahi_tren"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_jelajahi_topik.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Topik",
+    "induk": "Jelajahi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_jelajahi_topik"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_jelajahi_koleksi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Koleksi",
+    "induk": "Jelajahi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_jelajahi_koleksi"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_jelajahi_pengembang.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Pengembang",
+    "induk": "Jelajahi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_jelajahi_pengembang"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pasar_aplikasi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Pasar Aplikasi",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_pasar_aplikasi"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pasar_aplikasi_aplikasi_terhubung.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Aplikasi Terhubung",
+    "induk": "Pasar Aplikasi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pasar_aplikasi_aplikasi_terhubung"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pasar_aplikasi_otomasi_eksternal.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Otomasi Eksternal",
+    "induk": "Pasar Aplikasi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pasar_aplikasi_otomasi_eksternal"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pasar_aplikasi_integrasi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Integrasi",
+    "induk": "Pasar Aplikasi",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pasar_aplikasi_integrasi"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pemberitahuan.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Pemberitahuan",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_pemberitahuan"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pemberitahuan_kotak_masuk.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Kotak Masuk",
+    "induk": "Pemberitahuan",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pemberitahuan_kotak_masuk"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pemberitahuan_belum_dibaca.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Belum Dibaca",
+    "induk": "Pemberitahuan",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pemberitahuan_belum_dibaca"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pemberitahuan_selesai.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Selesai",
+    "induk": "Pemberitahuan",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pemberitahuan_selesai"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pemberitahuan_tersimpan.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Tersimpan",
+    "induk": "Pemberitahuan",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pemberitahuan_tersimpan"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pencarian.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Pencarian",
+    "induk": "Navigasi Utama",
+    "jenis": "menu",
+    "id": "navigasi_utama_pencarian"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pencarian_repositori.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Repositori",
+    "induk": "Pencarian",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pencarian_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pencarian_kode.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Kode",
+    "induk": "Pencarian",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pencarian_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pencarian_masalah.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Masalah",
+    "induk": "Pencarian",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pencarian_masalah"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pencarian_permintaan_tarik.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Permintaan Tarik",
+    "induk": "Pencarian",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pencarian_permintaan_tarik"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pencarian_pengguna.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Pengguna",
+    "induk": "Pencarian",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pencarian_pengguna"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pencarian_organisasi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Organisasi",
+    "induk": "Pencarian",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pencarian_organisasi"
+  },
+  {
+    "path": "√PB/re_/halaman/navigasi_utama_pencarian_diskusi.html",
+    "kelompok": "Navigasi Utama",
+    "nama": "Diskusi",
+    "induk": "Pencarian",
+    "jenis": "submenu",
+    "id": "navigasi_utama_pencarian_diskusi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Menu Repositori",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "menu_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_kode.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Kode",
+    "induk": "Menu Repositori",
+    "jenis": "menu",
+    "id": "menu_repositori_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_kode_berkas.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Berkas",
+    "induk": "Kode",
+    "jenis": "submenu",
+    "id": "menu_repositori_kode_berkas"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_kode_folder.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Folder",
+    "induk": "Kode",
+    "jenis": "submenu",
+    "id": "menu_repositori_kode_folder"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_kode_cabang.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Cabang",
+    "induk": "Kode",
+    "jenis": "submenu",
+    "id": "menu_repositori_kode_cabang"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_kode_label_versi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Label Versi",
+    "induk": "Kode",
+    "jenis": "submenu",
+    "id": "menu_repositori_kode_label_versi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_kode_rilis.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Rilis",
+    "induk": "Kode",
+    "jenis": "submenu",
+    "id": "menu_repositori_kode_rilis"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_kode_berkas_pengantar.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Berkas Pengantar",
+    "induk": "Kode",
+    "jenis": "submenu",
+    "id": "menu_repositori_kode_berkas_pengantar"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_kode_riwayat_perubahan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Riwayat Perubahan",
+    "induk": "Kode",
+    "jenis": "submenu",
+    "id": "menu_repositori_kode_riwayat_perubahan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_kode_kontributor.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Kontributor",
+    "induk": "Kode",
+    "jenis": "submenu",
+    "id": "menu_repositori_kode_kontributor"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_masalah.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Masalah",
+    "induk": "Menu Repositori",
+    "jenis": "menu",
+    "id": "menu_repositori_masalah"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_masalah_terbuka.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Terbuka",
+    "induk": "Masalah",
+    "jenis": "submenu",
+    "id": "menu_repositori_masalah_terbuka"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_masalah_ditutup.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Ditutup",
+    "induk": "Masalah",
+    "jenis": "submenu",
+    "id": "menu_repositori_masalah_ditutup"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_masalah_label.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Label",
+    "induk": "Masalah",
+    "jenis": "submenu",
+    "id": "menu_repositori_masalah_label"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_masalah_tonggak.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Tonggak",
+    "induk": "Masalah",
+    "jenis": "submenu",
+    "id": "menu_repositori_masalah_tonggak"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_masalah_penanggung_jawab.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Penanggung Jawab",
+    "induk": "Masalah",
+    "jenis": "submenu",
+    "id": "menu_repositori_masalah_penanggung_jawab"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_permintaan_tarik.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Permintaan Tarik",
+    "induk": "Menu Repositori",
+    "jenis": "menu",
+    "id": "menu_repositori_permintaan_tarik"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_permintaan_tarik_terbuka.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Terbuka",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "menu_repositori_permintaan_tarik_terbuka"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_permintaan_tarik_ditutup.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Ditutup",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "menu_repositori_permintaan_tarik_ditutup"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_permintaan_tarik_digabungkan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Digabungkan",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "menu_repositori_permintaan_tarik_digabungkan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_permintaan_tarik_tinjauan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Tinjauan",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "menu_repositori_permintaan_tarik_tinjauan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_permintaan_tarik_pemeriksaan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Pemeriksaan",
+    "induk": "Permintaan Tarik",
+    "jenis": "submenu",
+    "id": "menu_repositori_permintaan_tarik_pemeriksaan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_otomasi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Otomasi",
+    "induk": "Menu Repositori",
+    "jenis": "menu",
+    "id": "menu_repositori_otomasi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_otomasi_alur_otomasi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Alur Otomasi",
+    "induk": "Otomasi",
+    "jenis": "submenu",
+    "id": "menu_repositori_otomasi_alur_otomasi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_otomasi_pelaksanaan_otomasi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Pelaksanaan Otomasi",
+    "induk": "Otomasi",
+    "jenis": "submenu",
+    "id": "menu_repositori_otomasi_pelaksanaan_otomasi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_otomasi_tugas.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Tugas",
+    "induk": "Otomasi",
+    "jenis": "submenu",
+    "id": "menu_repositori_otomasi_tugas"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_otomasi_hasil_bangun.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Hasil Bangun",
+    "induk": "Otomasi",
+    "jenis": "submenu",
+    "id": "menu_repositori_otomasi_hasil_bangun"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_otomasi_pelaksana.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Pelaksana",
+    "induk": "Otomasi",
+    "jenis": "submenu",
+    "id": "menu_repositori_otomasi_pelaksana"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_proyek.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Proyek",
+    "induk": "Menu Repositori",
+    "jenis": "menu",
+    "id": "menu_repositori_proyek"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_proyek_papan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Papan",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "menu_repositori_proyek_papan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_proyek_tabel.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Tabel",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "menu_repositori_proyek_tabel"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_proyek_peta_jalan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Peta Jalan",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "menu_repositori_proyek_peta_jalan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_proyek_views.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Views",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "menu_repositori_proyek_views"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_wiki.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Wiki",
+    "induk": "Menu Repositori",
+    "jenis": "menu",
+    "id": "menu_repositori_wiki"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_wiki_halaman.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Halaman",
+    "induk": "Wiki",
+    "jenis": "submenu",
+    "id": "menu_repositori_wiki_halaman"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_wiki_dokumentasi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Dokumentasi",
+    "induk": "Wiki",
+    "jenis": "submenu",
+    "id": "menu_repositori_wiki_dokumentasi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_wiki_riwayat.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Riwayat",
+    "induk": "Wiki",
+    "jenis": "submenu",
+    "id": "menu_repositori_wiki_riwayat"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_keamanan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Keamanan",
+    "induk": "Menu Repositori",
+    "jenis": "menu",
+    "id": "menu_repositori_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_keamanan_ringkasan_keamanan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Ringkasan Keamanan",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "menu_repositori_keamanan_ringkasan_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_keamanan_pemberitahuan_keamanan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Pemberitahuan Keamanan",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "menu_repositori_keamanan_pemberitahuan_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_keamanan_pembaruan_dependensi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Pembaruan Dependensi",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "menu_repositori_keamanan_pembaruan_dependensi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_keamanan_pemindaian_kode.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Pemindaian Kode",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "menu_repositori_keamanan_pemindaian_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_keamanan_pemindaian_rahasia.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Pemindaian Rahasia",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "menu_repositori_keamanan_pemindaian_rahasia"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_keamanan_grafik_dependensi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Grafik Dependensi",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "menu_repositori_keamanan_grafik_dependensi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_analitik.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Analitik",
+    "induk": "Menu Repositori",
+    "jenis": "menu",
+    "id": "menu_repositori_analitik"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_analitik_ringkasan_aktivitas.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Ringkasan Aktivitas",
+    "induk": "Analitik",
+    "jenis": "submenu",
+    "id": "menu_repositori_analitik_ringkasan_aktivitas"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_analitik_kontributor.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Kontributor",
+    "induk": "Analitik",
+    "jenis": "submenu",
+    "id": "menu_repositori_analitik_kontributor"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_analitik_standar_komunitas.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Standar Komunitas",
+    "induk": "Analitik",
+    "jenis": "submenu",
+    "id": "menu_repositori_analitik_standar_komunitas"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_analitik_trafik.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Trafik",
+    "induk": "Analitik",
+    "jenis": "submenu",
+    "id": "menu_repositori_analitik_trafik"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_analitik_perubahan_tersimpan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Perubahan Tersimpan",
+    "induk": "Analitik",
+    "jenis": "submenu",
+    "id": "menu_repositori_analitik_perubahan_tersimpan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_analitik_frekuensi_kode.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Frekuensi Kode",
+    "induk": "Analitik",
+    "jenis": "submenu",
+    "id": "menu_repositori_analitik_frekuensi_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_analitik_jaringan_dependensi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Jaringan Dependensi",
+    "induk": "Analitik",
+    "jenis": "submenu",
+    "id": "menu_repositori_analitik_jaringan_dependensi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_analitik_turunan_repositori.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Turunan Repositori",
+    "induk": "Analitik",
+    "jenis": "submenu",
+    "id": "menu_repositori_analitik_turunan_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_pengaturan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Pengaturan",
+    "induk": "Menu Repositori",
+    "jenis": "menu",
+    "id": "menu_repositori_pengaturan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_pengaturan_umum.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Umum",
+    "induk": "Pengaturan",
+    "jenis": "submenu",
+    "id": "menu_repositori_pengaturan_umum"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_pengaturan_akses.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Akses",
+    "induk": "Pengaturan",
+    "jenis": "submenu",
+    "id": "menu_repositori_pengaturan_akses"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_pengaturan_kode_dan_otomasi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Kode dan Otomasi",
+    "induk": "Pengaturan",
+    "jenis": "submenu",
+    "id": "menu_repositori_pengaturan_kode_dan_otomasi"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_pengaturan_keamanan.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Keamanan",
+    "induk": "Pengaturan",
+    "jenis": "submenu",
+    "id": "menu_repositori_pengaturan_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/menu_repositori_pengaturan_integrasi.html",
+    "kelompok": "Menu Repositori",
+    "nama": "Integrasi",
+    "induk": "Pengaturan",
+    "jenis": "submenu",
+    "id": "menu_repositori_pengaturan_integrasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Pengaturan Repositori",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pengaturan_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_umum.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Umum",
+    "induk": "Pengaturan Repositori",
+    "jenis": "menu",
+    "id": "pengaturan_repositori_umum"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_umum_nama_repositori.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Nama Repositori",
+    "induk": "Umum",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_umum_nama_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_umum_deskripsi.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Deskripsi",
+    "induk": "Umum",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_umum_deskripsi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_umum_situs_web.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Situs Web",
+    "induk": "Umum",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_umum_situs_web"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_umum_fitur.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Fitur",
+    "induk": "Umum",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_umum_fitur"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_umum_permintaan_tarik.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Permintaan Tarik",
+    "induk": "Umum",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_umum_permintaan_tarik"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_umum_arsip.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Arsip",
+    "induk": "Umum",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_umum_arsip"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_umum_visibilitas_repositori.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Visibilitas Repositori",
+    "induk": "Umum",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_umum_visibilitas_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_umum_zona_risiko.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Zona Risiko",
+    "induk": "Umum",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_umum_zona_risiko"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_akses.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Akses",
+    "induk": "Pengaturan Repositori",
+    "jenis": "menu",
+    "id": "pengaturan_repositori_akses"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_akses_kolaborator.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Kolaborator",
+    "induk": "Akses",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_akses_kolaborator"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_akses_tim.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Tim",
+    "induk": "Akses",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_akses_tim"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_akses_opsi_moderasi.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Opsi Moderasi",
+    "induk": "Akses",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_akses_opsi_moderasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_akses_peran_repositori.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Peran Repositori",
+    "induk": "Akses",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_akses_peran_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_kode_dan_otomasi.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Kode dan Otomasi",
+    "induk": "Pengaturan Repositori",
+    "jenis": "menu",
+    "id": "pengaturan_repositori_kode_dan_otomasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_kode_dan_otomasi_cabang.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Cabang",
+    "induk": "Kode dan Otomasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_kode_dan_otomasi_cabang"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_kode_dan_otomasi_label_versi.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Label Versi",
+    "induk": "Kode dan Otomasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_kode_dan_otomasi_label_versi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_kode_dan_otomasi_aturan.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Aturan",
+    "induk": "Kode dan Otomasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_kode_dan_otomasi_aturan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_kode_dan_otomasi_otomasi.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Otomasi",
+    "induk": "Kode dan Otomasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_kode_dan_otomasi_otomasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_kode_dan_otomasi_webhook.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Webhook",
+    "induk": "Kode dan Otomasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_kode_dan_otomasi_webhook"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_kode_dan_otomasi_lingkungan.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Lingkungan",
+    "induk": "Kode dan Otomasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_kode_dan_otomasi_lingkungan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_kode_dan_otomasi_publikasi_halaman.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Publikasi Halaman",
+    "induk": "Kode dan Otomasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_kode_dan_otomasi_publikasi_halaman"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_keamanan.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Keamanan",
+    "induk": "Pengaturan Repositori",
+    "jenis": "menu",
+    "id": "pengaturan_repositori_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_keamanan_keamanan_kode.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Keamanan Kode",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_keamanan_keamanan_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_keamanan_pembaruan_dependensi.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Pembaruan Dependensi",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_keamanan_pembaruan_dependensi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_keamanan_perlindungan_rahasia.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Perlindungan Rahasia",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_keamanan_perlindungan_rahasia"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_keamanan_kunci_penerapan.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Kunci Penerapan",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_keamanan_kunci_penerapan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_keamanan_pemberitahuan_keamanan.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Pemberitahuan Keamanan",
+    "induk": "Keamanan",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_keamanan_pemberitahuan_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_integrasi.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Integrasi",
+    "induk": "Pengaturan Repositori",
+    "jenis": "menu",
+    "id": "pengaturan_repositori_integrasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_integrasi_aplikasi_terhubung.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Aplikasi Terhubung",
+    "induk": "Integrasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_integrasi_aplikasi_terhubung"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_integrasi_aplikasi_terpasang.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Aplikasi Terpasang",
+    "induk": "Integrasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_integrasi_aplikasi_terpasang"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_repositori_integrasi_pemberitahuan_surel.html",
+    "kelompok": "Pengaturan Repositori",
+    "nama": "Pemberitahuan Surel",
+    "induk": "Integrasi",
+    "jenis": "submenu",
+    "id": "pengaturan_repositori_integrasi_pemberitahuan_surel"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Profil Pengguna",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "profil_pengguna"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_profil.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Profil",
+    "induk": "Profil Pengguna",
+    "jenis": "menu",
+    "id": "profil_pengguna_profil"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_profil_ikhtisar.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Ikhtisar",
+    "induk": "Profil",
+    "jenis": "submenu",
+    "id": "profil_pengguna_profil_ikhtisar"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_profil_kontribusi.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Kontribusi",
+    "induk": "Profil",
+    "jenis": "submenu",
+    "id": "profil_pengguna_profil_kontribusi"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_profil_repositori.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Repositori",
+    "induk": "Profil",
+    "jenis": "submenu",
+    "id": "profil_pengguna_profil_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_repositori_anda.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Repositori Anda",
+    "induk": "Profil Pengguna",
+    "jenis": "menu",
+    "id": "profil_pengguna_repositori_anda"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_repositori_anda_publik.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Publik",
+    "induk": "Repositori Anda",
+    "jenis": "submenu",
+    "id": "profil_pengguna_repositori_anda_publik"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_repositori_anda_pribadi.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Pribadi",
+    "induk": "Repositori Anda",
+    "jenis": "submenu",
+    "id": "profil_pengguna_repositori_anda_pribadi"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_proyek.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Proyek",
+    "induk": "Profil Pengguna",
+    "jenis": "menu",
+    "id": "profil_pengguna_proyek"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_proyek_proyek_pribadi.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Proyek Pribadi",
+    "induk": "Proyek",
+    "jenis": "submenu",
+    "id": "profil_pengguna_proyek_proyek_pribadi"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_favorit.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Favorit",
+    "induk": "Profil Pengguna",
+    "jenis": "menu",
+    "id": "profil_pengguna_favorit"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_favorit_repositori_favorit.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Repositori Favorit",
+    "induk": "Favorit",
+    "jenis": "submenu",
+    "id": "profil_pengguna_favorit_repositori_favorit"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_cuplikan_kode.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Cuplikan Kode",
+    "induk": "Profil Pengguna",
+    "jenis": "menu",
+    "id": "profil_pengguna_cuplikan_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_cuplikan_kode_cuplikan_publik.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Cuplikan Publik",
+    "induk": "Cuplikan Kode",
+    "jenis": "submenu",
+    "id": "profil_pengguna_cuplikan_kode_cuplikan_publik"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_cuplikan_kode_cuplikan_privat.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Cuplikan Privat",
+    "induk": "Cuplikan Kode",
+    "jenis": "submenu",
+    "id": "profil_pengguna_cuplikan_kode_cuplikan_privat"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_organisasi.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Organisasi",
+    "induk": "Profil Pengguna",
+    "jenis": "menu",
+    "id": "profil_pengguna_organisasi"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_organisasi_organisasi.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Organisasi",
+    "induk": "Organisasi",
+    "jenis": "submenu",
+    "id": "profil_pengguna_organisasi_organisasi"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_organisasi_tim.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Tim",
+    "induk": "Organisasi",
+    "jenis": "submenu",
+    "id": "profil_pengguna_organisasi_tim"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_organisasi_members.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Members",
+    "induk": "Organisasi",
+    "jenis": "submenu",
+    "id": "profil_pengguna_organisasi_members"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_pengaturan.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Pengaturan",
+    "induk": "Profil Pengguna",
+    "jenis": "menu",
+    "id": "profil_pengguna_pengaturan"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_pengaturan_akun.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Akun",
+    "induk": "Pengaturan",
+    "jenis": "submenu",
+    "id": "profil_pengguna_pengaturan_akun"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_pengaturan_profil.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Profil",
+    "induk": "Pengaturan",
+    "jenis": "submenu",
+    "id": "profil_pengguna_pengaturan_profil"
+  },
+  {
+    "path": "√PB/re_/halaman/profil_pengguna_pengaturan_keamanan.html",
+    "kelompok": "Profil Pengguna",
+    "nama": "Keamanan",
+    "induk": "Pengaturan",
+    "jenis": "submenu",
+    "id": "profil_pengguna_pengaturan_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Pengaturan Akun",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pengaturan_akun"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_profil.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Profil",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_profil"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_akun.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Akun",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_akun"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_tampilan.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Tampilan",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_tampilan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_aksesibilitas.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Aksesibilitas",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_aksesibilitas"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_pemberitahuan.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Pemberitahuan",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_pemberitahuan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_tagihan_dan_lisensi.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Tagihan dan Lisensi",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_tagihan_dan_lisensi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_surel.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Surel",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_surel"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_kata_sandi_dan_autentikasi.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Kata Sandi dan Autentikasi",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_kata_sandi_dan_autentikasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_sesi.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Sesi",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_sesi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_kunci_ssh_dan_gpg.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Kunci SSH dan GPG",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_kunci_ssh_dan_gpg"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_organisasi.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Organisasi",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_organisasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_perusahaan.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Perusahaan",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_perusahaan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_aplikasi.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Aplikasi",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_aplikasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_pengingat_terjadwal.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Pengingat Terjadwal",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_pengingat_terjadwal"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_log_keamanan.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Log Keamanan",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_log_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengaturan_akun_pengaturan_pengembang.html",
+    "kelompok": "Pengaturan Akun",
+    "nama": "Pengaturan Pengembang",
+    "induk": "Pengaturan Akun",
+    "jenis": "menu",
+    "id": "pengaturan_akun_pengaturan_pengembang"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Pengelolaan Kode",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pengelolaan_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kode_sumber.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Kode Sumber",
+    "induk": "Pengelolaan Kode",
+    "jenis": "menu",
+    "id": "pengelolaan_kode_kode_sumber"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kode_sumber_berkas.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Berkas",
+    "induk": "Kode Sumber",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kode_sumber_berkas"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kode_sumber_folder.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Folder",
+    "induk": "Kode Sumber",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kode_sumber_folder"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kode_sumber_penyunting.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Penyunting",
+    "induk": "Kode Sumber",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kode_sumber_penyunting"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kendali_versi.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Kendali Versi",
+    "induk": "Pengelolaan Kode",
+    "jenis": "menu",
+    "id": "pengelolaan_kode_kendali_versi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kendali_versi_cabang.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Cabang",
+    "induk": "Kendali Versi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kendali_versi_cabang"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kendali_versi_simpan_perubahan.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Simpan Perubahan",
+    "induk": "Kendali Versi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kendali_versi_simpan_perubahan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kendali_versi_gabungkan.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Gabungkan",
+    "induk": "Kendali Versi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kendali_versi_gabungkan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kendali_versi_label_versi.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Label Versi",
+    "induk": "Kendali Versi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kendali_versi_label_versi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kolaborasi.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Kolaborasi",
+    "induk": "Pengelolaan Kode",
+    "jenis": "menu",
+    "id": "pengelolaan_kode_kolaborasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kolaborasi_kontributor.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Kontributor",
+    "induk": "Kolaborasi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kolaborasi_kontributor"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kolaborasi_peninjau.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Peninjau",
+    "induk": "Kolaborasi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kolaborasi_peninjau"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_kolaborasi_kolaborator.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Kolaborator",
+    "induk": "Kolaborasi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_kolaborasi_kolaborator"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_penerapan.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Penerapan",
+    "induk": "Pengelolaan Kode",
+    "jenis": "menu",
+    "id": "pengelolaan_kode_penerapan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_penerapan_publikasi_halaman.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Publikasi Halaman",
+    "induk": "Penerapan",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_penerapan_publikasi_halaman"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_penerapan_lingkungan.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Lingkungan",
+    "induk": "Penerapan",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_penerapan_lingkungan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_penerapan_status_penerapan.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Status Penerapan",
+    "induk": "Penerapan",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_penerapan_status_penerapan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_otomasi.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Otomasi",
+    "induk": "Pengelolaan Kode",
+    "jenis": "menu",
+    "id": "pengelolaan_kode_otomasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_otomasi_otomasi.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Otomasi",
+    "induk": "Otomasi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_otomasi_otomasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_otomasi_alur_otomasi.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Alur Otomasi",
+    "induk": "Otomasi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_otomasi_alur_otomasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_otomasi_pelaksana.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Pelaksana",
+    "induk": "Otomasi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_otomasi_pelaksana"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_kode_otomasi_tugas.html",
+    "kelompok": "Pengelolaan Kode",
+    "nama": "Tugas",
+    "induk": "Otomasi",
+    "jenis": "submenu",
+    "id": "pengelolaan_kode_otomasi_tugas"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Pengelolaan Keamanan",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pengelolaan_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan_keamanan_kode.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Keamanan Kode",
+    "induk": "Pengelolaan Keamanan",
+    "jenis": "menu",
+    "id": "pengelolaan_keamanan_keamanan_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan_pembaruan_dependensi.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Pembaruan Dependensi",
+    "induk": "Pengelolaan Keamanan",
+    "jenis": "menu",
+    "id": "pengelolaan_keamanan_pembaruan_dependensi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan_pemindaian_rahasia.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Pemindaian Rahasia",
+    "induk": "Pengelolaan Keamanan",
+    "jenis": "menu",
+    "id": "pengelolaan_keamanan_pemindaian_rahasia"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan_pemindaian_kode.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Pemindaian Kode",
+    "induk": "Pengelolaan Keamanan",
+    "jenis": "menu",
+    "id": "pengelolaan_keamanan_pemindaian_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan_pemberitahuan_keamanan.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Pemberitahuan Keamanan",
+    "induk": "Pengelolaan Keamanan",
+    "jenis": "menu",
+    "id": "pengelolaan_keamanan_pemberitahuan_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan_grafik_dependensi.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Grafik Dependensi",
+    "induk": "Pengelolaan Keamanan",
+    "jenis": "menu",
+    "id": "pengelolaan_keamanan_grafik_dependensi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan_kunci_penerapan.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Kunci Penerapan",
+    "induk": "Pengelolaan Keamanan",
+    "jenis": "menu",
+    "id": "pengelolaan_keamanan_kunci_penerapan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan_autentikasi.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Autentikasi",
+    "induk": "Pengelolaan Keamanan",
+    "jenis": "menu",
+    "id": "pengelolaan_keamanan_autentikasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_keamanan_log_keamanan.html",
+    "kelompok": "Pengelolaan Keamanan",
+    "nama": "Log Keamanan",
+    "induk": "Pengelolaan Keamanan",
+    "jenis": "menu",
+    "id": "pengelolaan_keamanan_log_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_integrasi.html",
+    "kelompok": "Pengelolaan Integrasi",
+    "nama": "Pengelolaan Integrasi",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pengelolaan_integrasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_integrasi_aplikasi_terhubung.html",
+    "kelompok": "Pengelolaan Integrasi",
+    "nama": "Aplikasi Terhubung",
+    "induk": "Pengelolaan Integrasi",
+    "jenis": "menu",
+    "id": "pengelolaan_integrasi_aplikasi_terhubung"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_integrasi_aplikasi.html",
+    "kelompok": "Pengelolaan Integrasi",
+    "nama": "Aplikasi",
+    "induk": "Pengelolaan Integrasi",
+    "jenis": "menu",
+    "id": "pengelolaan_integrasi_aplikasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_integrasi_webhook.html",
+    "kelompok": "Pengelolaan Integrasi",
+    "nama": "Webhook",
+    "induk": "Pengelolaan Integrasi",
+    "jenis": "menu",
+    "id": "pengelolaan_integrasi_webhook"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_integrasi_antarmuka_rest.html",
+    "kelompok": "Pengelolaan Integrasi",
+    "nama": "Antarmuka REST",
+    "induk": "Pengelolaan Integrasi",
+    "jenis": "menu",
+    "id": "pengelolaan_integrasi_antarmuka_rest"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_integrasi_antarmuka_graphql.html",
+    "kelompok": "Pengelolaan Integrasi",
+    "nama": "Antarmuka GraphQL",
+    "induk": "Pengelolaan Integrasi",
+    "jenis": "menu",
+    "id": "pengelolaan_integrasi_antarmuka_graphql"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_integrasi_aplikasi_oauth.html",
+    "kelompok": "Pengelolaan Integrasi",
+    "nama": "Aplikasi OAuth",
+    "induk": "Pengelolaan Integrasi",
+    "jenis": "menu",
+    "id": "pengelolaan_integrasi_aplikasi_oauth"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_integrasi_token_akses_pribadi.html",
+    "kelompok": "Pengelolaan Integrasi",
+    "nama": "Token Akses Pribadi",
+    "induk": "Pengelolaan Integrasi",
+    "jenis": "menu",
+    "id": "pengelolaan_integrasi_token_akses_pribadi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_integrasi_integrasi.html",
+    "kelompok": "Pengelolaan Integrasi",
+    "nama": "Integrasi",
+    "induk": "Pengelolaan Integrasi",
+    "jenis": "menu",
+    "id": "pengelolaan_integrasi_integrasi"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Dokumentasi",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "dokumentasi"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_berkas_pengantar.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Berkas Pengantar",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_berkas_pengantar"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_wiki.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Wiki",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_wiki"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_dokumentasi.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Dokumentasi",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_dokumentasi"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_rilis.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Rilis",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_rilis"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_catatan_perubahan.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Catatan Perubahan",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_catatan_perubahan"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_panduan_kontribusi.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Panduan Kontribusi",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_panduan_kontribusi"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_lisensi.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Lisensi",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_lisensi"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_kebijakan_keamanan.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Kebijakan Keamanan",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_kebijakan_keamanan"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_pedoman_perilaku.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Pedoman Perilaku",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_pedoman_perilaku"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_templat_masalah.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Templat Masalah",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_templat_masalah"
+  },
+  {
+    "path": "√PB/re_/halaman/dokumentasi_templat_permintaan_tarik.html",
+    "kelompok": "Dokumentasi",
+    "nama": "Templat Permintaan Tarik",
+    "induk": "Dokumentasi",
+    "jenis": "menu",
+    "id": "dokumentasi_templat_permintaan_tarik"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Pemantauan Sistem",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pemantauan_sistem"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem_trafik.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Trafik",
+    "induk": "Pemantauan Sistem",
+    "jenis": "menu",
+    "id": "pemantauan_sistem_trafik"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem_analitik.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Analitik",
+    "induk": "Pemantauan Sistem",
+    "jenis": "menu",
+    "id": "pemantauan_sistem_analitik"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem_kontributor.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Kontributor",
+    "induk": "Pemantauan Sistem",
+    "jenis": "menu",
+    "id": "pemantauan_sistem_kontributor"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem_perubahan_tersimpan.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Perubahan Tersimpan",
+    "induk": "Pemantauan Sistem",
+    "jenis": "menu",
+    "id": "pemantauan_sistem_perubahan_tersimpan"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem_frekuensi_kode.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Frekuensi Kode",
+    "induk": "Pemantauan Sistem",
+    "jenis": "menu",
+    "id": "pemantauan_sistem_frekuensi_kode"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem_jaringan_repositori.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Jaringan Repositori",
+    "induk": "Pemantauan Sistem",
+    "jenis": "menu",
+    "id": "pemantauan_sistem_jaringan_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem_turunan_repositori.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Turunan Repositori",
+    "induk": "Pemantauan Sistem",
+    "jenis": "menu",
+    "id": "pemantauan_sistem_turunan_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem_aktivitas.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Aktivitas",
+    "induk": "Pemantauan Sistem",
+    "jenis": "menu",
+    "id": "pemantauan_sistem_aktivitas"
+  },
+  {
+    "path": "√PB/re_/halaman/pemantauan_sistem_statistik_repositori.html",
+    "kelompok": "Pemantauan Sistem",
+    "nama": "Statistik Repositori",
+    "induk": "Pemantauan Sistem",
+    "jenis": "menu",
+    "id": "pemantauan_sistem_statistik_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Pengelolaan Organisasi",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pengelolaan_organisasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_ikhtisar.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Ikhtisar",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_ikhtisar"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_repositori.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Repositori",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_anggota.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Anggota",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_anggota"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_tim.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Tim",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_tim"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_proyek.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Proyek",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_proyek"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_diskusi.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Diskusi",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_diskusi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_pengaturan.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Pengaturan",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_pengaturan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_hak_anggota.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Hak Anggota",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_hak_anggota"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_keamanan_organisasi.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Keamanan Organisasi",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_keamanan_organisasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_organisasi_penagihan.html",
+    "kelompok": "Pengelolaan Organisasi",
+    "nama": "Penagihan",
+    "induk": "Pengelolaan Organisasi",
+    "jenis": "menu",
+    "id": "pengelolaan_organisasi_penagihan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Pengembangan dan Pengaturan Lanjutan",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pengembangan_dan_pengaturan_lanjutan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_pengaturan_pengembang.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Pengaturan Pengembang",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_pengaturan_pengembang"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_pengelolaan_api.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Pengelolaan API",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_pengelolaan_api"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_aplikasi_oauth.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Aplikasi OAuth",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_aplikasi_oauth"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_aplikasi_terhubung.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Aplikasi Terhubung",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_aplikasi_terhubung"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_token_akses_pribadi.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Token Akses Pribadi",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_token_akses_pribadi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_kunci_ssh.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Kunci SSH",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_kunci_ssh"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_kunci_gpg.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Kunci GPG",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_kunci_gpg"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_webhook.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Webhook",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_webhook"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_konfigurasi_git.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Konfigurasi Git",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_konfigurasi_git"
+  },
+  {
+    "path": "√PB/re_/halaman/pengembangan_dan_pengaturan_lanjutan_kumpulan_aturan_repositori.html",
+    "kelompok": "Pengembangan dan Pengaturan Lanjutan",
+    "nama": "Kumpulan Aturan Repositori",
+    "induk": "Pengembangan dan Pengaturan Lanjutan",
+    "jenis": "menu",
+    "id": "pengembangan_dan_pengaturan_lanjutan_kumpulan_aturan_repositori"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_publikasi.html",
+    "kelompok": "Pengelolaan Publikasi",
+    "nama": "Pengelolaan Publikasi",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pengelolaan_publikasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_publikasi_publikasi_halaman.html",
+    "kelompok": "Pengelolaan Publikasi",
+    "nama": "Publikasi Halaman",
+    "induk": "Pengelolaan Publikasi",
+    "jenis": "menu",
+    "id": "pengelolaan_publikasi_publikasi_halaman"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_publikasi_domain_khusus.html",
+    "kelompok": "Pengelolaan Publikasi",
+    "nama": "Domain Khusus",
+    "induk": "Pengelolaan Publikasi",
+    "jenis": "menu",
+    "id": "pengelolaan_publikasi_domain_khusus"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_publikasi_konfigurasi_dns.html",
+    "kelompok": "Pengelolaan Publikasi",
+    "nama": "Konfigurasi DNS",
+    "induk": "Pengelolaan Publikasi",
+    "jenis": "menu",
+    "id": "pengelolaan_publikasi_konfigurasi_dns"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_publikasi_https.html",
+    "kelompok": "Pengelolaan Publikasi",
+    "nama": "HTTPS",
+    "induk": "Pengelolaan Publikasi",
+    "jenis": "menu",
+    "id": "pengelolaan_publikasi_https"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_publikasi_pembangunan_dan_penerapan.html",
+    "kelompok": "Pengelolaan Publikasi",
+    "nama": "Pembangunan dan Penerapan",
+    "induk": "Pengelolaan Publikasi",
+    "jenis": "menu",
+    "id": "pengelolaan_publikasi_pembangunan_dan_penerapan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_publikasi_sumber_publikasi.html",
+    "kelompok": "Pengelolaan Publikasi",
+    "nama": "Sumber Publikasi",
+    "induk": "Pengelolaan Publikasi",
+    "jenis": "menu",
+    "id": "pengelolaan_publikasi_sumber_publikasi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_publikasi_publikasi_cabang.html",
+    "kelompok": "Pengelolaan Publikasi",
+    "nama": "Publikasi Cabang",
+    "induk": "Pengelolaan Publikasi",
+    "jenis": "menu",
+    "id": "pengelolaan_publikasi_publikasi_cabang"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_publikasi_verifikasi_domain.html",
+    "kelompok": "Pengelolaan Publikasi",
+    "nama": "Verifikasi Domain",
+    "induk": "Pengelolaan Publikasi",
+    "jenis": "menu",
+    "id": "pengelolaan_publikasi_verifikasi_domain"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Pengelolaan Akun dan Akses",
+    "induk": "√/(√pb://)",
+    "jenis": "kelompok",
+    "id": "pengelolaan_akun_dan_akses"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_masuk.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Masuk",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_masuk"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_keluar.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Keluar",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_keluar"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_daftar.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Daftar",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_daftar"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_kata_sandi.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Kata Sandi",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_kata_sandi"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_autentikasi_dua_faktor.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Autentikasi Dua Faktor",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_autentikasi_dua_faktor"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_kunci_akses.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Kunci Akses",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_kunci_akses"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_kode_pemulihan.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Kode Pemulihan",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_kode_pemulihan"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_sesi_aktif.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Sesi Aktif",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_sesi_aktif"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_aplikasi_berizin.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Aplikasi Berizin",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_aplikasi_berizin"
+  },
+  {
+    "path": "√PB/re_/halaman/pengelolaan_akun_dan_akses_pemulihan_akun.html",
+    "kelompok": "Pengelolaan Akun dan Akses",
+    "nama": "Pemulihan Akun",
+    "induk": "Pengelolaan Akun dan Akses",
+    "jenis": "menu",
+    "id": "pengelolaan_akun_dan_akses_pemulihan_akun"
+  }
+]
