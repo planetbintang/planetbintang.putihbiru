@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Alur perubahan kode dan konfigurasi langsung dengan perlindungan fitur lama dan pengujian.">
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+<title>Panduan Pengembangan dan Persetujuan Perubahan · PLANETBINTANG PUTIHBIRU</title>
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">√PB <span>PLANETBINTANG PUTIHBIRU</span></a><a href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="utama">
+<p class="label">PANDUAN DAN ATURAN TRANSAKSI SISTEM · CABANG io</p>
+<h1>Panduan Pengembangan dan Persetujuan Perubahan</h1>
+<p class="pengantar">Alur perubahan kode dan konfigurasi langsung dengan perlindungan fitur lama dan pengujian.</p>
+<section class="isi_dokumen">
+<h2>1. Tujuan</h2><p>Menetapkan proses perubahan yang aman untuk antarmuka, backend, basis data, runtime, protokol, dan konfigurasi PlanetBintang.</p>
+<h2>2. Ruang lingkup repositori</h2><p>Sebelum bekerja, pastikan nama repositori, cabang, direktori, dan pemilik layanan. Jangan mengubah repositori lain atau cabang lain tanpa instruksi yang jelas.</p>
+<h2>3. Pemeriksaan awal</h2><p>Baca berkas yang terkait, status cabang, konfigurasi, dependensi, rute, dan riwayat perubahan. Catat perilaku lama yang harus dipertahankan.</p>
+<h2>4. Rencana perubahan</h2><p>Tuliskan sasaran, daftar berkas, skema data, antarmuka, layanan terkait, risiko, kebutuhan migrasi, dan cara pemulihan.</p>
+<h2>5. Persetujuan</h2><p>Perubahan tampilan berisiko rendah dapat mengikuti kewenangan yang diberikan. Perubahan autentikasi, transaksi, data pribadi, pembayaran, domain, DNS, atau produksi memerlukan persetujuan pemilik layanan.</p>
+<h2>6. Implementasi</h2><p>Lakukan perubahan langsung pada berkas yang dituju, pertahankan fitur lama, gunakan penamaan Indonesia pada elemen baru bila sesuai, dan jangan menambahkan direktori kosong.</p>
+<h2>7. Pemeriksaan otomatis dan manual</h2><p>Periksa sintaks, format, tautan, aksesibilitas, validasi masukan, keamanan dependensi, dan kompatibilitas. Jalankan pengujian pada komponen yang terpengaruh.</p>
+<h2>8. Peninjauan</h2><p>Periksa perubahan baris demi baris, pastikan tidak ada rahasia, penghapusan tak disengaja, perubahan ruang lingkup, atau ketidaksesuaian dokumentasi.</p>
+<h2>9. Penerapan</h2><p>Terapkan melalui jalur yang disetujui. Jangan membuat atau menjalankan alur GitHub Actions jika kebijakan proyek menetapkan penerapan langsung melalui perubahan repositori.</p>
+<h2>10. Verifikasi hasil</h2><p>Baca ulang berkas setelah perubahan, periksa commit dan cabang, lalu verifikasi layanan/halaman tujuan secara terpisah. Commit berhasil bukan bukti bahwa situs telah terbit.</p>
+<h2>11. Pemulihan</h2><p>Simpan rujukan versi sebelumnya dan prosedur pembatalan. Jika terjadi kegagalan, hentikan perubahan lanjutan, pulihkan versi aman, lalu catat akar masalah.</p>
+<h2>12. Catatan rilis</h2><p>Catatan memuat perubahan, alasan, berkas, commit, hasil uji, risiko tersisa, dan status publikasi yang benar-benar telah diverifikasi.</p>
+</section>
+<section class="panel_sumber">
+<h2>Rujukan dan batas penerapan</h2>
+<p>Dokumen ini merupakan standar rancangan internal PlanetBintang. Pelaksanaan transaksi, domain, jaringan, dan layanan wajib mengikuti ketentuan penyedia, lembaga berwenang, kontrak, dan peraturan yang berlaku.</p>
+<p><a href="./perbandingan_fungsi_iana.html">Perbandingan IANA</a> · <a href="./perbandingan_fungsi_apnic.html">Perbandingan APNIC</a> · <a href="./perbandingan_fungsi_pandi.html">Perbandingan PANDI</a> · <a href="./perbandingan_icann_ietf_registri_registrar.html">Peta lembaga internet</a></p>
+</section>
+<nav class="navigasi_bawah"><a href="../index.html">← Indeks dokumentasi</a><a href="./panduan_pengembangan_dan_persetujuan_perubahan.html">Panduan pengembangan →</a></nav>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · PANDUAN DAN ATURAN · CABANG io</footer>
+</body></html>
