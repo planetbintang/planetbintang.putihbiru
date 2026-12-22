@@ -6,7 +6,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/southeastapp",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "southeastapp"
   },
   {
     "nama": "ptl",
@@ -15,7 +16,8 @@
     "cabang_utama": "digital",
     "alamat_sumber": "https://github.com/planetbintang/ptl",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "ptl"
   },
   {
     "nama": "8",
@@ -24,7 +26,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/8",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "delapan"
   },
   {
     "nama": "index.html.app",
@@ -33,7 +36,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/index.html.app",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "index_html_app"
   },
   {
     "nama": "putihbiru.planetbintang",
@@ -42,7 +46,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/putihbiru.planetbintang",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "putihbiru_planetbintang"
   },
   {
     "nama": "elit..",
@@ -51,7 +56,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/elit..",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "elit"
   },
   {
     "nama": "N",
@@ -60,7 +66,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/N",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "n"
   },
   {
     "nama": "Profile",
@@ -69,7 +76,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/Profile",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "profile"
   },
   {
     "nama": "transparansi-android-google-samsung",
@@ -78,7 +86,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/transparansi-android-google-samsung",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "transparansi_android_google_samsung"
   },
   {
     "nama": "l",
@@ -87,7 +96,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/l",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "l"
   },
   {
     "nama": "6",
@@ -96,7 +106,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/6",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "enam"
   },
   {
     "nama": "100.100.100.10",
@@ -105,7 +116,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/100.100.100.10",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "seratus_seratus_seratus_sepuluh"
   },
   {
     "nama": "3",
@@ -114,7 +126,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/3",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "tiga"
   },
   {
     "nama": "hubcodepanel",
@@ -123,7 +136,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/hubcodepanel",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "hubcodepanel"
   },
   {
     "nama": "4",
@@ -132,7 +146,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/4",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "empat"
   },
   {
     "nama": "pemilik",
@@ -141,7 +156,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/pemilik",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "pemilik"
   },
   {
     "nama": "j",
@@ -150,7 +166,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/j",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "j"
   },
   {
     "nama": ".github",
@@ -159,7 +176,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/.github",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "github"
   },
   {
     "nama": "C",
@@ -168,7 +186,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/C",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "c"
   },
   {
     "nama": "A",
@@ -177,7 +196,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/A",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "a"
   },
   {
     "nama": "Docs",
@@ -186,7 +206,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/Docs",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "docs"
   },
   {
     "nama": "payment",
@@ -195,7 +216,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/payment",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "payment"
   },
   {
     "nama": "menu",
@@ -204,7 +226,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/menu",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "menu"
   },
   {
     "nama": "view",
@@ -213,7 +236,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/view",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "view"
   },
   {
     "nama": "planetbintang.putihbiru",
@@ -222,7 +246,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/planetbintang.putihbiru",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "planetbintang_putihbiru"
   },
   {
     "nama": "Z",
@@ -231,7 +256,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/Z",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "z"
   },
   {
     "nama": "webaplikasi",
@@ -240,7 +266,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/webaplikasi",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "webaplikasi"
   },
   {
     "nama": "aireber",
@@ -249,7 +276,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/aireber",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "aireber"
   },
   {
     "nama": "rep",
@@ -258,7 +286,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/rep",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "rep"
   },
   {
     "nama": "public_html",
@@ -267,7 +296,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/public_html",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "public_html"
   },
   {
     "nama": "V",
@@ -276,7 +306,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/V",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "v"
   },
   {
     "nama": "myapp",
@@ -285,7 +316,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/myapp",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "myapp"
   },
   {
     "nama": "browser",
@@ -294,7 +326,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/browser",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "browser"
   },
   {
     "nama": "pb.planetbintang",
@@ -303,7 +336,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/pb.planetbintang",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "pb_planetbintang"
   },
   {
     "nama": "H",
@@ -312,7 +346,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/H",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "h"
   },
   {
     "nama": "R",
@@ -321,7 +356,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/R",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "r"
   },
   {
     "nama": "bank",
@@ -330,7 +366,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/bank",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "bank"
   },
   {
     "nama": "planetbintang.com",
@@ -339,7 +376,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/planetbintang.com",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "planetbintang_com"
   },
   {
     "nama": "2",
@@ -348,7 +386,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/2",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "dua"
   },
   {
     "nama": "PUTIHBIRU",
@@ -357,7 +396,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/PUTIHBIRU",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "putihbiru"
   },
   {
     "nama": "io",
@@ -366,7 +406,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/io",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "io"
   },
   {
     "nama": ".southeastapp.digital",
@@ -375,7 +416,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/.southeastapp.digital",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "southeastapp_digital"
   },
   {
     "nama": ".sumberkode",
@@ -384,7 +426,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/.sumberkode",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "sumberkode"
   },
   {
     "nama": "5",
@@ -393,7 +436,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/5",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "lima"
   },
   {
     "nama": "Reber",
@@ -402,7 +446,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/Reber",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "reber"
   },
   {
     "nama": "q",
@@ -411,7 +456,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/q",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "q"
   },
   {
     "nama": "airefer",
@@ -420,7 +466,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/airefer",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "airefer"
   },
   {
     "nama": "project",
@@ -429,7 +476,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/project",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "project"
   },
   {
     "nama": "launcerutama",
@@ -438,7 +486,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/launcerutama",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "launcerutama"
   },
   {
     "nama": "K",
@@ -447,7 +496,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/K",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "k"
   },
   {
     "nama": "sy",
@@ -456,7 +506,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/sy",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "sy"
   },
   {
     "nama": "9",
@@ -465,7 +516,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/9",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "sembilan"
   },
   {
     "nama": "pencarianutama",
@@ -474,7 +526,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/pencarianutama",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "pencarianutama"
   },
   {
     "nama": "S",
@@ -483,7 +536,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/S",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "s"
   },
   {
     "nama": "planetbintang.io",
@@ -492,7 +546,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/planetbintang.io",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "planetbintang_io"
   },
   {
     "nama": "ptlstudio",
@@ -501,7 +556,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/ptlstudio",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "ptlstudio"
   },
   {
     "nama": "x",
@@ -510,7 +566,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/x",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "x"
   },
   {
     "nama": "T",
@@ -519,7 +576,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/T",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "t"
   },
   {
     "nama": "7",
@@ -528,7 +586,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/7",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "tujuh"
   },
   {
     "nama": "meapp",
@@ -537,7 +596,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/meapp",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "meapp"
   },
   {
     "nama": "P",
@@ -546,7 +606,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/P",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "p"
   },
   {
     "nama": "m",
@@ -555,7 +616,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/m",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "m"
   },
   {
     "nama": "al.l",
@@ -564,7 +626,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/al.l",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "al_l"
   },
   {
     "nama": "PB_INTI_CIPTAAN",
@@ -573,7 +636,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/PB_INTI_CIPTAAN",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "pb_inti_ciptaan"
   },
   {
     "nama": ".run",
@@ -582,7 +646,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/.run",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "run"
   },
   {
     "nama": "B",
@@ -591,7 +656,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/B",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "b"
   },
   {
     "nama": "aiueon",
@@ -600,7 +666,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/aiueon",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "aiueon"
   },
   {
     "nama": "file.online",
@@ -609,7 +676,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/file.online",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "file_online"
   },
   {
     "nama": "1",
@@ -618,7 +686,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/1",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "satu"
   },
   {
     "nama": ".io",
@@ -627,7 +696,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/.io",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "io_repositori"
   },
   {
     "nama": "cd",
@@ -636,7 +706,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/cd",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "cd"
   },
   {
     "nama": "W",
@@ -645,7 +716,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/W",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "w"
   },
   {
     "nama": "Y",
@@ -654,7 +726,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/Y",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "y"
   },
   {
     "nama": "G",
@@ -663,7 +736,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/G",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "g"
   },
   {
     "nama": "D",
@@ -672,7 +746,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/D",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "d"
   },
   {
     "nama": "lisensimediadigital",
@@ -681,7 +756,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/lisensimediadigital",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "lisensimediadigital"
   },
   {
     "nama": "O",
@@ -690,7 +766,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/O",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "o"
   },
   {
     "nama": "modeperbaikan",
@@ -699,7 +776,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/modeperbaikan",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "modeperbaikan"
   },
   {
     "nama": "Dashboard",
@@ -708,7 +786,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/Dashboard",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "dashboard"
   },
   {
     "nama": "E",
@@ -717,7 +796,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/E",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "e"
   },
   {
     "nama": "PERUSAHAANBISNIS",
@@ -726,7 +806,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/PERUSAHAANBISNIS",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "perusahaanbisnis"
   },
   {
     "nama": "isi",
@@ -735,7 +816,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/isi",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "isi"
   },
   {
     "nama": "ol",
@@ -744,7 +826,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/ol",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "ol"
   },
   {
     "nama": "datapost",
@@ -753,7 +836,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/datapost",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "datapost"
   },
   {
     "nama": "u",
@@ -762,7 +846,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/u",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "u"
   },
   {
     "nama": "...",
@@ -771,7 +856,8 @@
     "cabang_utama": "i",
     "alamat_sumber": "https://github.com/planetbintang/...",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "repositori_tanpa_nama"
   },
   {
     "nama": "I",
@@ -780,7 +866,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/I",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "i"
   },
   {
     "nama": "F",
@@ -789,7 +876,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/F",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "f"
   },
   {
     "nama": "appmanusim",
@@ -798,7 +886,8 @@
     "cabang_utama": "main",
     "alamat_sumber": "https://github.com/planetbintang/appmanusim",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "appmanusim"
   },
   {
     "nama": "www",
@@ -807,7 +896,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/www",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "www"
   },
   {
     "nama": "jenis",
@@ -816,7 +906,8 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/jenis",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "jenis"
   },
   {
     "nama": "0",
@@ -825,6 +916,7 @@
     "cabang_utama": "io",
     "alamat_sumber": "https://github.com/planetbintang/0",
     "arsip": false,
-    "status_isi": "metadata_tercatat_berkas_belum_diimpor"
+    "status_isi": "metadata_tersimpan_isi_belum_diimpor",
+    "direktori_lokal": "nol"
   }
 ]
