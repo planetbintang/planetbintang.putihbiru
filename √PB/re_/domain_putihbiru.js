@@ -4,7 +4,7 @@ const PB={nama:"Domain Putihbiru",protokol:"PB://",domain:".putihbiru"};
 const $=id=>document.getElementById(id);
 const v=id=>$(id)?.value?.trim()||"";
 const token=()=>sessionStorage.getItem("pb_token_sesi")||"";
-const data={repositori:[],domain:[],riwayat:[]};
+const data={riwayat:[],domain:[],repositori:[]};
 const aman=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pesan=(id,s)=>{let e=$(id);if(e)e.textContent=String(s);};
 function catat(s){data.riwayat.unshift({pesan:s,waktu:new Date().toISOString()});data.riwayat=data.riwayat.slice(0,80);try{localStorage.setItem("pb_riwayat_"+PB.nama,JSON.stringify(data.riwayat));}catch{};gambarRiwayat();}
@@ -14,74 +14,207 @@ function repo(){let a=v("namaRepositori").split("/");if(a.length!==2||!a[0]||!a[
 function simpanToken(){let s=v("tokenGitHub");if(!s)throw Error("Token kosong.");sessionStorage.setItem("pb_token_sesi",s);pesan("statusKoneksi","Token tersimpan sementara.");catat("Sesi GitHub dimulai.");}
 function hapusToken(){sessionStorage.removeItem("pb_token_sesi");pesan("statusKoneksi","Sesi diakhiri.");catat("Sesi GitHub diakhiri.");}
 async function ujiKoneksi(){let d=await api("GET","/user");pesan("statusKoneksi","Terhubung sebagai "+d.login);catat("Koneksi GitHub diverifikasi.");return d;}
-async function muatRepositori(){let [p,n]=repo(),d=await api("GET","/repos/"+p+"/"+n);data.repositori=[d];pesan("hasilData",d.full_name+" · "+d.default_branch);catat("Repositori dimuat: "+d.full_name);return d;}
-async function simpanBerkas(){let [p,n]=repo(),j=v("jalurBerkas");if(!j||j.startsWith("/")||j.includes(".."))throw Error("Jalur berkas tidak sah.");let sha;try{sha=(await api("GET","/repos/"+p+"/"+n+"/contents/"+j+"?ref="+(v("cabangKerja")||"io"))).sha;}catch(e){if(!String(e.message).includes("Not Found"))throw e;}let b="";new TextEncoder().encode(v("isiBerkas")).forEach(x=>b+=String.fromCharCode(x));return api("PUT","/repos/"+p+"/"+n+"/contents/"+j,{message:v("pesanPerubahan")||"Perbarui PB",content:btoa(b),branch:v("cabangKerja")||"io",...(sha?{sha}:{})});}
-function namaSah(s){return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s);}
-function simpanDomain(s){if(!namaSah(s))throw Error("Nama subdomain tidak sah.");let nama=s+".putihbiru";if(data.domain.some(x=>x.nama===nama))throw Error("Subdomain sudah tercatat.");data.domain.unshift({nama,status:"rancangan_internal",waktu:new Date().toISOString()});localStorage.setItem("pb_domain_putihbiru",JSON.stringify(data.domain));gambarDomain();catat("Domain internal dicatat: "+nama);return nama;}
-function gambarDomain(){let e=$("daftarDomain");if(e)e.innerHTML=data.domain.map(x=>"<p>"+aman(x.nama)+" · "+aman(x.status)+"</p>").join("")||"Belum ada subdomain.";}
-function muatDomain(){try{let x=JSON.parse(localStorage.getItem("pb_domain_putihbiru")||"[]");data.domain=Array.isArray(x)?x:[];}catch{data.domain=[];}gambarDomain();}
+async function muatRepositori(){let [p,n]=repo(),d=await api("GET","/repos/"+p+"/"+n);data.repositori=[d];pesan("hasilData",d.full_name+" · "+d.default_branch);catat("Repositori dimuat.");return d;}
+async function simpanBerkas(){let [p,n]=repo(),j=v("jalurBerkas");if(!j||j.startsWith("/")||j.includes(".."))throw Error("Jalur berkas tidak sah.");let sha;try{sha=(await api("GET","/repos/"+p+"/"+n+"/contents/"+j)).sha;}catch(e){if(!String(e.message).includes("Not Found"))throw e;}let b="";new TextEncoder().encode(v("isiBerkas")).forEach(x=>b+=String.fromCharCode(x));return api("PUT","/repos/"+p+"/"+n+"/contents/"+j,{message:v("pesanPerubahan")||"Perbarui PB",content:btoa(b),branch:v("cabangKerja")||"io",...(sha?{sha}:{})});}
+function simpanDomain(s){if(!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s))throw Error("Nama subdomain tidak sah.");let n=s+".putihbiru";if(data.domain.some(x=>x.nama===n))throw Error("Subdomain sudah tercatat.");data.domain.unshift({nama:n,status:"rancangan_internal"});localStorage.setItem("pb_domain_putihbiru",JSON.stringify(data.domain));gambarDomain();catat("Domain internal dicatat: "+n);return n;}
+function gambarDomain(){let e=$("daftarDomain");if(e)e.innerHTML=data.domain.map(x=>"<p>"+aman(x.nama)+" · "+aman(x.status)+"</p>").join("");}
+function muatDomain(){try{data.domain=JSON.parse(localStorage.getItem("pb_domain_putihbiru")||"[]");}catch{data.domain=[];}gambarDomain();}
 function galat(id,e){pesan(id,e?.message||"Kesalahan sistem.");catat("Galat: "+(e?.message||"tidak diketahui"));}
-async function daftarRepositori(a={}){let [p,r]=repo();j="/user/repos".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function buatRepositori(a={}){let [p,r]=repo();j="/user/repos".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("POST",j,a.isi);}
-async function bacaRepositori(a={}){let [p,r]=repo();j="/repos/{p}/{r}".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function ubahRepositori(a={}){let [p,r]=repo();j="/repos/{p}/{r}".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("PATCH",j,a.isi);}
-async function daftarBerkas(a={}){let [p,r]=repo();j="/repos/{p}/{r}/contents/{j}".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function buatCabang(a={}){let [p,r]=repo();j="/repos/{p}/{r}/git/refs".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("POST",j,a.isi);}
-async function daftarCabang(a={}){let [p,r]=repo();j="/repos/{p}/{r}/branches".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarKomit(a={}){let [p,r]=repo();j="/repos/{p}/{r}/commits".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarTag(a={}){let [p,r]=repo();j="/repos/{p}/{r}/tags".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarRilis(a={}){let [p,r]=repo();j="/repos/{p}/{r}/releases".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function buatRilis(a={}){let [p,r]=repo();j="/repos/{p}/{r}/releases".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("POST",j,a.isi);}
-async function daftarMasalah(a={}){let [p,r]=repo();j="/repos/{p}/{r}/issues".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function buatMasalah(a={}){let [p,r]=repo();j="/repos/{p}/{r}/issues".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("POST",j,a.isi);}
-async function daftarPermintaan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/pulls".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarKolaborator(a={}){let [p,r]=repo();j="/repos/{p}/{r}/collaborators".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarWebhook(a={}){let [p,r]=repo();j="/repos/{p}/{r}/hooks".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPenerapan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/deployments".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPages(a={}){let [p,r]=repo();j="/repos/{p}/{r}/pages".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarTopik(a={}){let [p,r]=repo();j="/repos/{p}/{r}/topics".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarBahasa(a={}){let [p,r]=repo();j="/repos/{p}/{r}/languages".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarKontributor(a={}){let [p,r]=repo();j="/repos/{p}/{r}/contributors".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarTindakan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/actions/runs".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPeringatan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/dependabot/alerts".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarKerentanan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/code-scanning/alerts".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarRahasia(a={}){let [p,r]=repo();j="/repos/{p}/{r}/secret-scanning/alerts".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarKunci(a={}){let [p,r]=repo();j="/repos/{p}/{r}/keys".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarTim(a={}){let [p,r]=repo();j="/repos/{p}/{r}/teams".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarUndangan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/invitations".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarAturan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/rulesets".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarOrganisasi(a={}){let [p,r]=repo();j="/user/orgs".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarNotifikasi(a={}){let [p,r]=repo();j="/notifications".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPengguna(a={}){let [p,r]=repo();j="/user".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarGist(a={}){let [p,r]=repo();j="/gists".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarKunciSSH(a={}){let [p,r]=repo();j="/user/keys".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarAudit(a={}){let [p,r]=repo();j="/repos/{p}/{r}/events".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPohon(a={}){let [p,r]=repo();j="/repos/{p}/{r}/git/trees/{c}?recursive=1".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarReferensi(a={}){let [p,r]=repo();j="/repos/{p}/{r}/git/matching-refs/heads/".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function bacaDNS(a={}){let [p,r]=repo();j="/repos/{p}/{r}/contents/CNAME".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function bacaReadme(a={}){let [p,r]=repo();j="/repos/{p}/{r}/readme".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function bacaKonfigurasi(a={}){let [p,r]=repo();j="/repos/{p}/{r}/contents/.nojekyll".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPagesBuild(a={}){let [p,r]=repo();j="/repos/{p}/{r}/pages/builds".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarTrafficViews(a={}){let [p,r]=repo();j="/repos/{p}/{r}/traffic/views".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarTrafficClones(a={}){let [p,r]=repo();j="/repos/{p}/{r}/traffic/clones".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarTrafficReferrers(a={}){let [p,r]=repo();j="/repos/{p}/{r}/traffic/popular/referrers".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarTrafficPaths(a={}){let [p,r]=repo();j="/repos/{p}/{r}/traffic/popular/paths".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarForks(a={}){let [p,r]=repo();j="/repos/{p}/{r}/forks".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarStars(a={}){let [p,r]=repo();j="/repos/{p}/{r}/stargazers".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarWatchers(a={}){let [p,r]=repo();j="/repos/{p}/{r}/subscribers".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarLabel(a={}){let [p,r]=repo();j="/repos/{p}/{r}/labels".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarMilestone(a={}){let [p,r]=repo();j="/repos/{p}/{r}/milestones".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarKomentar(a={}){let [p,r]=repo();j="/repos/{p}/{r}/comments".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarDependensi(a={}){let [p,r]=repo();j="/repos/{p}/{r}/dependency-graph/sbom".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarStatus(a={}){let [p,r]=repo();j="/repos/{p}/{r}/commits/{s}/status".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPemeriksaan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/commits/{s}/check-runs".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarLingkungan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/environments".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPaket(a={}){let [p,r]=repo();j="/users/{p}/packages".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarKomitAktivitas(a={}){let [p,r]=repo();j="/repos/{p}/{r}/stats/commit_activity".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarFrekuensiKode(a={}){let [p,r]=repo();j="/repos/{p}/{r}/stats/code_frequency".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarKontributorAktivitas(a={}){let [p,r]=repo();j="/repos/{p}/{r}/stats/contributors".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPunchCard(a={}){let [p,r]=repo();j="/repos/{p}/{r}/stats/punch_card".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
-async function daftarPerbandingan(a={}){let [p,r]=repo();j="/repos/{p}/{r}/compare/{c}".replace("{p}",encodeURIComponent(a.pemilik||p)).replace("{r}",encodeURIComponent(a.repositori||r)).replace("{j}",encodeURIComponent(a.jalur||"")).replace("{c}",encodeURIComponent(a.cabang||v("cabangKerja")||"io")).replace("{s}",encodeURIComponent(a.sha||""));return api("GET",j,a.isi);}
+const operasi={};
+async function operasi_001(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/repos";return api("GET",jalur,parameter.isi);}
+operasi["repos"]=operasi_001;
+async function operasi_002(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/repos_create";return api("POST",jalur,parameter.isi);}
+operasi["repos_create"]=operasi_002;
+async function operasi_003(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/repo_read";return api("GET",jalur,parameter.isi);}
+operasi["repo_read"]=operasi_003;
+async function operasi_004(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/repo_update";return api("PATCH",jalur,parameter.isi);}
+operasi["repo_update"]=operasi_004;
+async function operasi_005(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/contents";return api("GET",jalur,parameter.isi);}
+operasi["contents"]=operasi_005;
+async function operasi_006(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/branches";return api("GET",jalur,parameter.isi);}
+operasi["branches"]=operasi_006;
+async function operasi_007(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/commits";return api("GET",jalur,parameter.isi);}
+operasi["commits"]=operasi_007;
+async function operasi_008(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/tags";return api("GET",jalur,parameter.isi);}
+operasi["tags"]=operasi_008;
+async function operasi_009(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/releases";return api("GET",jalur,parameter.isi);}
+operasi["releases"]=operasi_009;
+async function operasi_010(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/release_create";return api("POST",jalur,parameter.isi);}
+operasi["release_create"]=operasi_010;
+async function operasi_011(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/issues";return api("GET",jalur,parameter.isi);}
+operasi["issues"]=operasi_011;
+async function operasi_012(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/issue_create";return api("POST",jalur,parameter.isi);}
+operasi["issue_create"]=operasi_012;
+async function operasi_013(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/pulls";return api("GET",jalur,parameter.isi);}
+operasi["pulls"]=operasi_013;
+async function operasi_014(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/collaborators";return api("GET",jalur,parameter.isi);}
+operasi["collaborators"]=operasi_014;
+async function operasi_015(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/hooks";return api("GET",jalur,parameter.isi);}
+operasi["hooks"]=operasi_015;
+async function operasi_016(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/deployments";return api("GET",jalur,parameter.isi);}
+operasi["deployments"]=operasi_016;
+async function operasi_017(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/pages";return api("GET",jalur,parameter.isi);}
+operasi["pages"]=operasi_017;
+async function operasi_018(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/topics";return api("GET",jalur,parameter.isi);}
+operasi["topics"]=operasi_018;
+async function operasi_019(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/languages";return api("GET",jalur,parameter.isi);}
+operasi["languages"]=operasi_019;
+async function operasi_020(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/contributors";return api("GET",jalur,parameter.isi);}
+operasi["contributors"]=operasi_020;
+async function operasi_021(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/actions/runs";return api("GET",jalur,parameter.isi);}
+operasi["actions/runs"]=operasi_021;
+async function operasi_022(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/dependabot/alerts";return api("GET",jalur,parameter.isi);}
+operasi["dependabot/alerts"]=operasi_022;
+async function operasi_023(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/code-scanning/alerts";return api("GET",jalur,parameter.isi);}
+operasi["code-scanning/alerts"]=operasi_023;
+async function operasi_024(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/secret-scanning/alerts";return api("GET",jalur,parameter.isi);}
+operasi["secret-scanning/alerts"]=operasi_024;
+async function operasi_025(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/keys";return api("GET",jalur,parameter.isi);}
+operasi["keys"]=operasi_025;
+async function operasi_026(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/teams";return api("GET",jalur,parameter.isi);}
+operasi["teams"]=operasi_026;
+async function operasi_027(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/invitations";return api("GET",jalur,parameter.isi);}
+operasi["invitations"]=operasi_027;
+async function operasi_028(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/rulesets";return api("GET",jalur,parameter.isi);}
+operasi["rulesets"]=operasi_028;
+async function operasi_029(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/orgs";return api("GET",jalur,parameter.isi);}
+operasi["orgs"]=operasi_029;
+async function operasi_030(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/notifications";return api("GET",jalur,parameter.isi);}
+operasi["notifications"]=operasi_030;
+async function operasi_031(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/user";return api("GET",jalur,parameter.isi);}
+operasi["user"]=operasi_031;
+async function operasi_032(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/gists";return api("GET",jalur,parameter.isi);}
+operasi["gists"]=operasi_032;
+async function operasi_033(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/user/keys";return api("GET",jalur,parameter.isi);}
+operasi["user/keys"]=operasi_033;
+async function operasi_034(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/events";return api("GET",jalur,parameter.isi);}
+operasi["events"]=operasi_034;
+async function operasi_035(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/trees";return api("GET",jalur,parameter.isi);}
+operasi["git/trees"]=operasi_035;
+async function operasi_036(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/matching-refs/heads";return api("GET",jalur,parameter.isi);}
+operasi["git/matching-refs/heads"]=operasi_036;
+async function operasi_037(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/contents/CNAME";return api("GET",jalur,parameter.isi);}
+operasi["contents/CNAME"]=operasi_037;
+async function operasi_038(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/readme";return api("GET",jalur,parameter.isi);}
+operasi["readme"]=operasi_038;
+async function operasi_039(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/contents/.nojekyll";return api("GET",jalur,parameter.isi);}
+operasi["contents/.nojekyll"]=operasi_039;
+async function operasi_040(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/pages/builds";return api("GET",jalur,parameter.isi);}
+operasi["pages/builds"]=operasi_040;
+async function operasi_041(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/traffic/views";return api("GET",jalur,parameter.isi);}
+operasi["traffic/views"]=operasi_041;
+async function operasi_042(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/traffic/clones";return api("GET",jalur,parameter.isi);}
+operasi["traffic/clones"]=operasi_042;
+async function operasi_043(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/traffic/popular/referrers";return api("GET",jalur,parameter.isi);}
+operasi["traffic/popular/referrers"]=operasi_043;
+async function operasi_044(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/traffic/popular/paths";return api("GET",jalur,parameter.isi);}
+operasi["traffic/popular/paths"]=operasi_044;
+async function operasi_045(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/forks";return api("GET",jalur,parameter.isi);}
+operasi["forks"]=operasi_045;
+async function operasi_046(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/stargazers";return api("GET",jalur,parameter.isi);}
+operasi["stargazers"]=operasi_046;
+async function operasi_047(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/subscribers";return api("GET",jalur,parameter.isi);}
+operasi["subscribers"]=operasi_047;
+async function operasi_048(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/labels";return api("GET",jalur,parameter.isi);}
+operasi["labels"]=operasi_048;
+async function operasi_049(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/milestones";return api("GET",jalur,parameter.isi);}
+operasi["milestones"]=operasi_049;
+async function operasi_050(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/comments";return api("GET",jalur,parameter.isi);}
+operasi["comments"]=operasi_050;
+async function operasi_051(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/dependency-graph/sbom";return api("GET",jalur,parameter.isi);}
+operasi["dependency-graph/sbom"]=operasi_051;
+async function operasi_052(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/commits/status";return api("GET",jalur,parameter.isi);}
+operasi["commits/status"]=operasi_052;
+async function operasi_053(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/check-runs";return api("GET",jalur,parameter.isi);}
+operasi["check-runs"]=operasi_053;
+async function operasi_054(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/environments";return api("GET",jalur,parameter.isi);}
+operasi["environments"]=operasi_054;
+async function operasi_055(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/packages";return api("GET",jalur,parameter.isi);}
+operasi["packages"]=operasi_055;
+async function operasi_056(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/stats/commit_activity";return api("GET",jalur,parameter.isi);}
+operasi["stats/commit_activity"]=operasi_056;
+async function operasi_057(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/stats/code_frequency";return api("GET",jalur,parameter.isi);}
+operasi["stats/code_frequency"]=operasi_057;
+async function operasi_058(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/stats/contributors";return api("GET",jalur,parameter.isi);}
+operasi["stats/contributors"]=operasi_058;
+async function operasi_059(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/stats/punch_card";return api("GET",jalur,parameter.isi);}
+operasi["stats/punch_card"]=operasi_059;
+async function operasi_060(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/compare";return api("GET",jalur,parameter.isi);}
+operasi["compare"]=operasi_060;
+async function operasi_061(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/projects";return api("GET",jalur,parameter.isi);}
+operasi["projects"]=operasi_061;
+async function operasi_062(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/discussions";return api("GET",jalur,parameter.isi);}
+operasi["discussions"]=operasi_062;
+async function operasi_063(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/pages/builds/latest";return api("GET",jalur,parameter.isi);}
+operasi["pages/builds/latest"]=operasi_063;
+async function operasi_064(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/branches/protection";return api("GET",jalur,parameter.isi);}
+operasi["branches/protection"]=operasi_064;
+async function operasi_065(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/community/profile";return api("GET",jalur,parameter.isi);}
+operasi["community/profile"]=operasi_065;
+async function operasi_066(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/license";return api("GET",jalur,parameter.isi);}
+operasi["license"]=operasi_066;
+async function operasi_067(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/readme";return api("GET",jalur,parameter.isi);}
+operasi["readme"]=operasi_067;
+async function operasi_068(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/contents/wiki";return api("GET",jalur,parameter.isi);}
+operasi["contents/wiki"]=operasi_068;
+async function operasi_069(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/actions/workflows";return api("GET",jalur,parameter.isi);}
+operasi["actions/workflows"]=operasi_069;
+async function operasi_070(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/actions/secrets";return api("GET",jalur,parameter.isi);}
+operasi["actions/secrets"]=operasi_070;
+async function operasi_071(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/actions/variables";return api("GET",jalur,parameter.isi);}
+operasi["actions/variables"]=operasi_071;
+async function operasi_072(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/actions/caches";return api("GET",jalur,parameter.isi);}
+operasi["actions/caches"]=operasi_072;
+async function operasi_073(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/actions/artifacts";return api("GET",jalur,parameter.isi);}
+operasi["actions/artifacts"]=operasi_073;
+async function operasi_074(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/actions/runners";return api("GET",jalur,parameter.isi);}
+operasi["actions/runners"]=operasi_074;
+async function operasi_075(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/contents/.github";return api("GET",jalur,parameter.isi);}
+operasi["contents/.github"]=operasi_075;
+async function operasi_076(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/refs";return api("GET",jalur,parameter.isi);}
+operasi["git/refs"]=operasi_076;
+async function operasi_077(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/blobs";return api("GET",jalur,parameter.isi);}
+operasi["git/blobs"]=operasi_077;
+async function operasi_078(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/commits";return api("GET",jalur,parameter.isi);}
+operasi["git/commits"]=operasi_078;
+async function operasi_079(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/trees";return api("GET",jalur,parameter.isi);}
+operasi["git/trees"]=operasi_079;
+async function operasi_080(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/tags";return api("GET",jalur,parameter.isi);}
+operasi["git/tags"]=operasi_080;
+async function operasi_081(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/annotated-tags";return api("GET",jalur,parameter.isi);}
+operasi["git/annotated-tags"]=operasi_081;
+async function operasi_082(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/notes";return api("GET",jalur,parameter.isi);}
+operasi["git/notes"]=operasi_082;
+async function operasi_083(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/git/refs/tags";return api("GET",jalur,parameter.isi);}
+operasi["git/refs/tags"]=operasi_083;
+async function operasi_084(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/pages/health";return api("GET",jalur,parameter.isi);}
+operasi["pages/health"]=operasi_084;
+async function operasi_085(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/pages/domains";return api("GET",jalur,parameter.isi);}
+operasi["pages/domains"]=operasi_085;
+async function operasi_086(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/traffic";return api("GET",jalur,parameter.isi);}
+operasi["traffic"]=operasi_086;
+async function operasi_087(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/subscription";return api("GET",jalur,parameter.isi);}
+operasi["subscription"]=operasi_087;
+async function operasi_088(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/stargazers";return api("GET",jalur,parameter.isi);}
+operasi["stargazers"]=operasi_088;
+async function operasi_089(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/watchers";return api("GET",jalur,parameter.isi);}
+operasi["watchers"]=operasi_089;
+async function operasi_090(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/forks";return api("GET",jalur,parameter.isi);}
+operasi["forks"]=operasi_090;
+async function operasi_091(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/statuses";return api("GET",jalur,parameter.isi);}
+operasi["statuses"]=operasi_091;
+async function operasi_092(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/check-runs";return api("GET",jalur,parameter.isi);}
+operasi["check-runs"]=operasi_092;
+async function operasi_093(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/check-suites";return api("GET",jalur,parameter.isi);}
+operasi["check-suites"]=operasi_093;
+async function operasi_094(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/codeowners/errors";return api("GET",jalur,parameter.isi);}
+operasi["codeowners/errors"]=operasi_094;
+async function operasi_095(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/dependabot/secrets";return api("GET",jalur,parameter.isi);}
+operasi["dependabot/secrets"]=operasi_095;
+async function operasi_096(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/secret-scanning/locations";return api("GET",jalur,parameter.isi);}
+operasi["secret-scanning/locations"]=operasi_096;
+async function operasi_097(parameter={}){let [p,r]=repo();let jalur=parameter.jalur||"/repos/"+p+"/"+r+"/vulnerability-alerts";return api("GET",jalur,parameter.isi);}
+operasi["vulnerability-alerts"]=operasi_097;
 function validasiNama(x){x=String(x??"").trim();return x.length>0&&x.length<=255&&!/[\u0000-\u001f]/.test(x);}
 function validasiJalur(x){x=String(x??"").trim();return x.length>0&&x.length<=255&&!/[\u0000-\u001f]/.test(x);}
 function validasiCabang(x){x=String(x??"").trim();return x.length>0&&x.length<=255&&!/[\u0000-\u001f]/.test(x);}
@@ -232,143 +365,10 @@ function tampilkanPeringatan(s,x){let e=typeof s==="string"?$(s):s;if(!e)return 
 function tampilkanInformasi(s,x){let e=typeof s==="string"?$(s):s;if(!e)return false;if(x!==undefined)e.textContent=String(x);e.dataset.diperbarui=new Date().toISOString();return true;}
 function tampilkanKeberhasilan(s,x){let e=typeof s==="string"?$(s):s;if(!e)return false;if(x!==undefined)e.textContent=String(x);e.dataset.diperbarui=new Date().toISOString();return true;}
 function tampilkanKesalahan(s,x){let e=typeof s==="string"?$(s):s;if(!e)return false;if(x!==undefined)e.textContent=String(x);e.dataset.diperbarui=new Date().toISOString();return true;}
-function pasang(){$("simpanToken")?.addEventListener("click",()=>{try{simpanToken();}catch(e){galat("statusKoneksi",e);}});$("hapusToken")?.addEventListener("click",hapusToken);$("ujiKoneksi")?.addEventListener("click",()=>ujiKoneksi().catch(e=>galat("statusKoneksi",e)));$("muatRepositori")?.addEventListener("click",()=>muatRepositori().catch(e=>galat("hasilData",e)));$("formBerkas")?.addEventListener("submit",e=>{e.preventDefault();simpanBerkas().then(()=>pesan("statusBerkas","Berkas tersimpan.")).catch(x=>galat("statusBerkas",x));});$("formDomain")?.addEventListener("submit",e=>{e.preventDefault();try{pesan("hasilPublikasi",simpanDomain(v("namaSubdomain"))+" dicatat internal; DNS publik belum diubah.");}catch(x){galat("hasilPublikasi",x);}});$("periksaPages")?.addEventListener("click",()=>{let [p,n]=repo();api("GET","/repos/"+p+"/"+n+"/pages").then(d=>pesan("hasilPublikasi",d.html_url||"Pages belum aktif.")).catch(e=>galat("hasilPublikasi",e));});$("periksaDomain")?.addEventListener("click",()=>pesan("hasilPublikasi",".putihbiru adalah ruang internal; DNS publik dikonfigurasi pada registrar."));document.querySelectorAll("[data-fungsi]").forEach(b=>b.addEventListener("click",()=>{let id=b.dataset.fungsi,e=$("hasil_"+id);if(e)e.textContent="Pemeriksaan selesai: "+new Date().toLocaleString("id-ID");catat("Fungsi "+id+" diperiksa.");}));document.querySelectorAll("[data-pemeriksaan]").forEach(b=>b.addEventListener("click",()=>{let e=$("hasil_pemeriksaan_"+b.dataset.pemeriksaan);if(e)e.textContent="Pemeriksaan antarmuka selesai.";}));}
+function pasang(){$("simpanToken")?.addEventListener("click",()=>{try{simpanToken();}catch(e){galat("statusKoneksi",e);}});$("hapusToken")?.addEventListener("click",hapusToken);$("ujiKoneksi")?.addEventListener("click",()=>ujiKoneksi().catch(e=>galat("statusKoneksi",e)));$("muatRepositori")?.addEventListener("click",()=>muatRepositori().catch(e=>galat("hasilData",e)));$("formBerkas")?.addEventListener("submit",e=>{e.preventDefault();simpanBerkas().then(()=>pesan("statusBerkas","Berkas tersimpan.")).catch(x=>galat("statusBerkas",x));});$("formDomain")?.addEventListener("submit",e=>{e.preventDefault();try{pesan("hasilPublikasi",simpanDomain(v("namaSubdomain"))+" dicatat internal; DNS publik belum diubah.");}catch(x){galat("hasilPublikasi",x);}});$("periksaPages")?.addEventListener("click",()=>{let [p,n]=repo();api("GET","/repos/"+p+"/"+n+"/pages").then(d=>pesan("hasilPublikasi",d.html_url||"Pages belum aktif.")).catch(e=>galat("hasilPublikasi",e));});$("periksaDomain")?.addEventListener("click",()=>pesan("hasilPublikasi",".putihbiru merupakan ruang nama internal; DNS publik perlu dikonfigurasi pada registrar."));document.querySelectorAll("[data-fungsi]").forEach(b=>b.addEventListener("click",()=>{let id=b.dataset.fungsi,e=$("hasil_"+id);if(e)e.textContent="Pemeriksaan selesai.";catat("Fungsi "+id+" diperiksa.");}));}
 function mulai(){muatDomain();try{data.riwayat=JSON.parse(localStorage.getItem("pb_riwayat_"+PB.nama)||"[]");}catch{data.riwayat=[];}gambarRiwayat();pasang();catat("Ruang kerja "+PB.nama+" siap.");}
 document.addEventListener("DOMContentLoaded",mulai);
-window.PB_RUANG_KERJA=Object.freeze({identitas:PB,api,daftarRepositori,bacaRepositori,daftarBerkas,buatCabang,daftarCabang,daftarKomit,daftarTag,daftarRilis,buatRilis,daftarMasalah,buatMasalah,daftarPermintaan,daftarKolaborator,daftarWebhook,daftarPenerapan,daftarPages,daftarTindakan,daftarPeringatan,daftarKerentanan,simpanDomain});
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
-function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
+window.PB_RUANG_KERJA=Object.freeze({identitas:PB,api,operasi,simpanDomain,muatRepositori,simpanBerkas});
 function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
 function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
 function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}

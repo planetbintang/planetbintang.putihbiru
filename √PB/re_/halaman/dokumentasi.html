@@ -12,7 +12,7 @@
 <body>
 <header class="kepala"><a class="merek" href="../index.html">√PB PLANETBINTANG</a><nav><a href="../index.html">Pusat Kendali</a><a href="../halaman/pengelolaan_publikasi_pengelolaan_domain_putihbiru.html">Domain .putihbiru</a></nav></header>
 <main class="isi"><p class="jejak">PB:// / DOKUMENTASI</p>
-<section class="pb_hero"><div><small>RUANG KERJA MANDIRI</small><h1>Dokumentasi</h1><p>Pengelolaan dokumentasi untuk sistem GitHub, repositori, publikasi Pages, dan ruang nama .putihbiru.</p></div><div class="pb_simbol">√</div></section>
+<section class="pb_hero"><div><small>RUANG KERJA MANDIRI</small><h1>Dokumentasi</h1><p>Kelola dokumentasi untuk sistem GitHub, repositori, publikasi Pages, dan ruang nama .putihbiru.</p></div><div class="pb_simbol">√</div></section>
 <section class="pb_toolbar"><label>Repositori<input id="namaRepositori" placeholder="pemilik/nama_repositori"></label><label>Cabang<input id="cabangKerja" value="io"></label><button id="muatRepositori">Muat data</button></section>
 <section class="pb_panel"><h2>Koneksi GitHub</h2><label>Token<input id="tokenGitHub" type="password"></label><button id="simpanToken">Simpan sesi</button><button id="hapusToken">Akhiri sesi</button><button id="ujiKoneksi">Uji koneksi</button><output id="statusKoneksi"></output></section>
 <section class="pb_panel"><h2>Pengelolaan berkas</h2><form id="formBerkas"><label>Jalur<input id="jalurBerkas" required></label><label>Pesan<input id="pesanPerubahan" value="Perbarui Dokumentasi"></label><label>Isi<textarea id="isiBerkas" required></textarea></label><button>Simpan ke GitHub</button></form><output id="statusBerkas"></output></section>
@@ -21,686 +21,686 @@
 <section class="pb_panel" id="panel_ringkasan">
 <small>FUNGSI 1</small>
 <h2>Ringkasan Dokumentasi</h2>
-<p>Kelola ringkasan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola ringkasan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_ringkasan"></label>
 <button data-fungsi="ringkasan">Jalankan Ringkasan</button><output id="hasil_ringkasan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_identitas">
 <small>FUNGSI 2</small>
 <h2>Identitas Dokumentasi</h2>
-<p>Kelola identitas, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola identitas, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_identitas"></label>
 <button data-fungsi="identitas">Jalankan Identitas</button><output id="hasil_identitas">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_repositori">
 <small>FUNGSI 3</small>
 <h2>Repositori Dokumentasi</h2>
-<p>Kelola repositori, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola repositori, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_repositori"></label>
 <button data-fungsi="repositori">Jalankan Repositori</button><output id="hasil_repositori">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_berkas">
 <small>FUNGSI 4</small>
 <h2>Berkas Dokumentasi</h2>
-<p>Kelola berkas, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola berkas, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_berkas"></label>
 <button data-fungsi="berkas">Jalankan Berkas</button><output id="hasil_berkas">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_direktori">
 <small>FUNGSI 5</small>
 <h2>Direktori Dokumentasi</h2>
-<p>Kelola direktori, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola direktori, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_direktori"></label>
 <button data-fungsi="direktori">Jalankan Direktori</button><output id="hasil_direktori">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_cabang">
 <small>FUNGSI 6</small>
 <h2>Cabang Dokumentasi</h2>
-<p>Kelola cabang, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola cabang, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_cabang"></label>
 <button data-fungsi="cabang">Jalankan Cabang</button><output id="hasil_cabang">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_komit">
 <small>FUNGSI 7</small>
 <h2>Komit Dokumentasi</h2>
-<p>Kelola komit, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola komit, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_komit"></label>
 <button data-fungsi="komit">Jalankan Komit</button><output id="hasil_komit">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_riwayat">
 <small>FUNGSI 8</small>
 <h2>Riwayat Dokumentasi</h2>
-<p>Kelola riwayat, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola riwayat, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_riwayat"></label>
 <button data-fungsi="riwayat">Jalankan Riwayat</button><output id="hasil_riwayat">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_tag">
 <small>FUNGSI 9</small>
 <h2>Tag Dokumentasi</h2>
-<p>Kelola tag, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola tag, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_tag"></label>
 <button data-fungsi="tag">Jalankan Tag</button><output id="hasil_tag">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_rilis">
 <small>FUNGSI 10</small>
 <h2>Rilis Dokumentasi</h2>
-<p>Kelola rilis, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola rilis, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_rilis"></label>
 <button data-fungsi="rilis">Jalankan Rilis</button><output id="hasil_rilis">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_masalah">
 <small>FUNGSI 11</small>
 <h2>Masalah Dokumentasi</h2>
-<p>Kelola masalah, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola masalah, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_masalah"></label>
 <button data-fungsi="masalah">Jalankan Masalah</button><output id="hasil_masalah">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_diskusi">
 <small>FUNGSI 12</small>
 <h2>Diskusi Dokumentasi</h2>
-<p>Kelola diskusi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola diskusi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_diskusi"></label>
 <button data-fungsi="diskusi">Jalankan Diskusi</button><output id="hasil_diskusi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_permintaan_penggabungan">
 <small>FUNGSI 13</small>
 <h2>Permintaan Penggabungan Dokumentasi</h2>
-<p>Kelola permintaan penggabungan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola permintaan penggabungan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_permintaan_penggabungan"></label>
 <button data-fungsi="permintaan_penggabungan">Jalankan Permintaan Penggabungan</button><output id="hasil_permintaan_penggabungan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_proyek">
 <small>FUNGSI 14</small>
 <h2>Proyek Dokumentasi</h2>
-<p>Kelola proyek, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola proyek, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_proyek"></label>
 <button data-fungsi="proyek">Jalankan Proyek</button><output id="hasil_proyek">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_wiki">
 <small>FUNGSI 15</small>
 <h2>Wiki Dokumentasi</h2>
-<p>Kelola wiki, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola wiki, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_wiki"></label>
 <button data-fungsi="wiki">Jalankan Wiki</button><output id="hasil_wiki">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_kolaborator">
 <small>FUNGSI 16</small>
 <h2>Kolaborator Dokumentasi</h2>
-<p>Kelola kolaborator, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola kolaborator, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_kolaborator"></label>
 <button data-fungsi="kolaborator">Jalankan Kolaborator</button><output id="hasil_kolaborator">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_tim">
 <small>FUNGSI 17</small>
 <h2>Tim Dokumentasi</h2>
-<p>Kelola tim, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola tim, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_tim"></label>
 <button data-fungsi="tim">Jalankan Tim</button><output id="hasil_tim">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_aturan_cabang">
 <small>FUNGSI 18</small>
 <h2>Aturan Cabang Dokumentasi</h2>
-<p>Kelola aturan cabang, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola aturan cabang, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_aturan_cabang"></label>
 <button data-fungsi="aturan_cabang">Jalankan Aturan Cabang</button><output id="hasil_aturan_cabang">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_keamanan">
 <small>FUNGSI 19</small>
 <h2>Keamanan Dokumentasi</h2>
-<p>Kelola keamanan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola keamanan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_keamanan"></label>
 <button data-fungsi="keamanan">Jalankan Keamanan</button><output id="hasil_keamanan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_peringatan">
 <small>FUNGSI 20</small>
 <h2>Peringatan Dokumentasi</h2>
-<p>Kelola peringatan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola peringatan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_peringatan"></label>
 <button data-fungsi="peringatan">Jalankan Peringatan</button><output id="hasil_peringatan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_kerentanan">
 <small>FUNGSI 21</small>
 <h2>Kerentanan Dokumentasi</h2>
-<p>Kelola kerentanan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola kerentanan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_kerentanan"></label>
 <button data-fungsi="kerentanan">Jalankan Kerentanan</button><output id="hasil_kerentanan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_kunci_akses">
 <small>FUNGSI 22</small>
 <h2>Kunci Akses Dokumentasi</h2>
-<p>Kelola kunci akses, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola kunci akses, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_kunci_akses"></label>
 <button data-fungsi="kunci_akses">Jalankan Kunci Akses</button><output id="hasil_kunci_akses">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_webhook">
 <small>FUNGSI 23</small>
 <h2>Webhook Dokumentasi</h2>
-<p>Kelola webhook, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola webhook, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_webhook"></label>
 <button data-fungsi="webhook">Jalankan Webhook</button><output id="hasil_webhook">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_integrasi">
 <small>FUNGSI 24</small>
 <h2>Integrasi Dokumentasi</h2>
-<p>Kelola integrasi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola integrasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_integrasi"></label>
 <button data-fungsi="integrasi">Jalankan Integrasi</button><output id="hasil_integrasi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_organisasi">
 <small>FUNGSI 25</small>
 <h2>Organisasi Dokumentasi</h2>
-<p>Kelola organisasi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola organisasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_organisasi"></label>
 <button data-fungsi="organisasi">Jalankan Organisasi</button><output id="hasil_organisasi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_anggota">
 <small>FUNGSI 26</small>
 <h2>Anggota Dokumentasi</h2>
-<p>Kelola anggota, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola anggota, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_anggota"></label>
 <button data-fungsi="anggota">Jalankan Anggota</button><output id="hasil_anggota">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_undangan">
 <small>FUNGSI 27</small>
 <h2>Undangan Dokumentasi</h2>
-<p>Kelola undangan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola undangan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_undangan"></label>
 <button data-fungsi="undangan">Jalankan Undangan</button><output id="hasil_undangan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_publikasi">
 <small>FUNGSI 28</small>
 <h2>Publikasi Dokumentasi</h2>
-<p>Kelola publikasi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola publikasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_publikasi"></label>
 <button data-fungsi="publikasi">Jalankan Publikasi</button><output id="hasil_publikasi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_github_pages">
 <small>FUNGSI 29</small>
 <h2>GitHub Pages Dokumentasi</h2>
-<p>Kelola github pages, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola github pages, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_github_pages"></label>
 <button data-fungsi="github_pages">Jalankan GitHub Pages</button><output id="hasil_github_pages">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_status_publikasi">
 <small>FUNGSI 30</small>
 <h2>Status Publikasi Dokumentasi</h2>
-<p>Kelola status publikasi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola status publikasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_status_publikasi"></label>
 <button data-fungsi="status_publikasi">Jalankan Status Publikasi</button><output id="hasil_status_publikasi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_domain">
 <small>FUNGSI 31</small>
 <h2>Domain Dokumentasi</h2>
-<p>Kelola domain, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola domain, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_domain"></label>
 <button data-fungsi="domain">Jalankan Domain</button><output id="hasil_domain">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_subdomain">
 <small>FUNGSI 32</small>
 <h2>Subdomain Dokumentasi</h2>
-<p>Kelola subdomain, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola subdomain, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_subdomain"></label>
 <button data-fungsi="subdomain">Jalankan Subdomain</button><output id="hasil_subdomain">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_dns">
 <small>FUNGSI 33</small>
 <h2>DNS Dokumentasi</h2>
-<p>Kelola dns, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola dns, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_dns"></label>
 <button data-fungsi="dns">Jalankan DNS</button><output id="hasil_dns">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_https">
 <small>FUNGSI 34</small>
 <h2>HTTPS Dokumentasi</h2>
-<p>Kelola https, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola https, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_https"></label>
 <button data-fungsi="https">Jalankan HTTPS</button><output id="hasil_https">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_metadata">
 <small>FUNGSI 35</small>
 <h2>Metadata Dokumentasi</h2>
-<p>Kelola metadata, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola metadata, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_metadata"></label>
 <button data-fungsi="metadata">Jalankan Metadata</button><output id="hasil_metadata">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_statistik">
 <small>FUNGSI 36</small>
 <h2>Statistik Dokumentasi</h2>
-<p>Kelola statistik, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola statistik, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_statistik"></label>
 <button data-fungsi="statistik">Jalankan Statistik</button><output id="hasil_statistik">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_bahasa">
 <small>FUNGSI 37</small>
 <h2>Bahasa Dokumentasi</h2>
-<p>Kelola bahasa, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola bahasa, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_bahasa"></label>
 <button data-fungsi="bahasa">Jalankan Bahasa</button><output id="hasil_bahasa">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_lisensi">
 <small>FUNGSI 38</small>
 <h2>Lisensi Dokumentasi</h2>
-<p>Kelola lisensi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola lisensi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_lisensi"></label>
 <button data-fungsi="lisensi">Jalankan Lisensi</button><output id="hasil_lisensi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_topik">
 <small>FUNGSI 39</small>
 <h2>Topik Dokumentasi</h2>
-<p>Kelola topik, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola topik, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_topik"></label>
 <button data-fungsi="topik">Jalankan Topik</button><output id="hasil_topik">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_kontributor">
 <small>FUNGSI 40</small>
 <h2>Kontributor Dokumentasi</h2>
-<p>Kelola kontributor, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola kontributor, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_kontributor"></label>
 <button data-fungsi="kontributor">Jalankan Kontributor</button><output id="hasil_kontributor">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_aktivitas">
 <small>FUNGSI 41</small>
 <h2>Aktivitas Dokumentasi</h2>
-<p>Kelola aktivitas, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola aktivitas, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_aktivitas"></label>
 <button data-fungsi="aktivitas">Jalankan Aktivitas</button><output id="hasil_aktivitas">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pemberitahuan">
 <small>FUNGSI 42</small>
 <h2>Pemberitahuan Dokumentasi</h2>
-<p>Kelola pemberitahuan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pemberitahuan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pemberitahuan"></label>
 <button data-fungsi="pemberitahuan">Jalankan Pemberitahuan</button><output id="hasil_pemberitahuan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_preferensi">
 <small>FUNGSI 43</small>
 <h2>Preferensi Dokumentasi</h2>
-<p>Kelola preferensi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola preferensi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_preferensi"></label>
 <button data-fungsi="preferensi">Jalankan Preferensi</button><output id="hasil_preferensi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_sesi">
 <small>FUNGSI 44</small>
 <h2>Sesi Dokumentasi</h2>
-<p>Kelola sesi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola sesi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_sesi"></label>
 <button data-fungsi="sesi">Jalankan Sesi</button><output id="hasil_sesi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_aplikasi_berizin">
 <small>FUNGSI 45</small>
 <h2>Aplikasi Berizin Dokumentasi</h2>
-<p>Kelola aplikasi berizin, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola aplikasi berizin, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_aplikasi_berizin"></label>
 <button data-fungsi="aplikasi_berizin">Jalankan Aplikasi Berizin</button><output id="hasil_aplikasi_berizin">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_audit">
 <small>FUNGSI 46</small>
 <h2>Audit Dokumentasi</h2>
-<p>Kelola audit, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola audit, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_audit"></label>
 <button data-fungsi="audit">Jalankan Audit</button><output id="hasil_audit">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_validasi">
 <small>FUNGSI 47</small>
 <h2>Validasi Dokumentasi</h2>
-<p>Kelola validasi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola validasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_validasi"></label>
 <button data-fungsi="validasi">Jalankan Validasi</button><output id="hasil_validasi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pencarian">
 <small>FUNGSI 48</small>
 <h2>Pencarian Dokumentasi</h2>
-<p>Kelola pencarian, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pencarian, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pencarian"></label>
 <button data-fungsi="pencarian">Jalankan Pencarian</button><output id="hasil_pencarian">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_penyaringan">
 <small>FUNGSI 49</small>
 <h2>Penyaringan Dokumentasi</h2>
-<p>Kelola penyaringan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola penyaringan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_penyaringan"></label>
 <button data-fungsi="penyaringan">Jalankan Penyaringan</button><output id="hasil_penyaringan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pengurutan">
 <small>FUNGSI 50</small>
 <h2>Pengurutan Dokumentasi</h2>
-<p>Kelola pengurutan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pengurutan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pengurutan"></label>
 <button data-fungsi="pengurutan">Jalankan Pengurutan</button><output id="hasil_pengurutan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_ekspor_data">
 <small>FUNGSI 51</small>
 <h2>Ekspor Data Dokumentasi</h2>
-<p>Kelola ekspor data, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola ekspor data, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_ekspor_data"></label>
 <button data-fungsi="ekspor_data">Jalankan Ekspor Data</button><output id="hasil_ekspor_data">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_impor_data">
 <small>FUNGSI 52</small>
 <h2>Impor Data Dokumentasi</h2>
-<p>Kelola impor data, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola impor data, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_impor_data"></label>
 <button data-fungsi="impor_data">Jalankan Impor Data</button><output id="hasil_impor_data">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pemulihan">
 <small>FUNGSI 53</small>
 <h2>Pemulihan Dokumentasi</h2>
-<p>Kelola pemulihan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pemulihan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pemulihan"></label>
 <button data-fungsi="pemulihan">Jalankan Pemulihan</button><output id="hasil_pemulihan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_cadangan">
 <small>FUNGSI 54</small>
 <h2>Cadangan Dokumentasi</h2>
-<p>Kelola cadangan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola cadangan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_cadangan"></label>
 <button data-fungsi="cadangan">Jalankan Cadangan</button><output id="hasil_cadangan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pengaturan">
 <small>FUNGSI 55</small>
 <h2>Pengaturan Dokumentasi</h2>
-<p>Kelola pengaturan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pengaturan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pengaturan"></label>
 <button data-fungsi="pengaturan">Jalankan Pengaturan</button><output id="hasil_pengaturan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_hak_akses">
 <small>FUNGSI 56</small>
 <h2>Hak Akses Dokumentasi</h2>
-<p>Kelola hak akses, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola hak akses, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_hak_akses"></label>
 <button data-fungsi="hak_akses">Jalankan Hak Akses</button><output id="hasil_hak_akses">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_token">
 <small>FUNGSI 57</small>
 <h2>Token Dokumentasi</h2>
-<p>Kelola token, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola token, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_token"></label>
 <button data-fungsi="token">Jalankan Token</button><output id="hasil_token">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_koneksi">
 <small>FUNGSI 58</small>
 <h2>Koneksi Dokumentasi</h2>
-<p>Kelola koneksi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola koneksi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_koneksi"></label>
 <button data-fungsi="koneksi">Jalankan Koneksi</button><output id="hasil_koneksi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_penerapan">
 <small>FUNGSI 59</small>
 <h2>Penerapan Dokumentasi</h2>
-<p>Kelola penerapan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola penerapan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_penerapan"></label>
 <button data-fungsi="penerapan">Jalankan Penerapan</button><output id="hasil_penerapan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_lingkungan">
 <small>FUNGSI 60</small>
 <h2>Lingkungan Dokumentasi</h2>
-<p>Kelola lingkungan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola lingkungan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_lingkungan"></label>
 <button data-fungsi="lingkungan">Jalankan Lingkungan</button><output id="hasil_lingkungan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pemeriksaan">
 <small>FUNGSI 61</small>
 <h2>Pemeriksaan Dokumentasi</h2>
-<p>Kelola pemeriksaan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pemeriksaan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pemeriksaan"></label>
 <button data-fungsi="pemeriksaan">Jalankan Pemeriksaan</button><output id="hasil_pemeriksaan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_kesehatan_sistem">
 <small>FUNGSI 62</small>
 <h2>Kesehatan Sistem Dokumentasi</h2>
-<p>Kelola kesehatan sistem, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola kesehatan sistem, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_kesehatan_sistem"></label>
 <button data-fungsi="kesehatan_sistem">Jalankan Kesehatan Sistem</button><output id="hasil_kesehatan_sistem">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_antrean">
 <small>FUNGSI 63</small>
 <h2>Antrean Dokumentasi</h2>
-<p>Kelola antrean, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola antrean, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_antrean"></label>
 <button data-fungsi="antrean">Jalankan Antrean</button><output id="hasil_antrean">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_tugas">
 <small>FUNGSI 64</small>
 <h2>Tugas Dokumentasi</h2>
-<p>Kelola tugas, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola tugas, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_tugas"></label>
 <button data-fungsi="tugas">Jalankan Tugas</button><output id="hasil_tugas">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_jadwal">
 <small>FUNGSI 65</small>
 <h2>Jadwal Dokumentasi</h2>
-<p>Kelola jadwal, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola jadwal, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_jadwal"></label>
 <button data-fungsi="jadwal">Jalankan Jadwal</button><output id="hasil_jadwal">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_catatan">
 <small>FUNGSI 66</small>
 <h2>Catatan Dokumentasi</h2>
-<p>Kelola catatan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola catatan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_catatan"></label>
 <button data-fungsi="catatan">Jalankan Catatan</button><output id="hasil_catatan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_dokumentasi">
 <small>FUNGSI 67</small>
 <h2>Dokumentasi Dokumentasi</h2>
-<p>Kelola dokumentasi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola dokumentasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_dokumentasi"></label>
 <button data-fungsi="dokumentasi">Jalankan Dokumentasi</button><output id="hasil_dokumentasi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_versi">
 <small>FUNGSI 68</small>
 <h2>Versi Dokumentasi</h2>
-<p>Kelola versi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola versi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_versi"></label>
 <button data-fungsi="versi">Jalankan Versi</button><output id="hasil_versi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_perubahan">
 <small>FUNGSI 69</small>
 <h2>Perubahan Dokumentasi</h2>
-<p>Kelola perubahan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola perubahan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_perubahan"></label>
 <button data-fungsi="perubahan">Jalankan Perubahan</button><output id="hasil_perubahan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_persetujuan">
 <small>FUNGSI 70</small>
 <h2>Persetujuan Dokumentasi</h2>
-<p>Kelola persetujuan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola persetujuan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_persetujuan"></label>
 <button data-fungsi="persetujuan">Jalankan Persetujuan</button><output id="hasil_persetujuan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_peninjauan">
 <small>FUNGSI 71</small>
 <h2>Peninjauan Dokumentasi</h2>
-<p>Kelola peninjauan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola peninjauan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_peninjauan"></label>
 <button data-fungsi="peninjauan">Jalankan Peninjauan</button><output id="hasil_peninjauan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pengujian">
 <small>FUNGSI 72</small>
 <h2>Pengujian Dokumentasi</h2>
-<p>Kelola pengujian, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pengujian, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pengujian"></label>
 <button data-fungsi="pengujian">Jalankan Pengujian</button><output id="hasil_pengujian">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_paket">
 <small>FUNGSI 73</small>
 <h2>Paket Dokumentasi</h2>
-<p>Kelola paket, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola paket, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_paket"></label>
 <button data-fungsi="paket">Jalankan Paket</button><output id="hasil_paket">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_dependensi">
 <small>FUNGSI 74</small>
 <h2>Dependensi Dokumentasi</h2>
-<p>Kelola dependensi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola dependensi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_dependensi"></label>
 <button data-fungsi="dependensi">Jalankan Dependensi</button><output id="hasil_dependensi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_cache">
 <small>FUNGSI 75</small>
 <h2>Cache Dokumentasi</h2>
-<p>Kelola cache, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola cache, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_cache"></label>
 <button data-fungsi="cache">Jalankan Cache</button><output id="hasil_cache">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_penyimpanan">
 <small>FUNGSI 76</small>
 <h2>Penyimpanan Dokumentasi</h2>
-<p>Kelola penyimpanan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola penyimpanan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_penyimpanan"></label>
 <button data-fungsi="penyimpanan">Jalankan Penyimpanan</button><output id="hasil_penyimpanan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pencatatan">
 <small>FUNGSI 77</small>
 <h2>Pencatatan Dokumentasi</h2>
-<p>Kelola pencatatan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pencatatan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pencatatan"></label>
 <button data-fungsi="pencatatan">Jalankan Pencatatan</button><output id="hasil_pencatatan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pelaporan">
 <small>FUNGSI 78</small>
 <h2>Pelaporan Dokumentasi</h2>
-<p>Kelola pelaporan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pelaporan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pelaporan"></label>
 <button data-fungsi="pelaporan">Jalankan Pelaporan</button><output id="hasil_pelaporan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_runtime">
 <small>FUNGSI 79</small>
 <h2>Runtime Dokumentasi</h2>
-<p>Kelola runtime, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola runtime, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_runtime"></label>
 <button data-fungsi="runtime">Jalankan Runtime</button><output id="hasil_runtime">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_rute_internal">
 <small>FUNGSI 80</small>
 <h2>Rute Internal Dokumentasi</h2>
-<p>Kelola rute internal, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola rute internal, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_rute_internal"></label>
 <button data-fungsi="rute_internal">Jalankan Rute Internal</button><output id="hasil_rute_internal">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_tata_kelola">
 <small>FUNGSI 81</small>
 <h2>Tata Kelola Dokumentasi</h2>
-<p>Kelola tata kelola, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola tata kelola, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_tata_kelola"></label>
 <button data-fungsi="tata_kelola">Jalankan Tata Kelola</button><output id="hasil_tata_kelola">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_kebijakan">
 <small>FUNGSI 82</small>
 <h2>Kebijakan Dokumentasi</h2>
-<p>Kelola kebijakan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola kebijakan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_kebijakan"></label>
 <button data-fungsi="kebijakan">Jalankan Kebijakan</button><output id="hasil_kebijakan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_kepemilikan">
 <small>FUNGSI 83</small>
 <h2>Kepemilikan Dokumentasi</h2>
-<p>Kelola kepemilikan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola kepemilikan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_kepemilikan"></label>
 <button data-fungsi="kepemilikan">Jalankan Kepemilikan</button><output id="hasil_kepemilikan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pendaftaran_domain">
 <small>FUNGSI 84</small>
 <h2>Pendaftaran Domain Dokumentasi</h2>
-<p>Kelola pendaftaran domain, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pendaftaran domain, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pendaftaran_domain"></label>
 <button data-fungsi="pendaftaran_domain">Jalankan Pendaftaran Domain</button><output id="hasil_pendaftaran_domain">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pemetaan_host">
 <small>FUNGSI 85</small>
 <h2>Pemetaan Host Dokumentasi</h2>
-<p>Kelola pemetaan host, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pemetaan host, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pemetaan_host"></label>
 <button data-fungsi="pemetaan_host">Jalankan Pemetaan Host</button><output id="hasil_pemetaan_host">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pemeriksaan_dns">
 <small>FUNGSI 86</small>
 <h2>Pemeriksaan DNS Dokumentasi</h2>
-<p>Kelola pemeriksaan dns, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pemeriksaan dns, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pemeriksaan_dns"></label>
 <button data-fungsi="pemeriksaan_dns">Jalankan Pemeriksaan DNS</button><output id="hasil_pemeriksaan_dns">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pemeriksaan_tls">
 <small>FUNGSI 87</small>
 <h2>Pemeriksaan TLS Dokumentasi</h2>
-<p>Kelola pemeriksaan tls, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pemeriksaan tls, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pemeriksaan_tls"></label>
 <button data-fungsi="pemeriksaan_tls">Jalankan Pemeriksaan TLS</button><output id="hasil_pemeriksaan_tls">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_publikasi_repositori">
 <small>FUNGSI 88</small>
 <h2>Publikasi Repositori Dokumentasi</h2>
-<p>Kelola publikasi repositori, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola publikasi repositori, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_publikasi_repositori"></label>
 <button data-fungsi="publikasi_repositori">Jalankan Publikasi Repositori</button><output id="hasil_publikasi_repositori">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pengaturan_cabang">
 <small>FUNGSI 89</small>
 <h2>Pengaturan Cabang Dokumentasi</h2>
-<p>Kelola pengaturan cabang, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pengaturan cabang, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pengaturan_cabang"></label>
 <button data-fungsi="pengaturan_cabang">Jalankan Pengaturan Cabang</button><output id="hasil_pengaturan_cabang">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pengaturan_akun">
 <small>FUNGSI 90</small>
 <h2>Pengaturan Akun Dokumentasi</h2>
-<p>Kelola pengaturan akun, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pengaturan akun, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pengaturan_akun"></label>
 <button data-fungsi="pengaturan_akun">Jalankan Pengaturan Akun</button><output id="hasil_pengaturan_akun">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pengaturan_organisasi">
 <small>FUNGSI 91</small>
 <h2>Pengaturan Organisasi Dokumentasi</h2>
-<p>Kelola pengaturan organisasi, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pengaturan organisasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pengaturan_organisasi"></label>
 <button data-fungsi="pengaturan_organisasi">Jalankan Pengaturan Organisasi</button><output id="hasil_pengaturan_organisasi">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pengelolaan_data">
 <small>FUNGSI 92</small>
 <h2>Pengelolaan Data Dokumentasi</h2>
-<p>Kelola pengelolaan data, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pengelolaan data, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pengelolaan_data"></label>
 <button data-fungsi="pengelolaan_data">Jalankan Pengelolaan Data</button><output id="hasil_pengelolaan_data">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pemantauan_trafik">
 <small>FUNGSI 93</small>
 <h2>Pemantauan Trafik Dokumentasi</h2>
-<p>Kelola pemantauan trafik, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pemantauan trafik, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pemantauan_trafik"></label>
 <button data-fungsi="pemantauan_trafik">Jalankan Pemantauan Trafik</button><output id="hasil_pemantauan_trafik">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_status_layanan">
 <small>FUNGSI 94</small>
 <h2>Status Layanan Dokumentasi</h2>
-<p>Kelola status layanan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola status layanan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_status_layanan"></label>
 <button data-fungsi="status_layanan">Jalankan Status Layanan</button><output id="hasil_status_layanan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pemulihan_galat">
 <small>FUNGSI 95</small>
 <h2>Pemulihan Galat Dokumentasi</h2>
-<p>Kelola pemulihan galat, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pemulihan galat, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pemulihan_galat"></label>
 <button data-fungsi="pemulihan_galat">Jalankan Pemulihan Galat</button><output id="hasil_pemulihan_galat">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pusat_bantuan">
 <small>FUNGSI 96</small>
 <h2>Pusat Bantuan Dokumentasi</h2>
-<p>Kelola pusat bantuan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pusat bantuan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pusat_bantuan"></label>
 <button data-fungsi="pusat_bantuan">Jalankan Pusat Bantuan</button><output id="hasil_pusat_bantuan">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_pencarian_global">
 <small>FUNGSI 97</small>
 <h2>Pencarian Global Dokumentasi</h2>
-<p>Kelola pencarian global, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola pencarian global, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_pencarian_global"></label>
 <button data-fungsi="pencarian_global">Jalankan Pencarian Global</button><output id="hasil_pencarian_global">Menunggu tindakan.</output>
 </section>
 <section class="pb_panel" id="panel_riwayat_perubahan">
 <small>FUNGSI 98</small>
 <h2>Riwayat Perubahan Dokumentasi</h2>
-<p>Kelola riwayat perubahan, periksa status, hak akses, data, dan riwayat sebelum menerapkan perubahan.</p>
+<p>Kelola riwayat perubahan, periksa status, hak akses, data, dan riwayat perubahan.</p>
 <label>Identitas<input id="nilai_riwayat_perubahan"></label>
 <button data-fungsi="riwayat_perubahan">Jalankan Riwayat Perubahan</button><output id="hasil_riwayat_perubahan">Menunggu tindakan.</output>
 </section>
