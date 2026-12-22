@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Kontrol akses, pemeriksaan input, keamanan jaringan, perlindungan rahasia, dan status integritas sistem lintas repositori.">
+<title>Keamanan, Akses, dan Integritas Sistem · PLANETBINTANG PUTIHBIRU</title>
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">PLANETBINTANG <span>PUTIHBIRU</span></a><a class="tautan" href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="halaman">
+<p class="label">Keamanan dan Tata Kelola · DOKUMENTASI SISTEM</p>
+<h1>Keamanan, Akses, dan Integritas Sistem</h1>
+<p class="pengantar">Kontrol akses, pemeriksaan input, keamanan jaringan, perlindungan rahasia, dan status integritas sistem lintas repositori.</p>
+<figure class="gambar_utama"><img src="../gambar/gerbang_pebe_pb.svg" alt="Diagram vektor garis Keamanan, Akses, dan Integritas Sistem"><figcaption>Diagram vektor garis untuk menjelaskan hubungan komponen dan alur sistem.</figcaption></figure>
+<section class="isi_dokumen">
+<h2>Ruang lingkup dan bukti</h2>
+<p>Dokumen ini disusun dari pemeriksaan berkas repositori yang dapat dibaca pada cabang io. Keterangan mengenai fitur membedakan antara berkas tersedia, perilaku yang tampak pada kode, konfigurasi yang tercatat, dan layanan yang belum terhubung.</p>
+<ol><li><strong>Prinsip hak minimum.</strong> Setiap komponen hanya menerima kewenangan yang diperlukan untuk tugasnya.<ul><li>Akses tulis dan administrasi harus dibatasi pada identitas yang berwenang.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Validasi masukan.</strong> Nilai masukan diperiksa berdasarkan tipe, panjang, format, dan daftar izin.<ul><li>Masukan yang gagal validasi harus ditolak sebelum diproses.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pengamanan tautan.</strong> Tautan eksternal yang dibuka oleh antarmuka harus melalui pemeriksaan skema HTTPS.<ul><li>Alamat tidak tepercaya tidak boleh dimasukkan sebagai HTML aktif.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Perlindungan XSS.</strong> Komponen situs menggunakan textContent untuk teks dan menghindari eksekusi skrip dari masukan pengguna.<ul><li>HTML mentah hanya boleh diproses melalui sanitasi yang teruji.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pembatasan host MCP.</strong> Layanan MCP memeriksa daftar hostname yang diizinkan sebelum permintaan HTTPS.<ul><li>Allowlist harus spesifik dan tidak memakai wildcard tanpa alasan kuat.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pemeriksaan DNS.</strong> Resolusi DNS menolak alamat nonpublik dan alamat IP literal.<ul><li>Pemeriksaan dilakukan ulang untuk setiap pengalihan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>TLS dan HTTPS.</strong> Layanan jarak jauh harus menggunakan TLS tepercaya dan nama host yang cocok.<ul><li>Sertifikat yang kedaluwarsa atau tidak cocok harus dianggap gagal.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pengelolaan token.</strong> Token MCP dibaca dari lingkungan dan dibandingkan dengan pemeriksaan waktu konstan.<ul><li>Token tidak boleh disimpan di berkas sumber atau keluaran log.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Batas permintaan.</strong> Ukuran respons, waktu tunggu, jumlah pengalihan, dan port dibatasi.<ul><li>Batas tersebut melindungi layanan dari permintaan yang tidak wajar.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Otorisasi pengguna.</strong> Tampilan registrasi dan masuk tidak membuktikan autentikasi telah tersedia.<ul><li>Autentikasi memerlukan backend, penyimpanan identitas, dan kebijakan sesi.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Jejak audit.</strong> Perubahan sistem harus mencatat pelaku, waktu, objek, hasil, dan alasan.<ul><li>Log tidak boleh menyimpan rahasia atau kredensial.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Integritas berkas.</strong> Pencocokan SHA blob digunakan untuk mengetahui kesamaan konten berkas.<ul><li>Hash berkas tidak membuktikan keaslian identitas pencipta.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pemeriksaan ketergantungan.</strong> Sebelum menghapus aset, periksa semua referensi di dokumen dan skrip.<ul><li>Penghapusan dilakukan setelah rujukan diganti dan diverifikasi.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Penanganan kegagalan.</strong> Pesan kegagalan harus menjelaskan komponen dan tindakan pemulihan yang aman.<ul><li>Jangan menampilkan pesan sukses ketika permintaan atau pemeriksaan gagal.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Status verifikasi.</strong> Status berkas, pengujian lokal, integrasi backend, dan layanan produksi dilaporkan terpisah.<ul><li>Kata lulus ditampilkan hanya untuk hasil yang benar-benar terlihat pada antarmuka.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li></ol>
+<h2>Kontrak pemeriksaan</h2>
+<pre><code>repositori_target = "planetbintang/planetbintang.putihbiru";
+cabang_target = "io";
+jumlah_poin = 15;
+langkah = ["periksa_sumber", "validasi_rujukan", "uji_tampilan", "catat_hasil"];
+status_berkas = "lulus_ditampilkan";
+status_layanan = "perlu_verifikasi_terpisah";</code></pre>
+<h2>Kriteria pemeliharaan</h2>
+<ul>
+<li>Pertahankan kode lama dan seluruh fitur yang tidak termasuk ruang lingkup penggantian.</li>
+<li>Gunakan penamaan berkas berbahasa Indonesia, huruf kecil, dan garis bawah bila diperlukan.</li>
+<li>Jangan menyatakan backend, autentikasi, DNS, TLS, atau trafik permanen aktif tanpa hasil pemeriksaan langsung.</li>
+<li>Perbarui indeks dokumentasi setiap kali dokumen ditambah, dipindahkan, atau dihapus.</li>
+<li>Periksa seluruh gambar dan tautan relatif setelah setiap perubahan.</li>
+</ul>
+</section>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · DOKUMENTASI SISTEM · CABANG io</footer>
+<script src="../mesin_rincian_dokumen.js" defer></script>
+</body>
+</html>
