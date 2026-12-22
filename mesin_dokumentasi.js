@@ -7,6 +7,22 @@ tampilkan();
 
 daftarDokumen.push({judul:"Pusat Monitoring, Trafik, Dokumentasi, dan File Manager",alamat:"dokumentasi/pusat_monitoring_filemanager.html",kategori:"Arsitektur PlanetBintang",uraian:"Panduan operasional pusat kendali, pemantauan browser, batas data trafik, inventaris repositori, dan penelusuran berkas berbasis GitHub API.",nomor:42});tampilkan();
 
+
+daftarDokumen.push(
+{judul:"Tata Kelola dan Batas Kewenangan Sistem",alamat:"dokumentasi/perbandingan_icann_ietf_registri_registrar.html",kategori:"Tata Kelola Sistem",uraian:"Pembagian kewenangan internal PlanetBintang dan batas peran terhadap lembaga pengelola internet eksternal.",nomor:44},
+{judul:"Perbandingan Fungsi IANA dan PlanetBintang",alamat:"dokumentasi/perbandingan_fungsi_iana.html",kategori:"Tata Kelola Sistem",uraian:"Perbedaan koordinasi pengenal internet global oleh IANA dan protokol serta layanan internal PlanetBintang.",nomor:45},
+{judul:"Perbandingan Fungsi APNIC dan PlanetBintang",alamat:"dokumentasi/perbandingan_fungsi_apnic.html",kategori:"Tata Kelola Sistem",uraian:"Perbedaan pengelolaan alamat IP dan ASN kawasan Asia Pasifik dengan jaringan internal PlanetBintang.",nomor:46},
+{judul:"Perbandingan Fungsi PANDI dan PlanetBintang",alamat:"dokumentasi/perbandingan_fungsi_pandi.html",kategori:"Tata Kelola Sistem",uraian:"Perbedaan registri domain .id dengan pengelolaan domain, DNS, situs, dan aplikasi PlanetBintang.",nomor:47},
+{judul:"Peta Fungsi ICANN, IETF, Registri, dan Registrar",alamat:"dokumentasi/perbandingan_icann_ietf_registri_registrar.html",kategori:"Tata Kelola Sistem",uraian:"Peta lembaga koordinasi internet, standar protokol, registri domain, registrar, dan penyedia teknis.",nomor:48},
+{judul:"Panduan Transaksi Pengguna dan Akun",alamat:"dokumentasi/panduan_transaksi_pengguna_dan_akun.html",kategori:"Tata Kelola Sistem",uraian:"Aturan pendaftaran, persetujuan, autentikasi, perubahan akun, permintaan layanan, dan pengaduan.",nomor:49},
+{judul:"Aturan Pembayaran, Tagihan, dan Pengembalian Dana",alamat:"dokumentasi/aturan_pembayaran_tagihan_dan_pengembalian.html",kategori:"Tata Kelola Sistem",uraian:"Kebijakan pembayaran, bukti transaksi, rekonsiliasi, pembatalan, pengembalian dana, dan pencegahan pembayaran ganda.",nomor:50},
+{judul:"Aturan Transaksi Data dan Jejak Audit",alamat:"dokumentasi/aturan_transaksi_data_dan_audit.html",kategori:"Tata Kelola Sistem",uraian:"Standar konsistensi data, otorisasi, pencatatan audit, pencadangan, retensi, dan pemulihan.",nomor:51},
+{judul:"Panduan Pengembangan dan Persetujuan Perubahan",alamat:"dokumentasi/panduan_pengembangan_dan_persetujuan_perubahan.html",kategori:"Tata Kelola Sistem",uraian:"Prosedur perubahan kode dan konfigurasi, perlindungan fitur lama, pengujian, persetujuan, dan verifikasi rilis.",nomor:52},
+{judul:"Aturan Pengembangan, Integrasi, dan Keamanan",alamat:"dokumentasi/aturan_pengembangan_integrasi_dan_keamanan.html",kategori:"Tata Kelola Sistem",uraian:"Persyaratan integrasi antarlapisan, API, PB://, ekstensi internal, keamanan, pemantauan, dan batas klaim.",nomor:53},
+{judul:"Panduan Domain, DNS, IP, dan Protokol",alamat:"dokumentasi/panduan_domain_dns_ip_dan_protokol.html",kategori:"Tata Kelola Sistem",uraian:"Panduan pengelolaan domain, DNS, DNSSEC, alamat IP, ASN, TLS, dan protokol internal PB://.",nomor:54}
+);
+tampilkan();
+
 // Tindakan pintasan dasbor
  document.querySelectorAll("[data-lompat]").forEach(b=>b.addEventListener("click",()=>{const el=document.getElementById(b.dataset.lompat);if(el){el.focus();el.scrollIntoView({behavior:"smooth",block:"center"})}}));
  document.querySelectorAll("[data-buka-panel]").forEach(b=>b.addEventListener("click",()=>{const pemicu=document.getElementById("bukaPusat");if(pemicu)pemicu.click();const tab=document.querySelector('[data-tab="'+b.dataset.bukaPanel+'"]');if(tab)tab.click()}));
