@@ -2,53 +2,53 @@
   "judul": "Profil Pengguna",
   "items": [
     {
-      "nama": "Profile",
+      "nama": "Profil",
       "submenu": [
-        "Overview",
-        "Contributions",
-        "Repositories"
+        "Ikhtisar",
+        "Kontribusi",
+        "Repositori"
       ]
     },
     {
-      "nama": "Your Repositories",
+      "nama": "Repositori Anda",
       "submenu": [
-        "Public",
-        "Private"
+        "Publik",
+        "Pribadi"
       ]
     },
     {
-      "nama": "Projects",
+      "nama": "Proyek",
       "submenu": [
-        "Personal Projects"
+        "Proyek Pribadi"
       ]
     },
     {
-      "nama": "Stars",
+      "nama": "Favorit",
       "submenu": [
-        "Starred Repositories"
+        "Repositori Favorit"
       ]
     },
     {
-      "nama": "Gists",
+      "nama": "Cuplikan Kode",
       "submenu": [
-        "Public Gists",
-        "Secret Gists"
+        "Cuplikan Kode Publik",
+        "Cuplikan Kode Privat"
       ]
     },
     {
-      "nama": "Organizations",
+      "nama": "Organisasi",
       "submenu": [
-        "Organizations",
-        "Teams",
+        "Organisasi",
+        "Tim",
         "Members"
       ]
     },
     {
-      "nama": "Settings",
+      "nama": "Pengaturan",
       "submenu": [
-        "Account",
-        "Profile",
-        "Security"
+        "Akun",
+        "Profil",
+        "Keamanan"
       ]
     }
   ]

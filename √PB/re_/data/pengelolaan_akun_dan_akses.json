@@ -2,43 +2,43 @@
   "judul": "Pengelolaan Akun dan Akses",
   "items": [
     {
-      "nama": "Sign In",
+      "nama": "Masuk",
       "submenu": []
     },
     {
-      "nama": "Sign Out",
+      "nama": "Keluar",
       "submenu": []
     },
     {
-      "nama": "Sign Up",
+      "nama": "Daftar",
       "submenu": []
     },
     {
-      "nama": "Password",
+      "nama": "Kata Sandi",
       "submenu": []
     },
     {
-      "nama": "Two Factor Authentication",
+      "nama": "Autentikasi Dua Faktor",
       "submenu": []
     },
     {
-      "nama": "Passkeys",
+      "nama": "Kunci Akses",
       "submenu": []
     },
     {
-      "nama": "Recovery Codes",
+      "nama": "Kode Pemulihan",
       "submenu": []
     },
     {
-      "nama": "Active Sessions",
+      "nama": "Sesi Aktif",
       "submenu": []
     },
     {
-      "nama": "Authorized Applications",
+      "nama": "Aplikasi Berizin",
       "submenu": []
     },
     {
-      "nama": "Account Recovery",
+      "nama": "Pemulihan Akun",
       "submenu": []
     }
   ]

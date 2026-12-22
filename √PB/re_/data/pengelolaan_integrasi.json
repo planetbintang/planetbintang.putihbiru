@@ -2,35 +2,35 @@
   "judul": "Pengelolaan Integrasi",
   "items": [
     {
-      "nama": "GitHub Apps",
+      "nama": "Aplikasi Terhubung",
       "submenu": []
     },
     {
-      "nama": "Applications",
+      "nama": "Aplikasi",
       "submenu": []
     },
     {
-      "nama": "Webhooks",
+      "nama": "Webhook",
       "submenu": []
     },
     {
-      "nama": "REST API",
+      "nama": "Antarmuka REST",
       "submenu": []
     },
     {
-      "nama": "GraphQL API",
+      "nama": "Antarmuka GraphQL",
       "submenu": []
     },
     {
-      "nama": "OAuth Applications",
+      "nama": "Aplikasi OAuth",
       "submenu": []
     },
     {
-      "nama": "Personal Access Tokens",
+      "nama": "Token Akses Pribadi",
       "submenu": []
     },
     {
-      "nama": "Integrations",
+      "nama": "Integrasi",
       "submenu": []
     }
   ]

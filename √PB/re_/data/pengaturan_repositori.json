@@ -2,55 +2,55 @@
   "judul": "Pengaturan Repositori",
   "items": [
     {
-      "nama": "General",
+      "nama": "Umum",
       "submenu": [
-        "Repository Name",
-        "Description",
-        "Website",
-        "Features",
-        "Pull Requests",
-        "Archives",
-        "Repository Visibility",
-        "Danger Zone"
+        "Nama Repositori",
+        "Deskripsi",
+        "Situs Web",
+        "Fitur",
+        "Permintaan Penggabungan",
+        "Arsip",
+        "Visibilitas Repositori",
+        "Zona Risiko"
       ]
     },
     {
-      "nama": "Access",
+      "nama": "Akses",
       "submenu": [
-        "Collaborators",
-        "Teams",
-        "Moderation Options",
-        "Repository Roles"
+        "Kolaborator",
+        "Tim",
+        "Opsi Moderasi",
+        "Peran Repositori"
       ]
     },
     {
-      "nama": "Code and Automation",
+      "nama": "Kode dan Otomasi",
       "submenu": [
-        "Branches",
-        "Tags",
-        "Rules",
-        "Actions",
-        "Webhooks",
-        "Environments",
-        "GitHub Pages"
+        "Cabang",
+        "Label Versi",
+        "Aturan",
+        "Otomasi",
+        "Webhook",
+        "Lingkungan",
+        "Halaman Publikasi"
       ]
     },
     {
-      "nama": "Security",
+      "nama": "Keamanan",
       "submenu": [
-        "Code Security",
-        "Dependabot",
-        "Secret Protection",
-        "Deploy Keys",
-        "Security Advisories"
+        "Keamanan Kode",
+        "Pembaruan Dependensi",
+        "Perlindungan Rahasia",
+        "Kunci Penerapan",
+        "Pemberitahuan Keamanan"
       ]
     },
     {
-      "nama": "Integrations",
+      "nama": "Integrasi",
       "submenu": [
-        "GitHub Apps",
-        "Installed Applications",
-        "Email Notifications"
+        "Aplikasi Terhubung",
+        "Aplikasi Terpasang",
+        "Pemberitahuan Surel"
       ]
     }
   ]

@@ -2,39 +2,39 @@
   "judul": "Pengelolaan Keamanan",
   "items": [
     {
-      "nama": "Code Security",
+      "nama": "Keamanan Kode",
       "submenu": []
     },
     {
-      "nama": "Dependabot",
+      "nama": "Pembaruan Dependensi",
       "submenu": []
     },
     {
-      "nama": "Secret Scanning",
+      "nama": "Pemindaian Rahasia",
       "submenu": []
     },
     {
-      "nama": "Code Scanning",
+      "nama": "Pemindaian Kode",
       "submenu": []
     },
     {
-      "nama": "Security Advisories",
+      "nama": "Pemberitahuan Keamanan",
       "submenu": []
     },
     {
-      "nama": "Dependency Graph",
+      "nama": "Grafik Dependensi",
       "submenu": []
     },
     {
-      "nama": "Deploy Keys",
+      "nama": "Kunci Penerapan",
       "submenu": []
     },
     {
-      "nama": "Authentication",
+      "nama": "Autentikasi",
       "submenu": []
     },
     {
-      "nama": "Security Log",
+      "nama": "Log Keamanan",
       "submenu": []
     }
   ]

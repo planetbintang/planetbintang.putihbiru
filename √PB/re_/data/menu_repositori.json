@@ -2,97 +2,97 @@
   "judul": "Menu Repositori",
   "items": [
     {
-      "nama": "Code",
+      "nama": "Kode",
       "submenu": [
-        "Files",
-        "Folders",
-        "Branches",
-        "Tags",
-        "Releases",
-        "README",
-        "Commit History",
-        "Contributors"
+        "Berkas",
+        "Folder",
+        "Cabang",
+        "Label Versi",
+        "Rilis",
+        "Berkas Pengantar",
+        "Riwayat Perubahan",
+        "Kontributor"
       ]
     },
     {
-      "nama": "Issues",
+      "nama": "Masalah",
       "submenu": [
-        "Open",
-        "Closed",
-        "Labels",
-        "Milestones",
-        "Assignees"
+        "Terbuka",
+        "Ditutup",
+        "Label",
+        "Tonggak",
+        "Penanggung Jawab"
       ]
     },
     {
-      "nama": "Pull Requests",
+      "nama": "Permintaan Penggabungan",
       "submenu": [
-        "Open",
-        "Closed",
-        "Merged",
-        "Review",
-        "Checks"
+        "Terbuka",
+        "Ditutup",
+        "Digabungkan",
+        "Tinjauan",
+        "Pemeriksaan"
       ]
     },
     {
-      "nama": "Actions",
+      "nama": "Otomasi",
       "submenu": [
-        "Workflows",
-        "Workflow Runs",
-        "Jobs",
-        "Artifacts",
-        "Runners"
+        "Alur Otomasi",
+        "Pelaksanaan Alur Otomasi",
+        "Tugas",
+        "Hasil Bangun",
+        "Pelaksana"
       ]
     },
     {
-      "nama": "Projects",
+      "nama": "Proyek",
       "submenu": [
-        "Boards",
-        "Tables",
-        "Roadmaps",
-        "Views"
+        "Papan",
+        "Tabel",
+        "Peta Jalan",
+        "Tampilan"
       ]
     },
     {
       "nama": "Wiki",
       "submenu": [
-        "Pages",
-        "Documentation",
-        "History"
+        "Halaman",
+        "Dokumentasi",
+        "Riwayat"
       ]
     },
     {
-      "nama": "Security",
+      "nama": "Keamanan",
       "submenu": [
-        "Security Overview",
-        "Security Advisories",
-        "Dependabot",
-        "Code Scanning",
-        "Secret Scanning",
-        "Dependency Graph"
+        "Ringkasan Keamanan",
+        "Pemberitahuan Keamanan",
+        "Pembaruan Dependensi",
+        "Pemindaian Kode",
+        "Pemindaian Rahasia",
+        "Grafik Dependensi"
       ]
     },
     {
-      "nama": "Insights",
+      "nama": "Analitik",
       "submenu": [
-        "Pulse",
-        "Contributors",
-        "Community Standards",
-        "Traffic",
-        "Commits",
-        "Code Frequency",
-        "Dependency Network",
-        "Forks"
+        "Ringkasan Aktivitas",
+        "Kontributor",
+        "Standar Komunitas",
+        "Lalu Lintas",
+        "Perubahan Tersimpan",
+        "Frekuensi Kode",
+        "Jaringan Dependensi",
+        "Repositori Turunan"
       ]
     },
     {
-      "nama": "Settings",
+      "nama": "Pengaturan",
       "submenu": [
-        "General",
-        "Access",
-        "Code and Automation",
-        "Security",
-        "Integrations"
+        "Umum",
+        "Akses",
+        "Kode dan Otomasi",
+        "Keamanan",
+        "Integrasi"
       ]
     }
   ]

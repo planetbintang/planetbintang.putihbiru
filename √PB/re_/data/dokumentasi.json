@@ -2,7 +2,7 @@
   "judul": "Dokumentasi",
   "items": [
     {
-      "nama": "README",
+      "nama": "Berkas Pengantar",
       "submenu": []
     },
     {
@@ -10,39 +10,39 @@
       "submenu": []
     },
     {
-      "nama": "Documentation",
+      "nama": "Dokumentasi",
       "submenu": []
     },
     {
-      "nama": "Releases",
+      "nama": "Rilis",
       "submenu": []
     },
     {
-      "nama": "Changelog",
+      "nama": "Catatan Perubahan",
       "submenu": []
     },
     {
-      "nama": "Contributing Guidelines",
+      "nama": "Panduan Kontribusi",
       "submenu": []
     },
     {
-      "nama": "License",
+      "nama": "Lisensi",
       "submenu": []
     },
     {
-      "nama": "Security Policy",
+      "nama": "Kebijakan Keamanan",
       "submenu": []
     },
     {
-      "nama": "Code of Conduct",
+      "nama": "Pedoman Perilaku",
       "submenu": []
     },
     {
-      "nama": "Issue Templates",
+      "nama": "Templat Masalah",
       "submenu": []
     },
     {
-      "nama": "Pull Request Templates",
+      "nama": "Templat Permintaan Penggabungan",
       "submenu": []
     }
   ]

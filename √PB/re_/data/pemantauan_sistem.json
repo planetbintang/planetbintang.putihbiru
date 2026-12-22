@@ -2,39 +2,39 @@
   "judul": "Pemantauan Sistem",
   "items": [
     {
-      "nama": "Traffic",
+      "nama": "Lalu Lintas",
       "submenu": []
     },
     {
-      "nama": "Insights",
+      "nama": "Analitik",
       "submenu": []
     },
     {
-      "nama": "Contributors",
+      "nama": "Kontributor",
       "submenu": []
     },
     {
-      "nama": "Commits",
+      "nama": "Perubahan Tersimpan",
       "submenu": []
     },
     {
-      "nama": "Code Frequency",
+      "nama": "Frekuensi Kode",
       "submenu": []
     },
     {
-      "nama": "Network",
+      "nama": "Jaringan Repositori",
       "submenu": []
     },
     {
-      "nama": "Forks",
+      "nama": "Repositori Turunan",
       "submenu": []
     },
     {
-      "nama": "Activity",
+      "nama": "Aktivitas",
       "submenu": []
     },
     {
-      "nama": "Repository Statistics",
+      "nama": "Statistik Repositori",
       "submenu": []
     }
   ]

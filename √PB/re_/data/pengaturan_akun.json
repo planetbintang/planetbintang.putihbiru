@@ -2,67 +2,67 @@
   "judul": "Pengaturan Akun",
   "items": [
     {
-      "nama": "Profile",
+      "nama": "Profil",
       "submenu": []
     },
     {
-      "nama": "Account",
+      "nama": "Akun",
       "submenu": []
     },
     {
-      "nama": "Appearance",
+      "nama": "Tampilan",
       "submenu": []
     },
     {
-      "nama": "Accessibility",
+      "nama": "Aksesibilitas",
       "submenu": []
     },
     {
-      "nama": "Notifications",
+      "nama": "Pemberitahuan",
       "submenu": []
     },
     {
-      "nama": "Billing and Licensing",
+      "nama": "Penagihan dan Lisensi",
       "submenu": []
     },
     {
-      "nama": "Emails",
+      "nama": "Surel",
       "submenu": []
     },
     {
-      "nama": "Password and Authentication",
+      "nama": "Kata Sandi dan Autentikasi",
       "submenu": []
     },
     {
-      "nama": "Sessions",
+      "nama": "Sesi",
       "submenu": []
     },
     {
-      "nama": "SSH and GPG Keys",
+      "nama": "Kunci SSH dan GPG",
       "submenu": []
     },
     {
-      "nama": "Organizations",
+      "nama": "Organisasi",
       "submenu": []
     },
     {
-      "nama": "Enterprise",
+      "nama": "Perusahaan",
       "submenu": []
     },
     {
-      "nama": "Applications",
+      "nama": "Aplikasi",
       "submenu": []
     },
     {
-      "nama": "Scheduled Reminders",
+      "nama": "Pengingat Terjadwal",
       "submenu": []
     },
     {
-      "nama": "Security Log",
+      "nama": "Log Keamanan",
       "submenu": []
     },
     {
-      "nama": "Developer Settings",
+      "nama": "Pengaturan Pengembang",
       "submenu": []
     }
   ]

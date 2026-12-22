@@ -2,43 +2,43 @@
   "judul": "Pengembangan dan Pengaturan Lanjutan",
   "items": [
     {
-      "nama": "Developer Settings",
+      "nama": "Pengaturan Pengembang",
       "submenu": []
     },
     {
-      "nama": "API Management",
+      "nama": "Pengelolaan API",
       "submenu": []
     },
     {
-      "nama": "OAuth Apps",
+      "nama": "Aplikasi OAuth",
       "submenu": []
     },
     {
-      "nama": "GitHub Apps",
+      "nama": "Aplikasi Terhubung",
       "submenu": []
     },
     {
-      "nama": "Personal Access Tokens",
+      "nama": "Token Akses Pribadi",
       "submenu": []
     },
     {
-      "nama": "SSH Keys",
+      "nama": "Kunci SSH",
       "submenu": []
     },
     {
-      "nama": "GPG Keys",
+      "nama": "Kunci GPG",
       "submenu": []
     },
     {
-      "nama": "Webhooks",
+      "nama": "Webhook",
       "submenu": []
     },
     {
-      "nama": "Git Configuration",
+      "nama": "Konfigurasi Git",
       "submenu": []
     },
     {
-      "nama": "Repository Rulesets",
+      "nama": "Kumpulan Aturan Repositori",
       "submenu": []
     }
   ]

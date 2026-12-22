@@ -2,45 +2,45 @@
   "judul": "Pengelolaan Kode",
   "items": [
     {
-      "nama": "Source Code",
+      "nama": "Kode Sumber",
       "submenu": [
-        "File",
+        "Berkas",
         "Folder",
-        "Editor"
+        "Penyunting"
       ]
     },
     {
-      "nama": "Version Control",
+      "nama": "Kendali Versi",
       "submenu": [
-        "Branch",
-        "Commit",
-        "Merge",
-        "Tags"
+        "Cabang",
+        "Simpan Perubahan",
+        "Gabungkan",
+        "Label Versi"
       ]
     },
     {
-      "nama": "Collaboration",
+      "nama": "Kolaborasi",
       "submenu": [
-        "Contributors",
-        "Reviewers",
-        "Collaborators"
+        "Kontributor",
+        "Peninjau",
+        "Kolaborator"
       ]
     },
     {
-      "nama": "Deployment",
+      "nama": "Penerapan",
       "submenu": [
-        "GitHub Pages",
-        "Environments",
-        "Deployment Status"
+        "Halaman Publikasi",
+        "Lingkungan",
+        "Status Penerapan"
       ]
     },
     {
-      "nama": "Automation",
+      "nama": "Otomasi",
       "submenu": [
-        "Actions",
-        "Workflows",
-        "Runners",
-        "Jobs"
+        "Otomasi",
+        "Alur Otomasi",
+        "Pelaksana",
+        "Tugas"
       ]
     }
   ]

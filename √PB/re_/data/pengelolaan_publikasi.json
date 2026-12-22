@@ -2,15 +2,15 @@
   "judul": "Pengelolaan Publikasi",
   "items": [
     {
-      "nama": "GitHub Pages",
+      "nama": "Halaman Publikasi",
       "submenu": []
     },
     {
-      "nama": "Custom Domains",
+      "nama": "Domain Khusus",
       "submenu": []
     },
     {
-      "nama": "DNS Configuration",
+      "nama": "Konfigurasi DNS",
       "submenu": []
     },
     {
@@ -18,19 +18,19 @@
       "submenu": []
     },
     {
-      "nama": "Build and Deployment",
+      "nama": "Pembangunan dan Penerapan",
       "submenu": []
     },
     {
-      "nama": "Publishing Source",
+      "nama": "Sumber Publikasi",
       "submenu": []
     },
     {
-      "nama": "Branch Publishing",
+      "nama": "Publikasi Cabang",
       "submenu": []
     },
     {
-      "nama": "Domain Verification",
+      "nama": "Verifikasi Domain",
       "submenu": []
     }
   ]

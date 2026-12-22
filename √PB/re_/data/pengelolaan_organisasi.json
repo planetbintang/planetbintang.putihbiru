@@ -2,43 +2,43 @@
   "judul": "Pengelolaan Organisasi",
   "items": [
     {
-      "nama": "Overview",
+      "nama": "Ikhtisar",
       "submenu": []
     },
     {
-      "nama": "Repositories",
+      "nama": "Repositori",
       "submenu": []
     },
     {
-      "nama": "People",
+      "nama": "Anggota",
       "submenu": []
     },
     {
-      "nama": "Teams",
+      "nama": "Tim",
       "submenu": []
     },
     {
-      "nama": "Projects",
+      "nama": "Proyek",
       "submenu": []
     },
     {
-      "nama": "Discussions",
+      "nama": "Diskusi",
       "submenu": []
     },
     {
-      "nama": "Settings",
+      "nama": "Pengaturan",
       "submenu": []
     },
     {
-      "nama": "Member Privileges",
+      "nama": "Hak Anggota",
       "submenu": []
     },
     {
-      "nama": "Organization Security",
+      "nama": "Keamanan Organisasi",
       "submenu": []
     },
     {
-      "nama": "Billing",
+      "nama": "Penagihan",
       "submenu": []
     }
   ]

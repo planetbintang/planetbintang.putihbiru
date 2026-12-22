@@ -2,96 +2,96 @@
   "judul": "Navigasi Utama",
   "items": [
     {
-      "nama": "Home",
+      "nama": "Beranda",
       "submenu": [
-        "Dashboard",
-        "Feed",
+        "Dasbor",
+        "Linimasa",
         "Aktivitas"
       ]
     },
     {
-      "nama": "Repositories",
+      "nama": "Repositori",
       "submenu": [
-        "My Repositories",
-        "Contributed Repositories",
-        "Forked Repositories",
-        "Repository Access"
+        "Repositori Saya",
+        "Repositori Kontribusi",
+        "Repositori Turunan",
+        "Akses Repositori"
       ]
     },
     {
-      "nama": "Issues",
+      "nama": "Masalah",
       "submenu": [
-        "Created Issues",
-        "Assigned Issues",
-        "Mentioned Issues",
-        "Closed Issues"
+        "Masalah Dibuat",
+        "Masalah Ditugaskan",
+        "Masalah Disebut",
+        "Masalah Ditutup"
       ]
     },
     {
-      "nama": "Pull Requests",
+      "nama": "Permintaan Penggabungan",
       "submenu": [
-        "Created",
-        "Assigned",
-        "Review Requests",
-        "Merged",
-        "Closed"
+        "Dibuat",
+        "Ditugaskan",
+        "Permintaan Tinjauan",
+        "Digabungkan",
+        "Ditutup"
       ]
     },
     {
-      "nama": "Discussions",
+      "nama": "Diskusi",
       "submenu": [
-        "Discussions",
-        "Categories",
-        "Questions",
-        "Answers"
+        "Diskusi",
+        "Kategori",
+        "Pertanyaan",
+        "Jawaban"
       ]
     },
     {
-      "nama": "Projects",
+      "nama": "Proyek",
       "submenu": [
-        "My Projects",
-        "Organization Projects",
-        "Boards",
-        "Tables",
-        "Roadmaps"
+        "Proyek Saya",
+        "Proyek Organisasi",
+        "Papan",
+        "Tabel",
+        "Peta Jalan"
       ]
     },
     {
-      "nama": "Explore",
+      "nama": "Jelajahi",
       "submenu": [
-        "Trending",
-        "Topics",
-        "Collections",
-        "Developers"
+        "Sedang Tren",
+        "Topik",
+        "Koleksi",
+        "Pengembang"
       ]
     },
     {
-      "nama": "Marketplace",
+      "nama": "Pasar Aplikasi",
       "submenu": [
-        "GitHub Apps",
-        "GitHub Actions",
-        "Integrations"
+        "Aplikasi Terhubung",
+        "Otomasi GitHub",
+        "Integrasi"
       ]
     },
     {
-      "nama": "Notifications",
+      "nama": "Pemberitahuan",
       "submenu": [
-        "Inbox",
-        "Unread",
-        "Done",
-        "Saved"
+        "Kotak Masuk",
+        "Belum Dibaca",
+        "Selesai",
+        "Tersimpan"
       ]
     },
     {
-      "nama": "Search",
+      "nama": "Pencarian",
       "submenu": [
-        "Repositories",
-        "Code",
-        "Issues",
-        "Pull Requests",
-        "Users",
-        "Organizations",
-        "Discussions"
+        "Repositori",
+        "Kode",
+        "Masalah",
+        "Permintaan Penggabungan",
+        "Pengguna",
+        "Organisasi",
+        "Diskusi"
       ]
     }
   ]
