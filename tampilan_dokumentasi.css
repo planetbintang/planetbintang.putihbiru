@@ -332,3 +332,7 @@ svg{shape-rendering:geometricPrecision}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+
+/* Menu galeri √PB tetap tersedia pada layar kecil */
+@media(max-width:560px){.navigasi_kanan .tautan{display:inline-flex!important;align-items:center;white-space:nowrap;font-size:10px;padding:8px 7px;border:1px solid #9bbbd5;background:#fafdff;color:#145b9f}.navigasi_kanan{gap:6px}.navigasi_kanan .tombol_pusat{min-width:auto;padding:8px 7px}}
