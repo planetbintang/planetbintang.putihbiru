@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sistem GitHub Mandiri PlanetBintang untuk menjelajahi seluruh repositori, cabang, direktori, dan isi berkas melalui GitHub API.">
+<title>Repositori PlanetBintang · PB://</title>
+<link rel="stylesheet" href="tampilan_github_langsung.css">
+<link rel="stylesheet" href="repositori.css">
+</head>
+<body>
+<header class="pb_github_kepala"><a class="pb_github_merek" href="index.html">√ PLANETBINTANG</a><nav><a href="index.html">Sistem Utama PB://</a><a href="index.html" aria-current="page">Repositori PlanetBintang</a><a href="https://github.com/planetbintang">GitHub Mandiri</a><a href="https://github.com/planetbintang">Domain .putihbiru</a></nav></header>
+<section class="pb_repo_judul"><h1>planetbintang <span>/</span> Seluruh Repositori <span class="pb_repo_lencana">GitHub Mandiri</span></h1><p>Direktori terpusat untuk seluruh repositori PlanetBintang. Penjelajahan dan pembacaan isi dilakukan langsung dari sumber masing-masing repositori.</p></section>
+<nav class="pb_repo_tab"><a href="index.html">Repositori utama</a><a class="aktif" href="index.html">Repositori PlanetBintang</a><a href="https://github.com/planetbintang">Masalah</a><a href="https://github.com/planetbintang">Permintaan Penggabungan</a><a href="https://github.com/planetbintang">Pengelolaan GitHub</a></nav>
+<main class="pb_semua" id="pb_semua">
+<section class="pb_ringkasan_repo">
+<div><strong id="pb_total_repo">92</strong><span>Repositori terindeks</span></div>
+<div><strong id="pb_total_publik">—</strong><span>Repositori publik</span></div>
+<div><strong id="pb_total_pribadi">—</strong><span>Repositori pribadi</span></div>
+<div><strong id="pb_total_cabang">—</strong><span>Cabang utama terdeteksi</span></div>
+</section>
+<section class="pb_koneksi">
+<div><strong>Akses repositori pribadi</strong><p>Repositori pribadi hanya dapat dibaca setelah autentikasi GitHub yang memiliki izin membaca metadata dan isi repositori. Token dipakai langsung dari peramban dan hanya disimpan selama sesi tab ini.</p></div>
+<div class="pb_koneksi_form"><label for="pb_token">Token akses GitHub</label><input id="pb_token" type="password" autocomplete="off" placeholder="Tempel token dengan izin baca repositori"><button id="pb_simpan_token" class="pb_repo_tombol">Gunakan token sesi</button><button id="pb_hapus_token" class="pb_repo_tombol">Hapus token</button></div>
+<small id="pb_status_token" aria-live="polite">Tidak ada token yang disimpan.</small>
+</section>
+<div class="pb_semua_toolbar"><label class="pb_repo_cari"><input id="pb_cari_repo" type="search" placeholder="Cari nama repositori…"></label><select id="pb_filter_akses"><option value="semua">Semua akses</option><option value="public">Publik</option><option value="private">Pribadi</option></select><button id="pb_segar_repo" class="pb_repo_tombol">Segarkan daftar</button></div>
+<div class="pb_status" id="pb_status_repo" aria-live="polite">Memuat inventaris repositori PlanetBintang…</div>
+<section class="pb_ruang_repo">
+<aside class="pb_daftar_repo"><div class="pb_kotak_tajuk"><strong>Repositori PlanetBintang</strong><span id="pb_hitung_tampil">92</span></div><div id="pb_daftar"><p class="pb_kosong">Memuat daftar repositori…</p></div></aside>
+<section class="pb_penjelajah">
+<div class="pb_repo_pilih"><div><small>REPOSITORI TERPILIH</small><h2 id="pb_repo_nama">Pilih repositori</h2><p id="pb_repo_info">Pilih salah satu repositori pada daftar.</p></div><a id="pb_repo_github" href="https://github.com/planetbintang" target="_blank" rel="noopener">Buka GitHub ↗</a></div>
+<div class="pb_repo_alat"><label>Cabang <select id="pb_cabang"><option value="">Pilih repositori terlebih dahulu</option></select></label><label class="pb_path_label">Jalur <input id="pb_jalur" value="/" spellcheck="false"></label><button id="pb_buka_jalur" class="pb_repo_tombol">Buka jalur</button><button id="pb_akar" class="pb_repo_tombol">Akar repositori</button></div>
+<div class="pb_jejak" id="pb_jejak">Belum ada repositori yang dibuka</div>
+<div class="pb_status" id="pb_status_isi" aria-live="polite">Pilih repositori untuk membaca isi direktori.</div>
+<div id="pb_isi_repo"><div class="pb_kosong">Isi repositori akan ditampilkan di sini. Berkas tidak disalin atau dipindahkan dari sumber aslinya.</div></div>
+<div class="pb_pratinjau_repo" id="pb_pratinjau_repo" hidden><div class="pb_kotak_tajuk"><strong id="pb_file_nama">Pratinjau berkas</strong><div><a id="pb_file_github" target="_blank" rel="noopener">GitHub</a> <a id="pb_file_raw" target="_blank" rel="noopener">Raw</a> <button id="pb_file_tutup" class="pb_repo_tombol">Tutup</button></div></div><div id="pb_file_isi"></div></div>
+</section>
+</section>
+</main>
+<footer class="pb_kaki">PlanetBintang · PB:// · Penjelajah lintas repositori · Pembacaan langsung dari GitHub API. Akses privat mengikuti izin akun GitHub yang digunakan.</footer>
+<script src="repositori.js" defer></script>
+</body></html>
