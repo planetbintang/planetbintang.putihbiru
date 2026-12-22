@@ -20,3 +20,24 @@
 @media(min-width:1000px){.isi_repo{min-height:550px}}
 @media(max-width:1000px){.bungkus{padding:0 20px}.isi_repo{width:100%;padding-right:0}.sisi_repo{position:static;width:auto;margin:0;padding:0 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.sisi_repo section{margin:0}.aksi_repo{display:none}}
 @media(max-width:650px){.bilah_global{height:55px;padding:0 13px;gap:10px}.tombol_menu{display:block;border:0;background:transparent;font-size:18px}.global_kiri{font-size:11px;gap:4px}.global_kiri strong{max-width:145px;overflow:hidden;text-overflow:ellipsis}.global_kanan{gap:8px}.global_kanan>a:first-child{display:none}.bungkus{padding:0 12px}.kepala_repo{min-height:83px}.pemilik_repo{font-size:15px;flex-wrap:wrap}.judul_repo p{font-size:10px}.tab_repo a{padding:10px 8px;font-size:10px}.isi_repo{padding-top:16px}.jalur{font-size:12px}.alat_berkas{flex-wrap:wrap}.pilih_cabang{flex:1}.cari_berkas{order:3;max-width:none;flex-basis:100%}.alat_berkas .tombol_hijau{margin-left:0}.alat_berkas .tombol_hijau,.alat_berkas .tombol_biru{flex:1}.judul_tabel{grid-template-columns:minmax(0,1fr) 80px}.judul_tabel span:nth-child(2),.pesan_komit{display:none}.baris_berkas{grid-template-columns:minmax(0,1fr) 80px;gap:8px;padding:8px}.waktu_komit{text-align:right;font-size:10px}.sisi_repo{grid-template-columns:1fr}.isi_baca{padding:15px}.isi_baca h2{font-size:18px}.kaki_global{flex-wrap:wrap;gap:8px}.kaki_global a{margin-left:0}}
+
+/* Penyeragaman pusat navigasi dengan identitas putih biru */
+:root{--pb_utama_biru:#0969da;--pb_utama_biru_tua:#0550ae;--pb_utama_garis:#d1d9e0;--pb_utama_latar:#f6f8fa}
+body{background:#fff;color:#1f2328}
+.bilah_global{background:#f6f8fa;border-bottom:1px solid var(--pb_utama_garis)}
+.bilah_global a,.global_kiri a{color:#1f2328}
+.logo span,.avatar{background:#fff;border:1px solid var(--pb_utama_garis);color:var(--pb_utama_biru)}
+.kepala_repo{border-bottom:1px solid var(--pb_utama_garis)}
+.ikon_repo{color:var(--pb_utama_biru)}
+.tab_repo a.aktif{border-bottom-color:var(--pb_utama_biru);color:var(--pb_utama_biru)}
+.tombol_ringan,.tombol_biru,.tombol_hijau{border:1px solid var(--pb_utama_garis);border-radius:6px;background:#fff;color:#1f2328}
+.tombol_biru{border-color:var(--pb_utama_biru);background:var(--pb_utama_biru);color:#fff}
+.tombol_biru:hover{border-color:var(--pb_utama_biru_tua);background:var(--pb_utama_biru_tua);color:#fff}
+.tombol_hijau{border-color:var(--pb_utama_biru);background:#fff;color:var(--pb_utama_biru)}
+.cari_berkas:focus-within,.pilih_cabang:focus-within{border-color:var(--pb_utama_biru);box-shadow:0 0 0 3px #ddf4ff}
+.peta_navigasi,.peta_item,.tabel_berkas,.baca_saya,.tentang,.rilis{border-color:var(--pb_utama_garis)}
+.peta_ikon{color:var(--pb_utama_biru)}
+.peta_item[open] summary{background:#f6f8fa}
+.peta_submenu a,.peta_kaki a{color:var(--pb_utama_biru)}
+.baris_berkas:hover{background:#f6f8fa}
+a{color:var(--pb_utama_biru)}
