@@ -100,3 +100,92 @@ nav.daftar a:hover{background:#f1f7ff;}
 .navigasi_dokumen a.aktif .nomor_dokumen{background:#075fc4;color:#fff;}
 .navigasi_dokumen .nama_dokumen{overflow-wrap:anywhere;}
 @media(max-width:680px){.navigasi_dokumen{padding:13px}.navigasi_dokumen ol{grid-template-columns:1fr}.navigasi_dokumen a{min-height:44px;}}
+
+
+/* Standar tata letak dan keterbacaan dokumentasi */
+:where(.utama,.halaman,.isi_dokumen,.panel_sumber,.bagian){
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+:where(.halaman,.utama) p{
+  max-width:78ch;
+  line-height:1.78;
+  margin-block:0 1em;
+}
+:where(.halaman,.utama) h1,
+:where(.halaman,.utama) h2,
+:where(.halaman,.utama) h3{
+  text-wrap:balance;
+  scroll-margin-top:96px;
+}
+:where(.isi_dokumen,.panel_sumber,.bagian) h2{
+  margin-top:1.35em;
+  line-height:1.3;
+}
+:where(.isi_dokumen,.panel_sumber) ol,
+:where(.isi_dokumen,.panel_sumber) ul{
+  padding-inline-start:1.5rem;
+}
+:where(.isi_dokumen,.panel_sumber) li{
+  padding-inline-start:.2rem;
+  margin-block:.3rem;
+}
+:where(.isi_dokumen,.panel_sumber) li::marker{
+  color:var(--biru);
+}
+pre,code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+pre{
+  max-width:100%;
+  overflow-x:auto;
+  padding:16px 18px;
+  border:1px solid var(--garis);
+  background:#f5faff;
+  color:#173b62;
+  line-height:1.65;
+  tab-size:2;
+}
+:where(.isi_dokumen,.panel_sumber) table{
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:14px;
+}
+:where(.isi_dokumen,.panel_sumber) th,
+:where(.isi_dokumen,.panel_sumber) td{
+  padding:10px 12px;
+  border:1px solid var(--garis);
+  text-align:left;
+  vertical-align:top;
+}
+:where(.isi_dokumen,.panel_sumber) th{
+  background:#edf6ff;
+  color:#145b9f;
+}
+:where(.isi_dokumen,.panel_sumber) img{
+  display:block;
+  max-width:100%;
+  height:auto;
+  margin:18px auto;
+}
+:where(.isi_dokumen,.panel_sumber) blockquote{
+  margin:18px 0;
+  padding:12px 18px;
+  border-left:3px solid var(--biru2);
+  background:#f4f9ff;
+  color:var(--redup);
+}
+:where(.halaman,.utama) a{
+  overflow-wrap:anywhere;
+}
+@media(max-width:680px){
+  :where(.isi_dokumen,.panel_sumber) table{
+    display:block;
+    overflow-x:auto;
+    white-space:normal;
+  }
+  pre{padding:12px;font-size:12px}
+  :where(.isi_dokumen,.panel_sumber) th,
+  :where(.isi_dokumen,.panel_sumber) td{padding:8px}
+}
