@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Persyaratan integrasi inti, eksternal, protokol, API, identitas, dan pengamanan sistem.">
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+<title>Aturan Pengembangan, Integrasi, dan Keamanan · PLANETBINTANG PUTIHBIRU</title>
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">√PB <span>PLANETBINTANG PUTIHBIRU</span></a><a href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="utama">
+<p class="label">PANDUAN DAN ATURAN TRANSAKSI SISTEM · CABANG io</p>
+<h1>Aturan Pengembangan, Integrasi, dan Keamanan</h1>
+<p class="pengantar">Persyaratan integrasi inti, eksternal, protokol, API, identitas, dan pengamanan sistem.</p>
+<section class="isi_dokumen">
+<h2>1. Arsitektur berlapis</h2><p>Pisahkan antarmuka, layanan aplikasi, logika bisnis, basis data, runtime, jaringan, dan pengelolaan identitas. Setiap lapisan berkomunikasi melalui kontrak yang terdokumentasi.</p>
+<h2>2. Integrasi internal</h2><p>Komponen PlanetBintang yang saling terhubung harus memiliki pengenal layanan, versi kontrak, metode autentikasi, batas waktu, format kesalahan, dan pemilik operasional.</p>
+<h2>3. Integrasi eksternal</h2><p>Sebelum menghubungkan API pihak ketiga, periksa dokumentasi resmi, lisensi, syarat penggunaan, biaya, batas laju, lokasi data, kebijakan privasi, dan prosedur pencabutan akses.</p>
+<h2>4. PB://</h2><p>Skema PB:// digunakan sebagai ruang alamat internal PlanetBintang. Implementasi harus memiliki parser, normalisasi, daftar rute yang diizinkan, kontrol akses, perlindungan pengalihan, dan pesan kesalahan. Jangan menganggap PB:// telah terdaftar sebagai skema global IANA.</p>
+<h2>5. Ekstensi internal</h2><p>Ekstensi .aeea, .ae, .ea, .ieje, dan .nz merupakan rancangan format internal. Definisikan struktur, encoding, versi, validasi, MIME/penanganan, serta perilaku ketika berkas tidak dikenal.</p>
+<h2>6. DNS dan domain</h2><p>Pengelolaan zona DNS hanya dilakukan untuk domain yang sah dikuasai. Perubahan NS, A, AAAA, CNAME, MX, TXT, CAA, DNSSEC, dan TTL harus diperiksa terhadap dokumentasi registrar/penyedia.</p>
+<h2>7. TLS dan sertifikat</h2><p>Gunakan HTTPS dengan sertifikat yang valid, perpanjangan terpantau, konfigurasi cipher modern, dan pengalihan HTTP ke HTTPS. Sertifikat TLS tidak membuktikan kepemilikan merek atau domain.</p>
+<h2>8. Keamanan aplikasi</h2><p>Terapkan validasi sisi server, perlindungan injeksi, XSS, CSRF sesuai konteks, pembatasan laju, kontrol unggahan, pengamanan sesi, dan kebijakan keamanan konten.</p>
+<h2>9. Pengelolaan rahasia</h2><p>Token, kata sandi, kunci API, kunci privat, dan kredensial basis data tidak boleh disimpan di repositori publik. Terapkan rotasi dan pencabutan saat ada indikasi kebocoran.</p>
+<h2>10. Pemantauan</h2><p>Pantau ketersediaan, latensi, kegagalan, kapasitas, perubahan konfigurasi, dan anomali keamanan. Alarm harus memiliki pemilik dan prosedur respons.</p>
+<h2>11. Uji integrasi</h2><p>Uji jalur normal, kegagalan jaringan, timeout, token kedaluwarsa, respons tidak valid, layanan tidak tersedia, duplikasi permintaan, dan pemulihan.</p>
+<h2>12. Batas klaim</h2><p>Jangan menyatakan integrasi aktif, tersertifikasi, aman sepenuhnya, atau diakui lembaga eksternal sebelum ada bukti teknis atau dokumen resmi.</p>
+</section>
+<section class="panel_sumber">
+<h2>Rujukan dan batas penerapan</h2>
+<p>Dokumen ini merupakan standar rancangan internal PlanetBintang. Pelaksanaan transaksi, domain, jaringan, dan layanan wajib mengikuti ketentuan penyedia, lembaga berwenang, kontrak, dan peraturan yang berlaku.</p>
+<p><a href="./perbandingan_fungsi_iana.html">Perbandingan IANA</a> · <a href="./perbandingan_fungsi_apnic.html">Perbandingan APNIC</a> · <a href="./perbandingan_fungsi_pandi.html">Perbandingan PANDI</a> · <a href="./perbandingan_icann_ietf_registri_registrar.html">Peta lembaga internet</a></p>
+</section>
+<nav class="navigasi_bawah"><a href="../index.html">← Indeks dokumentasi</a><a href="./panduan_pengembangan_dan_persetujuan_perubahan.html">Panduan pengembangan →</a></nav>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · PANDUAN DAN ATURAN · CABANG io</footer>
+</body></html>
