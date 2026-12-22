@@ -548,3 +548,41 @@ function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
 function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
 function hitungKoleksi(x=[]){return Array.isArray(x)?x.length:0;}
 })();
+
+/* Fitur bersama aktif untuk seluruh halaman PlanetBintang */
+(()=>{"use strict";
+const mulai=()=>{
+const akar=document.body;if(!akar||!location.pathname.includes("/re_/halaman/"))return;
+akar.dataset.pbRuangKerja="aktif";
+const panel=[...document.querySelectorAll(".pb_panel[id^='panel_']")];
+if(panel.length){
+ panel.forEach((e,i)=>{e.dataset.pbCariItem="ya";e.setAttribute("aria-label",e.querySelector("h2")?.textContent||"Bagian sistem "+(i+1));});
+ let indeks=document.getElementById("pb_indeks_fungsi");
+ if(!indeks){
+  indeks=document.createElement("nav");indeks.id="pb_indeks_fungsi";indeks.className="pb_indeks_fungsi";indeks.setAttribute("aria-label","Navigasi fungsi halaman");
+  const judul=document.createElement("strong");judul.textContent="Navigasi fungsi";
+  const daftar=document.createElement("div");daftar.className="pb_indeks_daftar";
+  panel.forEach((e,i)=>{const h=e.querySelector("h2");const a=document.createElement("a");a.href="#"+e.id;a.textContent=h?.textContent?.trim()||"Bagian "+(i+1);a.title=a.textContent;daftar.append(a);});
+  indeks.append(judul,daftar);const isi=document.querySelector("main")||akar;isi.insertBefore(indeks,isi.children[1]||null);
+ }
+}
+document.querySelectorAll('input[type="search"]').forEach(cari=>{
+ if(cari.dataset.pbSaring==="ya")return;cari.dataset.pbSaring="ya";
+ cari.addEventListener("input",()=>{
+  const q=cari.value.trim().toLocaleLowerCase("id");
+  const target=panel.filter(e=>e!==cari.closest(".pb_panel"));
+  target.forEach(e=>{e.hidden=!!q&&!e.textContent.toLocaleLowerCase("id").includes(q)});
+  const daftar=document.querySelectorAll(".pb_indeks_daftar a");
+  daftar.forEach(a=>{const e=document.getElementById(decodeURIComponent(a.hash.slice(1)));a.hidden=!!q&&(!e||e.hidden)});
+ });
+});
+document.querySelectorAll("form").forEach(f=>{
+ if(f.dataset.pbForm==="ya")return;f.dataset.pbForm="ya";
+ f.addEventListener("submit",()=>{f.querySelectorAll("button[type=submit],button:not([type])").forEach(b=>{b.dataset.pbTeksAsli=b.textContent;b.disabled=true;b.textContent="Memproses…";setTimeout(()=>{b.disabled=false;b.textContent=b.dataset.pbTeksAsli||"Simpan"},1200)})});
+});
+if(!document.getElementById("pb_ke_atas")){
+ const b=document.createElement("button");b.id="pb_ke_atas";b.type="button";b.className="pb_ke_atas";b.textContent="↑";b.title="Kembali ke atas";b.setAttribute("aria-label","Kembali ke atas");b.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));akar.append(b);
+}
+};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mulai,{once:true});else mulai();
+})();
