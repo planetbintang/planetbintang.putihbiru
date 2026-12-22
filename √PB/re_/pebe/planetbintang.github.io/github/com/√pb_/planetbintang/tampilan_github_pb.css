@@ -91,3 +91,12 @@
 @media(min-width:1100px){.gh_konten{padding-left:42px;padding-right:42px}.gh_bilah_tab{display:none}}
 
 .gh_pilih_repo{display:flex;align-items:end;gap:8px;margin:0 0 18px;max-width:700px}.gh_pilih_repo label{font-size:12px;color:var(--gh-redup);white-space:nowrap}.gh_pilih_repo input{min-width:0;flex:1;border:1px solid var(--gh-garis);border-radius:6px;padding:7px 9px;min-height:34px}.gh_pb input:focus,.gh_pb textarea:focus,.gh_pb select:focus{outline:2px solid #0969da55;outline-offset:1px}@media(max-width:520px){.gh_pilih_repo{display:grid;grid-template-columns:1fr auto}.gh_pilih_repo label{grid-column:1/-1}}
+.gh_menu_berkas{margin-top:18px;border-top:1px solid var(--gh-garis);padding-top:13px;min-height:120px}
+.gh_menu_berkas_kepala{padding:0 8px 8px;display:grid;gap:2px}
+.gh_menu_berkas_kepala strong{font-size:12px}
+.gh_menu_berkas_kepala small{font-size:10px;color:var(--gh-redup)}
+#gh_menu_berkas{display:grid;gap:3px;max-height:42vh;overflow:auto}
+#gh_menu_berkas button{width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;font-size:11px;display:flex;gap:7px;align-items:center;overflow-wrap:anywhere}
+#gh_menu_berkas button.aktif{background:#ddf4ff;color:#0969da;font-weight:700}
+#gh_menu_berkas button span:last-child{overflow-wrap:anywhere;min-width:0}
+@media(max-width:620px){.gh_menu_berkas{margin-top:10px;padding-top:8px}.gh_menu_berkas_kepala{display:flex;align-items:center;gap:8px}#gh_menu_berkas{display:flex;max-height:none;overflow-x:auto;padding-bottom:4px}#gh_menu_berkas button{width:auto;flex:none;white-space:nowrap}}
