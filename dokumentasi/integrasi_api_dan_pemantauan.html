@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Penjelasan integrasi GitHub API, panel monitoring, indikator trafik, dan perbedaan data tampilan dengan telemetri produksi.">
+<title>Integrasi API, Monitoring, dan Trafik · PLANETBINTANG PUTIHBIRU</title>
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">PLANETBINTANG <span>PUTIHBIRU</span></a><a class="tautan" href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="halaman">
+<p class="label">Integrasi dan Pemantauan · DOKUMENTASI SISTEM</p>
+<h1>Integrasi API, Monitoring, dan Trafik</h1>
+<p class="pengantar">Penjelasan integrasi GitHub API, panel monitoring, indikator trafik, dan perbedaan data tampilan dengan telemetri produksi.</p>
+<figure class="gambar_utama"><img src="../gambar/papan_kendali_sistem.svg" alt="Diagram vektor garis Integrasi API, Monitoring, dan Trafik"><figcaption>Diagram vektor garis untuk menjelaskan hubungan komponen dan alur sistem.</figcaption></figure>
+<section class="isi_dokumen">
+<h2>Ruang lingkup dan bukti</h2>
+<p>Dokumen ini disusun dari pemeriksaan berkas repositori yang dapat dibaca pada cabang io. Keterangan mengenai fitur membedakan antara berkas tersedia, perilaku yang tampak pada kode, konfigurasi yang tercatat, dan layanan yang belum terhubung.</p>
+<ol><li><strong>Pemetaan integrasi.</strong> Setiap integrasi harus mencatat sumber, tujuan, metode, autentikasi, dan batas data.<ul><li>Dokumentasi tidak menganggap semua layanan eksternal sudah terhubung.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>GitHub API repositori.</strong> Pencarian repositori publik menggunakan endpoint daftar repositori pemilik akun.<ul><li>Hasil dibatasi oleh kuota dan kebijakan API GitHub.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pengambilan halaman.</strong> Layanan MCP mengambil halaman HTTPS publik dengan metode GET.<ul><li>Layanan tidak melakukan perubahan pada situs yang dibaca.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Validasi respons.</strong> Respons harus diperiksa berdasarkan status HTTP dan format data.<ul><li>Respons non-JSON tidak boleh diproses sebagai daftar repositori.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Penanganan batas API.</strong> Kegagalan 403 atau batas permintaan harus ditampilkan sebagai status keterbatasan.<ul><li>Pengguna dapat mencoba kembali setelah jeda.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Panel monitoring.</strong> Pusat kendali dokumentasi menyediakan tab monitoring, trafik, dokumen, dan berkas.<ul><li>Keberadaan tab hanya membuktikan struktur antarmuka tersedia.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Data trafik.</strong> Trafik live membutuhkan sumber telemetri, pencatatan peristiwa, dan penyimpanan yang berjalan.<ul><li>Hitungan tampilan atau kunjungan lokal bukan metrik permanen global.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pencatatan kunjungan.</strong> Setiap kunjungan permanen memerlukan identitas peristiwa, waktu, sumber, dan mekanisme penyimpanan.<ul><li>Kebijakan privasi dan retensi harus diterapkan pada data pengunjung.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Status peladen.</strong> Status layanan harus berasal dari pemeriksaan endpoint atau health check yang nyata.<ul><li>Label visual tidak boleh menggantikan hasil pemeriksaan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Status basis data.</strong> Pemeriksaan basis data memerlukan koneksi dan kueri yang dapat dijalankan.<ul><li>Jika koneksi belum tersedia, tampilkan status belum dihubungkan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Indeks dokumentasi.</strong> Mesin dokumentasi menyaring judul, uraian, dan kategori di sisi peramban.<ul><li>Pencarian ini terbatas pada data indeks yang dimuat.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>File Manager.</strong> Daftar berkas memerlukan sumber inventaris yang dapat diakses dan izin baca.<ul><li>Aksi unggah, ubah, atau hapus memerlukan endpoint tulis yang sah.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Integrasi notifikasi.</strong> Notifikasi dapat menyampaikan hasil operasi dan kegagalan.<ul><li>Notifikasi bukan bukti bahwa operasi backend telah selesai jika belum ada respons.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Audit integrasi.</strong> Catat versi API, waktu pemeriksaan, kode respons, dan perubahan skema.<ul><li>Data audit harus cukup untuk menelusuri kegagalan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Kriteria pemantauan.</strong> Metrik produksi memerlukan definisi, sumber, interval, dan ambang batas.<ul><li>Tampilan monitoring dinyatakan aktif hanya setelah sumber telemetri diuji.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li></ol>
+<h2>Kontrak pemeriksaan</h2>
+<pre><code>repositori_target = "planetbintang/planetbintang.putihbiru";
+cabang_target = "io";
+jumlah_poin = 15;
+langkah = ["periksa_sumber", "validasi_rujukan", "uji_tampilan", "catat_hasil"];
+status_berkas = "lulus_ditampilkan";
+status_layanan = "perlu_verifikasi_terpisah";</code></pre>
+<h2>Kriteria pemeliharaan</h2>
+<ul>
+<li>Pertahankan kode lama dan seluruh fitur yang tidak termasuk ruang lingkup penggantian.</li>
+<li>Gunakan penamaan berkas berbahasa Indonesia, huruf kecil, dan garis bawah bila diperlukan.</li>
+<li>Jangan menyatakan backend, autentikasi, DNS, TLS, atau trafik permanen aktif tanpa hasil pemeriksaan langsung.</li>
+<li>Perbarui indeks dokumentasi setiap kali dokumen ditambah, dipindahkan, atau dihapus.</li>
+<li>Periksa seluruh gambar dan tautan relatif setelah setiap perubahan.</li>
+</ul>
+</section>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · DOKUMENTASI SISTEM · CABANG io</footer>
+<script src="../mesin_rincian_dokumen.js" defer></script>
+</body>
+</html>
