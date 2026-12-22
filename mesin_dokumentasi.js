@@ -21,6 +21,19 @@ daftarDokumen.push(
 {judul:"Panduan Domain, DNS, IP, dan Protokol",alamat:"dokumentasi/panduan_domain_dns_ip_dan_protokol.html",kategori:"Tata Kelola Sistem",uraian:"Panduan pengelolaan domain, DNS, DNSSEC, alamat IP, ASN, TLS, dan protokol internal PB://.",nomor:53}
 );
 tampilkan();
+daftarDokumen.push(
+{judul:"Sistem Utama dan Navigasi PlanetBintang",alamat:"dokumentasi/sistem_utama_dan_navigasi.html",kategori:"Arsitektur PlanetBintang",uraian:"Peta antarmuka utama, navigasi, pencarian pb://, panel aplikasi, dan batas status layanan.",nomor:54},
+{judul:"PBKI dan Standardisasi Bahasa Kode Indonesia",alamat:"dokumentasi/bahasa_kode_pbki.html",kategori:"Arsitektur PlanetBintang",uraian:"Editor kode Indonesia, pemeriksaan sintaks, penerjemahan, dan pengujian bahasa PBKI.",nomor:55},
+{judul:"Protokol PB, PEBE, dan Perutean Internal",alamat:"dokumentasi/protokol_pb_pebe_dan_perutean.html",kategori:"Arsitektur PlanetBintang",uraian:"Skema pb://, layanan PEBE, normalisasi alamat, tabel rute, dan keamanan komunikasi.",nomor:56},
+{judul:"Direktori Aplikasi dan Ruang Layanan",alamat:"dokumentasi/direktori_aplikasi_dan_ruang_layanan.html",kategori:"Arsitektur PlanetBintang",uraian:"Inventaris aplikasi, ruang layanan terpisah, metadata, pembukaan, dan kompatibilitas.",nomor:57},
+{judul:"Peramban Internal dan Pengelola Jendela",alamat:"dokumentasi/peramban_internal_dan_pengelola_jendela.html",kategori:"Arsitektur PlanetBintang",uraian:"BrowserView, WebView, navigasi, isolasi konten, dan siklus hidup jendela.",nomor:58},
+{judul:"Penyimpanan Data dan Filesystem NZ",alamat:"dokumentasi/penyimpanan_data_dan_filesystem_nz.html",kategori:"Arsitektur PlanetBintang",uraian:"Katalog berkas .nz, pembacaan baca-saja, metadata, validasi jalur, dan keutuhan data.",nomor:59},
+{judul:"AL.L News Desk dan Katalog Pengetahuan",alamat:"dokumentasi/al_l_news_desk_dan_katalog_pengetahuan.html",kategori:"Arsitektur PlanetBintang",uraian:"Pencarian .nz, grid dan daftar, pembacaan isi sumber, serta metrik sesi.",nomor:60},
+{judul:"Identitas, Akun, dan Pengendalian Akses",alamat:"dokumentasi/identitas_akun_dan_pengendalian_akses.html",kategori:"Tata Kelola Sistem",uraian:"Registrasi, autentikasi, peran, sesi, pemulihan akun, dan perlindungan data.",nomor:61},
+{judul:"Monitoring, Trafik, dan File Manager",alamat:"dokumentasi/monitoring_trafik_dan_file_manager.html",kategori:"Arsitektur PlanetBintang",uraian:"Panel monitoring, metrik trafik, inventaris berkas, audit, dan privasi.",nomor:62},
+{judul:"Integrasi Repositori, Rilis, dan Tata Kelola",alamat:"dokumentasi/integrasi_repositori_rilis_dan_tata_kelola.html",kategori:"Tata Kelola Sistem",uraian:"Inventaris sumber, pemeriksaan aset, pelestarian kode, rilis langsung, dan audit.",nomor:63}
+);
+tampilkan();
 
 // Tindakan pintasan dasbor
  document.querySelectorAll("[data-lompat]").forEach(b=>b.addEventListener("click",()=>{const el=document.getElementById(b.dataset.lompat);if(el){el.focus();el.scrollIntoView({behavior:"smooth",block:"center"})}}));
