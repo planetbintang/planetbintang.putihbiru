@@ -1,3 +1,7 @@
+/*
+ * Lembar gaya khusus ruang kerja repositori PlanetBintang.
+ * Seluruh aturan visual berada di berkas ini; tidak memuat struktur HTML atau logika aplikasi.
+ */
 :root{--gh-biru:#0969da;--gh-tinta:#1f2328;--gh-redup:#656d76;--gh-garis:#d1d9e0;--gh-latar:#f6f8fa;--gh-putih:#fff;--gh-hijau:#1a7f37;--gh-merah:#cf222e}
 .gh_pb{background:var(--gh-putih);color:var(--gh-tinta);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 .gh_pb button,.gh_pb input,.gh_pb select,.gh_pb textarea{font:inherit}
