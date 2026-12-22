@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Pusat tampilan seluruh halaman, lembar gaya, dan skrip sistem PlanetBintang pada direktori re_.">
-<title>Halaman Utama · PlanetBintang</title>
+<meta name="description" content="Pusat navigasi seluruh halaman, gaya, dan fungsi sistem PlanetBintang.">
+<title>Pusat Navigasi · PlanetBintang</title>
 <link rel="stylesheet" href="tampilan_utama.css">
 <script src="mesin_tampilan_utama.js" defer></script>
 </head>
 <body>
 <header class="kepala">
 <a class="merek" href="../index.html"><span class="simbol">√</span><span>PLANETBINTANG</span></a>
-<div class="identitas"><span>PB://</span><span class="pemisah">/</span><span>re_</span><span class="pemisah">/</span><strong>halaman</strong></div>
+<div class="identitas"><span>PB://</span><span>/</span><span>re_</span><span>/</span><strong>halaman</strong></div>
 <a class="tautan_sumber" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/√PB/re_/halaman" target="_blank" rel="noopener">Sumber GitHub ↗</a>
 </header>
-<main class="wadah">
+<div class="susunan">
+<aside class="sisi sisi_kiri" aria-label="Navigasi halaman">
+<div class="judul_sisi"><span class="tanda">√</span><div><strong>Navigasi halaman</strong><small id="jumlah_menu_kiri">Memuat menu…</small></div></div>
+<label class="pencarian sisi_cari"><span>⌕</span><input id="cari_halaman" type="search" placeholder="Cari halaman…" autocomplete="off"></label>
+<nav id="navigasi_kiri" class="daftar_navigasi"><p class="keadaan_kecil">Memuat daftar halaman…</p></nav>
+</aside>
+<main class="utama">
 <section class="pengenal">
-<div><p class="alis">PUSAT TAMPILAN SISTEM</p><h1>Seluruh Halaman</h1><p class="pengantar">Satu ruang utama untuk membuka halaman sistem beserta lembar gaya CSS dan fungsi JavaScript yang terpasang pada setiap halaman.</p></div>
+<div><p class="alis">PUSAT NAVIGASI SISTEM</p><h1>Seluruh Halaman</h1><p class="pengantar">Navigasi terpadu untuk halaman HTML dan pasangan lembar gaya CSS serta fungsi JavaScript di direktori re_/halaman/.</p></div>
 <div class="lencana">√PB</div>
-</section>
-<section class="bilah">
-<label class="pencarian"><span aria-hidden="true">⌕</span><input id="cari_halaman" type="search" placeholder="Cari nama halaman atau fungsi…" autocomplete="off"></label>
-<button id="muat_ulang" type="button">Muat ulang</button>
-<button id="tampilkan_semua" type="button">Semua halaman</button>
 </section>
 <section class="ringkasan" aria-live="polite">
 <div><strong id="jumlah_halaman">—</strong><span>Halaman HTML</span></div>
@@ -30,13 +31,25 @@
 <div><strong id="jumlah_skrip">—</strong><span>Berkas JavaScript</span></div>
 <div><strong id="status_sumber">Menghubungkan…</strong><span>Status direktori</span></div>
 </section>
-<div class="judul_daftar"><div><h2>Daftar halaman sistem</h2><p id="keterangan_daftar">Memuat seluruh berkas pada direktori halaman.</p></div><span id="jumlah_hasil"></span></div>
-<section id="daftar_halaman" class="daftar" aria-live="polite"><div class="keadaan">Mengambil isi direktori GitHub…</div></section>
+<div class="judul_daftar"><div><h2>Menu halaman</h2><p id="keterangan_daftar">Setiap menu mengikuti nama berkas pada direktori.</p></div><button id="muat_ulang" type="button">Muat ulang</button></div>
+<section id="menu_tengah" class="menu_tengah" aria-label="Menu utama halaman"><div class="keadaan">Mengambil daftar menu…</div></section>
 <section class="ruang_tampil" id="ruang_tampil" hidden>
-<div class="kepala_tampil"><div><p class="alis">TAMPILAN LANGSUNG</p><h2 id="judul_tampil">Halaman terpilih</h2><p id="jalur_tampil"></p></div><div class="aksi_tampil"><a id="buka_tab" target="_blank" rel="noopener">Buka terpisah ↗</a><button id="tutup_tampil" type="button">Tutup</button></div></div>
-<iframe id="bingkai_halaman" title="Tampilan halaman sistem PlanetBintang" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="kepala_tampil"><div><p class="alis">TAMPILAN LANGSUNG</p><h2 id="judul_tampil">Halaman terpilih</h2><p id="jalur_tampil"></p></div><div class="aksi_tampil"><a id="buka_tab" target="_blank" rel="noopener">Buka halaman ↗</a><button id="tutup_tampil" type="button">Tutup</button></div></div>
+<iframe id="bingkai_halaman" title="Tampilan halaman sistem PlanetBintang" loading="lazy"></iframe>
 </section>
 </main>
-<footer>PLANETBINTANG · PB:// · Pusat halaman direktori √PB/re_/halaman</footer>
+<aside class="sisi sisi_kanan" aria-label="Aset pasangan halaman">
+<div class="judul_sisi"><span class="tanda">⌘</span><div><strong>Aset halaman</strong><small>Pasangan CSS dan JavaScript</small></div></div>
+<div id="aset_terpilih" class="aset_terpilih"><p class="keadaan_kecil">Pilih halaman untuk melihat pasangan berkasnya.</p></div>
+<div class="pemisah_sisi"></div>
+<div class="judul_sisi"><span class="tanda">▤</span><div><strong>Semua aset</strong><small id="jumlah_aset_kanan">Memuat aset…</small></div></div>
+<nav id="navigasi_aset" class="daftar_navigasi daftar_aset"></nav>
+</aside>
+</div>
+<footer class="kaki">
+<div class="kaki_identitas"><span class="simbol_kaki">√</span><div><strong>PLANETBINTANG</strong><small>PB:// · Pusat sistem halaman</small></div></div>
+<nav id="navigasi_footer" class="navigasi_footer" aria-label="Navigasi footer"><span>Memuat tautan halaman…</span></nav>
+<div class="hak_cipta">Direktori √PB/re_/halaman · Cabang io</div>
+</footer>
 </body>
 </html>
