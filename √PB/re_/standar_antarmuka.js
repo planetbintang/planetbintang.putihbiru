@@ -644,3 +644,21 @@ window.addEventListener("pagehide",()=>clearInterval(timer));
 })();
 
 })();
+
+/* Pemuatan pasangan CSS dan JavaScript khusus setiap halaman */
+(()=>{
+"use strict";
+if(!location.pathname.includes("/re_/halaman/"))return;
+const nama=decodeURIComponent(location.pathname.split("/").pop().replace(/\\.html$/,""));
+if(!/^[a-zA-Z0-9_]+$/.test(nama))return;
+const gaya=document.createElement("link");
+gaya.rel="stylesheet";
+gaya.href=nama+".css";
+gaya.dataset.pbPasangan="gaya";
+document.head.append(gaya);
+const fungsi=document.createElement("script");
+fungsi.src=nama+".js";
+fungsi.async=false;
+fungsi.dataset.pbPasangan="fungsi";
+document.head.append(fungsi);
+})();
