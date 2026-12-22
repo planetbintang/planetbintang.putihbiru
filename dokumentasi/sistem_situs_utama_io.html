@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Peta fitur situs utama planetbintang.io, antarmuka desktop, portal √PB, dan konfigurasi domain berdasarkan berkas pada cabang io.">
+<title>Situs Utama planetbintang.io dan Ruang √PB · PLANETBINTANG PUTIHBIRU</title>
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">PLANETBINTANG <span>PUTIHBIRU</span></a><a class="tautan" href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="halaman">
+<p class="label">Sistem Situs · DOKUMENTASI SISTEM</p>
+<h1>Situs Utama planetbintang.io dan Ruang √PB</h1>
+<p class="pengantar">Peta fitur situs utama planetbintang.io, antarmuka desktop, portal √PB, dan konfigurasi domain berdasarkan berkas pada cabang io.</p>
+<figure class="gambar_utama"><img src="../gambar/antarmuka_portal_pb.svg" alt="Diagram vektor garis Situs Utama planetbintang.io dan Ruang √PB"><figcaption>Diagram vektor garis untuk menjelaskan hubungan komponen dan alur sistem.</figcaption></figure>
+<section class="isi_dokumen">
+<h2>Ruang lingkup dan bukti</h2>
+<p>Dokumen ini disusun dari pemeriksaan berkas repositori yang dapat dibaca pada cabang io. Keterangan mengenai fitur membedakan antara berkas tersedia, perilaku yang tampak pada kode, konfigurasi yang tercatat, dan layanan yang belum terhubung.</p>
+<ol><li><strong>Kedudukan repositori.</strong> Repositori planetbintang.io menjadi sumber situs utama dan memuat halaman akar, antarmuka, dokumentasi, serta direktori √PB.<ul><li>Bedakan berkas yang benar-benar berada di cabang io dengan rancangan yang masih berupa catatan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Titik masuk halaman.</strong> Berkas index.html menjadi titik awal portal dan memuat kerangka tampilan utama.<ul><li>Perubahan navigasi harus diuji dari halaman akar, bukan hanya membuka berkas komponen secara langsung.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Ruang antarmuka utama.</strong> Direktori antarmuka_utama_pb memisahkan gaya dasar, tampilan desktop, jendela, layanan, navigasi, dan pencarian repositori.<ul><li>Pemisahan ini membantu pemeliharaan tanpa menghapus fungsi yang sudah ada.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Navigasi desktop.</strong> Konfigurasi navigasi memetakan Studio, Pencarian Utama, /PB RILE, Pembuat Dokumen, dan Pengaturan.<ul><li>Setiap menu mempunyai jenis tujuan dan kelompok posisi yang berbeda.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pengelola jendela.</strong> Komponen jendela menyediakan area kerja dan modal untuk layanan yang dipilih.<ul><li>Status pembukaan, penutupan, dan pemilihan jendela harus tetap konsisten.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pencarian repositori.</strong> Mesin pencarian membaca daftar repositori publik melalui GitHub API dan mendukung awalan pb://.<ul><li>Hasil yang tersedia bergantung pada batas permintaan API dan akses jaringan peramban.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Tujuan hasil pencarian.</strong> Alamat tujuan disaring agar hanya tautan HTTPS yang diterima.<ul><li>Pemeriksaan ini mengurangi risiko tautan dengan skema yang tidak diizinkan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pengelola perangkat.</strong> Berkas pengelola perangkat menyediakan kendali lokal yang terpisah dari antarmuka inti.<ul><li>Status lokal tidak boleh ditafsirkan sebagai bukti bahwa peladen jarak jauh aktif.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Tampilan utama pendamping.</strong> Direktori tampilan_utama_pb memuat gaya, mesin, layanan, tema, dan panduan tampilan.<ul><li>Berkas ini perlu diperlakukan sebagai jalur implementasi tersendiri.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Direktori √PB.</strong> Direktori √PB berisi index.html dan konfigurasi gerbang serta perutean domain.<ul><li>Halaman √PB menyatakan status perutean domain menunggu infrastruktur.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Dokumentasi domain.</strong> Direktori pengaktifan_domain_pb menyimpan panduan pengaturan manual, integritas, dan pengesahan registran.<ul><li>Dokumen tersebut menjelaskan prasyarat dan prosedur, bukan bukti delegasi DNS sudah selesai.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Konfigurasi domain.</strong> Berkas YAML dan konfigurasi gerbang mendeskripsikan pemetaan layanan serta pengendalian domain.<ul><li>Nilai konfigurasi harus dicocokkan dengan data registrar, DNS, dan peladen yang benar.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Dokumentasi akar.</strong> Halaman dokumentasi akar dan dokumen tematik menjelaskan komponen, protokol, penyimpanan, dan keamanan.<ul><li>Gunakan dokumentasi induk untuk menjaga istilah dan rujukan tetap seragam.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Akses lintas domain.</strong> Dokumentasi membedakan situs utama planetbintang.io dari isi √PB yang direncanakan untuk planetbintang.com.<ul><li>Pemetaan domain memerlukan gerbang dan sertifikat TLS yang benar-benar berjalan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Batas layanan.</strong> Berkas antarmuka tidak membuktikan keberadaan basis data jarak jauh, autentikasi, atau layanan peladen.<ul><li>Nyatakan status berdasarkan hasil pemeriksaan endpoint dan bukan berdasarkan label menu.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li></ol>
+<h2>Kontrak pemeriksaan</h2>
+<pre><code>repositori_target = "planetbintang/planetbintang.putihbiru";
+cabang_target = "io";
+jumlah_poin = 15;
+langkah = ["periksa_sumber", "validasi_rujukan", "uji_tampilan", "catat_hasil"];
+status_berkas = "lulus_ditampilkan";
+status_layanan = "perlu_verifikasi_terpisah";</code></pre>
+<h2>Kriteria pemeliharaan</h2>
+<ul>
+<li>Pertahankan kode lama dan seluruh fitur yang tidak termasuk ruang lingkup penggantian.</li>
+<li>Gunakan penamaan berkas berbahasa Indonesia, huruf kecil, dan garis bawah bila diperlukan.</li>
+<li>Jangan menyatakan backend, autentikasi, DNS, TLS, atau trafik permanen aktif tanpa hasil pemeriksaan langsung.</li>
+<li>Perbarui indeks dokumentasi setiap kali dokumen ditambah, dipindahkan, atau dihapus.</li>
+<li>Periksa seluruh gambar dan tautan relatif setelah setiap perubahan.</li>
+</ul>
+</section>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · DOKUMENTASI SISTEM · CABANG io</footer>
+<script src="../mesin_rincian_dokumen.js" defer></script>
+</body>
+</html>
