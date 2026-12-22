@@ -51,7 +51,7 @@ function ringkasan(){
  cari.addEventListener("input",()=>{const q=cari.value.toLocaleLowerCase("id");isi.querySelectorAll("[data-submenu]").forEach(x=>x.hidden=!x.dataset.submenu.includes(q))});
 }
 function tab(k){
- document.querySelectorAll("[data_tab]").forEach(b=>{const aktif=b.dataset_tab===k;b.classList.toggle("aktif",aktif);b.setAttribute("aria-selected",String(aktif))});
+ document.querySelectorAll("[data_tab]").forEach(b=>{const aktif=b.getAttribute("data_tab")===k;b.classList.toggle("aktif",aktif);b.setAttribute("aria-selected",String(aktif))});
  if(k==="ringkasan")ringkasan();
  else if(k==="data")muatData();
  else if(k==="aktivitas")muatAktivitas();
@@ -105,7 +105,7 @@ async function tampilkanBerkas(){
  }catch(e){isi.innerHTML=tabel("Sumber berkas",baris("Berkas tidak dapat dibaca",e.message,"Terbatas"));status("SUMBER TERBATAS")}
 }
 function unduh(namaBerkas,isiBerkas){const url=URL.createObjectURL(new Blob([isiBerkas],{type:"application/json;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=namaBerkas;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-document.querySelectorAll("[data_tab]").forEach(b=>{b.setAttribute("role","tab");b.setAttribute("aria-selected",String(b.classList.contains("aktif")));b.addEventListener("click",()=>tab(b.dataset_tab))});
+document.querySelectorAll("[data_tab]").forEach(b=>{b.setAttribute("role","tab");b.setAttribute("aria-selected",String(b.classList.contains("aktif")));b.addEventListener("click",()=>tab(b.getAttribute("data_tab")))});
 document.addEventListener("submit",e=>{
  if(e.target.id!=="form_aksi")return;
  e.preventDefault();
