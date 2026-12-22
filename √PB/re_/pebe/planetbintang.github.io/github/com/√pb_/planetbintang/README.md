@@ -1,3 +1,3 @@
 # Arsip Repositori PlanetBintang
 
-Inventaris metadata disimpan lokal agar dapat dibuka tanpa GitHub. Data awal berisi 92 repositori. Metadata bukan salinan isi berkas. Impor arsip isi repositori secara terpisah dengan hak akses yang sesuai. Data privat tidak diterbitkan otomatis.
+Direktori ini memuat satu folder untuk setiap repositori yang terdaftar. Setiap folder berisi informasi_repositori.json dengan metadata repositori. Metadata bukan salinan isi kode atau aset. Isi repositori perlu diimpor terpisah melalui arsip sumber yang memiliki izin akses. Repositori privat tidak dipublikasikan otomatis.

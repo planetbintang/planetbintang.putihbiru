@@ -1,0 +1,45 @@
+{
+  "judul": "Pengelolaan Organisasi",
+  "items": [
+    {
+      "nama": "Overview",
+      "submenu": []
+    },
+    {
+      "nama": "Repositories",
+      "submenu": []
+    },
+    {
+      "nama": "People",
+      "submenu": []
+    },
+    {
+      "nama": "Teams",
+      "submenu": []
+    },
+    {
+      "nama": "Projects",
+      "submenu": []
+    },
+    {
+      "nama": "Discussions",
+      "submenu": []
+    },
+    {
+      "nama": "Settings",
+      "submenu": []
+    },
+    {
+      "nama": "Member Privileges",
+      "submenu": []
+    },
+    {
+      "nama": "Organization Security",
+      "submenu": []
+    },
+    {
+      "nama": "Billing",
+      "submenu": []
+    }
+  ]
+}

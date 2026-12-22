@@ -1,0 +1,41 @@
+{
+  "judul": "Pengelolaan Keamanan",
+  "items": [
+    {
+      "nama": "Code Security",
+      "submenu": []
+    },
+    {
+      "nama": "Dependabot",
+      "submenu": []
+    },
+    {
+      "nama": "Secret Scanning",
+      "submenu": []
+    },
+    {
+      "nama": "Code Scanning",
+      "submenu": []
+    },
+    {
+      "nama": "Security Advisories",
+      "submenu": []
+    },
+    {
+      "nama": "Dependency Graph",
+      "submenu": []
+    },
+    {
+      "nama": "Deploy Keys",
+      "submenu": []
+    },
+    {
+      "nama": "Authentication",
+      "submenu": []
+    },
+    {
+      "nama": "Security Log",
+      "submenu": []
+    }
+  ]
+}
