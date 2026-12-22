@@ -16,3 +16,61 @@
 .pb_kode{margin:0;padding:16px;overflow:auto;max-height:65vh;background:#fff;color:#1f2328;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.pb_tampilan_html{display:block;width:100%;height:650px;border:0;background:#fff}.pb_gambar_berkas{display:block;max-width:100%;max-height:650px;margin:20px auto}
 .pb_kaki{max-width:1440px;margin:0 auto;padding:18px 28px 32px;border-top:1px solid var(--gh-line);color:var(--gh-muted);font-size:12px}
 @media(max-width:760px){.pb_repo_grid{grid-template-columns:1fr}.pb_samping{max-height:220px}.pb_repo_judul,.pb_repo_area{padding-left:14px;padding-right:14px}.pb_repo_tab{padding:0 14px}.pb_berkas_fila{grid-template-columns:24px minmax(0,1fr) 62px}.pb_sha{display:none}.pb_github_kepala{padding:12px 14px}}
+
+
+/* Kerangka GitHub Mandiri untuk seluruh halaman repositori */
+.pb_halaman_git{max-width:1440px;margin:0 auto;padding:0 28px 44px;color:#1f2328}
+.pb_mandiri_kepala{margin:0 calc(50% - 50vw);padding:14px max(24px,calc((100vw - 1384px)/2));background:#25292e;color:#fff;display:flex;align-items:center;gap:22px;flex-wrap:wrap;min-height:64px}
+.pb_mandiri_merek{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:.02em}
+.pb_mandiri_simbol{display:grid;place-items:center;width:30px;height:30px;border:1px solid #8c959f;border-radius:7px;color:#fff;font-size:19px}
+.pb_mandiri_kepala nav{display:flex;align-items:center;gap:18px;flex:1;flex-wrap:wrap}
+.pb_mandiri_kepala nav a{color:#e6edf3;text-decoration:none;font-size:13px;font-weight:600}
+.pb_mandiri_kepala nav a:hover,.pb_mandiri_kepala nav a:focus{color:#fff;text-decoration:underline}
+.pb_mandiri_tombol{border:1px solid #6e7681;border-radius:6px;padding:7px 12px;color:#fff;text-decoration:none;font-size:12px;font-weight:600}
+.pb_mandiri_tombol:hover{background:#3b424b}
+.pb_mandiri_identitas{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:25px 0 18px;border-bottom:1px solid #d1d9e0}
+.pb_mandiri_identitas p{margin:0 0 5px;color:#59636e;font-size:11px;font-weight:700;letter-spacing:.09em}
+.pb_mandiri_identitas h1{margin:0 0 6px;font-size:22px;font-weight:600;overflow-wrap:anywhere}
+.pb_mandiri_identitas h1 span{color:#6e7781;font-weight:400}
+.pb_mandiri_identitas h1 em{display:inline-block;margin-left:7px;border:1px solid #d1d9e0;border-radius:20px;padding:1px 8px;color:#59636e;font-size:11px;font-style:normal;font-weight:400;vertical-align:middle}
+.pb_mandiri_identitas small{color:#59636e}
+.pb_mandiri_identitas> a{border:1px solid #d1d9e0;border-radius:6px;padding:7px 11px;color:#0969da;text-decoration:none;font-size:12px;white-space:nowrap}
+.pb_halaman_tab{display:flex;gap:22px;overflow:auto;border-bottom:1px solid #d1d9e0;margin:0 -28px;padding:0 28px}
+.pb_halaman_tab a{padding:12px 2px;color:#1f2328;text-decoration:none;white-space:nowrap;font-size:13px}
+.pb_halaman_tab a:hover{color:#0969da}
+.pb_halaman_tab a:first-child{border-bottom:2px solid #fd8c73;font-weight:600}
+.pb_halaman_grid{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;padding-top:20px}
+.pb_halaman_samping{border:1px solid #d1d9e0;border-radius:6px;padding:12px;height:max-content;max-height:72vh;overflow:auto;background:#fff}
+.pb_halaman_samping h2{margin:0 0 10px;font-size:13px}
+.pb_halaman_saring{width:100%;border:1px solid #d1d9e0;border-radius:6px;padding:7px 9px;margin-bottom:9px;font:inherit}
+.pb_halaman_samping #pb_daftar_halaman{display:grid;gap:2px}
+.pb_halaman_samping #pb_daftar_halaman a{display:block;padding:6px 8px;border-radius:5px;color:#0969da;text-decoration:none;font-size:12px;overflow-wrap:anywhere}
+.pb_halaman_samping #pb_daftar_halaman a:hover,.pb_halaman_samping #pb_daftar_halaman a.aktif{background:#ddf4ff;color:#0550ae}
+.pb_halaman_konten{min-width:0}
+.pb_halaman_ringkas{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.pb_halaman_cip{border:1px solid #d1d9e0;border-radius:20px;padding:3px 9px;color:#59636e;background:#f6f8fa;font-size:11px}
+.pb_halaman_live{border:1px solid #d1d9e0;border-radius:6px;overflow:hidden;background:#fff}
+.pb_halaman_live_kepala{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 14px;background:#f6f8fa;border-bottom:1px solid #d1d9e0}
+.pb_halaman_live_kepala h2{margin:0;font-size:14px;font-weight:600}
+.pb_halaman_aksi{display:flex;gap:8px;align-items:center}
+.pb_halaman_aksi button,.pb_halaman_aksi a{border:1px solid #d1d9e0;border-radius:6px;padding:6px 10px;background:#fff;color:#1f2328;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}
+.pb_halaman_aksi button:hover,.pb_halaman_aksi a:hover{background:#eef1f4}
+.pb_halaman_live_isi{padding:12px;min-height:70px}
+.pb_halaman_data{border:1px solid #d1d9e0;border-radius:5px;padding:10px 12px;margin:7px 0;overflow-wrap:anywhere}
+.pb_halaman_data strong a{color:#0969da;text-decoration:none}
+.pb_halaman_data strong a:hover{text-decoration:underline}
+.pb_halaman_data small{display:block;margin-top:6px;color:#59636e}
+.pb_halaman_kosong{padding:18px;color:#59636e;text-align:center}
+.pb_halaman_status{color:#59636e;font-size:11px}
+.pb_halaman_konten main.isi{min-width:0;padding:18px 0 0;margin:0}
+.pb_halaman_konten .kepala,.pb_halaman_konten .merek{display:none}
+.pb_halaman_konten .pb_hero,.pb_halaman_konten .pb_panel,.pb_halaman_konten .pb_kartu,.pb_halaman_konten .pb_kotak{border:1px solid #d1d9e0;border-radius:6px;box-shadow:none;background:#fff}
+.pb_halaman_konten button,.pb_halaman_konten input,.pb_halaman_konten select,.pb_halaman_konten textarea{font-family:inherit}
+.pb_halaman_konten button{border-radius:6px}
+.pb_halaman_konten input:focus,.pb_halaman_konten select:focus,.pb_halaman_konten textarea:focus{outline:2px solid #0969da;outline-offset:1px}
+.pb_halaman_konten table{width:100%;border-collapse:collapse}
+.pb_halaman_konten th,.pb_halaman_konten td{border-bottom:1px solid #d1d9e0;padding:8px 10px;text-align:left}
+.pb_halaman_konten th{background:#f6f8fa;font-weight:600}
+.pb_halaman_konten a{color:#0969da}
+.pb_halaman_git footer{border-top:1px solid #d1d9e0;margin-top:24px;padding:16px 0;color:#59636e;font-size:11px}
+@media(max-width:800px){.pb_halaman_git{padding:0 14px 30px}.pb_mandiri_kepala{margin:0 -14px;padding:12px 14px;gap:12px}.pb_mandiri_kepala nav{gap:11px}.pb_mandiri_tombol{display:none}.pb_mandiri_identitas{align-items:flex-start;flex-direction:column}.pb_mandiri_identitas h1{font-size:18px}.pb_halaman_tab{margin:0 -14px;padding:0 14px}.pb_halaman_grid{grid-template-columns:1fr}.pb_halaman_samping{max-height:220px}.pb_halaman_konten main.isi{padding-top:12px}}
