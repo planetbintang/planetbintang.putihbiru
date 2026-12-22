@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Pemetaan peran repositori portal, cabang publikasi, keterbatasan bukti repositori historis, dan tata cara pemeriksaan Pages.">
+<title>Portal Repositori dan Publikasi GitHub Pages · PLANETBINTANG PUTIHBIRU</title>
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">PLANETBINTANG <span>PUTIHBIRU</span></a><a class="tautan" href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="halaman">
+<p class="label">Repositori dan Publikasi · DOKUMENTASI SISTEM</p>
+<h1>Portal Repositori dan Publikasi GitHub Pages</h1>
+<p class="pengantar">Pemetaan peran repositori portal, cabang publikasi, keterbatasan bukti repositori historis, dan tata cara pemeriksaan Pages.</p>
+<figure class="gambar_utama"><img src="../gambar/arsitektur_lintas_repositori.svg" alt="Diagram vektor garis Portal Repositori dan Publikasi GitHub Pages"><figcaption>Diagram vektor garis untuk menjelaskan hubungan komponen dan alur sistem.</figcaption></figure>
+<section class="isi_dokumen">
+<h2>Ruang lingkup dan bukti</h2>
+<p>Dokumen ini disusun dari pemeriksaan berkas repositori yang dapat dibaca pada cabang io. Keterangan mengenai fitur membedakan antara berkas tersedia, perilaku yang tampak pada kode, konfigurasi yang tercatat, dan layanan yang belum terhubung.</p>
+<ol><li><strong>Nama repositori yang diminta.</strong> planetbintang.github.io disebut sebagai salah satu sumber dokumentasi dalam permintaan.<ul><li>Pemeriksaan endpoint untuk nama tersebut tidak menghasilkan pohon berkas yang dapat dibaca.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Nama repositori terpetakan.</strong> Metadata GitHub untuk pencarian nama tersebut mengembalikan identitas planetbintang/pb.planetbintang.<ul><li>Keduanya tidak boleh dianggap sama tanpa bukti riwayat penggantian nama yang dapat diverifikasi.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Batas pembacaan sumber.</strong> Permintaan pohon berkas pada nama planetbintang.github.io menghasilkan 404.<ul><li>Dokumen ini tidak mengarang fitur atau susunan berkas dari repositori yang tidak terbaca.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Fungsi portal Pages.</strong> Repositori portal Pages umumnya menyajikan berkas statis dari sumber publikasi yang ditetapkan.<ul><li>Halaman statis tidak menjalankan proses peladen Node atau basis data server.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Cabang io.</strong> Repositori PlanetBintang yang diperiksa menggunakan cabang io sebagai cabang utama pada sejumlah repositori.<ul><li>Cabang publikasi harus diperiksa per repositori sebelum menyatakan halaman diterbitkan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pengaturan sumber Pages.</strong> Pengaturan Pages menentukan cabang dan direktori sumber yang dipublikasikan.<ul><li>Status cabang tidak sama dengan status DNS domain khusus.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Berkas penanda.</strong> Berkas seperti .nojekyll dan CNAME hanya boleh disebut jika benar-benar ada pada repositori yang diperiksa.<ul><li>Jangan membuat ulang berkas penanda tanpa kebutuhan konfigurasi yang jelas.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pemeriksaan halaman.</strong> Uji alamat Pages dengan permintaan HTTPS dan periksa kode respons serta isi halaman.<ul><li>Keberhasilan membuka beranda tidak membuktikan seluruh fitur aplikasi bekerja.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pemetaan domain khusus.</strong> Domain khusus memerlukan catatan DNS yang sesuai dan konfigurasi Pages yang cocok.<ul><li>Validasi DNS harus dilakukan dari resolver dan otoritas yang relevan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Sertifikat TLS.</strong> HTTPS membutuhkan sertifikat yang valid untuk nama host yang digunakan.<ul><li>Status sertifikat perlu diperiksa terpisah dari status commit.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Konten lintas repositori.</strong> Dokumentasi dapat merujuk ke repositori lain melalui tautan yang jelas dan stabil.<ul><li>Salinan dokumen harus mencatat sumber dan tanggal pemeriksaan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Konsistensi versi.</strong> Catat cabang, commit, dan waktu pemeriksaan pada setiap pembaruan dokumentasi.<ul><li>Informasi versi membantu menghindari klaim yang tertinggal.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Perubahan langsung.</strong> Perubahan dokumentasi dilakukan pada repositori target yang ditentukan.<ul><li>Jangan mengubah repositori sumber hanya untuk melengkapi uraian.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Tanpa alur otomatis baru.</strong> Pembaruan ini tidak menambahkan workflow GitHub Actions baru.<ul><li>Publikasi mengikuti konfigurasi Pages yang sudah ada.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Kriteria status.</strong> Gunakan status terpisah untuk berkas tersedia, Pages terkonfigurasi, domain terarah, dan TLS valid.<ul><li>Satu status tidak menggantikan pembuktian status lainnya.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li></ol>
+<h2>Kontrak pemeriksaan</h2>
+<pre><code>repositori_target = "planetbintang/planetbintang.putihbiru";
+cabang_target = "io";
+jumlah_poin = 15;
+langkah = ["periksa_sumber", "validasi_rujukan", "uji_tampilan", "catat_hasil"];
+status_berkas = "lulus_ditampilkan";
+status_layanan = "perlu_verifikasi_terpisah";</code></pre>
+<h2>Kriteria pemeliharaan</h2>
+<ul>
+<li>Pertahankan kode lama dan seluruh fitur yang tidak termasuk ruang lingkup penggantian.</li>
+<li>Gunakan penamaan berkas berbahasa Indonesia, huruf kecil, dan garis bawah bila diperlukan.</li>
+<li>Jangan menyatakan backend, autentikasi, DNS, TLS, atau trafik permanen aktif tanpa hasil pemeriksaan langsung.</li>
+<li>Perbarui indeks dokumentasi setiap kali dokumen ditambah, dipindahkan, atau dihapus.</li>
+<li>Periksa seluruh gambar dan tautan relatif setelah setiap perubahan.</li>
+</ul>
+</section>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · DOKUMENTASI SISTEM · CABANG io</footer>
+<script src="../mesin_rincian_dokumen.js" defer></script>
+</body>
+</html>
