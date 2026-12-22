@@ -46,7 +46,7 @@ daftarDokumen.push(
 {judul:"Penyimpanan Data dan Pengelolaan Berkas",alamat:"dokumentasi/penyimpanan_data_dan_pengelolaan_berkas.html",kategori:"Arsitektur PlanetBintang",uraian:"Pemetaan data, penyimpanan lokal, YAML, JSON, aset SVG, inventaris, pencadangan, dan batas basis data.",nomor:70},
 {judul:"Keamanan, Akses, dan Integritas Sistem",alamat:"dokumentasi/keamanan_akses_dan_integritas.html",kategori:"Tata Kelola Sistem",uraian:"Hak minimum, validasi masukan, HTTPS, DNS, token, audit, hash berkas, dan kriteria status verifikasi.",nomor:71},
 {judul:"Integrasi API, Monitoring, dan Trafik",alamat:"dokumentasi/integrasi_api_dan_pemantauan.html",kategori:"Arsitektur PlanetBintang",uraian:"GitHub API, pembacaan laman, monitoring, trafik, status layanan, File Manager, dan audit integrasi.",nomor:72},
-{judul:"Peta Fitur dan Ketergantungan Lintas Repositori",alamat:"dokumentasi/peta_fitur_lintas_repositori.html",kategori:"Arsitektur PlanetBintang",uraian:"Peta fitur lima repositori, PB_INTI_CIPTAAN, protokol, ekstensi, aset gambar, dan batas perubahan.",nomor:73}
+{judul:"Peta Ketergantungan Fitur Lintas Repositori",alamat:"dokumentasi/peta_fitur_lintas_repositori.html",kategori:"Arsitektur PlanetBintang",uraian:"Peta fitur lima repositori, PB_INTI_CIPTAAN, protokol, ekstensi, aset gambar, dan batas perubahan.",nomor:93}
 );
 tampilkan();
 
@@ -65,15 +65,15 @@ daftarDokumen.push(
 );
 
 daftarDokumen.push(
-{judul:"Fitur Situs Utama planetbintang.io dan Ruang √PB",alamat:"dokumentasi/fitur_situs_utama_io.html",kategori:"Arsitektur PlanetBintang",uraian:"Antarmuka desktop, ruang √PB, pencarian internal, layanan, domain, akses, data, dan pemantauan.",nomor:84},
-{judul:"Fitur Portal planetbintang.com dan Sistem PBKI",alamat:"dokumentasi/fitur_portal_com_pbki.html",kategori:"Arsitektur PlanetBintang",uraian:"Portal, Sistem Utama, aplikasi PBKI, komponen, modal, navigasi, dan peramban internal.",nomor:85},
-{judul:"Repositori, Cabang, dan Publikasi GitHub Pages",alamat:"dokumentasi/publikasi_repositori_pages.html",kategori:"Tata Kelola Sistem",uraian:"Inventaris repositori, cabang io, Pages, domain, HTTPS, pemeriksaan rilis, dan pemulihan.",nomor:86},
-{judul:"Lingkungan Kerja .L, RILE Manager, dan Peramban",alamat:"dokumentasi/fitur_l_riile_peramban.html",kategori:"Arsitektur PlanetBintang",uraian:"Desktop .L, RILE Manager, jendela, BrowserView, WebView, VendorDomain, dan integrasi.",nomor:87},
-{judul:"Antarmuka Aplikasi, Menu, dan Navigasi",alamat:"dokumentasi/fitur_antarmuka_navigasi_aplikasi.html",kategori:"Arsitektur PlanetBintang",uraian:"Menu, panel, modal, pencarian, aplikasi tertanam, aksesibilitas, dan tampilan responsif.",nomor:78},
-{judul:"Mesin PBKI dan Ekstensi Internal PlanetBintang",alamat:"dokumentasi/bahasa_pbki_ekstensi_internal.html",kategori:"Bahasa dan Aksara",uraian:"Sintaks, lexer, parser, semantik, ekstensi internal, runtime, interoperabilitas, dan pengujian.",nomor:79},
-{judul:"Penyimpanan Data dan Pengelolaan Berkas",alamat:"dokumentasi/data_penyimpanan_berkas.html",kategori:"Operasional dan Data",uraian:"Kelompok data, direktori, JSON, SVG, penyimpanan, basis data, cadangan, dan integritas.",nomor:80},
-{judul:"Keamanan, Akses, dan Integritas Sistem",alamat:"dokumentasi/keamanan_akses_integritas.html",kategori:"Keamanan dan Identitas",uraian:"Hak minimum, autentikasi, sesi, validasi, HTTPS, DNS, token, hash, audit, dan pemulihan.",nomor:81},
-{judul:"Integrasi API, Monitoring, dan Trafik",alamat:"dokumentasi/api_monitoring_trafik.html",kategori:"Operasional dan Data",uraian:"API, koneksi GitHub, health check, metrik, trafik, log, pusat kendali, dan File Manager.",nomor:82},
+{judul:"Rincian Fitur Situs Utama planetbintang.io dan Ruang √PB",alamat:"dokumentasi/fitur_situs_utama_io.html",kategori:"Arsitektur PlanetBintang",uraian:"Antarmuka desktop, ruang √PB, pencarian internal, layanan, domain, akses, data, dan pemantauan.",nomor:84},
+{judul:"Rincian Portal planetbintang.com dan Sistem PBKI",alamat:"dokumentasi/fitur_portal_com_pbki.html",kategori:"Arsitektur PlanetBintang",uraian:"Portal, Sistem Utama, aplikasi PBKI, komponen, modal, navigasi, dan peramban internal.",nomor:85},
+{judul:"Pedoman Repositori dan Publikasi GitHub Pages",alamat:"dokumentasi/publikasi_repositori_pages.html",kategori:"Tata Kelola Sistem",uraian:"Inventaris repositori, cabang io, Pages, domain, HTTPS, pemeriksaan rilis, dan pemulihan.",nomor:86},
+{judul:"Rincian Lingkungan .L, RILE Manager, dan Peramban",alamat:"dokumentasi/fitur_l_riile_peramban.html",kategori:"Arsitektur PlanetBintang",uraian:"Desktop .L, RILE Manager, jendela, BrowserView, WebView, VendorDomain, dan integrasi.",nomor:87},
+{judul:"Antarmuka Lintas Repositori: Menu dan Navigasi",alamat:"dokumentasi/fitur_antarmuka_navigasi_aplikasi.html",kategori:"Arsitektur PlanetBintang",uraian:"Menu, panel, modal, pencarian, aplikasi tertanam, aksesibilitas, dan tampilan responsif.",nomor:88},
+{judul:"Rincian Mesin PBKI dan Ekstensi Internal",alamat:"dokumentasi/bahasa_pbki_ekstensi_internal.html",kategori:"Bahasa dan Aksara",uraian:"Sintaks, lexer, parser, semantik, ekstensi internal, runtime, interoperabilitas, dan pengujian.",nomor:89},
+{judul:"Rincian Penyimpanan Data dan Pengelolaan Berkas",alamat:"dokumentasi/data_penyimpanan_berkas.html",kategori:"Operasional dan Data",uraian:"Kelompok data, direktori, JSON, SVG, penyimpanan, basis data, cadangan, dan integritas.",nomor:90},
+{judul:"Rincian Keamanan, Akses, dan Integritas Sistem",alamat:"dokumentasi/keamanan_akses_integritas.html",kategori:"Keamanan dan Identitas",uraian:"Hak minimum, autentikasi, sesi, validasi, HTTPS, DNS, token, hash, audit, dan pemulihan.",nomor:91},
+{judul:"Rincian Integrasi API, Monitoring, dan Trafik",alamat:"dokumentasi/api_monitoring_trafik.html",kategori:"Operasional dan Data",uraian:"API, koneksi GitHub, health check, metrik, trafik, log, pusat kendali, dan File Manager.",nomor:92},
 {judul:"Peta Fitur dan Ketergantungan Lintas Repositori",alamat:"dokumentasi/peta_fitur_lintas_repositori.html",kategori:"Integrasi Lintas Repositori",uraian:"Pemetaan planetbintang.io, planetbintang.com, Pages, index.html.app, .L, dan PB_INTI_CIPTAAN.",nomor:83}
 );
 tampilkan();
