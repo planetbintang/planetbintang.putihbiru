@@ -183,3 +183,152 @@ button,.tombol_pusat{line-height:1.5}
   .dasbor_kepala h2,.kepala_pusat h2,.panel_pusat h3,
   .merek{font-size:var(--ukuran_judul)!important}
 }
+
+
+/* Mode visual vektor garis PlanetBintang */
+:root{
+  --biru:#145b9f;
+  --biru2:#347fbd;
+  --tinta:#173653;
+  --redup:#657d94;
+  --garis:#9bbbd5;
+  --latar:#f7fbff;
+  --radius:2px;
+  --bayang:none;
+  --bayang_ringan:none;
+}
+html,body{
+  background-color:#f7fbff;
+  background-image:
+    linear-gradient(rgba(38,105,157,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(38,105,157,.045) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+body{color:#173653}
+.kepala,.kaki,.dasbor_ringkas,.bagian,.isi_dokumen,.panel_sumber,
+.kartu,.kartu_metrik article,.hero_gambar,.gambar_utama,
+.controles input,.controles select,.masukan_pusat,
+.repo_item,.berkas_item,.pohon_repo,.tautan_dokumen a,
+.grid_metrik article,.panel_pusat{
+  border-radius:2px!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.kepala{
+  background:rgba(247,251,255,.97)!important;
+  border-bottom:1px solid #8fb2ce!important;
+}
+.hero_gambar,.gambar_utama{
+  background-color:#fafdff!important;
+  background-image:
+    linear-gradient(90deg,transparent 49.8%,rgba(40,111,165,.07) 50%,transparent 50.2%),
+    linear-gradient(transparent 49.8%,rgba(40,111,165,.07) 50%,transparent 50.2%)!important;
+  background-size:18px 18px!important;
+}
+.kartu,.bagian,.dasbor_ringkas,.isi_dokumen,.panel_sumber,
+.kartu_metrik article,.grid_metrik article,.panel_pusat{
+  background-color:rgba(250,253,255,.94)!important;
+  border:1px solid #9bbbd5!important;
+  position:relative;
+}
+.kartu::before,.bagian::before,.dasbor_ringkas::before,
+.isi_dokumen::before,.panel_sumber::before{
+  content:"";
+  display:block;
+  position:absolute;
+  top:-1px;
+  left:14px;
+  width:34px;
+  border-top:2px solid #347fbd;
+}
+.kartu:hover{
+  transform:none!important;
+  border-color:#145b9f!important;
+  background:#eef7ff!important;
+}
+.kartu_metrik article{border-top:1px solid #9bbbd5!important}
+.kartu_metrik strong,.grid_metrik strong{
+  color:#145b9f!important;
+  font-variant-numeric:tabular-nums;
+}
+.pill,.status_dasbor,.label,.kategori{
+  border-radius:1px!important;
+  box-shadow:none!important;
+}
+.pill{background:transparent!important;border:1px solid #9bbbd5!important}
+.status_dasbor{
+  background:transparent!important;
+  border:1px solid #8fb2ce!important;
+  color:#145b45!important;
+}
+.status_dasbor i{box-shadow:none!important}
+.tombol_pusat,.akses_dasbor button,.aksi_pusat,.tab_pusat button,
+.tutup_pusat,.controles input,.controles select,.masukan_pusat{
+  border-radius:1px!important;
+  box-shadow:none!important;
+}
+.tombol_pusat{
+  background:#eaf4fc!important;
+  color:#145b9f!important;
+  border:1px solid #347fbd!important;
+}
+.tombol_pusat:hover,.akses_dasbor button:hover,
+.aksi_pusat:hover,.tab_pusat button:hover{
+  background:#dcecf9!important;
+  color:#104d83!important;
+  transform:none!important;
+}
+.lapisan_pusat{
+  background:rgba(225,239,250,.82)!important;
+  backdrop-filter:none!important;
+}
+.pusat_sistem{
+  background:#f7fbff!important;
+  color:#173653!important;
+  border:1px solid #6f9fc4!important;
+  border-radius:2px!important;
+  box-shadow:none!important;
+}
+.kepala_pusat,.tab_pusat,.isi_pusat{
+  background:#f7fbff!important;
+  color:#173653!important;
+  border-color:#a8c4da!important;
+}
+.kepala_pusat h2,.kepala_pusat p,.kepala_pusat .label{
+  color:#173653!important;
+}
+.tab_pusat button{
+  background:transparent!important;
+  color:#245e91!important;
+  border:1px solid #a8c4da!important;
+}
+.tab_pusat button.aktif{
+  background:#e4f1fb!important;
+  border-color:#347fbd!important;
+  color:#145b9f!important;
+}
+.grid_metrik article,.panel_pusat{
+  background:#fafdff!important;
+  border:1px solid #a8c4da!important;
+}
+.pratinjau_berkas{
+  background:#edf5fc!important;
+  color:#173653!important;
+  border:1px solid #8fb2ce!important;
+  border-radius:1px!important;
+}
+.catatan{
+  background:transparent!important;
+  border:1px solid #9bbbd5!important;
+  border-left:2px solid #347fbd!important;
+  border-radius:0!important;
+}
+a{ text-decoration-thickness:1px }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid #347fbd!important;
+  outline-offset:3px!important;
+}
+svg{shape-rendering:geometricPrecision}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
