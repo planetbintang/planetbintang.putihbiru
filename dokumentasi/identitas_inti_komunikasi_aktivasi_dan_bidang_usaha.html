@@ -25,7 +25,31 @@
 <li><strong>Pemisahan rancangan dan status aktif.</strong> Pencantuman suatu sistem dalam dokumen tidak membuktikan layanan sudah berjalan. Status aktif hanya boleh diberikan setelah pemeriksaan layanan, koneksi, izin, dan hasil uji.</li>
 </ol>
 
-<h2>2. Protokol komunikasi kanonis PB://</h2>
+
+<h2>2. Identitas pencipta, pemilik, dan pengelola pusat</h2>
+<p>Bagian ini menetapkan identitas penanggung jawab utama sebagaimana dinyatakan dalam dokumentasi proyek PlanetBintang. Ketiga fungsi dibedakan agar asal penciptaan, kepemilikan, dan kewenangan pengelolaan tidak tercampur.</p>
+<div class="panel_identitas">
+<h3>NURDIN JAELANI, S.SOS.</h3>
+<p><strong>Negara:</strong> Indonesia</p>
+<p><strong>Identitas pencipta:</strong> Pencipta Sistem dan Teks Bahasa Kode Indonesia (PBKI), termasuk Pencipta Sistem PBKI dan Pencipta Teks PBKI; perancang Protokol PB, ekstensi internal PlanetBintang, serta arsitektur integrasi sistem PlanetBintang.</p>
+<p><strong>Identitas pemilik:</strong> Pemilik proyek dan identitas merek PlanetBintang PutihBiru berdasarkan pernyataan pemilik proyek yang dicatat dalam dokumentasi ini. Bukti kepemilikan badan hukum, merek, domain, atau hak kekayaan intelektual mengikuti dokumen pendaftaran dan pencatatan resmi yang relevan.</p>
+<p><strong>Identitas pengelola pusat:</strong> Pengelola Pusat PlanetBintang, dengan tanggung jawab menetapkan arah pengembangan, mengoordinasikan tata kelola sistem, menyetujui perubahan inti sesuai kewenangan, dan mengawasi pencatatan status layanan.</p>
+</div>
+<ol>
+<li><strong>Pencipta.</strong> Dicatat sebagai pihak yang merancang atau menghasilkan ciptaan dan karya sistem yang disebutkan. Riwayat kontribusi dan tanggal penciptaan perlu disimpan sebagai bukti pendukung.</li>
+<li><strong>Pemilik.</strong> Dicatat sebagai pihak yang menyatakan kepemilikan proyek dan identitas merek. Kepemilikan setiap aset tertentu—termasuk kode kontribusi pihak lain, merek terdaftar, domain, dan badan usaha—harus mengikuti bukti serta ketentuan hukum masing-masing.</li>
+<li><strong>Pengelola pusat.</strong> Dicatat sebagai fungsi tata kelola operasional dan koordinasi pusat. Peran ini tidak otomatis memberikan akses tanpa batas ke seluruh akun, data pribadi, atau infrastruktur pihak ketiga.</li>
+<li><strong>Penanggung jawab layanan.</strong> Setiap aplikasi atau repositori dapat memiliki pengelola teknis tersendiri yang bertanggung jawab atas konfigurasi, pemeliharaan, keamanan, dan kesiapan layanannya.</li>
+<li><strong>Pemisahan kewenangan.</strong> Perubahan produksi, penghapusan data, pengelolaan kredensial, dan tindakan berisiko tinggi harus memakai autentikasi, persetujuan, dan jejak audit yang sesuai.</li>
+<li><strong>Identitas publik.</strong> Nama dan jabatan ditampilkan sebagai informasi identitas proyek; jangan menampilkan alamat pribadi, kredensial, atau data rahasia pada dokumentasi publik.</li>
+</ol>
+<pre><code>IDENTITAS_PENCIPTA       = "NURDIN JAELANI, S.SOS."
+IDENTITAS_PEMILIK        = "PEMILIK PROYEK PLANETBINTANG PUTIHBIRU"
+IDENTITAS_PENGELOLA_PUSAT = "PENGELOLA PUSAT PLANETBINTANG"
+NEGARA                   = "INDONESIA"
+IDENTITAS_INDUK          = "PLANETBINTANG PUTIHBIRU"</code></pre>
+
+<h2>3. Protokol komunikasi kanonis PB://</h2>
 <p><strong>PB:// adalah ejaan protokol yang benar dan kanonis.</strong> Penulisan skema menggunakan dua garis miring setelah titik dua. Penulisan tiga garis miring bukan bentuk alamat PB yang ditetapkan.</p>
 <pre><code>Skema        = "PB://"
 Alamat       = "PB://" + tujuan
@@ -43,7 +67,7 @@ Contoh       = "PB://PEBE"
 <li><strong>Komunikasi balik.</strong> Layanan mengembalikan status terstruktur: diterima, berjalan, berhasil, ditolak, atau gagal; disertai identitas permintaan dan catatan waktu.</li>
 </ol>
 
-<h2>3. Komunikasi aktivasi dan pengendalian seluruh sistem</h2>
+<h2>4. Komunikasi aktivasi dan pengendalian seluruh sistem</h2>
 <p>Lapisan identitas inti bertindak sebagai pengatur komunikasi dan pencatatan permintaan aktivasi. Perintah aktivasi tidak boleh menyalakan layanan secara otomatis tanpa pemeriksaan prasyarat dan kewenangan.</p>
 <pre><code>PERMINTAAN_AKTIVASI
   → IDENTIFIKASI_PEMANGGIL
@@ -67,7 +91,7 @@ Contoh       = "PB://PEBE"
 <li><strong>Sinkronisasi status.</strong> Status lintas repositori diperbarui berdasarkan bukti terbaru dan tidak disamakan dengan keberadaan berkas konfigurasi.</li>
 </ol>
 
-<h2>4. Daftar ciptaan dan sistem PlanetBintang</h2>
+<h2>5. Daftar ciptaan dan sistem PlanetBintang</h2>
 <p>Daftar berikut mengikuti nama dan keterangan pada gambar daftar ciptaan yang diberikan. Penjelasan manfaat merupakan uraian fungsi yang diturunkan dari keterangan tersebut; tingkat kesiapan implementasi setiap ciptaan perlu dinilai secara terpisah.</p>
 <ol>
 <li><strong>PBKI.</strong> Bahasa kode Indonesia untuk pemrograman dan pengembangan sistem. Manfaat: memudahkan penulisan instruksi sistem dengan istilah Indonesia, membantu pembelajaran, dan mendukung standardisasi istilah teknis.</li>
@@ -86,7 +110,7 @@ Contoh       = "PB://PEBE"
 <li><strong>Penyimpanan Data PB.</strong> Penyimpanan data perusahaan, pengguna, aplikasi, admin, trafik, dan log. Manfaat: menata data berdasarkan fungsi, menerapkan kontrol akses, dan mendukung audit.</li>
 </ol>
 
-<h2>5. Manfaat lintas sistem</h2>
+<h2>6. Manfaat lintas sistem</h2>
 <ol>
 <li><strong>Kemajuan teknologi Indonesia.</strong> Mendorong pengembangan perangkat lunak dan kemampuan rekayasa digital dalam negeri.</li>
 <li><strong>Keamanan sistem.</strong> Memusatkan aturan identitas, otorisasi, validasi alamat, pencatatan, dan pengawasan akses.</li>
@@ -98,7 +122,7 @@ Contoh       = "PB://PEBE"
 <li><strong>Manfaat lintas wilayah.</strong> Arsitektur dapat dikembangkan untuk penggunaan lebih luas setelah keamanan, kapasitas, kepatuhan, dan keandalan diuji.</li>
 </ol>
 
-<h2>6. Jenis perusahaan dan bidang bisnis</h2>
+<h2>7. Jenis perusahaan dan bidang bisnis</h2>
 <p>Daftar berikut merupakan pengelompokan bidang usaha yang relevan dengan ciptaan pada gambar, bukan pernyataan bahwa badan usaha tertentu telah dibentuk atau memiliki izin usaha.</p>
 <ol>
 <li><strong>Perusahaan teknologi informasi.</strong> Pengembangan perangkat lunak, sistem operasi, aplikasi, integrasi, dan pemeliharaan teknologi.</li>
@@ -115,7 +139,7 @@ Contoh       = "PB://PEBE"
 <li><strong>Perusahaan riset dan pengembangan.</strong> Penelitian bahasa pemrograman, protokol, format data, algoritma, dan teknologi baru.</li>
 </ol>
 
-<h2>7. Standar status implementasi</h2>
+<h2>8. Standar status implementasi</h2>
 <ol>
 <li><strong>Direncanakan.</strong> Fungsi telah didefinisikan tetapi belum ada bukti implementasi.</li>
 <li><strong>Dikonfigurasi.</strong> Berkas atau parameter konfigurasi tersedia, tetapi layanan belum tentu berjalan.</li>
@@ -126,7 +150,7 @@ Contoh       = "PB://PEBE"
 </ol>
 <p class="catatan">Status setiap sistem harus ditampilkan berdasarkan bukti aktual. Gambar daftar ciptaan dan dokumentasi ini menjelaskan nama, rancangan, serta manfaat; keduanya tidak dengan sendirinya membuktikan kebaruan hukum, kepemilikan hak eksklusif, sertifikasi, izin perusahaan, atau kesiapan produksi.</p>
 
-<h2>8. Rumusan identitas dan komunikasi</h2>
+<h2>9. Rumusan identitas dan komunikasi</h2>
 <pre><code>IDENTITAS_INDUK = "PLANETBINTANG PUTIHBIRU"
 SKEMA_KANONIS   = "PB://"
 PUSAT_IDENTITAS = "PENGENALAN + DIREKTORI + KEBIJAKAN"
