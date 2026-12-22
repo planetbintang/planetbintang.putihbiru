@@ -50,6 +50,21 @@ daftarDokumen.push(
 );
 tampilkan();
 
+
+daftarDokumen.push(
+{judul:"Pemetaan Seluruh Repositori PlanetBintang",alamat:"dokumentasi/planetbintang_lintas_repositori/gambaran_seluruh_repositori.html",kategori:"Integrasi Lintas Repositori",uraian:"Pemetaan lima repositori sumber, peran masing-masing, hubungan layanan, serta batas bukti implementasi.",nomor:74},
+{judul:"PlanetBintang.io — Portal dan Pusat Data",alamat:"dokumentasi/planetbintang_lintas_repositori/planetbintang_io_portal_dan_pusat_data.html",kategori:"Integrasi Lintas Repositori",uraian:"Portal utama, navigasi, direktori √PB, pengelola perangkat, dan penyimpanan.",nomor:75},
+{judul:"PlanetBintang.com — Mesin Situs dan Komponen",alamat:"dokumentasi/planetbintang_lintas_repositori/planetbintang_com_mesin_situs_dan_komponen.html",kategori:"Integrasi Lintas Repositori",uraian:"Aplikasi, PBKI, komponen situs, editor, basis data, server, dan publikasi.",nomor:76},
+{judul:"PlanetBintang.github.io — Publikasi dan Portal",alamat:"dokumentasi/planetbintang_lintas_repositori/planetbintang_github_io_publikasi_dan_portal.html",kategori:"Integrasi Lintas Repositori",uraian:"Pemetaan nama repositori, portal publik, cabang, konfigurasi Pages, dan status publikasi.",nomor:77},
+{judul:"index.html.app dan Lingkungan .L",alamat:"dokumentasi/planetbintang_lintas_repositori/index_html_app_dan_lingkungan_l.html",kategori:"Integrasi Lintas Repositori",uraian:"Aplikasi desktop, pembaca berkas, pengelola tampilan, runtime, dan layanan .L.",nomor:78},
+{judul:"Aplikasi, Runtime, dan Peramban Internal",alamat:"dokumentasi/planetbintang_lintas_repositori/aplikasi_runtime_dan_peramban_internal.html",kategori:"Integrasi Lintas Repositori",uraian:"Registri aplikasi, runtime, BrowserView, WebView, navigasi, dan manajemen jendela.",nomor:79},
+{judul:"Protokol PB dan Ekstensi Internal",alamat:"dokumentasi/planetbintang_lintas_repositori/protokol_pb_dan_ekstensi_internal.html",kategori:"Integrasi Lintas Repositori",uraian:"Skema pb://, parser, validasi, routing, dan keluarga ekstensi internal.",nomor:80},
+{judul:"Integrasi Penyimpanan, Pemantauan, dan Audit",alamat:"dokumentasi/planetbintang_lintas_repositori/integrasi_penyimpanan_pemantauan_dan_audit.html",kategori:"Integrasi Lintas Repositori",uraian:"Penyimpanan, pembacaan berkas, trafik, log, pemantauan, dan audit.",nomor:81},
+{judul:"Keamanan Akun dan Pengelolaan Sesi",alamat:"dokumentasi/planetbintang_lintas_repositori/keamanan_akun_dan_pengelolaan_sesi.html",kategori:"Integrasi Lintas Repositori",uraian:"Registrasi, autentikasi, sesi, hak akses, perlindungan kredensial, dan keamanan produksi.",nomor:82},
+{judul:"PB_INTI_CIPTAAN — Arsip dan Sumber",alamat:"dokumentasi/planetbintang_lintas_repositori/pb_inti_ciptaan_arsip_dan_sumber.html",kategori:"Integrasi Lintas Repositori",uraian:"Inventaris arsip gambar, bahan ciptaan, aset sumber, dan pelestarian rujukan.",nomor:83}
+);
+tampilkan();
+
 // Tindakan pintasan dasbor
  document.querySelectorAll("[data-lompat]").forEach(b=>b.addEventListener("click",()=>{const el=document.getElementById(b.dataset.lompat);if(el){el.focus();el.scrollIntoView({behavior:"smooth",block:"center"})}}));
  document.querySelectorAll("[data-buka-panel]").forEach(b=>b.addEventListener("click",()=>{const pemicu=document.getElementById("bukaPusat");if(pemicu)pemicu.click();const tab=document.querySelector('[data-tab="'+b.dataset.bukaPanel+'"]');if(tab)tab.click()}));
