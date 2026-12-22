@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Pedoman pengembang PlanetBintang untuk tata kelola kode, pengujian, keamanan, rilis, dan pemeliharaan sistem.">
+<title>DOKUMENTASI PENGEMBANG · PLANETBINTANG</title>
+<link rel="stylesheet" href="./tampilan_dokumentasi.css?v=20261221">
+</head>
+<body>
+<header class="kepala"><div class="bungkus"><div class="merek">√PB · PLANETBINTANG PUTIHBIRU</div><a class="kembali" href="../../index.html">← KEMBALI KE BERANDA</a></div></header>
+<main class="bungkus utama">
+<p class="pengenal">PEDOMAN TATA KELOLA TEKNIS</p>
+<h1>DOKUMENTASI PENGEMBANG</h1>
+<p class="pengantar">Pedoman kerja bagi pengembang internal dan pihak teknis yang memperoleh kewenangan untuk merancang, memperbaiki, menguji, mengintegrasikan, dan memelihara sistem PlanetBintang.</p>
+<nav class="navigasi_dokumen" aria-label="Dokumentasi terkait">
+<h2>DOKUMENTASI TERKAIT</h2>
+<div class="daftar_tautan"><a href="./dokumentasi_seluruh_sistem_akar.html">Dokumentasi seluruh sistem</a><a href="./arsitektur_dan_komponen_inti.html">Arsitektur dan komponen inti</a><a href="./rincian_operasional_sistem_pb.html">Rincian operasional sistem</a><a href="./dokumentasi_integrasi_eksternal.html">Integrasi eksternal</a></div>
+</nav>
+<section class="panel"><h2>1. Tujuan dan ruang lingkup</h2>
+<p>Dokumentasi ini menetapkan tata kerja pengembangan yang dapat ditinjau dan ditelusuri. Pedoman berlaku untuk antarmuka, layanan backend, basis data, runtime, protokol, sistem penyimpanan, keamanan, otomasi, dan dokumentasi teknis.</p>
+<p>Pengembang hanya boleh mengubah sistem dan ruang kerja yang telah diberikan kewenangan. Perubahan pada proyek lain di luar ruang lingkup pekerjaan dilarang.</p></section>
+<section class="panel"><h2>2. Prinsip pengembangan</h2>
+<ul class="rincian">
+<li><b>Mempertahankan fungsi lama:</b> kode, rute, data, dan perilaku yang sudah berjalan tidak dihapus atau diganti tanpa alasan teknis, analisis dampak, dan persetujuan.</li>
+<li><b>Perubahan terarah:</b> setiap perubahan memiliki tujuan, cakupan berkas, risiko, dan kriteria penerimaan.</li>
+<li><b>Integrasi menyeluruh:</b> perubahan antarmuka harus sesuai dengan layanan, penyimpanan, runtime, dan aturan keamanan yang terkait.</li>
+<li><b>Bahasa Indonesia:</b> antarmuka, dokumentasi, label, pesan kesalahan, dan nama berkas baru menggunakan Bahasa Indonesia yang baku sejauh tidak bertentangan dengan standar teknis wajib.</li>
+<li><b>Keamanan sejak rancangan:</b> hak akses minimum, validasi masukan, perlindungan rahasia, pencatatan audit, dan pemisahan data publik/privat diterapkan sejak awal.</li>
+<li><b>Berbasis bukti:</b> status selesai, aktif, dan siap produksi hanya dinyatakan setelah pengujian yang sesuai berhasil.</li>
+</ul></section>
+<section class="panel"><h2>3. Siklus perubahan kode</h2>
+<ol class="rincian">
+<li><b>Pahami kondisi awal:</b> baca struktur berkas, konfigurasi, dependensi, alur data, dan pengujian yang sudah ada.</li>
+<li><b>Tetapkan sasaran:</b> tulis masalah, perilaku yang diharapkan, bagian yang boleh diubah, dan bagian yang harus dipertahankan.</li>
+<li><b>Rancang perubahan:</b> tentukan hubungan antarmuka, API, basis data, runtime, keamanan, serta kebutuhan migrasi.</li>
+<li><b>Terapkan perubahan:</b> ubah berkas yang relevan secara langsung, hindari duplikasi, dan jangan membuat berkas atau direktori kosong.</li>
+<li><b>Periksa kualitas:</b> jalankan pemeriksaan sintaks, format, tipe, dependensi, keamanan, dan konsistensi tautan sesuai teknologi yang digunakan.</li>
+<li><b>Uji perilaku:</b> jalankan uji unit, integrasi, alur pengguna, kompatibilitas, dan uji regresi yang relevan.</li>
+<li><b>Catat hasil:</b> dokumentasikan perubahan, hasil uji, risiko tersisa, dan prosedur pemulihan.</li>
+<li><b>Rilis terkendali:</b> lakukan penerapan hanya setelah persetujuan dan gerbang validasi terpenuhi.</li>
+</ol></section>
+<section class="panel"><h2>4. Standar kode dan struktur berkas</h2>
+<ul class="rincian">
+<li>Gunakan nama folder dan berkas yang jelas, spesifik, konsisten, dan tidak menggunakan tanda hubung. Gunakan garis bawah bila pemisah diperlukan.</li>
+<li>Hindari nama yang hanya berupa angka, nama generik yang tidak menjelaskan fungsi, serta duplikasi berkas dengan tujuan sama.</li>
+<li>Setiap direktori baru harus memiliki berkas yang benar-benar digunakan. Setiap berkas baru harus berisi implementasi atau penjelasan yang bermakna.</li>
+<li>Pisahkan tanggung jawab tampilan, logika aplikasi, akses data, konfigurasi, dan pengujian tanpa memutus integrasi yang diperlukan.</li>
+<li>Jangan menanamkan alamat layanan, kunci, token, atau kata sandi langsung ke kode sumber.</li>
+<li>Gunakan konfigurasi lingkungan dan validasi skema untuk nilai yang berbeda antara pengembangan, pengujian, dan produksi.</li>
+<li>Berikan komentar untuk keputusan teknis yang tidak jelas dari kode; hindari komentar yang hanya mengulang nama fungsi.</li>
+</ul></section>
+<section class="panel"><h2>5. Kontrak antarmuka dan layanan</h2>
+<p>Setiap layanan yang digunakan antarmuka harus memiliki kontrak yang jelas: alamat rute, metode, autentikasi, otorisasi, bentuk permintaan, bentuk jawaban, kode status, batas ukuran, batas waktu, dan format kesalahan.</p>
+<table class="tabel"><thead><tr><th>Bagian</th><th>Ketentuan</th></tr></thead><tbody>
+<tr><td>Permintaan</td><td>Validasi tipe, panjang, format, dan nilai wajib di sisi server. Validasi antarmuka hanya untuk kenyamanan pengguna.</td></tr>
+<tr><td>Jawaban</td><td>Gunakan struktur konsisten, jangan mengirim rahasia atau data yang tidak diperlukan.</td></tr>
+<tr><td>Otorisasi</td><td>Periksa izin pada setiap operasi yang mengakses data atau mengubah keadaan sistem.</td></tr>
+<tr><td>Kesalahan</td><td>Gunakan pesan aman dan kode kesalahan yang dapat ditangani klien tanpa membocorkan rincian internal.</td></tr>
+<tr><td>Versi</td><td>Perubahan kontrak yang tidak kompatibel harus memiliki versi dan masa transisi.</td></tr>
+<tr><td>Ketahanan</td><td>Terapkan batas waktu, pembatasan laju, pengulangan yang terkendali, dan perlindungan dari permintaan ganda.</td></tr>
+</tbody></table></section>
+<section class="panel"><h2>6. Basis data dan migrasi</h2>
+<ul class="rincian">
+<li>Perubahan skema harus disertai migrasi yang dapat ditinjau dan, bila memungkinkan, dapat dibatalkan.</li>
+<li>Validasi relasi, batasan unik, indeks, konsistensi transaksi, dan aturan penghapusan data.</li>
+<li>Perubahan struktur tidak boleh menghilangkan data lama tanpa persetujuan dan rencana pemulihan.</li>
+<li>Cadangkan data sebelum migrasi berisiko dan uji pemulihan cadangan secara berkala.</li>
+<li>Data sensitif harus dibatasi, dienkripsi sesuai kebutuhan, dan tidak dimasukkan ke log umum.</li>
+</ul></section>
+<section class="panel"><h2>7. Pengujian dan gerbang mutu</h2>
+<table class="tabel"><thead><tr><th>Jenis pemeriksaan</th><th>Kriteria penerimaan</th></tr></thead><tbody>
+<tr><td>Sintaks dan pemuatan</td><td>Tidak ada kesalahan sintaks, berkas hilang, atau kegagalan pemuatan kritis.</td></tr>
+<tr><td>Unit</td><td>Fungsi inti menghasilkan keluaran sesuai kontrak untuk kondisi normal dan batas.</td></tr>
+<tr><td>Integrasi</td><td>Antarmuka, layanan, basis data, dan runtime berkomunikasi sesuai kontrak.</td></tr>
+<tr><td>Regresi</td><td>Fitur lama yang terkait tetap berfungsi setelah perubahan.</td></tr>
+<tr><td>Keamanan</td><td>Tidak ada rahasia bocor, akses tanpa izin, atau validasi penting yang terlewati.</td></tr>
+<tr><td>Aksesibilitas</td><td>Navigasi papan ketik, label kontrol, kontras, dan pesan status dapat digunakan.</td></tr>
+<tr><td>Produksi</td><td>Alamat publik, TLS, pemeriksaan kesehatan, pencatatan, dan pemulihan diuji secara terpisah.</td></tr>
+</tbody></table>
+<p>Jika pengujian tidak dapat dijalankan, catat alasan, ruang lingkup yang belum diuji, dan risiko yang masih terbuka. Jangan mengganti hasil gagal dengan klaim berhasil.</p></section>
+<section class="panel"><h2>8. Keamanan pengembangan</h2>
+<ul class="rincian">
+<li>Rahasia disimpan pada pengelola rahasia atau variabel lingkungan dengan izin minimum.</li>
+<li>Gunakan autentikasi kuat, otorisasi berbasis peran, dan pencabutan akses saat kewenangan berakhir.</li>
+<li>Periksa dependensi, lisensi, kerentanan, integritas paket, dan sumber pembaruan.</li>
+<li>Batasi unggahan berkas berdasarkan tipe yang diizinkan, ukuran, pemindaian, dan lokasi penyimpanan.</li>
+<li>Lindungi operasi administratif dengan pencatatan audit yang tidak dapat diubah oleh pengguna biasa.</li>
+<li>Jangan mengirim data pribadi atau rahasia ke layanan AI maupun layanan eksternal tanpa dasar kewenangan dan kebijakan yang jelas.</li>
+</ul></section>
+<section class="panel"><h2>9. Peninjauan, persetujuan, dan rilis</h2>
+<p>Setiap rilis harus memiliki catatan perubahan, hasil pemeriksaan, persetujuan pemilik sistem, versi yang diterapkan, dan waktu penerapan. Perubahan berisiko tinggi memerlukan peninjauan pihak kedua.</p>
+<p>Rilis tidak boleh mengandalkan keberhasilan proses otomatis saja. Periksa hasil aktual pada halaman atau layanan yang dituju. Pastikan versi yang aktif sesuai dengan perubahan yang disetujui.</p></section>
+<section class="panel"><h2>10. Pemulihan dan pemeliharaan</h2>
+<ol class="rincian">
+<li>Hentikan penerapan lanjutan bila ditemukan gangguan kritis atau perubahan data tidak konsisten.</li>
+<li>Catat gejala, cakupan pengguna, versi terdampak, dan waktu kejadian.</li>
+<li>Pulihkan versi atau cadangan yang telah diverifikasi melalui prosedur yang disetujui.</li>
+<li>Uji fungsi utama dan integritas data setelah pemulihan.</li>
+<li>Susun analisis akar masalah, tindakan pencegahan, dan pembaruan dokumentasi.</li>
+</ol></section>
+<section class="panel"><h2>11. Catatan perubahan pengembang</h2>
+<p>Catatan perubahan minimal memuat tujuan, bagian sistem yang disentuh, ringkasan perilaku sebelum dan sesudah, dampak data, hasil pengujian, risiko, persetujuan, dan cara pemulihan. Identitas repositori sumber dan inventaris internal tidak ditampilkan dalam dokumentasi publik.</p></section>
+<section class="panel"><h2>12. Batas status</h2>
+<p>Dokumentasi ini menetapkan standar kerja. Keberadaan pedoman tidak membuktikan bahwa seluruh pemeriksaan, proses persetujuan, atau mekanisme rilis telah diterapkan pada setiap sistem. Status penerapan harus dibuktikan melalui konfigurasi dan catatan pelaksanaan yang dapat diverifikasi.</p>
+<div class="catatan"><b>Prinsip akhir:</b> pertahankan sistem yang sudah berjalan, ubah secara terukur, uji sebelum rilis, lindungi data, dan dokumentasikan bukti.</div></section>
+</main>
+<footer class="kaki"><div class="bungkus">PLANETBINTANG · PEDOMAN PENGEMBANG · BAHASA INDONESIA</div></footer>
+</body></html>
