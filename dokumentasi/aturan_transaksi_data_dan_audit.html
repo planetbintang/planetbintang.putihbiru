@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Standar perubahan data, konsistensi transaksi, hak akses, pencatatan, dan pemulihan.">
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+<title>Aturan Transaksi Data dan Jejak Audit · PLANETBINTANG PUTIHBIRU</title>
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">√PB <span>PLANETBINTANG PUTIHBIRU</span></a><a href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="utama">
+<p class="label">PANDUAN DAN ATURAN TRANSAKSI SISTEM · CABANG io</p>
+<h1>Aturan Transaksi Data dan Jejak Audit</h1>
+<p class="pengantar">Standar perubahan data, konsistensi transaksi, hak akses, pencatatan, dan pemulihan.</p>
+<section class="isi_dokumen">
+<h2>1. Definisi transaksi data</h2><p>Transaksi data adalah satu rangkaian operasi yang mengubah keadaan sistem, misalnya membuat akun, mengubah konfigurasi, menyimpan dokumen, mengaktifkan layanan, atau menghapus data.</p>
+<h2>2. Konsistensi</h2><p>Operasi yang terdiri dari beberapa perubahan terkait harus menggunakan transaksi basis data atau mekanisme kompensasi agar keadaan tidak setengah selesai. Terapkan prinsip atomisitas, konsistensi, isolasi, dan daya tahan sesuai kemampuan penyimpanan.</p>
+<h2>3. Validasi</h2><p>Validasi dilakukan pada server untuk identitas, izin, skema, rentang nilai, relasi, ukuran, dan aturan bisnis. Jangan mempercayai data hanya karena antarmuka telah memeriksanya.</p>
+<h2>4. Otorisasi</h2><p>Gunakan hak akses minimum dan periksa izin untuk setiap operasi baca, tambah, ubah, hapus, ekspor, dan administrasi. Akses administrator dicatat dan ditinjau.</p>
+<h2>5. Jejak audit</h2><p>Catat identitas pelaku, tindakan, objek, waktu, sumber permintaan, hasil, alasan, dan identitas korelasi. Hindari mencatat kata sandi, token, isi kartu, atau data sensitif yang tidak diperlukan.</p>
+<h2>6. Integritas catatan</h2><p>Batasi pengubahan dan penghapusan log. Gunakan penyimpanan terpisah atau mekanisme perlindungan integritas, sinkronisasi waktu, serta pengawasan akses.</p>
+<h2>7. Retensi data</h2><p>Tetapkan kategori data, tujuan, dasar pemrosesan, lokasi, masa simpan, hak akses, mekanisme koreksi, dan prosedur penghapusan. Masa retensi harus sesuai hukum dan kontrak.</p>
+<h2>8. Pencadangan</h2><p>Tentukan frekuensi cadangan, target titik pemulihan (RPO), target waktu pemulihan (RTO), enkripsi, lokasi terpisah, dan jadwal uji pemulihan.</p>
+<h2>9. Penghapusan dan ekspor</h2><p>Operasi penghapusan permanen dan ekspor massal memerlukan otorisasi tambahan, pemeriksaan ruang lingkup, konfirmasi, serta pencatatan audit.</p>
+<h2>10. Penanganan insiden</h2><p>Jika terjadi akses tidak sah atau kebocoran, amankan bukti, batasi dampak, pulihkan layanan, identifikasi data terdampak, dan lakukan pemberitahuan sesuai kewajiban hukum.</p>
+</section>
+<section class="panel_sumber">
+<h2>Rujukan dan batas penerapan</h2>
+<p>Dokumen ini merupakan standar rancangan internal PlanetBintang. Pelaksanaan transaksi, domain, jaringan, dan layanan wajib mengikuti ketentuan penyedia, lembaga berwenang, kontrak, dan peraturan yang berlaku.</p>
+<p><a href="./perbandingan_fungsi_iana.html">Perbandingan IANA</a> · <a href="./perbandingan_fungsi_apnic.html">Perbandingan APNIC</a> · <a href="./perbandingan_fungsi_pandi.html">Perbandingan PANDI</a> · <a href="./perbandingan_icann_ietf_registri_registrar.html">Peta lembaga internet</a></p>
+</section>
+<nav class="navigasi_bawah"><a href="../index.html">← Indeks dokumentasi</a><a href="./panduan_pengembangan_dan_persetujuan_perubahan.html">Panduan pengembangan →</a></nav>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · PANDUAN DAN ATURAN · CABANG io</footer>
+</body></html>
