@@ -238,7 +238,7 @@
     jenis.rincian.forEach((butir, indeks) => {
       const item = document.createElement("li");
       const tebal = buat("strong", butir[0] + ". ");
-      const uraian = butir[1] + " Fokus penerapan pada poin \"" + judul + "\"; rincian ini harus dinilai berdasarkan isi dan bukti pada dokumen tersebut.";
+      const sumberKhusus = rapikan(konteks).slice(0, 190);\n      const uraian = butir[1] + " Penerapan khusus untuk \"" + judul + "\". Konteks sumber poin: " + (sumberKhusus || "lihat uraian pokok pada dokumen") + ". Verifikasi rincian ini terhadap isi dan bukti yang tersedia.";
       item.append(tebal, document.createTextNode(uraian));
       daftar.append(item);
     });
@@ -266,7 +266,7 @@
     });
 
     utama.querySelectorAll(".isi_dokumen > ol > li, main > ol > li").forEach((poin) => {
-      const judul = rapikan(poin.querySelector(":scope > strong, :scope > b, :scope > h2, :scope > h3")?.textContent) || rapikan(poin.firstChild && poin.firstChild.textContent).slice(0, 120) || "Poin dokumentasi";
+      const label = poin.querySelector(":scope > strong, :scope > b, :scope > h2, :scope > h3");\n      const isiPoin = rapikan(poin.textContent);\n      const judul = (label ? rapikan(isiPoin.slice(label.textContent.length)).replace(/^[:.\\s]+/, "") : isiPoin).slice(0, 150) || "Poin dokumentasi";
       tambahRincian(poin, judul, nomor++, konteksHalaman + " " + ambilKonteks(poin));
     });
 
