@@ -1,0 +1,99 @@
+{
+  "judul": "Menu Repositori",
+  "items": [
+    {
+      "nama": "Code",
+      "submenu": [
+        "Files",
+        "Folders",
+        "Branches",
+        "Tags",
+        "Releases",
+        "README",
+        "Commit History",
+        "Contributors"
+      ]
+    },
+    {
+      "nama": "Issues",
+      "submenu": [
+        "Open",
+        "Closed",
+        "Labels",
+        "Milestones",
+        "Assignees"
+      ]
+    },
+    {
+      "nama": "Pull Requests",
+      "submenu": [
+        "Open",
+        "Closed",
+        "Merged",
+        "Review",
+        "Checks"
+      ]
+    },
+    {
+      "nama": "Actions",
+      "submenu": [
+        "Workflows",
+        "Workflow Runs",
+        "Jobs",
+        "Artifacts",
+        "Runners"
+      ]
+    },
+    {
+      "nama": "Projects",
+      "submenu": [
+        "Boards",
+        "Tables",
+        "Roadmaps",
+        "Views"
+      ]
+    },
+    {
+      "nama": "Wiki",
+      "submenu": [
+        "Pages",
+        "Documentation",
+        "History"
+      ]
+    },
+    {
+      "nama": "Security",
+      "submenu": [
+        "Security Overview",
+        "Security Advisories",
+        "Dependabot",
+        "Code Scanning",
+        "Secret Scanning",
+        "Dependency Graph"
+      ]
+    },
+    {
+      "nama": "Insights",
+      "submenu": [
+        "Pulse",
+        "Contributors",
+        "Community Standards",
+        "Traffic",
+        "Commits",
+        "Code Frequency",
+        "Dependency Network",
+        "Forks"
+      ]
+    },
+    {
+      "nama": "Settings",
+      "submenu": [
+        "General",
+        "Access",
+        "Code and Automation",
+        "Security",
+        "Integrations"
+      ]
+    }
+  ]
+}

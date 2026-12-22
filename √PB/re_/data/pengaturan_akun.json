@@ -1,0 +1,69 @@
+{
+  "judul": "Pengaturan Akun",
+  "items": [
+    {
+      "nama": "Profile",
+      "submenu": []
+    },
+    {
+      "nama": "Account",
+      "submenu": []
+    },
+    {
+      "nama": "Appearance",
+      "submenu": []
+    },
+    {
+      "nama": "Accessibility",
+      "submenu": []
+    },
+    {
+      "nama": "Notifications",
+      "submenu": []
+    },
+    {
+      "nama": "Billing and Licensing",
+      "submenu": []
+    },
+    {
+      "nama": "Emails",
+      "submenu": []
+    },
+    {
+      "nama": "Password and Authentication",
+      "submenu": []
+    },
+    {
+      "nama": "Sessions",
+      "submenu": []
+    },
+    {
+      "nama": "SSH and GPG Keys",
+      "submenu": []
+    },
+    {
+      "nama": "Organizations",
+      "submenu": []
+    },
+    {
+      "nama": "Enterprise",
+      "submenu": []
+    },
+    {
+      "nama": "Applications",
+      "submenu": []
+    },
+    {
+      "nama": "Scheduled Reminders",
+      "submenu": []
+    },
+    {
+      "nama": "Security Log",
+      "submenu": []
+    },
+    {
+      "nama": "Developer Settings",
+      "submenu": []
+    }
+  ]
+}

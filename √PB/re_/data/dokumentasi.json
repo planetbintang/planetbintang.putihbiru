@@ -1,0 +1,49 @@
+{
+  "judul": "Dokumentasi",
+  "items": [
+    {
+      "nama": "README",
+      "submenu": []
+    },
+    {
+      "nama": "Wiki",
+      "submenu": []
+    },
+    {
+      "nama": "Documentation",
+      "submenu": []
+    },
+    {
+      "nama": "Releases",
+      "submenu": []
+    },
+    {
+      "nama": "Changelog",
+      "submenu": []
+    },
+    {
+      "nama": "Contributing Guidelines",
+      "submenu": []
+    },
+    {
+      "nama": "License",
+      "submenu": []
+    },
+    {
+      "nama": "Security Policy",
+      "submenu": []
+    },
+    {
+      "nama": "Code of Conduct",
+      "submenu": []
+    },
+    {
+      "nama": "Issue Templates",
+      "submenu": []
+    },
+    {
+      "nama": "Pull Request Templates",
+      "submenu": []
+    }
+  ]
+}
