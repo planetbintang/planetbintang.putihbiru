@@ -104,3 +104,39 @@
 #gh_menu_berkas button.aktif{background:#ddf4ff;color:#0969da;font-weight:700}
 #gh_menu_berkas button span:last-child{overflow-wrap:anywhere;min-width:0}
 @media(max-width:620px){.gh_menu_berkas{margin-top:10px;padding-top:8px}.gh_menu_berkas_kepala{display:flex;align-items:center;gap:8px}#gh_menu_berkas{display:flex;max-height:none;overflow-x:auto;padding-bottom:4px}#gh_menu_berkas button{width:auto;flex:none;white-space:nowrap}}
+
+
+/* Standarisasi warna tombol PlanetBintang: seluruh tombol menggunakan biru. */
+.gh_pb button,
+.gh_pb .gh_tombol_ringkas,
+.gh_fungsi_lama .pb_panel button,
+.gh_pb .gh_dialog_tindakan button{
+  background:#eaf4ff;
+  color:#155b9b;
+  border-color:#a9cbea;
+}
+.gh_pb button:hover,
+.gh_fungsi_lama .pb_panel button:hover,
+.gh_pb .gh_dialog_tindakan button:hover{
+  background:#d9ecff;
+  color:#104d83;
+  border-color:#75afe0;
+}
+.gh_pb button.utama,
+.gh_pb .gh_dialog_tindakan button.utama,
+.gh_fungsi_lama .pb_panel button.utama{
+  background:#1769aa;
+  color:#fff;
+  border-color:#1769aa;
+  font-weight:650;
+}
+.gh_pb button.utama:hover,
+.gh_pb .gh_dialog_tindakan button.utama:hover,
+.gh_fungsi_lama .pb_panel button.utama:hover{
+  background:#10558f;
+  border-color:#10558f;
+}
+.gh_pb button:focus-visible{
+  outline:3px solid #80b9eb;
+  outline-offset:2px;
+}
