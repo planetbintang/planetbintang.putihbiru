@@ -548,3 +548,98 @@ PB_STANDAR.periksa546=nilai=>nilai!==undefined&&nilai!==null;
 PB_STANDAR.periksa547=nilai=>nilai!==undefined&&nilai!==null;
 PB_STANDAR.periksa548=nilai=>nilai!==undefined&&nilai!==null;
 PB_STANDAR.periksa549=nilai=>nilai!==undefined&&nilai!==null;
+
+
+/* Mesin tampilan live seluruh halaman /halaman/ */
+(()=>{
+"use strict";
+if(!location.pathname.includes("/halaman/"))return;
+const repoPemilik="planetbintang",repoNama="planetbintang.putihbiru",cabang="io";
+const dasar="https://api.github.com/repos/"+repoPemilik+"/"+repoNama;
+const direktori="√PB/re_/halaman/";
+const aman=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cari=(id)=>document.getElementById(id);
+const nama=location.pathname.split("/").pop();
+const judul=(document.querySelector("h1")?.textContent||document.title.split("·")[0]).trim();
+const token=()=>sessionStorage.getItem("pb_token_sesi")||"";
+const header=()=>({Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(token()?{Authorization:"Bearer "+token()}:{})});
+let daftar=[],dataAktif=[],timer=null;
+const endpoint={
+masalah:"issues?state=all&per_page=30",diskusi:"discussions?per_page=30",
+permintaan_penggabungan:"pulls?state=all&per_page=30",permintaan_tarik:"pulls?state=all&per_page=30",
+rilis:"releases?per_page=30",cabang:"branches?per_page=100",komit:"commits?per_page=30",
+kontributor:"contributors?per_page=30",bahasa:"languages",tag:"tags?per_page=100",
+proyek:"projects?state=all",wiki:"contents/.wiki",repositori:"",kode:"git/trees/"+cabang+"?recursive=1",
+aktivitas:"commits?per_page=20",trafik:"traffic/views",pengunjung:"traffic/clones",
+pemberitahuan:"notifications?all=true&per_page=30",halaman:"pages"
+};
+function tentukanEndpoint(){
+ const n=nama.replace(/\.html$/,"").toLowerCase();
+ const kunci=Object.keys(endpoint).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));
+ if(kunci)return {nama:kunci,url:endpoint[kunci]};
+ if(n.startsWith("dokumentasi"))return {nama:"dokumentasi",url:"readme"};
+ if(n.includes("pengaturan")||n.includes("keamanan")||n.includes("akses")||n.includes("integrasi"))return {nama:"pengaturan repositori",url:""};
+ if(n.startsWith("navigasi_utama_pencarian"))return {nama:"pencarian",url:""};
+ return {nama:"repositori",url:""};
+}
+function waktu(s){try{return new Date(s).toLocaleString("id-ID");}catch{return "—";}}
+function buatKepala(){
+ const main=document.querySelector("main.isi");if(!main)return;
+ const shell=document.createElement("section");shell.className="pb_halaman_git";
+ shell.innerHTML='<nav class="pb_halaman_tab"><a href="../index.html">Kode</a><a href="menu_repositori_masalah.html">Masalah</a><a href="menu_repositori_permintaan_penggabungan.html">Permintaan Penggabungan</a><a href="pemantauan_sistem.html">Pemantauan</a><a href="dokumentasi.html">Dokumentasi</a><a href="../github_mandiri/">GitHub Mandiri</a></nav><div class="pb_halaman_grid"><aside class="pb_halaman_samping"><h2>Halaman dan subhalaman</h2><input class="pb_halaman_saring" id="pb_saring_halaman" placeholder="Cari halaman…"><div id="pb_daftar_halaman"><p class="pb_halaman_kosong">Memuat peta halaman…</p></div></aside><div class="pb_halaman_konten"><div class="pb_halaman_ringkas"><span class="pb_halaman_cip">Repositori publik</span><span class="pb_halaman_cip">Cabang io</span><span class="pb_halaman_cip">Tampilan langsung</span><span class="pb_halaman_cip" id="pb_waktu_data">Menunggu data</span></div><section class="pb_halaman_live"><div class="pb_halaman_live_kepala"><h2 id="pb_live_judul">Data GitHub langsung</h2><div class="pb_halaman_aksi"><button type="button" id="pb_segarkan">Muat ulang</button><a href="https://github.com/'+repoPemilik+'/'+repoNama+'" target="_blank" rel="noopener">Buka GitHub</a></div></div><div id="pb_live_isi" class="pb_halaman_live_isi"><div class="pb_halaman_kosong">Memuat data repositori…</div></div><div class="pb_halaman_live_kepala"><span class="pb_halaman_status" id="pb_live_status" aria-live="polite">Menghubungkan ke GitHub API…</span></div></section></div></div>';
+ main.parentNode.insertBefore(shell,main);
+ const sisi=cari("pb_daftar_halaman");
+ const kategori=[
+ ["Repositori","menu_repositori"],["Navigasi utama","navigasi_utama"],["Pemantauan","pemantauan_sistem"],["Pengaturan repositori","pengaturan_repositori"],["Pengaturan akun","pengaturan_akun"],["Keamanan","pengelolaan_keamanan"],["Integrasi","pengelolaan_integrasi"],["Kode dan versi","pengelolaan_kode"],["Dokumentasi","dokumentasi"],["Akun dan akses","pengelolaan_akun_dan_akses"]
+ ];
+ fetch(dasar+"/git/trees/"+cabang+"?recursive=1",{headers:header()}).then(r=>r.ok?r.json():Promise.reject(Error("GitHub API "+r.status))).then(d=>{
+ daftar=(d.tree||[]).filter(x=>x.type==="blob"&&x.path.startsWith(direktori)&&x.path.endsWith(".html")).map(x=>x.path.split("/").pop()).sort();
+ gambarDaftar();
+ }).catch(e=>{sisi.innerHTML='<p class="pb_halaman_kosong">Peta halaman gagal dimuat: '+aman(e.message)+'</p>';});
+ cari("pb_saring_halaman").addEventListener("input",gambarDaftar);
+ cari("pb_segarkan").addEventListener("click",muatData);
+}
+function gambarDaftar(){
+ const s=cari("pb_daftar_halaman");if(!s)return;
+ const q=(cari("pb_saring_halaman")?.value||"").toLowerCase();
+ const tampil=daftar.filter(x=>x.toLowerCase().includes(q));
+ s.innerHTML=tampil.map(x=>'<a class="'+(x===nama?"aktif":"")+'" href="'+encodeURIComponent(x)+'">'+aman(x.replace(/\.html$/,"").replaceAll("_"," "))+'</a>').join("")||'<p class="pb_halaman_kosong">Tidak ada halaman yang cocok.</p>';
+}
+function daftarIsi(d){
+ if(!Array.isArray(d))d=[d];
+ if(!d.length)return '<div class="pb_halaman_kosong">Belum ada data publik untuk bagian ini atau API tidak menyediakan data.</div>';
+ return d.slice(0,50).map(x=>{
+  if(typeof x==="string")return '<div class="pb_halaman_data">'+aman(x)+'</div>';
+  const t=x.name||x.full_name||x.title||x.login||x.sha||x.id||"Data GitHub";
+  const des=x.description||x.message||x.body||x.html_url||x.path||x.type||"";
+  const href=x.html_url||x.url||x.download_url||"";
+  const status=x.state||x.status||x.visibility||"";
+  return '<article class="pb_halaman_data"><strong>'+(href?'<a href="'+aman(href)+'" target="_blank" rel="noopener">'+aman(t)+'</a>':aman(t))+'</strong><div>'+aman(String(des).slice(0,380))+'</div><small>'+aman(status)+' '+(x.updated_at?"· "+waktu(x.updated_at):x.created_at?"· "+waktu(x.created_at):"")+'</small></article>';
+ }).join("");
+}
+async function muatData(){
+ const target=cari("pb_live_isi"),status=cari("pb_live_status"),tipe=tentukanEndpoint();
+ cari("pb_live_judul").textContent="Data langsung · "+judul;
+ status.textContent="Meminta "+tipe.nama+" dari GitHub…";
+ try{
+  let url=tipe.url?dasar+"/"+tipe.url:dasar;
+  if(tipe.url==="readme")url=dasar+"/readme";
+  const r=await fetch(url,{headers:header(),cache:"no-store"});
+  if(!r.ok)throw Error("GitHub API "+r.status+" · "+(r.status===403?"batas permintaan atau hak akses":r.status===404?"data tidak tersedia pada repositori":"permintaan gagal"));
+  const d=await r.json();dataAktif=Array.isArray(d)?d:[d];
+  if(tipe.nama==="bahasa"&&d&&typeof d==="object")dataAktif=Object.entries(d).map(([name,size])=>({name,description:size+" byte"}));
+  if(tipe.nama==="kode"&&d.tree)dataAktif=d.tree;
+  if(tipe.nama==="dokumentasi"&&d.download_url)dataAktif=[{name:d.name,description:"Dokumentasi tersedia sebagai berkas Markdown.",html_url:d.html_url,download_url:d.download_url}];
+  target.innerHTML=daftarIsi(dataAktif);
+  cari("pb_waktu_data").textContent="Diperbarui "+new Date().toLocaleTimeString("id-ID");
+  status.textContent=dataAktif.length+" data dimuat · pembaruan otomatis 60 detik.";
+ }catch(e){
+  target.innerHTML='<div class="pb_halaman_kosong">'+aman(e.message)+'. Halaman dan subhalaman tetap dapat dibuka; data khusus yang memerlukan autentikasi akan tersedia setelah sesi GitHub sah.</div>';
+  status.textContent="Data tidak dapat dimuat.";
+ }
+}
+buatKepala();muatData();timer=setInterval(muatData,60000);
+window.addEventListener("pagehide",()=>clearInterval(timer));
+})();
+
+})();
