@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Penjelasan ruang kerja .L, desktop virtual, serta layanan Reic MyBrowser MCP yang terbaca pada index.html.app.">
+<title>Lingkungan Kerja .L dan Layanan Peramban · PLANETBINTANG PUTIHBIRU</title>
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">PLANETBINTANG <span>PUTIHBIRU</span></a><a class="tautan" href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="halaman">
+<p class="label">Runtime dan Aplikasi · DOKUMENTASI SISTEM</p>
+<h1>Lingkungan Kerja .L dan Layanan Peramban</h1>
+<p class="pengantar">Penjelasan ruang kerja .L, desktop virtual, serta layanan Reic MyBrowser MCP yang terbaca pada index.html.app.</p>
+<figure class="gambar_utama"><img src="../gambar/antarmuka_portal_pb.svg" alt="Diagram vektor garis Lingkungan Kerja .L dan Layanan Peramban"><figcaption>Diagram vektor garis untuk menjelaskan hubungan komponen dan alur sistem.</figcaption></figure>
+<section class="isi_dokumen">
+<h2>Ruang lingkup dan bukti</h2>
+<p>Dokumen ini disusun dari pemeriksaan berkas repositori yang dapat dibaca pada cabang io. Keterangan mengenai fitur membedakan antara berkas tersedia, perilaku yang tampak pada kode, konfigurasi yang tercatat, dan layanan yang belum terhubung.</p>
+<ol><li><strong>Kedudukan .L.</strong> Direktori .L merupakan ruang sistem yang diminta untuk didokumentasikan dari repositori index.html.app.<ul><li>Pemetaan rinci harus didasarkan pada berkas yang dapat dibaca, bukan nama direktori saja.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Layanan MCP.</strong> Subdirektori .L/vmdesktopreic/mcp memiliki README, package.json, Dockerfile, dan server.mjs.<ul><li>Berkas ini mendokumentasikan server pembaca laman publik.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Nama layanan.</strong> README menyebut layanan dengan nama Reic MyBrowser.<ul><li>Nama ini adalah label layanan pada kode dan tidak membuktikan integrasi ke semua peramban.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Sifat baca-saja.</strong> Tool baca_laman_publik menggunakan metode GET untuk mengambil judul dan teks halaman HTTPS publik.<ul><li>Server tidak dirancang untuk mengirim formulir atau mengubah isi situs.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Daftar host.</strong> Target host dikendalikan melalui REIC_ALLOWED_TARGET_HOSTS dengan nilai bawaan planetbintang.github.io.<ul><li>Host lain harus ditambahkan secara sengaja ke daftar yang diizinkan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pemeriksaan DNS.</strong> Server memeriksa hasil DNS dan menolak alamat jaringan privat atau lokal.<ul><li>Pemeriksaan ini mengurangi risiko permintaan menuju jaringan internal.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pembatasan alamat.</strong> Alamat IP literal dan port selain 443 ditolak.<ul><li>Permintaan harus memakai hostname HTTPS yang sesuai.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pengalihan.</strong> Jumlah pengalihan dibatasi dan setiap tujuan diperiksa ulang.<ul><li>Pengalihan ke host yang tidak diizinkan tidak boleh diteruskan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Ukuran dan waktu.</strong> Respons dibatasi sampai 512 KB dan waktu permintaan memiliki batas.<ul><li>Batas ini mencegah pemrosesan respons yang terlalu besar atau terlalu lama.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Mode stdio.</strong> Server menyediakan mode stdio untuk proses lokal yang diluncurkan oleh host MCP.<ul><li>Allowlist target tetap berlaku meskipun transport memakai stdio.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Mode HTTP.</strong> Server menyediakan endpoint /mcp dan /healthz pada layanan HTTP.<ul><li>Endpoint jarak jauh memerlukan bearer token yang memadai.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Kredensial.</strong> Token disimpan pada variabel lingkungan dan tidak boleh dikomit ke repositori.<ul><li>Berkas .env harus tetap berada di luar kendali versi.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>GitHub Pages.</strong> Dokumentasi server menegaskan bahwa GitHub Pages hanya menyajikan berkas statis.<ul><li>Folder sumber MCP bukan endpoint layanan MCP yang berjalan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Hosting jarak jauh.</strong> Server HTTP memerlukan host Node persisten dan HTTPS.<ul><li>Alamat endpoint baru dapat diumumkan setelah layanan benar-benar dijalankan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pemeriksaan paket.</strong> Skrip npm run check disediakan untuk pemeriksaan proyek.<ul><li>Hasil pemeriksaan harus dicatat sebelum status runtime dinyatakan lulus.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li></ol>
+<h2>Kontrak pemeriksaan</h2>
+<pre><code>repositori_target = "planetbintang/planetbintang.putihbiru";
+cabang_target = "io";
+jumlah_poin = 15;
+langkah = ["periksa_sumber", "validasi_rujukan", "uji_tampilan", "catat_hasil"];
+status_berkas = "lulus_ditampilkan";
+status_layanan = "perlu_verifikasi_terpisah";</code></pre>
+<h2>Kriteria pemeliharaan</h2>
+<ul>
+<li>Pertahankan kode lama dan seluruh fitur yang tidak termasuk ruang lingkup penggantian.</li>
+<li>Gunakan penamaan berkas berbahasa Indonesia, huruf kecil, dan garis bawah bila diperlukan.</li>
+<li>Jangan menyatakan backend, autentikasi, DNS, TLS, atau trafik permanen aktif tanpa hasil pemeriksaan langsung.</li>
+<li>Perbarui indeks dokumentasi setiap kali dokumen ditambah, dipindahkan, atau dihapus.</li>
+<li>Periksa seluruh gambar dan tautan relatif setelah setiap perubahan.</li>
+</ul>
+</section>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · DOKUMENTASI SISTEM · CABANG io</footer>
+<script src="../mesin_rincian_dokumen.js" defer></script>
+</body>
+</html>
