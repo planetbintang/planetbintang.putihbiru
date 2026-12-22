@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Dokumentasi teknis rinci alur kerja, fungsi, data, keamanan, integrasi, dan batas operasional protokol sistem PlanetBintang.">
+<title>DOKUMENTASI RINCI OPERASIONAL SISTEM PB</title>
+
+<style>
+.utama{padding:34px 0 58px}.pengenal{font-size:10px;font-weight:800;letter-spacing:.18em;color:#2879b5}.ringkas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.angka{background:#fff;border:1px solid var(--garis);padding:15px}.angka b{display:block;color:var(--biru);font-size:20px}.alur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.alur article{border:1px solid var(--garis);padding:14px;background:#f7fbff}.alur b{color:var(--biru)}.tanda{display:inline-block;padding:3px 8px;border:1px solid var(--garis);background:#f5faff;color:#155b9e;font-size:11px;font-weight:700}.daftar_tautan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.daftar_tautan a{display:block;padding:10px;border:1px solid var(--garis);background:#fff;text-decoration:none;font-size:13px;font-weight:700}@media(max-width:700px){.ringkas,.alur,.daftar_tautan{grid-template-columns:1fr}.utama{padding-top:25px}}
+</style>
+<link rel="stylesheet" href="./tampilan_dokumentasi.css?v=20261221"></head>
+<body>
+<header class="kepala"><div class="bungkus"><div class="merek">√PB · PLANETBINTANG</div><a class="kembali" href="../../index.html">← KEMBALI KE SISTEM DOKUMENTASI</a></div></header>
+<main class="bungkus utama">
+<p class="pengenal">DOKUMEN 12 · RINCIAN TEKNIS DAN OPERASIONAL</p>
+<h1>RINCIAN OPERASIONAL SISTEM PB</h1>
+<p class="pengantar">Dokumen pendamping bagi Dokumentasi Sistem PB dan Dokumentasi Seluruh Sistem pada direktori √. Isinya menguraikan fungsi protokol website dan aplikasi, kontrak masukan dan keluaran, alur data, batas keamanan, penanganan kegagalan, serta langkah pemeriksaan berdasarkan kode sumber yang diperiksa.</p>
+<div class="ringkas">
+<div class="angka"><b>1.0.0</b><span>Versi protokol yang tercantum di kode sumber</span></div>
+<div class="angka"><b>9 kelompok</b><span>Kelompok fungsi dalam objek protokol</span></div>
+<div class="angka"><b>500 catatan</b><span>Batas panjang daftar audit di memori</span></div>
+</div>
+<section class="panel"><h2>1. Status bukti dan cara membaca dokumen</h2>
+<p>Rincian implementasi utama pada dokumen ini bersumber dari bahan teknis internal yang telah ditinjau. Nama dan tautan repositori sumber disembunyikan dari dokumentasi publik. Dokumen ini menjelaskan perilaku yang tampak pada kode yang diperiksa; dokumen ini tidak menyatakan bahwa semua fungsi sudah tersambung ke layanan produksi.</p>
+<div class="catatan"><b>Pembedaan penting:</b> fungsi yang tersedia pada objek JavaScript adalah implementasi pada berkas itu. Ketersediaan peladen, basis data jarak jauh, autentikasi nyata, penyedia AI, DNS, domain, atau penerbitan situs tetap membutuhkan konfigurasi dan layanan eksternal yang dapat diuji.</div>
+<table class="tabel"><thead><tr><th>Penanda</th><th>Arti</th><th>Cara verifikasi</th></tr></thead><tbody>
+<tr><td><span class="tanda">TERLIHAT DI KODE</span></td><td>Fungsi, properti, atau alur tertulis secara langsung di berkas sumber.</td><td>Baca implementasi dan jalankan uji fungsi terkait.</td></tr>
+<tr><td><span class="tanda">MEMERLUKAN KONFIGURASI</span></td><td>Kerangka pemanggilan tersedia, tetapi memerlukan penyedia, kredensial, endpoint, atau adaptor.</td><td>Periksa konfigurasi lingkungan dan lakukan uji integrasi.</td></tr>
+<tr><td><span class="tanda">BELUM DIBUKTIKAN</span></td><td>Tidak ada bukti cukup untuk menyatakan layanan eksternal aktif.</td><td>Perlu bukti runtime, respons layanan, dan rekaman pengujian.</td></tr>
+</tbody></table></section>
+<section class="panel"><h2>2. Peta hubungan sembilan kelompok</h2>
+<div class="alur">
+<article><b>Identitas</b><p>Memeriksa objek identitas dan menormalkan nama serta merek.</p></article>
+<article><b>Arsitektur</b><p>Memberi informasi lingkungan pelaksanaan peramban atau peladen.</p></article>
+<article><b>Pengelolaan</b><p>Mencatat proses yang dimulai dan menyelesaikan statusnya.</p></article>
+<article><b>Kecerdasan buatan</b><p>Mendaftarkan fungsi pemanggil penyedia dan meneruskan masukan.</p></article>
+<article><b>Komunikasi</b><p>Memeriksa skema alamat sebelum permintaan jaringan.</p></article>
+<article><b>Keamanan</b><p>Memvalidasi bidang wajib dan menyimpan catatan audit sementara.</p></article>
+<article><b>Pengembangan</b><p>Menjalankan pemeriksaan dan mencatat hasil pengujian.</p></article>
+<article><b>Publikasi</b><p>Memvalidasi alamat web dan memberi status pemeriksaan lokal.</p></article>
+<article><b>Data dan standardisasi</b><p>Menyimpan data JSON serta menyediakan aturan bahasa dan tanggal.</p></article>
+</div>
+<p>Objek induk menyediakan daftar kelompok, status ringkas, dan fungsi penghubung. Pemanggilan <code>hubungkan()</code> memasang objek <code>PBProtokolWebsiteAplikasiURL</code> pada lingkungan sasaran. Pada peramban, kode juga mengirim peristiwa <code>pb:protokol-siap</code> apabila objek <code>document</code> tersedia.</p></section>
+<section class="panel"><h2>3. Identitas dan arsitektur lingkungan</h2>
+<h3>3.1 Pemeriksaan identitas</h3><p>Masukan harus berupa objek. Hasil pemeriksaan memuat nilai <code>sah</code> berdasarkan keberadaan <code>data.nama</code>, nama yang dikonversi menjadi teks, dan merek yang memakai nilai bawaan PlanetBintang jika tidak disediakan.</p>
+<table class="tabel"><thead><tr><th>Masukan</th><th>Hasil yang dibentuk</th><th>Catatan pemeriksaan</th></tr></thead><tbody><tr><td><code>data.nama</code></td><td>Nilai kebenaran pada <code>sah</code> dan teks pada <code>nama</code>.</td><td>Nama kosong menghasilkan <code>sah: false</code>.</td></tr><tr><td><code>data.merek</code></td><td>Teks merek; nilai bawaan PlanetBintang.</td><td>Belum merupakan verifikasi merek atau kepemilikan.</td></tr><tr><td>Bukan objek</td><td>Kesalahan jenis data.</td><td>Pemanggil perlu menangani pengecualian.</td></tr></tbody></table>
+<h3>3.2 Deteksi lingkungan</h3><p>Kelompok arsitektur memuat fungsi backend, frontend, basis data, runtime, dan antarmuka sebagai cakupan. Fungsi status membedakan lingkungan melalui keberadaan <code>window</code>: jika tersedia disebut peramban, jika tidak disebut peladen. Deteksi ini hanya identifikasi lingkungan JavaScript, bukan pemeriksaan bahwa backend atau basis data benar-benar tersedia.</p></section>
+<section class="panel"><h2>4. Pengelolaan berkas dan proses</h2>
+<p>Kelompok pengelolaan menyediakan <code>Map</code> bernama <code>proses</code>, fungsi <code>mulai(kunci, tugas)</code>, dan <code>daftar()</code>. Fungsi mulai memeriksa bahwa tugas berupa fungsi, mencatat keadaan berjalan dan waktu mulai, lalu menjalankan tugas melalui rantai Promise. Bagian <code>finally</code> mengubah keadaan catatan menjadi selesai, baik tugas berhasil maupun gagal.</p>
+<ol><li>Pastikan kunci proses unik untuk pekerjaan yang tidak boleh saling menimpa.</li><li>Berikan fungsi tugas yang mengembalikan hasil langsung atau Promise.</li><li>Simpan hasil tugas pada pemanggil; daftar proses hanya mengembalikan kunci dan metadata status.</li><li>Tangani penolakan Promise pada pemanggil karena kesalahan tugas tetap diteruskan.</li><li>Gunakan penyimpanan persisten terpisah jika catatan proses harus bertahan setelah halaman atau proses dimulai ulang.</li></ol>
+<div class="catatan">Catatan proses berada di memori melalui <code>Map</code>. Kode ini tidak menyediakan antrean tahan-restart, pekerja latar, pembatasan konkurensi, atau penyimpanan riwayat permanen.</div></section>
+<section class="panel"><h2>5. Integrasi penyedia kecerdasan buatan</h2>
+<p>Kelompok kecerdasan menyediakan peta penyedia dan dua fungsi: <code>daftarkan(namaPenyedia, pemanggil)</code> serta <code>jalankan(namaPenyedia, masukan)</code>. Pendaftaran hanya menerima pemanggil berbentuk fungsi. Pelaksanaan mencari nama penyedia di peta dan meneruskan masukan ke fungsi tersebut.</p>
+<table class="tabel"><thead><tr><th>Tahap</th><th>Perilaku</th><th>Kegagalan yang perlu ditangani</th></tr></thead><tbody>
+<tr><td>Pendaftaran</td><td>Nama penyedia dipakai sebagai kunci pada <code>Map</code>.</td><td>Pemanggil bukan fungsi akan ditolak.</td></tr>
+<tr><td>Pemanggilan</td><td>Masukan diteruskan kepada fungsi penyedia yang terdaftar.</td><td>Nama tidak terdaftar menghasilkan kesalahan konfigurasi.</td></tr>
+<tr><td>Respons</td><td>Nilai hasil fungsi penyedia dikembalikan, termasuk Promise bila pemanggil asinkron.</td><td>Pemanggil harus menangani batas waktu, kegagalan jaringan, dan bentuk respons penyedia.</td></tr>
+</tbody></table>
+<p>Nama AIREBER, AICAIR, ChatGPT, GPT Codex, dan agen AI dicantumkan sebagai cakupan fungsi. Kode tidak otomatis menghubungkan layanan tersebut; setiap penyedia perlu didaftarkan dengan adaptor yang sah, pengelolaan rahasia yang aman, dan aturan penggunaan.</p></section>
+<section class="panel"><h2>6. Komunikasi jaringan dan pemeriksaan alamat</h2>
+<p>Fungsi <code>minta(url, pilihan)</code> memerlukan <code>fetch</code>, membentuk objek URL, hanya mengizinkan skema HTTP dan HTTPS, lalu menjalankan permintaan. Nilai <code>credentials</code> memakai pilihan pemanggil atau nilai bawaan <code>same-origin</code>. Respons dengan status HTTP yang tidak berhasil akan diubah menjadi kesalahan.</p>
+<h3>Urutan pengamanan</h3><ol><li>Validasi alamat dan skema sebelum pengiriman.</li><li>Tetapkan daftar host tujuan yang diizinkan pada lapisan aplikasi jika permintaan berasal dari masukan pengguna.</li><li>Jangan meneruskan token atau kredensial ke alamat yang tidak dipercaya.</li><li>Tetapkan batas waktu, pembatalan, dan kebijakan percobaan ulang pada pemanggil.</li><li>Periksa tipe konten dan bentuk data sebelum diproses.</li><li>Catat kode status dan identitas permintaan tanpa menyimpan rahasia.</li></ol>
+<div class="catatan">Pembatasan HTTP/HTTPS pada fungsi ini belum menjadi perlindungan lengkap terhadap akses jaringan internal, pengalihan ke host lain, atau penyalahgunaan endpoint. Validasi host dan aturan jaringan harus ditambahkan pada lapisan yang mengendalikan permintaan.</div></section>
+<section class="panel"><h2>7. Keamanan, validasi, dan audit</h2>
+<p>Kelompok keamanan menyediakan <code>wajibAda(nilai, namaBidang)</code>, <code>catat(peristiwa, rincian)</code>, dan <code>ringkasanAudit()</code>. Fungsi audit menyimpan waktu ISO, nama peristiwa, dan rincian ke dalam larik. Ketika jumlah catatan melebihi 500, catatan terlama dikeluarkan.</p>
+<ul><li>Validasi bidang wajib menolak nilai tidak terdefinisi, kosong-null, atau teks kosong.</li><li>Validasi tersebut belum memeriksa tipe, panjang, pola, kepemilikan, atau izin akses.</li><li>Catatan audit berada di memori dan dapat hilang saat lingkungan dimulai ulang.</li><li>Rincian audit perlu disaring agar tidak menyimpan kata sandi, token, kunci API, data pribadi sensitif, atau isi rahasia.</li><li>Otorisasi harus dilakukan pada backend; menyembunyikan tombol antarmuka bukan pengganti pemeriksaan izin.</li></ul></section>
+<section class="panel"><h2>8. Pengujian dan pengembangan</h2>
+<p>Fungsi <code>uji(namaUji, pemeriksaan)</code> menjalankan pemeriksaan, mengubah hasilnya menjadi nilai Boolean, membuat catatan berisi nama, hasil lulus, dan waktu, kemudian mengirimkannya ke audit dengan peristiwa pengujian.</p>
+<p>Jika pemeriksaan melempar kesalahan, fungsi tidak mengubahnya menjadi hasil gagal secara otomatis. Pelaksana rangkaian uji perlu menangkap pengecualian dan mengubahnya menjadi hasil terstruktur agar laporan tetap lengkap.</p>
+<table class="tabel"><thead><tr><th>Lapisan uji</th><th>Contoh pemeriksaan</th><th>Kriteria lulus</th></tr></thead><tbody>
+<tr><td>Unit</td><td>Identitas kosong, nama penyedia tidak terdaftar, bidang wajib.</td><td>Nilai dan kesalahan sesuai kontrak.</td></tr>
+<tr><td>Integrasi</td><td>Adaptor AI, permintaan HTTP, penyimpanan peramban.</td><td>Respons valid dan kegagalan dapat ditangani.</td></tr>
+<tr><td>Keamanan</td><td>Skema URL, masukan tidak sah, data audit.</td><td>Masukan berbahaya ditolak dan rahasia tidak tercatat.</td></tr>
+<tr><td>Regresi</td><td>Alur lama setelah perubahan.</td><td>Fungsi terdahulu tetap berjalan.</td></tr>
+</tbody></table></section>
+<section class="panel"><h2>9. Publikasi dan batas status kesiapan</h2>
+<p>Kelompok publikasi menyediakan pemeriksaan alamat melalui <code>alamat(alamat)</code>. Fungsi ini membentuk URL dan hanya menerima HTTP atau HTTPS. Fungsi <code>periksa()</code> mengembalikan objek kesiapan lokal dengan keterangan bahwa penerbitan membutuhkan kredensial dan persetujuan terpisah.</p>
+<div class="catatan"><b>Interpretasi status:</b> nilai <code>siap: true</code> pada pemeriksaan lokal bukan bukti bahwa GitHub Pages telah menerbitkan versi terbaru, DNS telah diarahkan, sertifikat TLS aktif, atau situs dapat diakses publik. Status publikasi harus diperiksa melalui cabang, commit, hasil tindakan Pages, DNS, sertifikat, dan pengujian URL langsung.</div>
+<h3>Daftar bukti penerbitan</h3><ol><li>Cabang target dan commit yang berisi perubahan.</li><li>Pengaturan sumber GitHub Pages sesuai metode penerbitan yang dipilih.</li><li>Status tindakan publikasi yang merujuk commit tersebut, jika tindakan digunakan.</li><li>Hasil resolusi DNS dan sertifikat TLS.</li><li>Respons URL produksi dan pemeriksaan halaman utama serta halaman dokumentasi.</li></ol></section>
+<section class="panel"><h2>10. Penyimpanan data dan standardisasi</h2>
+<h3>10.1 Penyimpanan JSON</h3><p>Fungsi simpan mengubah nilai menjadi JSON. Jika <code>localStorage</code> tersedia, data ditulis dengan awalan kunci <code>pb:</code>. Jika tidak, teks JSON disimpan di <code>Map</code> sementara. Fungsi ambil membaca teks dan menguraikannya kembali menjadi nilai. Jika kunci tidak ada, nilai bawaan dikembalikan.</p>
+<p>Karena <code>localStorage</code> dapat gagal akibat kebijakan peramban atau kuota, pemanggil perlu menangani kesalahan penyimpanan. Data pada <code>Map</code> hilang ketika lingkungan berakhir. Penyimpanan ini bukan basis data jarak jauh dan tidak menyediakan transaksi, sinkronisasi lintas perangkat, atau kendali akses pengguna.</p>
+<h3>10.2 Standardisasi</h3><p>Bahasa lokal yang ditetapkan adalah <code>id-ID</code>. Tanggal diformat memakai format tanggal panjang dan waktu medium Indonesia. Pemeriksaan nama berkas memangkas spasi tepi dan menolak karakter garis miring serta garis miring terbalik karena nama harus berupa satu bagian.</p>
+<p>Aturan nama berkas tersebut belum menerapkan seluruh standar penamaan proyek. Aturan khusus proyek seperti penggunaan bahasa Indonesia, pemisah garis bawah, larangan angka, larangan nama kosong, dan pemeriksaan benturan nama perlu diterapkan pada fungsi validasi tambahan.</p></section>
+<section class="panel"><h2>11. Alur data operasional yang disarankan</h2>
+<ol><li><b>Masukan:</b> antarmuka mengirim permintaan melalui lapisan layanan.</li><li><b>Identitas dan izin:</b> backend memeriksa sesi, identitas, peran, dan hak akses.</li><li><b>Validasi:</b> periksa bidang wajib, tipe, panjang, format, dan batas nilai.</li><li><b>Pelaksanaan:</b> pengelola proses menjalankan tugas; komunikasi atau penyedia AI dipanggil melalui adaptor.</li><li><b>Penyimpanan:</b> data tervalidasi disimpan pada penyimpanan yang sesuai klasifikasi publik atau privat.</li><li><b>Audit:</b> catat peristiwa dan hasil tanpa membocorkan rahasia.</li><li><b>Respons:</b> antarmuka menerima hasil yang sudah dinormalisasi dan menampilkan status yang akurat.</li><li><b>Pengujian:</b> jalankan uji unit, integrasi, keamanan, dan regresi sebelum publikasi.</li></ol>
+</section>
+<section class="panel"><h2>12. Peta dokumentasi yang saling terhubung</h2>
+<p>Dokumen ini merupakan pendamping teknis. Dokumen utama tetap menjadi pusat navigasi dan tidak digantikan.</p>
+<div class="daftar_tautan">
+<a href="../../index.html">Dokumen induk PB</a>
+<a href="./dokumentasi_seluruh_sistem_akar.html">Dokumentasi seluruh direktori √</a>
+<a href="./ekstensi_format_dan_penamaan_pb.html">Ekstensi format dan penamaan PB</a>
+Berkas sumber protokol internal
+</div>
+</section>
+<section class="panel"><h2>13. Daftar pemeriksaan pemeliharaan</h2>
+<ul><li>Pastikan versi protokol dan dokumentasi diperbarui bersamaan.</li><li>Uji setiap kelompok setelah perubahan kode.</li><li>Pastikan penyedia AI terdaftar secara eksplisit dan kesalahan penyedia ditangani.</li><li>Pastikan permintaan jaringan hanya menuju tujuan yang diizinkan.</li><li>Pastikan audit tidak memuat rahasia dan memiliki penyimpanan sesuai kebutuhan retensi.</li><li>Pastikan penyimpanan lokal tidak diperlakukan sebagai basis data produksi.</li><li>Pastikan status siap lokal tidak ditampilkan sebagai status publikasi berhasil.</li><li>Pastikan perubahan mempertahankan fungsi lama dan diuji sebagai regresi.</li><li>Catat setiap fitur sebagai terimplementasi, memerlukan konfigurasi, atau belum dibuktikan.</li></ul>
+</section>
+</main>
+<footer class="kaki"><div class="bungkus">PLANETBINTANG · DOKUMENTASI SISTEM PB · DOKUMEN 12<br>Dokumen teknis pendamping. Rujukan kode: sumber teknis internal.</div></footer>
+</body>
+</html>
