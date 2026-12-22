@@ -3,19 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Index · PlanetBintang PB://</title>
-<meta name="description" content="Index untuk GitHub, publikasi repositori, dan domain .putihbiru.">
+<meta name="description" content="Ruang kerja repositori PlanetBintang dengan navigasi dan fungsi pengelolaan bergaya GitHub.">
+<title>√/(pb://) · PlanetBintang</title>
 <link rel="stylesheet" href="../../../../../../tampilan.css">
 <link rel="stylesheet" href="../../../../../../tampilan_halaman.css">
 <link rel="stylesheet" href="../../../../../../standar_antarmuka.css">
-<link rel="stylesheet" href="../../../../../../penyempurnaan_tampilan_utama.css">
+<link rel="stylesheet" href="tampilan_github_pb.css">
 </head>
-<body>
-<header class="kepala"><a class="merek" href="../../../../../../index.html">√PB PLANETBINTANG</a><nav><a href="../../../../../../index.html">Pusat Kendali</a><a href="../../../../../../halaman/pengelolaan_publikasi_pengelolaan_domain_putihbiru.html">Domain .putihbiru</a></nav></header>
-<main class="isi"><p class="jejak">PB:// / INDEX</p>
-<section class="pb_hero"><div><small>RUANG KERJA MANDIRI</small><h1>√/(pb://)</h1><p>Pusat kendali sistem PlanetBintang untuk pengelolaan repositori, kode sumber, publikasi, domain .putihbiru, keamanan, dan pemantauan. Setiap layanan tetap memakai mesin dan berkas kerja yang sudah tersedia.</p></div><div class="pb_simbol">√</div></section>
-<section class="pusat_akses_utama" aria-label="Akses sistem utama"><a href="../../../../../../halaman/navigasi_utama.html"><span class="simbol_akses">⌂</span><strong>Navigasi Utama</strong><span>Beranda, pencarian, diskusi, dan ruang kerja.</span></a><a href="../../../../../../halaman/menu_repositori.html"><span class="simbol_akses">▤</span><strong>Menu Repositori</strong><span>Kode, cabang, berkas, rilis, dan kolaborasi.</span></a><a href="../../../../../../halaman/pengelolaan_publikasi.html"><span class="simbol_akses">↗</span><strong>Publikasi dan Domain</strong><span>Pages, DNS, HTTPS, dan domain .putihbiru.</span></a><a href="../../../../../../halaman/pemantauan_sistem.html"><span class="simbol_akses">◷</span><strong>Pemantauan Sistem</strong><span>Aktivitas, analitik, trafik, dan status layanan.</span></a></section>
-<section class="pb_toolbar"><label>Repositori<input id="namaRepositori" placeholder="pemilik/nama_repositori"></label><label>Cabang<input id="cabangKerja" value="io"></label><button id="muatRepositori">Muat data</button></section>
+<body class="gh_pb">
+<header class="gh_kepala">
+<a class="gh_merek" href="../../../../../../index.html"><span class="gh_logo">√</span><span>PLANETBINTANG</span></a>
+<div class="gh_cari"><span>⌕</span><input id="gh_cari_global" type="search" placeholder="Cari repositori, berkas, masalah, dan kode"></div>
+<div class="gh_akun"><button id="gh_buka_sesi" class="gh_tombol_ringkas">Koneksi</button><span id="gh_status_sesi">Publik</span></div>
+</header>
+<div class="gh_bilah_atas"><a href="../../../../../../index.html">Pusat Kendali</a><span>/</span><strong>√/(pb://)</strong><span class="gh_pemisah">·</span><span>Ruang kerja repositori</span></div>
+<main class="gh_tata">
+<aside class="gh_sisi">
+<div class="gh_repo_identitas"><div class="gh_avatar">√</div><div><strong id="gh_nama_repo_sisi">planetbintang/planetbintang.putihbiru</strong><small id="gh_visibilitas">Memuat repositori</small></div></div>
+<nav class="gh_navigasi" aria-label="Navigasi repositori">
+<button class="aktif" data-gh-tab="kode">▤ <span>Kode</span></button>
+<button data-gh-tab="masalah">◎ <span>Masalah</span></button>
+<button data-gh-tab="permintaan">⑂ <span>Permintaan penggabungan</span></button>
+<button data-gh-tab="tindakan">◷ <span>Tindakan</span></button>
+<button data-gh-tab="proyek">▦ <span>Proyek</span></button>
+<button data-gh-tab="wiki">▧ <span>Wiki</span></button>
+<button data-gh-tab="keamanan">◇ <span>Keamanan</span></button>
+<button data-gh-tab="wawasan">▥ <span>Wawasan</span></button>
+<button data-gh-tab="pengaturan">⚙ <span>Pengaturan</span></button>
+</nav>
+<div class="gh_sisi_bawah"><span>PB://</span><small>Ruang kerja mandiri PlanetBintang</small></div>
+</aside>
+<section class="gh_konten">
+<div class="gh_judul_repo">
+<div><div class="gh_jejak"><span>Repositori</span><span>/</span><strong id="gh_jalur_repo">planetbintang / planetbintang.putihbiru</strong><span class="gh_label_publik" id="gh_label_visibilitas">Publik</span></div><h1 id="gh_judul">planetbintang / planetbintang.putihbiru</h1><p id="gh_deskripsi">Ruang kerja pengelolaan kode sumber, cabang, berkas, dan aktivitas repositori.</p></div>
+<div class="gh_tindakan_repo"><button id="gh_salin_repo">Salin alamat</button><button id="gh_segarkan">↻ Segarkan</button></div>
+</div>
+<div class="gh_ringkasan" id="gh_ringkasan">
+<div><strong id="gh_bintang">—</strong><span>Bintang</span></div><div><strong id="gh_cabang_total">—</strong><span>Cabang</span></div><div><strong id="gh_berkas_total">—</strong><span>Item direktori</span></div><div><strong id="gh_komit_total">—</strong><span>Komit terbaru</span></div>
+</div>
+<div class="gh_bilah_tab" id="gh_bilah_tab">
+<button class="aktif" data-gh-tab="kode">▤ Kode</button><button data-gh-tab="masalah">◎ Masalah</button><button data-gh-tab="permintaan">⑂ Permintaan penggabungan</button><button data-gh-tab="tindakan">◷ Tindakan</button><button data-gh-tab="wawasan">▥ Wawasan</button>
+</div>
+<section class="gh_panel" id="gh_panel_kode">
+<div class="gh_alat_kode"><div class="gh_pilihan_cabang"><label for="gh_cabang">Cabang</label><select id="gh_cabang"><option value="io">io</option></select></div><button id="gh_cabang_baru">＋ Cabang</button><button id="gh_berkas_baru" class="utama">＋ Berkas</button></div>
+<div class="gh_bilah_jalur"><span>▤</span><strong id="gh_jalur_berkas">/</strong><button id="gh_akar">Akar</button></div>
+<div class="gh_daftar_berkas" id="gh_daftar_berkas"><div class="gh_memuat">Memuat isi repositori…</div></div>
+<div class="gh_baca_baca" id="gh_baca_baca">
+<div class="gh_baca_kepala"><strong id="gh_nama_berkas">README.md</strong><div><button id="gh_ubah_berkas">Ubah</button><button id="gh_simpan_berkas" class="utama" hidden>Simpan perubahan</button></div></div>
+<pre id="gh_pratinjau_berkas">Pilih berkas untuk melihat isinya.</pre>
+<textarea id="gh_editor_berkas" hidden spellcheck="false"></textarea>
+</div>
+</section>
+<section class="gh_panel gh_panel_data" id="gh_panel_masalah" hidden><div class="gh_panel_judul"><div><h2>Masalah</h2><p>Daftar masalah pada repositori aktif.</p></div><button id="gh_muat_masalah" class="utama">Muat masalah</button></div><div id="gh_daftar_masalah" class="gh_daftar_data">Pilih Muat masalah untuk mengambil data GitHub.</div></section>
+<section class="gh_panel gh_panel_data" id="gh_panel_permintaan" hidden><div class="gh_panel_judul"><div><h2>Permintaan penggabungan</h2><p>Peninjauan dan penggabungan perubahan kode.</p></div><button id="gh_muat_permintaan" class="utama">Muat permintaan</button></div><div id="gh_daftar_permintaan" class="gh_daftar_data">Pilih Muat permintaan untuk mengambil data GitHub.</div></section>
+<section class="gh_panel gh_panel_data" id="gh_panel_tindakan" hidden><div class="gh_panel_judul"><div><h2>Tindakan</h2><p>Riwayat pelaksanaan otomatis pada repositori.</p></div><button id="gh_muat_tindakan" class="utama">Muat tindakan</button></div><div id="gh_daftar_tindakan" class="gh_daftar_data">Pilih Muat tindakan untuk mengambil data GitHub.</div></section>
+<section class="gh_panel gh_panel_data" id="gh_panel_proyek" hidden><div class="gh_panel_judul"><div><h2>Proyek</h2><p>Ruang perencanaan dan pelacakan pekerjaan.</p></div></div><p>Pengelolaan proyek GitHub memerlukan izin proyek organisasi atau akun. Bagian ini disiapkan tanpa mengarang data.</p></section>
+<section class="gh_panel gh_panel_data" id="gh_panel_wiki" hidden><div class="gh_panel_judul"><div><h2>Wiki</h2><p>Dokumentasi repositori.</p></div></div><p>Wiki akan ditampilkan jika fitur Wiki tersedia pada repositori aktif.</p></section>
+<section class="gh_panel gh_panel_data" id="gh_panel_keamanan" hidden><div class="gh_panel_judul"><div><h2>Keamanan</h2><p>Peringatan dan kebijakan keamanan repositori.</p></div></div><p>Data keamanan ditampilkan sesuai izin akses akun GitHub.</p></section>
+<section class="gh_panel gh_panel_data" id="gh_panel_wawasan" hidden><div class="gh_panel_judul"><div><h2>Wawasan</h2><p>Aktivitas, kontribusi, dan statistik repositori.</p></div><button id="gh_muat_komit" class="utama">Muat komit</button></div><div id="gh_daftar_komit" class="gh_daftar_data">Pilih Muat komit untuk mengambil riwayat perubahan.</div></section>
+<section class="gh_panel gh_panel_data" id="gh_panel_pengaturan" hidden><div class="gh_panel_judul"><div><h2>Pengaturan repositori</h2><p>Identitas dan pengaturan repositori.</p></div></div><dl class="gh_pengaturan_repo"><dt>Nama lengkap</dt><dd id="gh_set_nama">—</dd><dt>Cabang utama</dt><dd id="gh_set_cabang">—</dd><dt>Alamat Git</dt><dd id="gh_set_git">—</dd><dt>Lisensi</dt><dd id="gh_set_lisensi">—</dd><dt>Alamat publik</dt><dd id="gh_set_url">—</dd></dl></section>
+<div class="gh_status" id="gh_status" role="status" aria-live="polite">Siap. Masukkan repositori untuk memulai.</div>
+</section>
+</main>
+<dialog id="gh_dialog_sesi"><form method="dialog" id="gh_form_sesi"><div class="gh_dialog_kepala"><h2>Koneksi GitHub</h2><button value="batal" aria-label="Tutup">×</button></div><p>Repositori publik dapat dibaca tanpa token. Token diperlukan untuk repositori privat dan tindakan tulis. Token hanya disimpan pada sesi peramban ini.</p><label>Token akses pribadi<input id="gh_token" type="password" autocomplete="off" placeholder="github_pat_…"></label><div class="gh_dialog_tindakan"><button value="batal">Batal</button><button id="gh_simpan_token" value="simpan" class="utama">Simpan sesi</button><button id="gh_hapus_token" value="hapus">Hapus token</button></div></form></dialog>
+<dialog id="gh_dialog_baru"><form method="dialog" id="gh_form_baru"><div class="gh_dialog_kepala"><h2>Berkas baru</h2><button value="batal" aria-label="Tutup">×</button></div><label>Nama berkas<input id="gh_nama_baru" required placeholder="dokumen_baru.md"></label><label>Isi berkas<textarea id="gh_isi_baru" rows="8"></textarea></label><div class="gh_dialog_tindakan"><button value="batal">Batal</button><button id="gh_buat_berkas" value="buat" class="utama">Buat berkas</button></div></form></dialog>
+<details class="gh_fungsi_lama"><summary>Fungsi lama dan perangkat lanjutan</summary>
 <section class="pb_panel"><h2>Koneksi GitHub</h2><label>Token<input id="tokenGitHub" type="password"></label><button id="simpanToken">Simpan sesi</button><button id="hapusToken">Akhiri sesi</button><button id="ujiKoneksi">Uji koneksi</button><output id="statusKoneksi"></output></section>
 <section class="pb_panel"><h2>Pengelolaan berkas</h2><form id="formBerkas"><label>Jalur<input id="jalurBerkas" required></label><label>Pesan<input id="pesanPerubahan" value="Perbarui Index"></label><label>Isi<textarea id="isiBerkas" required></textarea></label><button>Simpan ke GitHub</button></form><output id="statusBerkas"></output></section>
 <section class="pb_panel"><h2>Publikasi dan domain</h2><button id="periksaPages">Periksa Pages</button><button id="periksaDomain">Periksa domain</button><output id="hasilPublikasi"></output><form id="formDomain"><label>Subdomain<input id="namaSubdomain" required></label><label>Repositori tujuan<input id="tujuanDomain"></label><button>Catat .putihbiru</button></form><div id="daftarDomain"></div></section>
@@ -706,10 +758,9 @@
 <label>Identitas<input id="nilai_riwayat_perubahan"></label>
 <button data-fungsi="riwayat_perubahan">Jalankan Riwayat Perubahan</button><output id="hasil_riwayat_perubahan">Menunggu tindakan.</output>
 </section>
-</main>
-<footer>PlanetBintang · PB:// · GitHub dan domain .putihbiru</footer>
+</details>
+<footer class="gh_kaki">PLANETBINTANG · PB:// · Antarmuka pengelolaan repositori</footer>
 <script src="../../../../../../standar_antarmuka.js" defer></script>
 <script src="../../../../../../mesin.js" defer></script>
-<script src="index.js" defer></script>
-</body>
-</html>
+<script src="ruang_kerja.js" defer></script>
+</body></html>
