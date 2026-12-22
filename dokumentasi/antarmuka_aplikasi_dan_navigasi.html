@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Dokumentasi komponen navigasi, jendela, modal, panel, pencarian, dan pengalaman aplikasi pada repositori utama PlanetBintang.">
+<title>Antarmuka Aplikasi, Menu, dan Navigasi · PLANETBINTANG PUTIHBIRU</title>
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">PLANETBINTANG <span>PUTIHBIRU</span></a><a class="tautan" href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="halaman">
+<p class="label">Antarmuka dan Pengalaman Pengguna · DOKUMENTASI SISTEM</p>
+<h1>Antarmuka Aplikasi, Menu, dan Navigasi</h1>
+<p class="pengantar">Dokumentasi komponen navigasi, jendela, modal, panel, pencarian, dan pengalaman aplikasi pada repositori utama PlanetBintang.</p>
+<figure class="gambar_utama"><img src="../gambar/papan_kendali_sistem.svg" alt="Diagram vektor garis Antarmuka Aplikasi, Menu, dan Navigasi"><figcaption>Diagram vektor garis untuk menjelaskan hubungan komponen dan alur sistem.</figcaption></figure>
+<section class="isi_dokumen">
+<h2>Ruang lingkup dan bukti</h2>
+<p>Dokumen ini disusun dari pemeriksaan berkas repositori yang dapat dibaca pada cabang io. Keterangan mengenai fitur membedakan antara berkas tersedia, perilaku yang tampak pada kode, konfigurasi yang tercatat, dan layanan yang belum terhubung.</p>
+<ol><li><strong>Kerangka antarmuka.</strong> Kerangka portal memisahkan kepala halaman, navigasi, area kerja, panel, dan kaki halaman.<ul><li>Setiap bagian memiliki fungsi visual dan interaksi yang berbeda.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Identitas merek.</strong> Identitas √ dan PLANETBINTANG tampil sebagai pengenal ruang utama.<ul><li>Ejaan merek harus konsisten di seluruh halaman dan dokumentasi.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Navigasi samping.</strong> Menu samping menyediakan pintasan ke area utama aplikasi.<ul><li>Menu aktif perlu menunjukkan tujuan yang sedang dipilih.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Navigasi aplikasi.</strong> Direktori aplikasi memisahkan aplikasi utama, favorit, terbaru, dan terpasang.<ul><li>Status kategori harus bersumber dari data yang tersedia.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Tombol tindakan.</strong> Tombol memicu pembukaan, penutupan, pemilihan, atau perubahan tampilan.<ul><li>Setiap tombol perlu memiliki label aksesibel dan respons yang jelas.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Modal terpusat.</strong> Modal menampilkan konten aplikasi atau informasi tanpa meninggalkan portal utama.<ul><li>Modal harus mengelola fokus, gulir, dan keadaan penutupan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Panel geser.</strong> Panel geser digunakan untuk menampilkan rincian atau menu tambahan.<ul><li>Panel harus dapat ditutup tanpa mengubah data yang tidak terkait.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Jendela layanan.</strong> Pengelola jendela menampilkan layanan dalam area kerja dan mendukung keadaan terpilih.<ul><li>Perubahan ukuran atau fokus tidak boleh merusak posisi komponen lain.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Ruang kerja desktop.</strong> Antarmuka desktop membagi menu, meja kerja, dan lapisan modal.<ul><li>Tata letak harus diuji pada ukuran layar yang ditargetkan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pencarian utama.</strong> Kolom pencarian menerima nama sistem atau alamat pb://.<ul><li>Pencarian lokal tidak boleh diklaim sebagai pencarian web umum.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Kartu aplikasi.</strong> Kartu menampilkan nama, ringkasan, dan jenis aplikasi.<ul><li>Keterangan harus membedakan aplikasi internal dan tautan eksternal.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Notifikasi.</strong> Pemberitahuan memberi umpan balik atas tindakan pengguna.<ul><li>Pesan tidak boleh menyamarkan kegagalan sebagai keberhasilan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Penyimpanan preferensi.</strong> Pengaturan lokal dapat memakai penyimpanan peramban untuk preferensi atau riwayat.<ul><li>Data lokal dapat hilang ketika penyimpanan peramban dibersihkan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Aksesibilitas.</strong> Elemen interaktif perlu memiliki nama aksesibel, fokus terlihat, dan urutan papan ketik.<ul><li>Uji tanpa tetikus membantu memeriksa alur navigasi.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Konsistensi visual.</strong> Palet putih biru, garis tegas, dan tipografi konsisten digunakan pada tampilan dokumentasi dan portal.<ul><li>Gambar dokumentasi menggunakan SVG garis yang dapat diperbesar tanpa pecah.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li></ol>
+<h2>Kontrak pemeriksaan</h2>
+<pre><code>repositori_target = "planetbintang/planetbintang.putihbiru";
+cabang_target = "io";
+jumlah_poin = 15;
+langkah = ["periksa_sumber", "validasi_rujukan", "uji_tampilan", "catat_hasil"];
+status_berkas = "lulus_ditampilkan";
+status_layanan = "perlu_verifikasi_terpisah";</code></pre>
+<h2>Kriteria pemeliharaan</h2>
+<ul>
+<li>Pertahankan kode lama dan seluruh fitur yang tidak termasuk ruang lingkup penggantian.</li>
+<li>Gunakan penamaan berkas berbahasa Indonesia, huruf kecil, dan garis bawah bila diperlukan.</li>
+<li>Jangan menyatakan backend, autentikasi, DNS, TLS, atau trafik permanen aktif tanpa hasil pemeriksaan langsung.</li>
+<li>Perbarui indeks dokumentasi setiap kali dokumen ditambah, dipindahkan, atau dihapus.</li>
+<li>Periksa seluruh gambar dan tautan relatif setelah setiap perubahan.</li>
+</ul>
+</section>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · DOKUMENTASI SISTEM · CABANG io</footer>
+<script src="../mesin_rincian_dokumen.js" defer></script>
+</body>
+</html>
