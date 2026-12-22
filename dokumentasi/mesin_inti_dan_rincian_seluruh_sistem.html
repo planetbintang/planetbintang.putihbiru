@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="Spesifikasi sistem inti PlanetBintang, algoritma, rumus, representasi biner, simbol, dan mesin hitung yang dapat dijalankan."><title>Mesin Inti dan Spesifikasi Sistem · PLANETBINTANG</title><style>
+:root{color-scheme:light;--biru:#1459a6;--biru_muda:#eaf3ff;--garis:#d9e4f2;--teks:#17283d}*{box-sizing:border-box}body{margin:0;background:#f7faff;color:var(--teks);font:16px/1.65 system-ui,sans-serif}.kepala{padding:22px max(5vw,20px);background:white;border-bottom:1px solid var(--garis);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.merek{font-weight:800;letter-spacing:.08em;color:var(--biru)}a{color:var(--biru)}main{max-width:1100px;margin:auto;padding:30px 20px}.hero{padding:28px;background:linear-gradient(120deg,#fff,#eaf3ff);border:1px solid var(--garis);border-radius:18px}h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:.2em 0}h2{margin-top:38px}h3{margin:.2em 0;color:#123f78}h4{margin:18px 0 6px}.sistem,.alat{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:20px;margin:14px 0}.kategori,.catatan{color:#52657b;font-size:.92rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10243d;color:#e8f2ff;padding:14px;border-radius:9px;font:13px/1.6 ui-monospace,monospace}label{display:block;font-weight:650;margin:10px 0 5px}input,select,button{font:inherit;padding:10px 12px;border:1px solid #b9cbe0;border-radius:8px}input{width:100%;max-width:240px}button{background:var(--biru);color:white;border:0;cursor:pointer;margin:8px 5px 8px 0}.hasil{padding:14px;background:var(--biru_muda);border-radius:8px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.catatan{border-left:3px solid #8aadd8;padding-left:12px}.kaki{text-align:center;padding:25px;color:#61758d}@media(max-width:600px){main{padding:18px 12px}.hero,.sistem,.alat{padding:15px}}
+</style></head><body><header class="kepala"><a class="merek" href="../../index.html">PLANETBINTANG PUTIHBIRU</a><a href="../../index.html">KEMBALI KE PUSAT DOKUMENTASI</a></header><main><section class="hero"><p class="kategori">SPESIFIKASI INTI · CABANG io</p><h1>Mesin Inti dan Rincian Seluruh Sistem PlanetBintang</h1><p>Dokumen ini mengikat 40 kelompok dokumentasi ke spesifikasi algoritma, rumus, validasi, dan representasi biner. Blok kode merupakan contoh implementasi yang dapat dipakai setelah disesuaikan dengan kontrak sistem dan diuji pada lingkungan sasaran.</p><p><strong>Status:</strong> mesin hitung pada halaman ini dapat dijalankan di peramban. Integrasi repositori, layanan PEBE, server, DNS, dan runtime eksternal tetap berstatus belum diverifikasi.</p></section>
+<section class="alat"><h2>Mesin hitung dan konversi biner</h2><p>Masukkan bilangan bulat aman dan pilih operasi. Hasil desimal, biner, dan status validasi dihitung langsung pada halaman ini.</p><div class="grid"><div><label for="nilaiA">Bilangan pertama</label><input id="nilaiA" type="number" value="13" step="1"></div><div><label for="operasi">Operasi</label><select id="operasi"><option value="+">Tambah (+)</option><option value="-">Kurang (−)</option><option value="*">Kali (×)</option><option value="/">Bagi (÷)</option><option value="%">Sisa (%)</option><option value="^">Pangkat (^)</option><option value="=">Bandingkan (=)</option></select></div><div><label for="nilaiB">Bilangan kedua</label><input id="nilaiB" type="number" value="5" step="1"></div></div><button id="hitung" type="button">Jalankan perhitungan</button><div id="hasil" class="hasil" aria-live="polite">Menunggu masukan.</div><h3>Blok kode mesin hitung</h3><pre><code>fungsi hitung(a, operasi, b):
+  pastikan a dan b bilangan bulat aman
+  jika operasi = "÷" dan b = 0: tolak
+  hitung hasil sesuai operator yang dipilih
+  ubah hasil ke basis dua
+  tampilkan hasil dan status validasi</code></pre><h3>Dasar bilangan biner</h3><pre><code>13₁₀ = 1101₂
+5₁₀  = 0101₂
+13 + 5 = 18₁₀ = 10010₂
+0 = MATI atau SALAH
+1 = AKTIF atau BENAR</code></pre></section>
+<h2>Rincian sistem dan blok kode per poin</h2><p>Setiap poin memuat fungsi, algoritma atau rumus, contoh kode, dan penjelasan batas implementasi.</p><article class="sistem" id="sistem-1"><h3>1. Gambaran Sistem Bahasa dan Simbol PB</h3><p class="kategori">Bahasa dan Aksara</p><p>Memetakan karakter, token, kata, angka, dan operator menjadi unit yang dapat diperiksa.</p><h4>Rumus dan algoritma</h4><pre><code>token = teks.normalize("NFC").trim();</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Teks dinormalisasi ke Unicode NFC sebelum diproses.</p></article>
+<article class="sistem" id="sistem-2"><h3>2. Pemetaan Aksara Latin ke Aksara PB</h3><p class="kategori">Bahasa dan Aksara</p><p>Menggunakan tabel pasangan aksara yang eksplisit; karakter tanpa pasangan tetap dipertahankan.</p><h4>Rumus dan algoritma</h4><pre><code>hasil = [...teks].map(huruf =&gt; peta[huruf] ?? huruf).join("");</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Pemetaan hanya berlaku bagi pasangan yang telah didefinisikan.</p></article>
+<article class="sistem" id="sistem-3"><h3>3. Variasi Grafem dan Gaya Tulisan</h3><p class="kategori">Bahasa dan Aksara</p><p>Memisahkan identitas karakter dari variasi visual atau bentuk grafem.</p><h4>Rumus dan algoritma</h4><pre><code>kunci = karakter.normalize("NFC"); gaya = tema[kunci] ?? "bawaan";</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Gaya tampilan tidak mengubah nilai karakter.</p></article>
+<article class="sistem" id="sistem-4"><h3>4. Kaidah Transliterasi Aksara</h3><p class="kategori">Bahasa dan Aksara</p><p>Melakukan transliterasi dua arah dengan tabel dan pemeriksaan kehilangan informasi.</p><h4>Rumus dan algoritma</h4><pre><code>balik = Object.fromEntries(Object.entries(peta).map(([a,b])=&gt;[b,a]));</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Jika satu karakter memiliki beberapa padanan, sistem harus menandai ambiguitas.</p></article>
+<article class="sistem" id="sistem-5"><h3>5. Pembentukan Kata</h3><p class="kategori">Bahasa dan Aksara</p><p>Membentuk kata dari urutan karakter dan batas kata yang tervalidasi.</p><h4>Rumus dan algoritma</h4><pre><code>kata = teks.split(/\s+/u).filter(Boolean);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Pemisahan kata memakai spasi Unicode.</p></article>
+<article class="sistem" id="sistem-6"><h3>6. Struktur Kalimat</h3><p class="kategori">Bahasa dan Aksara</p><p>Memeriksa urutan unsur kalimat melalui aturan tata bahasa yang dapat dikonfigurasi.</p><h4>Rumus dan algoritma</h4><pre><code>unsur = kalimat.trim().split(/\s+/u); valid = unsur.length &gt; 0;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Ini pemeriksaan struktur dasar, bukan penilaian makna.</p></article>
+<article class="sistem" id="sistem-7"><h3>7. Ejaan, Tanda Baca, dan Spasi</h3><p class="kategori">Bahasa dan Aksara</p><p>Menormalkan spasi dan memeriksa tanda baca tanpa mengubah isi secara diam-diam.</p><h4>Rumus dan algoritma</h4><pre><code>rapi = teks.normalize("NFC").replace(/\s+/gu," ").trim();</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Perubahan ejaan harus dapat ditinjau sebelum disimpan.</p></article>
+<article class="sistem" id="sistem-8"><h3>8. Sistem Angka dan Bilangan</h3><p class="kategori">Angka dan Hitungan</p><p>Mengubah bilangan antara basis sepuluh dan basis dua dengan batas aman.</p><h4>Rumus dan algoritma</h4><pre><code>biner = BigInt(nilai).toString(2);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Bilangan bulat besar dihitung dengan BigInt.</p></article>
+<article class="sistem" id="sistem-9"><h3>9. Notasi Bilangan Khusus</h3><p class="kategori">Angka dan Hitungan</p><p>Mencatat notasi khusus melalui kamus simbol dan definisi yang disetujui.</p><h4>Rumus dan algoritma</h4><pre><code>arti = kamus_simbol[simbol] ?? "belum_didefinisikan";</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Simbol tanpa definisi tidak dieksekusi.</p></article>
+<article class="sistem" id="sistem-10"><h3>10. Operasi Penjumlahan</h3><p class="kategori">Angka dan Hitungan</p><p>Menjumlahkan dua bilangan dan menampilkan bentuk biner hasilnya.</p><h4>Rumus dan algoritma</h4><pre><code>hasil = a + b; biner = BigInt(hasil).toString(2);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Contoh bilangan bulat aman.</p></article>
+<article class="sistem" id="sistem-11"><h3>11. Operasi Pengurangan</h3><p class="kategori">Angka dan Hitungan</p><p>Menghitung selisih serta menangani hasil negatif.</p><h4>Rumus dan algoritma</h4><pre><code>hasil = a - b;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Nilai negatif dipertahankan sebagai bilangan bertanda.</p></article>
+<article class="sistem" id="sistem-12"><h3>12. Operasi Perkalian</h3><p class="kategori">Angka dan Hitungan</p><p>Mengalikan dua bilangan dan memeriksa batas nilai.</p><h4>Rumus dan algoritma</h4><pre><code>hasil = BigInt(a) * BigInt(b);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">BigInt mencegah kehilangan presisi bilangan bulat besar.</p></article>
+<article class="sistem" id="sistem-13"><h3>13. Operasi Pembagian</h3><p class="kategori">Angka dan Hitungan</p><p>Menghasilkan hasil bagi dan sisa serta menolak pembagi nol.</p><h4>Rumus dan algoritma</h4><pre><code>hasilBagi = Math.trunc(a / b); sisa = a % b;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Pembagian dengan nol menghasilkan kesalahan validasi.</p></article>
+<article class="sistem" id="sistem-14"><h3>14. Relasi Sama Dengan</h3><p class="kategori">Angka dan Hitungan</p><p>Membedakan perbandingan nilai dari pemberian nilai.</p><h4>Rumus dan algoritma</h4><pre><code>sama = (a === b);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Gunakan perbandingan ketat untuk menghindari konversi tipe tersembunyi.</p></article>
+<article class="sistem" id="sistem-15"><h3>15. Kuadrat dan Notasi Geometri</h3><p class="kategori">Angka dan Hitungan</p><p>Menghitung kuadrat, luas persegi, dan jarak Euclidean.</p><h4>Rumus dan algoritma</h4><pre><code>kuadrat = sisi ** 2; luas = panjang * lebar;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Satuan masukan harus sama dan dinyatakan.</p></article>
+<article class="sistem" id="sistem-16"><h3>16. Rumus dan Algoritma Hitung</h3><p class="kategori">Angka dan Hitungan</p><p>Menetapkan urutan operasi dan menguji hasil terhadap kasus batas.</p><h4>Rumus dan algoritma</h4><pre><code>hasil = (a + b) * c;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Tanda kurung menyatakan prioritas operasi.</p></article>
+<article class="sistem" id="sistem-17"><h3>17. Struktur Kalender PB</h3><p class="kategori">Kalender dan Waktu</p><p>Membentuk kisi kalender dari tanggal pertama dan jumlah hari pada bulan.</p><h4>Rumus dan algoritma</h4><pre><code>awal = new Date(tahun, bulan, 1).getDay();</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Indeks hari mengikuti aturan JavaScript, Minggu bernilai nol.</p></article>
+<article class="sistem" id="sistem-18"><h3>18. Nama Hari dan Siklus Pekan</h3><p class="kategori">Kalender dan Waktu</p><p>Memetakan indeks hari ke nama hari Indonesia.</p><h4>Rumus dan algoritma</h4><pre><code>nama = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][indeks];</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Indeks harus berada pada rentang nol sampai enam.</p></article>
+<article class="sistem" id="sistem-19"><h3>19. Penomoran Tanggal dan Bulan</h3><p class="kategori">Kalender dan Waktu</p><p>Memeriksa rentang tanggal berdasarkan jumlah hari bulan dan tahun kabisat.</p><h4>Rumus dan algoritma</h4><pre><code>kabisat = tahun % 400 === 0 || (tahun % 4 === 0 &amp;&amp; tahun % 100 !== 0);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Aturan Gregorian digunakan sebagai standar perhitungan.</p></article>
+<article class="sistem" id="sistem-20"><h3>20. Penanda Hari Khusus, Perayaan, dan Cuti</h3><p class="kategori">Kalender dan Waktu</p><p>Menyimpan penanda tanggal sebagai data terpisah dari mesin kalender.</p><h4>Rumus dan algoritma</h4><pre><code>penanda = daftarTanggal.get(kunciTanggal) ?? [];</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Tanggal khusus memerlukan sumber data yang dapat diverifikasi.</p></article>
+<article class="sistem" id="sistem-21"><h3>21. Arsitektur Direktori √ Lintas Repositori</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Memetakan direktori akar dan memvalidasi jalur relatif.</p><h4>Rumus dan algoritma</h4><pre><code>aman = !jalur.startsWith("/") &amp;&amp; !jalur.split("/").includes("..");</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Pemeriksaan ini bukan pengganti izin repositori.</p></article>
+<article class="sistem" id="sistem-22"><h3>22. Mesin AI dan Pengendalian Otomatis</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Mengurutkan tugas otomatis melalui status, prasyarat, dan hasil validasi.</p><h4>Rumus dan algoritma</h4><pre><code>bolehJalan = tugas.aktif === true &amp;&amp; tugas.valid === true;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Eksekusi membutuhkan runtime, izin, dan pencatatan.</p></article>
+<article class="sistem" id="sistem-23"><h3>23. PEBE dan Protokol pb://</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Mengurai skema pb dan menolak alamat di luar ruang nama yang diizinkan.</p><h4>Rumus dan algoritma</h4><pre><code>cocok = /^pb:\/\/[a-z0-9_./]+$/i.test(alamat);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Resolver pb:// belum tersedia hanya karena aturan alamat ini ditulis.</p></article>
+<article class="sistem" id="sistem-24"><h3>24. Integrasi Repositori dan Pencatatan</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Mencatat perubahan dengan identitas berkas, waktu, dan hasil pemeriksaan.</p><h4>Rumus dan algoritma</h4><pre><code>catatan = {jalur, waktu: new Date().toISOString(), status};</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Catatan harus ditulis ke penyimpanan yang memiliki izin.</p></article>
+<article class="sistem" id="sistem-25"><h3>25. Keamanan, Integritas, dan Status Sistem</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Memeriksa masukan, membatasi jalur, dan mencatat status sistem secara eksplisit.</p><h4>Rumus dan algoritma</h4><pre><code>status = valid ? "lulus_pemeriksaan" : "ditolak";</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Pemeriksaan lokal tidak membuktikan keamanan keseluruhan.</p></article>
+<article class="sistem" id="sistem-26"><h3>26. Rincian Seluruh Berkas Direktori √</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Menginventarisasi nama, tipe, ukuran, dan hash berkas.</p><h4>Rumus dan algoritma</h4><pre><code>sidik = await crypto.subtle.digest("SHA-256", data);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Hash hanya dapat dihitung terhadap data yang benar-benar tersedia.</p></article>
+<article class="sistem" id="sistem-27"><h3>27. Dokumentasi seluruh sistem akar</h3><p class="kategori">Dokumentasi Induk PlanetBintang</p><p>Menghubungkan dokumen sistem ke satu indeks terstruktur.</p><h4>Rumus dan algoritma</h4><pre><code>indeks = dokumen.map((d, i) =&gt; ({...d, urutan:i+1}));</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Indeks tidak menggantikan isi dokumen.</p></article>
+<article class="sistem" id="sistem-28"><h3>28. Identitas dan ruang lingkup PB</h3><p class="kategori">Dokumentasi Induk PlanetBintang</p><p>Menetapkan identitas, pemilik, ruang lingkup, dan batas klaim sistem.</p><h4>Rumus dan algoritma</h4><pre><code>identitas = {nama:"PLANETBINTANG", ruangLingkup:"sistem_digital"};</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Informasi legal harus didukung bukti terpisah.</p></article>
+<article class="sistem" id="sistem-29"><h3>29. Arsitektur dan komponen inti PB</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Menggambarkan hubungan antarkomponen melalui kontrak masukan dan keluaran.</p><h4>Rumus dan algoritma</h4><pre><code>keluaran = komponen.proses(masukan);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Setiap komponen memerlukan antarmuka dan penanganan kesalahan.</p></article>
+<article class="sistem" id="sistem-30"><h3>30. Pusat data dan penyimpanan PB</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Mengelompokkan data berdasarkan entitas dan kebijakan akses.</p><h4>Rumus dan algoritma</h4><pre><code>kunci = `${jenis}/${id}`;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Penyimpanan produksi membutuhkan basis data dan kontrol akses.</p></article>
+<article class="sistem" id="sistem-31"><h3>31. Fungsi dan layanan utama PB</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Mendaftarkan layanan melalui nama, masukan, keluaran, dan status.</p><h4>Rumus dan algoritma</h4><pre><code>layanan.set(nama, {fungsi, aktif:false});</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Pendaftaran fungsi tidak otomatis mengaktifkan layanan jaringan.</p></article>
+<article class="sistem" id="sistem-32"><h3>32. Konfigurasi produksi dan infrastruktur PB</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Memvalidasi konfigurasi domain, host, TLS, dan variabel lingkungan.</p><h4>Rumus dan algoritma</h4><pre><code>siap = Boolean(domain &amp;&amp; host &amp;&amp; sertifikat);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Nilai konfigurasi saja tidak membuktikan konektivitas.</p></article>
+<article class="sistem" id="sistem-33"><h3>33. Ekstensi format dan penamaan PB</h3><p class="kategori">Bahasa dan Aksara</p><p>Memetakan ekstensi ke jenis konten dan pengolah yang diizinkan.</p><h4>Rumus dan algoritma</h4><pre><code>jenis = petaEkstensi[ekstensi] ?? "tidak_dikenal";</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Ekstensi tidak boleh menentukan eksekusi tanpa validasi konten.</p></article>
+<article class="sistem" id="sistem-34"><h3>34. Board keyboard dan antarmuka PB</h3><p class="kategori">Bahasa dan Aksara</p><p>Mengubah masukan tombol menjadi perintah yang telah didaftarkan.</p><h4>Rumus dan algoritma</h4><pre><code>perintah = petaTombol[kodeTombol] ?? null;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Tombol asing tidak menjalankan tindakan.</p></article>
+<article class="sistem" id="sistem-35"><h3>35. Protokol PB URI dan routing</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Memisahkan skema, nama layanan, dan jalur tujuan.</p><h4>Rumus dan algoritma</h4><pre><code>bagian = alamat.match(/^pb:\/\/([^/]+)(\/.*)?$/i);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Rute harus diperiksa terhadap daftar layanan yang diizinkan.</p></article>
+<article class="sistem" id="sistem-36"><h3>36. BrowserView, WebView, dan manajemen jendela</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Mengelola riwayat navigasi, fokus, dan status jendela.</p><h4>Rumus dan algoritma</h4><pre><code>riwayat.push(lokasi); fokus = idJendela;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Kontrol jendela memerlukan antarmuka aplikasi yang mendukung.</p></article>
+<article class="sistem" id="sistem-37"><h3>37. Keamanan, integrasi, dan status pengembangan PB</h3><p class="kategori">Arsitektur PlanetBintang</p><p>Memeriksa asal integrasi, izin, dan status koneksi.</p><h4>Rumus dan algoritma</h4><pre><code>diizinkan = asalTerdaftar.has(asal) &amp;&amp; izin.includes(aksi);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Kunci rahasia tidak boleh disimpan pada kode sisi pengguna.</p></article>
+<article class="sistem" id="sistem-38"><h3>38. Dokumentasi pengembang</h3><p class="kategori">Tata Kelola Sistem</p><p>Menjalankan pengujian sebelum perubahan diterima.</p><h4>Rumus dan algoritma</h4><pre><code>lulus = hasilUji.every(u =&gt; u.lulus === true);</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Hasil uji harus berasal dari eksekusi nyata.</p></article>
+<article class="sistem" id="sistem-39"><h3>39. Dokumentasi integrasi eksternal</h3><p class="kategori">Tata Kelola Sistem</p><p>Menerapkan batas waktu, validasi skema, dan penanganan kegagalan API.</p><h4>Rumus dan algoritma</h4><pre><code>hasil = respons.ok ? await respons.json() : null;</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000001
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Koneksi eksternal membutuhkan endpoint dan kredensial yang sah.</p></article>
+<article class="sistem" id="sistem-40"><h3>40. Rincian operasional sistem PB</h3><p class="kategori">Tata Kelola Sistem</p><p>Menggabungkan status tugas, hasil pemeriksaan, dan catatan audit.</p><h4>Rumus dan algoritma</h4><pre><code>ringkasan = {jumlah:tugas.length, berhasil:tugas.filter(t=&gt;t.status==="berhasil").length};</code></pre><h4>Representasi biner dan status</h4><pre><code>0 = SALAH / MATI
+1 = BENAR / AKTIF
+status_biner = 00000000
+operasi = VALIDASI → PROSES → HASIL</code></pre><p class="catatan">Status operasional harus diambil dari runtime, bukan diasumsikan.</p></article>
+<section class="alat"><h2>Daftar simbol dan aturan eksekusi</h2><div class="grid"><div><strong>Aritmetika</strong><p>+ tambah · − kurang · × kali · ÷ bagi · % sisa · ^ pangkat</p></div><div><strong>Perbandingan</strong><p>= sama · ≠ tidak sama · &gt; lebih besar · &lt; lebih kecil · ≥ · ≤</p></div><div><strong>Logika</strong><p>∧ DAN · ∨ ATAU · ¬ TIDAK · ⊕ eksklusif</p></div><div><strong>Struktur</strong><p>→ alur · := penetapan · ∑ jumlah · √ akar · ∞ tak hingga</p></div></div><p class="catatan">Simbol matematika di atas adalah notasi. Operator yang dapat dijalankan harus diterjemahkan ke fungsi terdaftar. Simbol tak dikenal ditolak, bukan dieksekusi sebagai kode.</p></section>
+</main><footer class="kaki">PLANETBINTANG PUTIHBIRU · MESIN INTI DOKUMENTASI · CABANG io</footer><script>
+"use strict";
+const elemenA=document.getElementById("nilaiA"),elemenB=document.getElementById("nilaiB"),elemenOperasi=document.getElementById("operasi"),elemenHasil=document.getElementById("hasil");
+function jalankanHitungan(){const a=Number(elemenA.value),b=Number(elemenB.value),op=elemenOperasi.value;if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)){elemenHasil.textContent="DITOLAK: masukan harus bilangan bulat aman.";return}let hasil;switch(op){case "+":hasil=a+b;break;case "-":hasil=a-b;break;case "*":hasil=a*b;break;case "/":if(b===0){elemenHasil.textContent="DITOLAK: pembagian dengan nol.";return}hasil=a/b;break;case "%":if(b===0){elemenHasil.textContent="DITOLAK: pembagian dengan nol.";return}hasil=a%b;break;case "^":hasil=a**b;break;case "=":elemenHasil.textContent="Perbandingan: "+(a===b?"SAMA":"TIDAK SAMA")+" · biner A="+BigInt(a).toString(2)+" · biner B="+BigInt(b).toString(2);return;default:elemenHasil.textContent="DITOLAK: simbol tidak terdaftar.";return}if(!Number.isFinite(hasil)){elemenHasil.textContent="DITOLAK: hasil tidak terhingga atau di luar batas.";return}const bilanganBiner=Number.isInteger(hasil)&&Number.isSafeInteger(hasil)?BigInt(hasil).toString(2):"tidak tersedia untuk hasil pecahan";elemenHasil.textContent="STATUS: BERHASIL · HASIL: "+hasil+" · BINER: "+bilanganBiner+" · RUMUS: "+a+" "+op+" "+b+" = "+hasil}
+document.getElementById("hitung").addEventListener("click",jalankanHitungan);jalankanHitungan();
+</script></body></html>
