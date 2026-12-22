@@ -3,1123 +3,711 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f8fc">
-<meta name="description" content="Pusat kendali sistem PlanetBintang PutihBiru untuk pengelolaan repositori, kode, keamanan, integrasi, organisasi, dokumentasi, dan publikasi.">
-<title>PlanetBintang Mandiri · √PB</title>
+<title>Index · PlanetBintang PB://</title>
+<meta name="description" content="Index untuk GitHub, publikasi repositori, dan domain .putihbiru.">
 <link rel="stylesheet" href="tampilan.css">
+<link rel="stylesheet" href="tampilan_halaman.css">
 <link rel="stylesheet" href="standar_antarmuka.css">
 </head>
 <body>
-<header class="kepala">
-<a class="merek" href="./" aria-label="Beranda PlanetBintang">√PB <span>PLANETBINTANG MANDIRI</span></a>
-<nav aria-label="Navigasi halaman">
-<a href="../../index.html">Dokumentasi</a>
-<a href="halaman/pengelolaan_publikasi_pengelolaan_domain_putihbiru.html">Pengelolaan Domain</a>
-<span class="status">PB:// AKTIF</span>
-</nav>
-</header>
-<div class="kerangka">
-<aside class="sisi" aria-label="Panel navigasi sistem">
-<div class="identitas">
-<b class="simbol">√</b>
-<div><b>PUSAT KENDALI PB</b><small>Pengelolaan seluruh sistem</small></div>
-</div>
-<label class="cari">⌕ <input id="cariSemua" type="search" placeholder="Cari menu dan fungsi" autocomplete="off"></label>
-<nav id="navigasiKelompok" aria-label="Kelompok menu"></nav>
-<div class="sisi_bawah">PlanetBintang · cabang io</div>
-</aside>
-<main class="isi">
-<p class="jejak">PLANETBINTANG / √PB / √/(√pb://)</p>
-<section class="sambutan" aria-labelledby="judulUtama">
-<div>
-<small>RUANG KENDALI EKOSISTEM</small>
-<h1 id="judulUtama">PlanetBintang Mandiri</h1>
-<p>Pusat pengelolaan repositori, kode sumber, kolaborasi, keamanan, organisasi, dan publikasi.</p>
-<button id="bukaKoneksi" type="button">Hubungkan repositori</button>
-</div>
-<div class="gambar" aria-hidden="true">
-<svg viewBox="0 0 180 130" role="img">
-<g fill="none" stroke="#2876b8" stroke-width="2">
-<rect x="10" y="10" width="160" height="110" rx="5"/>
-<path d="M10 36h160M30 55h50M30 72h75M30 89h40M112 54h38v38h-38zM122 73l8 8 14-18"/>
-</g>
-</svg>
-</div>
+<header class="kepala"><a class="merek" href="index.html">√PB PLANETBINTANG</a><nav><a href="index.html">Pusat Kendali</a><a href="halaman/pengelolaan_publikasi_pengelolaan_domain_putihbiru.html">Domain .putihbiru</a></nav></header>
+<main class="isi"><p class="jejak">PB:// / INDEX</p>
+<section class="pb_hero"><div><small>RUANG KERJA MANDIRI</small><h1>Index</h1><p>Kelola index untuk GitHub, repositori, publikasi Pages, dan ruang nama .putihbiru.</p></div><div class="pb_simbol">√</div></section>
+<section class="pb_toolbar"><label>Repositori<input id="namaRepositori" placeholder="pemilik/nama_repositori"></label><label>Cabang<input id="cabangKerja" value="io"></label><button id="muatRepositori">Muat data</button></section>
+<section class="pb_panel"><h2>Koneksi GitHub</h2><label>Token<input id="tokenGitHub" type="password"></label><button id="simpanToken">Simpan sesi</button><button id="hapusToken">Akhiri sesi</button><button id="ujiKoneksi">Uji koneksi</button><output id="statusKoneksi"></output></section>
+<section class="pb_panel"><h2>Pengelolaan berkas</h2><form id="formBerkas"><label>Jalur<input id="jalurBerkas" required></label><label>Pesan<input id="pesanPerubahan" value="Perbarui Index"></label><label>Isi<textarea id="isiBerkas" required></textarea></label><button>Simpan ke GitHub</button></form><output id="statusBerkas"></output></section>
+<section class="pb_panel"><h2>Publikasi dan domain</h2><button id="periksaPages">Periksa Pages</button><button id="periksaDomain">Periksa domain</button><output id="hasilPublikasi"></output><form id="formDomain"><label>Subdomain<input id="namaSubdomain" required></label><label>Repositori tujuan<input id="tujuanDomain"></label><button>Catat .putihbiru</button></form><div id="daftarDomain"></div></section>
+<section class="pb_panel"><h2>Pencarian dan riwayat</h2><input id="cariData" type="search"><div id="hasilData"></div><ol id="riwayatAktivitas"></ol></section>
+<section class="pb_panel" id="panel_ringkasan">
+<small>FUNGSI 1</small>
+<h2>Ringkasan Index</h2>
+<p>Kelola ringkasan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_ringkasan"></label>
+<button data-fungsi="ringkasan">Jalankan Ringkasan</button><output id="hasil_ringkasan">Menunggu tindakan.</output>
 </section>
-<section class="ringkas" aria-label="Ringkasan sistem">
-<article><small>Kelompok sistem</small><b>14</b></article>
-<article><small>Halaman menu dan submenu</small><b id="angkaMenu">0</b></article>
-<article><small>Repositori tersambung</small><b id="angkaRepositori">—</b></article>
-<article><small>Status antarmuka</small><b>AKTIF</b></article>
+<section class="pb_panel" id="panel_identitas">
+<small>FUNGSI 2</small>
+<h2>Identitas Index</h2>
+<p>Kelola identitas, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_identitas"></label>
+<button data-fungsi="identitas">Jalankan Identitas</button><output id="hasil_identitas">Menunggu tindakan.</output>
 </section>
-<section aria-labelledby="judulSemuaMenu">
-<div class="judul"><div><small>PUSAT PENGELOLAAN</small><h2 id="judulSemuaMenu">Seluruh menu sistem</h2></div><span id="jumlahMenu"></span></div>
-<div id="kartuKelompok" class="kartu_kelompok"></div>
+<section class="pb_panel" id="panel_repositori">
+<small>FUNGSI 3</small>
+<h2>Repositori Index</h2>
+<p>Kelola repositori, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_repositori"></label>
+<button data-fungsi="repositori">Jalankan Repositori</button><output id="hasil_repositori">Menunggu tindakan.</output>
 </section>
-<section class="bagian_data" aria-labelledby="judulData">
-<div class="judul"><div><small>PUSAT DATA</small><h2 id="judulData">Data dan daftar sistem</h2></div><span>HTML · CSS · JavaScript</span></div>
-<div class="tautan_data">
-<a href="data/dokumentasi.html">Data Dokumentasi</a>
-<a href="data/menu_repositori.html">Data Menu Repositori</a>
-<a href="data/navigasi_utama.html">Data Navigasi Utama</a>
-<a href="data/pemantauan_sistem.html">Data Pemantauan Sistem</a>
-<a href="data/pemetaan_halaman.html">Pemetaan Halaman</a>
-<a href="data/pengaturan_akun.html">Pengaturan Akun</a>
-<a href="data/pengaturan_repositori.html">Pengaturan Repositori</a>
-<a href="data/pengelolaan_akun_dan_akses.html">Akun dan Akses</a>
-<a href="data/pengelolaan_integrasi.html">Integrasi</a>
-<a href="data/pengelolaan_keamanan.html">Keamanan</a>
-<a href="data/pengelolaan_kode.html">Pengelolaan Kode</a>
-<a href="data/pengelolaan_organisasi.html">Organisasi</a>
-<a href="data/pengelolaan_publikasi.html">Publikasi</a>
-<a href="data/pengembangan_lanjutan.html">Pengembangan Lanjutan</a>
-<a href="data/profil_pengguna.html">Profil Pengguna</a>
-<a href="pebe/planetbintang.github.io/github/com/√pb_/planetbintang/index.html">Inventaris Repositori PEBE</a>
-</div>
+<section class="pb_panel" id="panel_berkas">
+<small>FUNGSI 4</small>
+<h2>Berkas Index</h2>
+<p>Kelola berkas, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_berkas"></label>
+<button data-fungsi="berkas">Jalankan Berkas</button><output id="hasil_berkas">Menunggu tindakan.</output>
 </section>
-<section class="peta_menu" aria-labelledby="judulPeta">
-<div class="judul"><div><small>PETA FUNGSI</small><h2 id="judulPeta">Ruang kerja berdasarkan fungsi</h2></div><span>14 kelompok</span></div>
-<section class="kelompok_rinci" aria-labelledby="kel_navigasi_utama">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_navigasi_utama">Navigasi Utama</h3></div>
-<a href="halaman/navigasi_utama.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja navigasi utama menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/navigasi_utama_beranda.html">
-<span class="fungsi_nama">Beranda</span>
-<span class="fungsi_keterangan">Buka ruang beranda dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/navigasi_utama_repositori.html">
-<span class="fungsi_nama">Repositori</span>
-<span class="fungsi_keterangan">Buka ruang repositori dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/navigasi_utama_masalah.html">
-<span class="fungsi_nama">Masalah</span>
-<span class="fungsi_keterangan">Buka ruang masalah dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/navigasi_utama_permintaan_penggabungan.html">
-<span class="fungsi_nama">Permintaan Penggabungan</span>
-<span class="fungsi_keterangan">Buka ruang permintaan penggabungan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/navigasi_utama_diskusi.html">
-<span class="fungsi_nama">Diskusi</span>
-<span class="fungsi_keterangan">Buka ruang diskusi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/navigasi_utama_proyek.html">
-<span class="fungsi_nama">Proyek</span>
-<span class="fungsi_keterangan">Buka ruang proyek dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/navigasi_utama_jelajahi.html">
-<span class="fungsi_nama">Jelajahi</span>
-<span class="fungsi_keterangan">Buka ruang jelajahi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/navigasi_utama_pasar_aplikasi.html">
-<span class="fungsi_nama">Pasar Aplikasi</span>
-<span class="fungsi_keterangan">Buka ruang pasar aplikasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/navigasi_utama_pemberitahuan.html">
-<span class="fungsi_nama">Pemberitahuan</span>
-<span class="fungsi_keterangan">Buka ruang pemberitahuan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/navigasi_utama_pencarian.html">
-<span class="fungsi_nama">Pencarian</span>
-<span class="fungsi_keterangan">Buka ruang pencarian dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/navigasi_utama.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_direktori">
+<small>FUNGSI 5</small>
+<h2>Direktori Index</h2>
+<p>Kelola direktori, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_direktori"></label>
+<button data-fungsi="direktori">Jalankan Direktori</button><output id="hasil_direktori">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_menu_repositori">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_menu_repositori">Menu Repositori</h3></div>
-<a href="halaman/menu_repositori.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja menu repositori menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/menu_repositori_kode.html">
-<span class="fungsi_nama">Kode</span>
-<span class="fungsi_keterangan">Buka ruang kode dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/menu_repositori_cabang.html">
-<span class="fungsi_nama">Cabang</span>
-<span class="fungsi_keterangan">Buka ruang cabang dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/menu_repositori_label_versi.html">
-<span class="fungsi_nama">Label Versi</span>
-<span class="fungsi_keterangan">Buka ruang label versi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/menu_repositori_rilis.html">
-<span class="fungsi_nama">Rilis</span>
-<span class="fungsi_keterangan">Buka ruang rilis dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/menu_repositori_masalah.html">
-<span class="fungsi_nama">Masalah</span>
-<span class="fungsi_keterangan">Buka ruang masalah dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/menu_repositori_permintaan_penggabungan.html">
-<span class="fungsi_nama">Permintaan Penggabungan</span>
-<span class="fungsi_keterangan">Buka ruang permintaan penggabungan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/menu_repositori_otomasi.html">
-<span class="fungsi_nama">Otomasi</span>
-<span class="fungsi_keterangan">Buka ruang otomasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/menu_repositori_proyek.html">
-<span class="fungsi_nama">Proyek</span>
-<span class="fungsi_keterangan">Buka ruang proyek dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/menu_repositori_wiki.html">
-<span class="fungsi_nama">Wiki</span>
-<span class="fungsi_keterangan">Buka ruang wiki dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/menu_repositori_keamanan.html">
-<span class="fungsi_nama">Keamanan</span>
-<span class="fungsi_keterangan">Buka ruang keamanan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/menu_repositori.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_cabang">
+<small>FUNGSI 6</small>
+<h2>Cabang Index</h2>
+<p>Kelola cabang, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_cabang"></label>
+<button data-fungsi="cabang">Jalankan Cabang</button><output id="hasil_cabang">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pengaturan_repositori">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pengaturan_repositori">Pengaturan Repositori</h3></div>
-<a href="halaman/pengaturan_repositori.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pengaturan repositori menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pengaturan_repositori_nama_repositori.html">
-<span class="fungsi_nama">Nama Repositori</span>
-<span class="fungsi_keterangan">Buka ruang nama repositori dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_repositori_deskripsi.html">
-<span class="fungsi_nama">Deskripsi</span>
-<span class="fungsi_keterangan">Buka ruang deskripsi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_repositori_visibilitas.html">
-<span class="fungsi_nama">Visibilitas</span>
-<span class="fungsi_keterangan">Buka ruang visibilitas dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_repositori_kolaborator.html">
-<span class="fungsi_nama">Kolaborator</span>
-<span class="fungsi_keterangan">Buka ruang kolaborator dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_repositori_tim.html">
-<span class="fungsi_nama">Tim</span>
-<span class="fungsi_keterangan">Buka ruang tim dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_repositori_aturan_cabang.html">
-<span class="fungsi_nama">Aturan Cabang</span>
-<span class="fungsi_keterangan">Buka ruang aturan cabang dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_repositori_webhook.html">
-<span class="fungsi_nama">Webhook</span>
-<span class="fungsi_keterangan">Buka ruang webhook dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_repositori_halaman_publikasi.html">
-<span class="fungsi_nama">Halaman Publikasi</span>
-<span class="fungsi_keterangan">Buka ruang halaman publikasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_repositori_keamanan.html">
-<span class="fungsi_nama">Keamanan</span>
-<span class="fungsi_keterangan">Buka ruang keamanan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_repositori_integrasi.html">
-<span class="fungsi_nama">Integrasi</span>
-<span class="fungsi_keterangan">Buka ruang integrasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pengaturan_repositori.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_komit">
+<small>FUNGSI 7</small>
+<h2>Komit Index</h2>
+<p>Kelola komit, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_komit"></label>
+<button data-fungsi="komit">Jalankan Komit</button><output id="hasil_komit">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_profil_pengguna">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_profil_pengguna">Profil Pengguna</h3></div>
-<a href="halaman/profil_pengguna.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja profil pengguna menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/profil_pengguna_profil.html">
-<span class="fungsi_nama">Profil</span>
-<span class="fungsi_keterangan">Buka ruang profil dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/profil_pengguna_repositori_anda.html">
-<span class="fungsi_nama">Repositori Anda</span>
-<span class="fungsi_keterangan">Buka ruang repositori anda dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/profil_pengguna_proyek.html">
-<span class="fungsi_nama">Proyek</span>
-<span class="fungsi_keterangan">Buka ruang proyek dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/profil_pengguna_favorit.html">
-<span class="fungsi_nama">Favorit</span>
-<span class="fungsi_keterangan">Buka ruang favorit dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/profil_pengguna_cuplikan_kode.html">
-<span class="fungsi_nama">Cuplikan Kode</span>
-<span class="fungsi_keterangan">Buka ruang cuplikan kode dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/profil_pengguna_organisasi.html">
-<span class="fungsi_nama">Organisasi</span>
-<span class="fungsi_keterangan">Buka ruang organisasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/profil_pengguna_kontribusi.html">
-<span class="fungsi_nama">Kontribusi</span>
-<span class="fungsi_keterangan">Buka ruang kontribusi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/profil_pengguna_aktivitas.html">
-<span class="fungsi_nama">Aktivitas</span>
-<span class="fungsi_keterangan">Buka ruang aktivitas dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/profil_pengguna_pengaturan.html">
-<span class="fungsi_nama">Pengaturan</span>
-<span class="fungsi_keterangan">Buka ruang pengaturan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/profil_pengguna_riwayat.html">
-<span class="fungsi_nama">Riwayat</span>
-<span class="fungsi_keterangan">Buka ruang riwayat dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/profil_pengguna.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_riwayat">
+<small>FUNGSI 8</small>
+<h2>Riwayat Index</h2>
+<p>Kelola riwayat, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_riwayat"></label>
+<button data-fungsi="riwayat">Jalankan Riwayat</button><output id="hasil_riwayat">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pengaturan_akun">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pengaturan_akun">Pengaturan Akun</h3></div>
-<a href="halaman/pengaturan_akun.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pengaturan akun menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pengaturan_akun_profil.html">
-<span class="fungsi_nama">Profil</span>
-<span class="fungsi_keterangan">Buka ruang profil dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_akun_akun.html">
-<span class="fungsi_nama">Akun</span>
-<span class="fungsi_keterangan">Buka ruang akun dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_akun_tampilan.html">
-<span class="fungsi_nama">Tampilan</span>
-<span class="fungsi_keterangan">Buka ruang tampilan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_akun_aksesibilitas.html">
-<span class="fungsi_nama">Aksesibilitas</span>
-<span class="fungsi_keterangan">Buka ruang aksesibilitas dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_akun_pemberitahuan.html">
-<span class="fungsi_nama">Pemberitahuan</span>
-<span class="fungsi_keterangan">Buka ruang pemberitahuan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_akun_surel.html">
-<span class="fungsi_nama">Surel</span>
-<span class="fungsi_keterangan">Buka ruang surel dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_akun_kata_sandi.html">
-<span class="fungsi_nama">Kata Sandi</span>
-<span class="fungsi_keterangan">Buka ruang kata sandi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_akun_sesi.html">
-<span class="fungsi_nama">Sesi</span>
-<span class="fungsi_keterangan">Buka ruang sesi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_akun_kunci_ssh_dan_gpg.html">
-<span class="fungsi_nama">Kunci SSH dan GPG</span>
-<span class="fungsi_keterangan">Buka ruang kunci ssh dan gpg dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengaturan_akun_log_keamanan.html">
-<span class="fungsi_nama">Log Keamanan</span>
-<span class="fungsi_keterangan">Buka ruang log keamanan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pengaturan_akun.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_tag">
+<small>FUNGSI 9</small>
+<h2>Tag Index</h2>
+<p>Kelola tag, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_tag"></label>
+<button data-fungsi="tag">Jalankan Tag</button><output id="hasil_tag">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pengelolaan_kode">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pengelolaan_kode">Pengelolaan Kode</h3></div>
-<a href="halaman/pengelolaan_kode.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pengelolaan kode menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pengelolaan_kode_kode_sumber.html">
-<span class="fungsi_nama">Kode Sumber</span>
-<span class="fungsi_keterangan">Buka ruang kode sumber dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_kode_penyunting_berkas.html">
-<span class="fungsi_nama">Penyunting Berkas</span>
-<span class="fungsi_keterangan">Buka ruang penyunting berkas dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_kode_kendali_versi.html">
-<span class="fungsi_nama">Kendali Versi</span>
-<span class="fungsi_keterangan">Buka ruang kendali versi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_kode_cabang.html">
-<span class="fungsi_nama">Cabang</span>
-<span class="fungsi_keterangan">Buka ruang cabang dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_kode_simpan_perubahan.html">
-<span class="fungsi_nama">Simpan Perubahan</span>
-<span class="fungsi_keterangan">Buka ruang simpan perubahan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_kode_penggabungan.html">
-<span class="fungsi_nama">Penggabungan</span>
-<span class="fungsi_keterangan">Buka ruang penggabungan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_kode_kontributor.html">
-<span class="fungsi_nama">Kontributor</span>
-<span class="fungsi_keterangan">Buka ruang kontributor dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_kode_penerapan.html">
-<span class="fungsi_nama">Penerapan</span>
-<span class="fungsi_keterangan">Buka ruang penerapan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_kode_lingkungan.html">
-<span class="fungsi_nama">Lingkungan</span>
-<span class="fungsi_keterangan">Buka ruang lingkungan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_kode_riwayat_perubahan.html">
-<span class="fungsi_nama">Riwayat Perubahan</span>
-<span class="fungsi_keterangan">Buka ruang riwayat perubahan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pengelolaan_kode.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_rilis">
+<small>FUNGSI 10</small>
+<h2>Rilis Index</h2>
+<p>Kelola rilis, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_rilis"></label>
+<button data-fungsi="rilis">Jalankan Rilis</button><output id="hasil_rilis">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pengelolaan_keamanan">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pengelolaan_keamanan">Pengelolaan Keamanan</h3></div>
-<a href="halaman/pengelolaan_keamanan.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pengelolaan keamanan menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pengelolaan_keamanan_keamanan_kode.html">
-<span class="fungsi_nama">Keamanan Kode</span>
-<span class="fungsi_keterangan">Buka ruang keamanan kode dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_keamanan_pembaruan_dependensi.html">
-<span class="fungsi_nama">Pembaruan Dependensi</span>
-<span class="fungsi_keterangan">Buka ruang pembaruan dependensi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_keamanan_pemindaian_rahasia.html">
-<span class="fungsi_nama">Pemindaian Rahasia</span>
-<span class="fungsi_keterangan">Buka ruang pemindaian rahasia dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_keamanan_pemindaian_kode.html">
-<span class="fungsi_nama">Pemindaian Kode</span>
-<span class="fungsi_keterangan">Buka ruang pemindaian kode dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_keamanan_pemberitahuan_keamanan.html">
-<span class="fungsi_nama">Pemberitahuan Keamanan</span>
-<span class="fungsi_keterangan">Buka ruang pemberitahuan keamanan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_keamanan_grafik_dependensi.html">
-<span class="fungsi_nama">Grafik Dependensi</span>
-<span class="fungsi_keterangan">Buka ruang grafik dependensi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_keamanan_kunci_penerapan.html">
-<span class="fungsi_nama">Kunci Penerapan</span>
-<span class="fungsi_keterangan">Buka ruang kunci penerapan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_keamanan_autentikasi.html">
-<span class="fungsi_nama">Autentikasi</span>
-<span class="fungsi_keterangan">Buka ruang autentikasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_keamanan_log_keamanan.html">
-<span class="fungsi_nama">Log Keamanan</span>
-<span class="fungsi_keterangan">Buka ruang log keamanan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_keamanan_audit_akses.html">
-<span class="fungsi_nama">Audit Akses</span>
-<span class="fungsi_keterangan">Buka ruang audit akses dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pengelolaan_keamanan.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_masalah">
+<small>FUNGSI 11</small>
+<h2>Masalah Index</h2>
+<p>Kelola masalah, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_masalah"></label>
+<button data-fungsi="masalah">Jalankan Masalah</button><output id="hasil_masalah">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pengelolaan_integrasi">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pengelolaan_integrasi">Pengelolaan Integrasi</h3></div>
-<a href="halaman/pengelolaan_integrasi.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pengelolaan integrasi menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pengelolaan_integrasi_aplikasi_terhubung.html">
-<span class="fungsi_nama">Aplikasi Terhubung</span>
-<span class="fungsi_keterangan">Buka ruang aplikasi terhubung dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_integrasi_aplikasi.html">
-<span class="fungsi_nama">Aplikasi</span>
-<span class="fungsi_keterangan">Buka ruang aplikasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_integrasi_webhook.html">
-<span class="fungsi_nama">Webhook</span>
-<span class="fungsi_keterangan">Buka ruang webhook dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_integrasi_antarmuka_rest.html">
-<span class="fungsi_nama">Antarmuka REST</span>
-<span class="fungsi_keterangan">Buka ruang antarmuka rest dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_integrasi_antarmuka_graphql.html">
-<span class="fungsi_nama">Antarmuka GraphQL</span>
-<span class="fungsi_keterangan">Buka ruang antarmuka graphql dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_integrasi_aplikasi_oauth.html">
-<span class="fungsi_nama">Aplikasi OAuth</span>
-<span class="fungsi_keterangan">Buka ruang aplikasi oauth dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_integrasi_token_akses_pribadi.html">
-<span class="fungsi_nama">Token Akses Pribadi</span>
-<span class="fungsi_keterangan">Buka ruang token akses pribadi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_integrasi_kunci_akses.html">
-<span class="fungsi_nama">Kunci Akses</span>
-<span class="fungsi_keterangan">Buka ruang kunci akses dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_integrasi_integrasi.html">
-<span class="fungsi_nama">Integrasi</span>
-<span class="fungsi_keterangan">Buka ruang integrasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_integrasi_riwayat_integrasi.html">
-<span class="fungsi_nama">Riwayat Integrasi</span>
-<span class="fungsi_keterangan">Buka ruang riwayat integrasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pengelolaan_integrasi.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_diskusi">
+<small>FUNGSI 12</small>
+<h2>Diskusi Index</h2>
+<p>Kelola diskusi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_diskusi"></label>
+<button data-fungsi="diskusi">Jalankan Diskusi</button><output id="hasil_diskusi">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_dokumentasi">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_dokumentasi">Dokumentasi</h3></div>
-<a href="halaman/dokumentasi.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja dokumentasi menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/dokumentasi_berkas_pengantar.html">
-<span class="fungsi_nama">Berkas Pengantar</span>
-<span class="fungsi_keterangan">Buka ruang berkas pengantar dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/dokumentasi_wiki.html">
-<span class="fungsi_nama">Wiki</span>
-<span class="fungsi_keterangan">Buka ruang wiki dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/dokumentasi_panduan_pengguna.html">
-<span class="fungsi_nama">Panduan Pengguna</span>
-<span class="fungsi_keterangan">Buka ruang panduan pengguna dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/dokumentasi_dokumentasi_teknis.html">
-<span class="fungsi_nama">Dokumentasi Teknis</span>
-<span class="fungsi_keterangan">Buka ruang dokumentasi teknis dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/dokumentasi_rilis.html">
-<span class="fungsi_nama">Rilis</span>
-<span class="fungsi_keterangan">Buka ruang rilis dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/dokumentasi_catatan_perubahan.html">
-<span class="fungsi_nama">Catatan Perubahan</span>
-<span class="fungsi_keterangan">Buka ruang catatan perubahan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/dokumentasi_panduan_kontribusi.html">
-<span class="fungsi_nama">Panduan Kontribusi</span>
-<span class="fungsi_keterangan">Buka ruang panduan kontribusi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/dokumentasi_lisensi.html">
-<span class="fungsi_nama">Lisensi</span>
-<span class="fungsi_keterangan">Buka ruang lisensi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/dokumentasi_kebijakan_keamanan.html">
-<span class="fungsi_nama">Kebijakan Keamanan</span>
-<span class="fungsi_keterangan">Buka ruang kebijakan keamanan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/dokumentasi_pedoman_perilaku.html">
-<span class="fungsi_nama">Pedoman Perilaku</span>
-<span class="fungsi_keterangan">Buka ruang pedoman perilaku dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/dokumentasi.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_permintaan_penggabungan">
+<small>FUNGSI 13</small>
+<h2>Permintaan Penggabungan Index</h2>
+<p>Kelola permintaan penggabungan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_permintaan_penggabungan"></label>
+<button data-fungsi="permintaan_penggabungan">Jalankan Permintaan Penggabungan</button><output id="hasil_permintaan_penggabungan">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pemantauan_sistem">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pemantauan_sistem">Pemantauan Sistem</h3></div>
-<a href="halaman/pemantauan_sistem.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pemantauan sistem menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pemantauan_sistem_lalu_lintas.html">
-<span class="fungsi_nama">Lalu Lintas</span>
-<span class="fungsi_keterangan">Buka ruang lalu lintas dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pemantauan_sistem_analitik.html">
-<span class="fungsi_nama">Analitik</span>
-<span class="fungsi_keterangan">Buka ruang analitik dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pemantauan_sistem_kontributor.html">
-<span class="fungsi_nama">Kontributor</span>
-<span class="fungsi_keterangan">Buka ruang kontributor dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pemantauan_sistem_perubahan_tersimpan.html">
-<span class="fungsi_nama">Perubahan Tersimpan</span>
-<span class="fungsi_keterangan">Buka ruang perubahan tersimpan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pemantauan_sistem_frekuensi_kode.html">
-<span class="fungsi_nama">Frekuensi Kode</span>
-<span class="fungsi_keterangan">Buka ruang frekuensi kode dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pemantauan_sistem_jaringan_repositori.html">
-<span class="fungsi_nama">Jaringan Repositori</span>
-<span class="fungsi_keterangan">Buka ruang jaringan repositori dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pemantauan_sistem_repositori_turunan.html">
-<span class="fungsi_nama">Repositori Turunan</span>
-<span class="fungsi_keterangan">Buka ruang repositori turunan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pemantauan_sistem_aktivitas.html">
-<span class="fungsi_nama">Aktivitas</span>
-<span class="fungsi_keterangan">Buka ruang aktivitas dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pemantauan_sistem_statistik_repositori.html">
-<span class="fungsi_nama">Statistik Repositori</span>
-<span class="fungsi_keterangan">Buka ruang statistik repositori dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pemantauan_sistem_status_layanan.html">
-<span class="fungsi_nama">Status Layanan</span>
-<span class="fungsi_keterangan">Buka ruang status layanan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pemantauan_sistem.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_proyek">
+<small>FUNGSI 14</small>
+<h2>Proyek Index</h2>
+<p>Kelola proyek, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_proyek"></label>
+<button data-fungsi="proyek">Jalankan Proyek</button><output id="hasil_proyek">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pengelolaan_organisasi">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pengelolaan_organisasi">Pengelolaan Organisasi</h3></div>
-<a href="halaman/pengelolaan_organisasi.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pengelolaan organisasi menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pengelolaan_organisasi_ikhtisar.html">
-<span class="fungsi_nama">Ikhtisar</span>
-<span class="fungsi_keterangan">Buka ruang ikhtisar dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_organisasi_repositori.html">
-<span class="fungsi_nama">Repositori</span>
-<span class="fungsi_keterangan">Buka ruang repositori dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_organisasi_anggota.html">
-<span class="fungsi_nama">Anggota</span>
-<span class="fungsi_keterangan">Buka ruang anggota dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_organisasi_tim.html">
-<span class="fungsi_nama">Tim</span>
-<span class="fungsi_keterangan">Buka ruang tim dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_organisasi_proyek.html">
-<span class="fungsi_nama">Proyek</span>
-<span class="fungsi_keterangan">Buka ruang proyek dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_organisasi_diskusi.html">
-<span class="fungsi_nama">Diskusi</span>
-<span class="fungsi_keterangan">Buka ruang diskusi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_organisasi_pengaturan.html">
-<span class="fungsi_nama">Pengaturan</span>
-<span class="fungsi_keterangan">Buka ruang pengaturan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_organisasi_hak_anggota.html">
-<span class="fungsi_nama">Hak Anggota</span>
-<span class="fungsi_keterangan">Buka ruang hak anggota dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_organisasi_keamanan_organisasi.html">
-<span class="fungsi_nama">Keamanan Organisasi</span>
-<span class="fungsi_keterangan">Buka ruang keamanan organisasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_organisasi_penagihan.html">
-<span class="fungsi_nama">Penagihan</span>
-<span class="fungsi_keterangan">Buka ruang penagihan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pengelolaan_organisasi.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_wiki">
+<small>FUNGSI 15</small>
+<h2>Wiki Index</h2>
+<p>Kelola wiki, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_wiki"></label>
+<button data-fungsi="wiki">Jalankan Wiki</button><output id="hasil_wiki">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pengembangan_lanjutan">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pengembangan_lanjutan">Pengembangan Lanjutan</h3></div>
-<a href="halaman/pengembangan_lanjutan.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pengembangan lanjutan menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pengembangan_lanjutan_pengaturan_pengembang.html">
-<span class="fungsi_nama">Pengaturan Pengembang</span>
-<span class="fungsi_keterangan">Buka ruang pengaturan pengembang dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengembangan_lanjutan_pengelolaan_api.html">
-<span class="fungsi_nama">Pengelolaan API</span>
-<span class="fungsi_keterangan">Buka ruang pengelolaan api dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengembangan_lanjutan_aplikasi_oauth.html">
-<span class="fungsi_nama">Aplikasi OAuth</span>
-<span class="fungsi_keterangan">Buka ruang aplikasi oauth dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengembangan_lanjutan_aplikasi_terhubung.html">
-<span class="fungsi_nama">Aplikasi Terhubung</span>
-<span class="fungsi_keterangan">Buka ruang aplikasi terhubung dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengembangan_lanjutan_token_akses_pribadi.html">
-<span class="fungsi_nama">Token Akses Pribadi</span>
-<span class="fungsi_keterangan">Buka ruang token akses pribadi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengembangan_lanjutan_kunci_ssh.html">
-<span class="fungsi_nama">Kunci SSH</span>
-<span class="fungsi_keterangan">Buka ruang kunci ssh dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengembangan_lanjutan_kunci_gpg.html">
-<span class="fungsi_nama">Kunci GPG</span>
-<span class="fungsi_keterangan">Buka ruang kunci gpg dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengembangan_lanjutan_webhook.html">
-<span class="fungsi_nama">Webhook</span>
-<span class="fungsi_keterangan">Buka ruang webhook dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengembangan_lanjutan_konfigurasi_git.html">
-<span class="fungsi_nama">Konfigurasi Git</span>
-<span class="fungsi_keterangan">Buka ruang konfigurasi git dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengembangan_lanjutan_kumpulan_aturan_repositori.html">
-<span class="fungsi_nama">Kumpulan Aturan Repositori</span>
-<span class="fungsi_keterangan">Buka ruang kumpulan aturan repositori dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pengembangan_lanjutan.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_kolaborator">
+<small>FUNGSI 16</small>
+<h2>Kolaborator Index</h2>
+<p>Kelola kolaborator, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_kolaborator"></label>
+<button data-fungsi="kolaborator">Jalankan Kolaborator</button><output id="hasil_kolaborator">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pengelolaan_publikasi">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pengelolaan_publikasi">Pengelolaan Publikasi</h3></div>
-<a href="halaman/pengelolaan_publikasi.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pengelolaan publikasi menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pengelolaan_publikasi_halaman_publikasi.html">
-<span class="fungsi_nama">Halaman Publikasi</span>
-<span class="fungsi_keterangan">Buka ruang halaman publikasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_publikasi_domain_khusus.html">
-<span class="fungsi_nama">Domain Khusus</span>
-<span class="fungsi_keterangan">Buka ruang domain khusus dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_publikasi_sumber_publikasi.html">
-<span class="fungsi_nama">Sumber Publikasi</span>
-<span class="fungsi_keterangan">Buka ruang sumber publikasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_publikasi_pembangunan.html">
-<span class="fungsi_nama">Pembangunan</span>
-<span class="fungsi_keterangan">Buka ruang pembangunan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_publikasi_penerapan.html">
-<span class="fungsi_nama">Penerapan</span>
-<span class="fungsi_keterangan">Buka ruang penerapan dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_publikasi_konfigurasi_dns.html">
-<span class="fungsi_nama">Konfigurasi DNS</span>
-<span class="fungsi_keterangan">Buka ruang konfigurasi dns dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_publikasi_https.html">
-<span class="fungsi_nama">HTTPS</span>
-<span class="fungsi_keterangan">Buka ruang https dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_publikasi_status_publikasi.html">
-<span class="fungsi_nama">Status Publikasi</span>
-<span class="fungsi_keterangan">Buka ruang status publikasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_publikasi_riwayat_publikasi.html">
-<span class="fungsi_nama">Riwayat Publikasi</span>
-<span class="fungsi_keterangan">Buka ruang riwayat publikasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_publikasi_pemeriksaan_publikasi.html">
-<span class="fungsi_nama">Pemeriksaan Publikasi</span>
-<span class="fungsi_keterangan">Buka ruang pemeriksaan publikasi dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pengelolaan_publikasi.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_tim">
+<small>FUNGSI 17</small>
+<h2>Tim Index</h2>
+<p>Kelola tim, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_tim"></label>
+<button data-fungsi="tim">Jalankan Tim</button><output id="hasil_tim">Menunggu tindakan.</output>
 </section>
-<section class="kelompok_rinci" aria-labelledby="kel_pengelolaan_domain_putihbiru">
-<header class="kelompok_rinci_kepala">
-<div><small>KELOMPOK SISTEM</small><h3 id="kel_pengelolaan_domain_putihbiru">Pengelolaan Domain .putihbiru</h3></div>
-<a href="halaman/pengelolaan_domain_putihbiru.html">Buka kelompok</a>
-</header>
-<p class="kelompok_rinci_keterangan">Ruang kerja pengelolaan domain .putihbiru menyediakan navigasi terarah untuk membaca data, memeriksa keadaan, dan menjalankan pengelolaan sesuai hak akses.</p>
-<ul class="daftar_fungsi">
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_pemeriksaan_nama_domain.html">
-<span class="fungsi_nama">Pemeriksaan Nama Domain</span>
-<span class="fungsi_keterangan">Buka ruang pemeriksaan nama domain dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_pembuatan_subdomain.html">
-<span class="fungsi_nama">Pembuatan Subdomain</span>
-<span class="fungsi_keterangan">Buka ruang pembuatan subdomain dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_pemetaan_domain.html">
-<span class="fungsi_nama">Pemetaan Domain</span>
-<span class="fungsi_keterangan">Buka ruang pemetaan domain dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_konfigurasi_dns.html">
-<span class="fungsi_nama">Konfigurasi DNS</span>
-<span class="fungsi_keterangan">Buka ruang konfigurasi dns dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_pemeriksaan_dns.html">
-<span class="fungsi_nama">Pemeriksaan DNS</span>
-<span class="fungsi_keterangan">Buka ruang pemeriksaan dns dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_penerbitan_https.html">
-<span class="fungsi_nama">Penerbitan HTTPS</span>
-<span class="fungsi_keterangan">Buka ruang penerbitan https dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_sertifikat_tls.html">
-<span class="fungsi_nama">Sertifikat TLS</span>
-<span class="fungsi_keterangan">Buka ruang sertifikat tls dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_daftar_domain.html">
-<span class="fungsi_nama">Daftar Domain</span>
-<span class="fungsi_keterangan">Buka ruang daftar domain dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_status_domain.html">
-<span class="fungsi_nama">Status Domain</span>
-<span class="fungsi_keterangan">Buka ruang status domain dan tampilkan informasi terkait.</span>
-</a>
-</li>
-<li>
-<a href="halaman/pengelolaan_domain_putihbiru_riwayat_perubahan_domain.html">
-<span class="fungsi_nama">Riwayat Perubahan Domain</span>
-<span class="fungsi_keterangan">Buka ruang riwayat perubahan domain dan tampilkan informasi terkait.</span>
-</a>
-</li>
-</ul>
-<div class="kelompok_rinci_bawah">
-<span>Rute internal PB://</span>
-<a href="halaman/pengelolaan_domain_putihbiru.html">Lihat seluruh fungsi kelompok</a>
-</div>
+<section class="pb_panel" id="panel_aturan_cabang">
+<small>FUNGSI 18</small>
+<h2>Aturan Cabang Index</h2>
+<p>Kelola aturan cabang, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_aturan_cabang"></label>
+<button data-fungsi="aturan_cabang">Jalankan Aturan Cabang</button><output id="hasil_aturan_cabang">Menunggu tindakan.</output>
 </section>
+<section class="pb_panel" id="panel_keamanan">
+<small>FUNGSI 19</small>
+<h2>Keamanan Index</h2>
+<p>Kelola keamanan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_keamanan"></label>
+<button data-fungsi="keamanan">Jalankan Keamanan</button><output id="hasil_keamanan">Menunggu tindakan.</output>
 </section>
-<section class="koneksi" id="panelKoneksi" aria-labelledby="judulKoneksi">
-<div>
-<small>KONEKSI REPOSITORI</small>
-<h2 id="judulKoneksi">Akses repositori PlanetBintang</h2>
-<p>Masukkan token akses pribadi dengan izin minimum yang diperlukan. Token hanya disimpan pada sesi tab dan tidak ditulis ke berkas situs.</p>
-</div>
-<div>
-<label for="tokenAkses">Token akses pribadi</label>
-<input id="tokenAkses" type="password" autocomplete="off">
-<button id="sambungkan" type="button">Sambungkan</button>
-<p id="statusKoneksi" role="status" aria-live="polite">Belum tersambung.</p>
-</div>
+<section class="pb_panel" id="panel_peringatan">
+<small>FUNGSI 20</small>
+<h2>Peringatan Index</h2>
+<p>Kelola peringatan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_peringatan"></label>
+<button data-fungsi="peringatan">Jalankan Peringatan</button><output id="hasil_peringatan">Menunggu tindakan.</output>
 </section>
-<footer>PLANETBINTANG · √PB · PB://</footer>
+<section class="pb_panel" id="panel_kerentanan">
+<small>FUNGSI 21</small>
+<h2>Kerentanan Index</h2>
+<p>Kelola kerentanan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_kerentanan"></label>
+<button data-fungsi="kerentanan">Jalankan Kerentanan</button><output id="hasil_kerentanan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_kunci_akses">
+<small>FUNGSI 22</small>
+<h2>Kunci Akses Index</h2>
+<p>Kelola kunci akses, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_kunci_akses"></label>
+<button data-fungsi="kunci_akses">Jalankan Kunci Akses</button><output id="hasil_kunci_akses">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_webhook">
+<small>FUNGSI 23</small>
+<h2>Webhook Index</h2>
+<p>Kelola webhook, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_webhook"></label>
+<button data-fungsi="webhook">Jalankan Webhook</button><output id="hasil_webhook">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_integrasi">
+<small>FUNGSI 24</small>
+<h2>Integrasi Index</h2>
+<p>Kelola integrasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_integrasi"></label>
+<button data-fungsi="integrasi">Jalankan Integrasi</button><output id="hasil_integrasi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_organisasi">
+<small>FUNGSI 25</small>
+<h2>Organisasi Index</h2>
+<p>Kelola organisasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_organisasi"></label>
+<button data-fungsi="organisasi">Jalankan Organisasi</button><output id="hasil_organisasi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_anggota">
+<small>FUNGSI 26</small>
+<h2>Anggota Index</h2>
+<p>Kelola anggota, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_anggota"></label>
+<button data-fungsi="anggota">Jalankan Anggota</button><output id="hasil_anggota">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_undangan">
+<small>FUNGSI 27</small>
+<h2>Undangan Index</h2>
+<p>Kelola undangan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_undangan"></label>
+<button data-fungsi="undangan">Jalankan Undangan</button><output id="hasil_undangan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_publikasi">
+<small>FUNGSI 28</small>
+<h2>Publikasi Index</h2>
+<p>Kelola publikasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_publikasi"></label>
+<button data-fungsi="publikasi">Jalankan Publikasi</button><output id="hasil_publikasi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_github_pages">
+<small>FUNGSI 29</small>
+<h2>GitHub Pages Index</h2>
+<p>Kelola github pages, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_github_pages"></label>
+<button data-fungsi="github_pages">Jalankan GitHub Pages</button><output id="hasil_github_pages">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_status_publikasi">
+<small>FUNGSI 30</small>
+<h2>Status Publikasi Index</h2>
+<p>Kelola status publikasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_status_publikasi"></label>
+<button data-fungsi="status_publikasi">Jalankan Status Publikasi</button><output id="hasil_status_publikasi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_domain">
+<small>FUNGSI 31</small>
+<h2>Domain Index</h2>
+<p>Kelola domain, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_domain"></label>
+<button data-fungsi="domain">Jalankan Domain</button><output id="hasil_domain">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_subdomain">
+<small>FUNGSI 32</small>
+<h2>Subdomain Index</h2>
+<p>Kelola subdomain, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_subdomain"></label>
+<button data-fungsi="subdomain">Jalankan Subdomain</button><output id="hasil_subdomain">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_dns">
+<small>FUNGSI 33</small>
+<h2>DNS Index</h2>
+<p>Kelola dns, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_dns"></label>
+<button data-fungsi="dns">Jalankan DNS</button><output id="hasil_dns">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_https">
+<small>FUNGSI 34</small>
+<h2>HTTPS Index</h2>
+<p>Kelola https, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_https"></label>
+<button data-fungsi="https">Jalankan HTTPS</button><output id="hasil_https">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_metadata">
+<small>FUNGSI 35</small>
+<h2>Metadata Index</h2>
+<p>Kelola metadata, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_metadata"></label>
+<button data-fungsi="metadata">Jalankan Metadata</button><output id="hasil_metadata">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_statistik">
+<small>FUNGSI 36</small>
+<h2>Statistik Index</h2>
+<p>Kelola statistik, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_statistik"></label>
+<button data-fungsi="statistik">Jalankan Statistik</button><output id="hasil_statistik">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_bahasa">
+<small>FUNGSI 37</small>
+<h2>Bahasa Index</h2>
+<p>Kelola bahasa, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_bahasa"></label>
+<button data-fungsi="bahasa">Jalankan Bahasa</button><output id="hasil_bahasa">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_lisensi">
+<small>FUNGSI 38</small>
+<h2>Lisensi Index</h2>
+<p>Kelola lisensi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_lisensi"></label>
+<button data-fungsi="lisensi">Jalankan Lisensi</button><output id="hasil_lisensi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_topik">
+<small>FUNGSI 39</small>
+<h2>Topik Index</h2>
+<p>Kelola topik, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_topik"></label>
+<button data-fungsi="topik">Jalankan Topik</button><output id="hasil_topik">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_kontributor">
+<small>FUNGSI 40</small>
+<h2>Kontributor Index</h2>
+<p>Kelola kontributor, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_kontributor"></label>
+<button data-fungsi="kontributor">Jalankan Kontributor</button><output id="hasil_kontributor">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_aktivitas">
+<small>FUNGSI 41</small>
+<h2>Aktivitas Index</h2>
+<p>Kelola aktivitas, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_aktivitas"></label>
+<button data-fungsi="aktivitas">Jalankan Aktivitas</button><output id="hasil_aktivitas">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pemberitahuan">
+<small>FUNGSI 42</small>
+<h2>Pemberitahuan Index</h2>
+<p>Kelola pemberitahuan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pemberitahuan"></label>
+<button data-fungsi="pemberitahuan">Jalankan Pemberitahuan</button><output id="hasil_pemberitahuan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_preferensi">
+<small>FUNGSI 43</small>
+<h2>Preferensi Index</h2>
+<p>Kelola preferensi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_preferensi"></label>
+<button data-fungsi="preferensi">Jalankan Preferensi</button><output id="hasil_preferensi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_sesi">
+<small>FUNGSI 44</small>
+<h2>Sesi Index</h2>
+<p>Kelola sesi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_sesi"></label>
+<button data-fungsi="sesi">Jalankan Sesi</button><output id="hasil_sesi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_aplikasi_berizin">
+<small>FUNGSI 45</small>
+<h2>Aplikasi Berizin Index</h2>
+<p>Kelola aplikasi berizin, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_aplikasi_berizin"></label>
+<button data-fungsi="aplikasi_berizin">Jalankan Aplikasi Berizin</button><output id="hasil_aplikasi_berizin">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_audit">
+<small>FUNGSI 46</small>
+<h2>Audit Index</h2>
+<p>Kelola audit, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_audit"></label>
+<button data-fungsi="audit">Jalankan Audit</button><output id="hasil_audit">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_validasi">
+<small>FUNGSI 47</small>
+<h2>Validasi Index</h2>
+<p>Kelola validasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_validasi"></label>
+<button data-fungsi="validasi">Jalankan Validasi</button><output id="hasil_validasi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pencarian">
+<small>FUNGSI 48</small>
+<h2>Pencarian Index</h2>
+<p>Kelola pencarian, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pencarian"></label>
+<button data-fungsi="pencarian">Jalankan Pencarian</button><output id="hasil_pencarian">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_penyaringan">
+<small>FUNGSI 49</small>
+<h2>Penyaringan Index</h2>
+<p>Kelola penyaringan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_penyaringan"></label>
+<button data-fungsi="penyaringan">Jalankan Penyaringan</button><output id="hasil_penyaringan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pengurutan">
+<small>FUNGSI 50</small>
+<h2>Pengurutan Index</h2>
+<p>Kelola pengurutan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pengurutan"></label>
+<button data-fungsi="pengurutan">Jalankan Pengurutan</button><output id="hasil_pengurutan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_ekspor_data">
+<small>FUNGSI 51</small>
+<h2>Ekspor Data Index</h2>
+<p>Kelola ekspor data, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_ekspor_data"></label>
+<button data-fungsi="ekspor_data">Jalankan Ekspor Data</button><output id="hasil_ekspor_data">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_impor_data">
+<small>FUNGSI 52</small>
+<h2>Impor Data Index</h2>
+<p>Kelola impor data, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_impor_data"></label>
+<button data-fungsi="impor_data">Jalankan Impor Data</button><output id="hasil_impor_data">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pemulihan">
+<small>FUNGSI 53</small>
+<h2>Pemulihan Index</h2>
+<p>Kelola pemulihan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pemulihan"></label>
+<button data-fungsi="pemulihan">Jalankan Pemulihan</button><output id="hasil_pemulihan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_cadangan">
+<small>FUNGSI 54</small>
+<h2>Cadangan Index</h2>
+<p>Kelola cadangan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_cadangan"></label>
+<button data-fungsi="cadangan">Jalankan Cadangan</button><output id="hasil_cadangan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pengaturan">
+<small>FUNGSI 55</small>
+<h2>Pengaturan Index</h2>
+<p>Kelola pengaturan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pengaturan"></label>
+<button data-fungsi="pengaturan">Jalankan Pengaturan</button><output id="hasil_pengaturan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_hak_akses">
+<small>FUNGSI 56</small>
+<h2>Hak Akses Index</h2>
+<p>Kelola hak akses, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_hak_akses"></label>
+<button data-fungsi="hak_akses">Jalankan Hak Akses</button><output id="hasil_hak_akses">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_token">
+<small>FUNGSI 57</small>
+<h2>Token Index</h2>
+<p>Kelola token, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_token"></label>
+<button data-fungsi="token">Jalankan Token</button><output id="hasil_token">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_koneksi">
+<small>FUNGSI 58</small>
+<h2>Koneksi Index</h2>
+<p>Kelola koneksi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_koneksi"></label>
+<button data-fungsi="koneksi">Jalankan Koneksi</button><output id="hasil_koneksi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_penerapan">
+<small>FUNGSI 59</small>
+<h2>Penerapan Index</h2>
+<p>Kelola penerapan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_penerapan"></label>
+<button data-fungsi="penerapan">Jalankan Penerapan</button><output id="hasil_penerapan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_lingkungan">
+<small>FUNGSI 60</small>
+<h2>Lingkungan Index</h2>
+<p>Kelola lingkungan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_lingkungan"></label>
+<button data-fungsi="lingkungan">Jalankan Lingkungan</button><output id="hasil_lingkungan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pemeriksaan">
+<small>FUNGSI 61</small>
+<h2>Pemeriksaan Index</h2>
+<p>Kelola pemeriksaan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pemeriksaan"></label>
+<button data-fungsi="pemeriksaan">Jalankan Pemeriksaan</button><output id="hasil_pemeriksaan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_kesehatan_sistem">
+<small>FUNGSI 62</small>
+<h2>Kesehatan Sistem Index</h2>
+<p>Kelola kesehatan sistem, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_kesehatan_sistem"></label>
+<button data-fungsi="kesehatan_sistem">Jalankan Kesehatan Sistem</button><output id="hasil_kesehatan_sistem">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_antrean">
+<small>FUNGSI 63</small>
+<h2>Antrean Index</h2>
+<p>Kelola antrean, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_antrean"></label>
+<button data-fungsi="antrean">Jalankan Antrean</button><output id="hasil_antrean">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_tugas">
+<small>FUNGSI 64</small>
+<h2>Tugas Index</h2>
+<p>Kelola tugas, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_tugas"></label>
+<button data-fungsi="tugas">Jalankan Tugas</button><output id="hasil_tugas">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_jadwal">
+<small>FUNGSI 65</small>
+<h2>Jadwal Index</h2>
+<p>Kelola jadwal, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_jadwal"></label>
+<button data-fungsi="jadwal">Jalankan Jadwal</button><output id="hasil_jadwal">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_catatan">
+<small>FUNGSI 66</small>
+<h2>Catatan Index</h2>
+<p>Kelola catatan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_catatan"></label>
+<button data-fungsi="catatan">Jalankan Catatan</button><output id="hasil_catatan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_dokumentasi">
+<small>FUNGSI 67</small>
+<h2>Dokumentasi Index</h2>
+<p>Kelola dokumentasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_dokumentasi"></label>
+<button data-fungsi="dokumentasi">Jalankan Dokumentasi</button><output id="hasil_dokumentasi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_versi">
+<small>FUNGSI 68</small>
+<h2>Versi Index</h2>
+<p>Kelola versi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_versi"></label>
+<button data-fungsi="versi">Jalankan Versi</button><output id="hasil_versi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_perubahan">
+<small>FUNGSI 69</small>
+<h2>Perubahan Index</h2>
+<p>Kelola perubahan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_perubahan"></label>
+<button data-fungsi="perubahan">Jalankan Perubahan</button><output id="hasil_perubahan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_persetujuan">
+<small>FUNGSI 70</small>
+<h2>Persetujuan Index</h2>
+<p>Kelola persetujuan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_persetujuan"></label>
+<button data-fungsi="persetujuan">Jalankan Persetujuan</button><output id="hasil_persetujuan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_peninjauan">
+<small>FUNGSI 71</small>
+<h2>Peninjauan Index</h2>
+<p>Kelola peninjauan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_peninjauan"></label>
+<button data-fungsi="peninjauan">Jalankan Peninjauan</button><output id="hasil_peninjauan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pengujian">
+<small>FUNGSI 72</small>
+<h2>Pengujian Index</h2>
+<p>Kelola pengujian, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pengujian"></label>
+<button data-fungsi="pengujian">Jalankan Pengujian</button><output id="hasil_pengujian">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_paket">
+<small>FUNGSI 73</small>
+<h2>Paket Index</h2>
+<p>Kelola paket, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_paket"></label>
+<button data-fungsi="paket">Jalankan Paket</button><output id="hasil_paket">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_dependensi">
+<small>FUNGSI 74</small>
+<h2>Dependensi Index</h2>
+<p>Kelola dependensi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_dependensi"></label>
+<button data-fungsi="dependensi">Jalankan Dependensi</button><output id="hasil_dependensi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_cache">
+<small>FUNGSI 75</small>
+<h2>Cache Index</h2>
+<p>Kelola cache, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_cache"></label>
+<button data-fungsi="cache">Jalankan Cache</button><output id="hasil_cache">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_penyimpanan">
+<small>FUNGSI 76</small>
+<h2>Penyimpanan Index</h2>
+<p>Kelola penyimpanan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_penyimpanan"></label>
+<button data-fungsi="penyimpanan">Jalankan Penyimpanan</button><output id="hasil_penyimpanan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pencatatan">
+<small>FUNGSI 77</small>
+<h2>Pencatatan Index</h2>
+<p>Kelola pencatatan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pencatatan"></label>
+<button data-fungsi="pencatatan">Jalankan Pencatatan</button><output id="hasil_pencatatan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pelaporan">
+<small>FUNGSI 78</small>
+<h2>Pelaporan Index</h2>
+<p>Kelola pelaporan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pelaporan"></label>
+<button data-fungsi="pelaporan">Jalankan Pelaporan</button><output id="hasil_pelaporan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_runtime">
+<small>FUNGSI 79</small>
+<h2>Runtime Index</h2>
+<p>Kelola runtime, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_runtime"></label>
+<button data-fungsi="runtime">Jalankan Runtime</button><output id="hasil_runtime">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_rute_internal">
+<small>FUNGSI 80</small>
+<h2>Rute Internal Index</h2>
+<p>Kelola rute internal, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_rute_internal"></label>
+<button data-fungsi="rute_internal">Jalankan Rute Internal</button><output id="hasil_rute_internal">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_tata_kelola">
+<small>FUNGSI 81</small>
+<h2>Tata Kelola Index</h2>
+<p>Kelola tata kelola, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_tata_kelola"></label>
+<button data-fungsi="tata_kelola">Jalankan Tata Kelola</button><output id="hasil_tata_kelola">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_kebijakan">
+<small>FUNGSI 82</small>
+<h2>Kebijakan Index</h2>
+<p>Kelola kebijakan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_kebijakan"></label>
+<button data-fungsi="kebijakan">Jalankan Kebijakan</button><output id="hasil_kebijakan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_kepemilikan">
+<small>FUNGSI 83</small>
+<h2>Kepemilikan Index</h2>
+<p>Kelola kepemilikan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_kepemilikan"></label>
+<button data-fungsi="kepemilikan">Jalankan Kepemilikan</button><output id="hasil_kepemilikan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pendaftaran_domain">
+<small>FUNGSI 84</small>
+<h2>Pendaftaran Domain Index</h2>
+<p>Kelola pendaftaran domain, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pendaftaran_domain"></label>
+<button data-fungsi="pendaftaran_domain">Jalankan Pendaftaran Domain</button><output id="hasil_pendaftaran_domain">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pemetaan_host">
+<small>FUNGSI 85</small>
+<h2>Pemetaan Host Index</h2>
+<p>Kelola pemetaan host, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pemetaan_host"></label>
+<button data-fungsi="pemetaan_host">Jalankan Pemetaan Host</button><output id="hasil_pemetaan_host">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pemeriksaan_dns">
+<small>FUNGSI 86</small>
+<h2>Pemeriksaan DNS Index</h2>
+<p>Kelola pemeriksaan dns, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pemeriksaan_dns"></label>
+<button data-fungsi="pemeriksaan_dns">Jalankan Pemeriksaan DNS</button><output id="hasil_pemeriksaan_dns">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pemeriksaan_tls">
+<small>FUNGSI 87</small>
+<h2>Pemeriksaan TLS Index</h2>
+<p>Kelola pemeriksaan tls, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pemeriksaan_tls"></label>
+<button data-fungsi="pemeriksaan_tls">Jalankan Pemeriksaan TLS</button><output id="hasil_pemeriksaan_tls">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_publikasi_repositori">
+<small>FUNGSI 88</small>
+<h2>Publikasi Repositori Index</h2>
+<p>Kelola publikasi repositori, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_publikasi_repositori"></label>
+<button data-fungsi="publikasi_repositori">Jalankan Publikasi Repositori</button><output id="hasil_publikasi_repositori">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pengaturan_cabang">
+<small>FUNGSI 89</small>
+<h2>Pengaturan Cabang Index</h2>
+<p>Kelola pengaturan cabang, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pengaturan_cabang"></label>
+<button data-fungsi="pengaturan_cabang">Jalankan Pengaturan Cabang</button><output id="hasil_pengaturan_cabang">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pengaturan_akun">
+<small>FUNGSI 90</small>
+<h2>Pengaturan Akun Index</h2>
+<p>Kelola pengaturan akun, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pengaturan_akun"></label>
+<button data-fungsi="pengaturan_akun">Jalankan Pengaturan Akun</button><output id="hasil_pengaturan_akun">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pengaturan_organisasi">
+<small>FUNGSI 91</small>
+<h2>Pengaturan Organisasi Index</h2>
+<p>Kelola pengaturan organisasi, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pengaturan_organisasi"></label>
+<button data-fungsi="pengaturan_organisasi">Jalankan Pengaturan Organisasi</button><output id="hasil_pengaturan_organisasi">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pengelolaan_data">
+<small>FUNGSI 92</small>
+<h2>Pengelolaan Data Index</h2>
+<p>Kelola pengelolaan data, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pengelolaan_data"></label>
+<button data-fungsi="pengelolaan_data">Jalankan Pengelolaan Data</button><output id="hasil_pengelolaan_data">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pemantauan_trafik">
+<small>FUNGSI 93</small>
+<h2>Pemantauan Trafik Index</h2>
+<p>Kelola pemantauan trafik, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pemantauan_trafik"></label>
+<button data-fungsi="pemantauan_trafik">Jalankan Pemantauan Trafik</button><output id="hasil_pemantauan_trafik">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_status_layanan">
+<small>FUNGSI 94</small>
+<h2>Status Layanan Index</h2>
+<p>Kelola status layanan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_status_layanan"></label>
+<button data-fungsi="status_layanan">Jalankan Status Layanan</button><output id="hasil_status_layanan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pemulihan_galat">
+<small>FUNGSI 95</small>
+<h2>Pemulihan Galat Index</h2>
+<p>Kelola pemulihan galat, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pemulihan_galat"></label>
+<button data-fungsi="pemulihan_galat">Jalankan Pemulihan Galat</button><output id="hasil_pemulihan_galat">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pusat_bantuan">
+<small>FUNGSI 96</small>
+<h2>Pusat Bantuan Index</h2>
+<p>Kelola pusat bantuan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pusat_bantuan"></label>
+<button data-fungsi="pusat_bantuan">Jalankan Pusat Bantuan</button><output id="hasil_pusat_bantuan">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_pencarian_global">
+<small>FUNGSI 97</small>
+<h2>Pencarian Global Index</h2>
+<p>Kelola pencarian global, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_pencarian_global"></label>
+<button data-fungsi="pencarian_global">Jalankan Pencarian Global</button><output id="hasil_pencarian_global">Menunggu tindakan.</output>
+</section>
+<section class="pb_panel" id="panel_riwayat_perubahan">
+<small>FUNGSI 98</small>
+<h2>Riwayat Perubahan Index</h2>
+<p>Kelola riwayat perubahan, periksa status, hak akses, data, dan riwayat perubahan.</p>
+<label>Identitas<input id="nilai_riwayat_perubahan"></label>
+<button data-fungsi="riwayat_perubahan">Jalankan Riwayat Perubahan</button><output id="hasil_riwayat_perubahan">Menunggu tindakan.</output>
+</section>
 </main>
-</div>
-<script src="data_menu.js" defer></script>
-<script src="mesin.js" defer></script>
+<footer>PlanetBintang · PB:// · GitHub dan domain .putihbiru</footer>
 <script src="standar_antarmuka.js" defer></script>
+<script src="mesin.js" defer></script>
+<script src="index.js" defer></script>
 </body>
 </html>
