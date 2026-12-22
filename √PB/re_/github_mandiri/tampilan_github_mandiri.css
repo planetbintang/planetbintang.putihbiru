@@ -1,0 +1,8 @@
+/* Antarmuka ruang kerja GitHub Mandiri */
+.pb_subsistem_grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.pb_subsistem{display:block;padding:22px;border:1px solid #cbddeb;border-radius:12px;background:#fff;color:#173a5c;text-decoration:none;box-shadow:0 8px 24px rgba(25,66,105,.05)}
+.pb_subsistem:hover{border-color:#78a9d0;background:#f7fbff}
+.pb_subsistem .simbol{display:grid;place-items:center;width:42px;height:42px;margin-bottom:14px;border:1px solid #b8d2e7;border-radius:8px;color:#1769aa;font-size:22px}
+.pb_subsistem h2{margin:0 0 8px;color:#145f9f;font-size:19px}
+.pb_subsistem p{margin:0;color:#647b90}
+@media(max-width:650px){.pb_subsistem_grid{grid-template-columns:1fr}}
