@@ -1,0 +1,1224 @@
+{
+  "judul": "Koleksi 150 Gambar Vektor PlanetBintang",
+  "jumlah": 150,
+  "kelompok": [
+    {
+      "id": "identitas_merek",
+      "nama": "Identitas Merek",
+      "jumlah": 15
+    },
+    {
+      "id": "arsitektur_sistem",
+      "nama": "Arsitektur Sistem",
+      "jumlah": 15
+    },
+    {
+      "id": "protokol_jaringan",
+      "nama": "Protokol Jaringan",
+      "jumlah": 15
+    },
+    {
+      "id": "bahasa_aksara",
+      "nama": "Bahasa Aksara",
+      "jumlah": 15
+    },
+    {
+      "id": "angka_perhitungan",
+      "nama": "Angka Perhitungan",
+      "jumlah": 15
+    },
+    {
+      "id": "kalender_waktu",
+      "nama": "Kalender Waktu",
+      "jumlah": 15
+    },
+    {
+      "id": "antarmuka_desktop",
+      "nama": "Antarmuka Desktop",
+      "jumlah": 15
+    },
+    {
+      "id": "pusat_kendali",
+      "nama": "Pusat Kendali",
+      "jumlah": 15
+    },
+    {
+      "id": "penyimpanan_data",
+      "nama": "Penyimpanan Data",
+      "jumlah": 15
+    },
+    {
+      "id": "keamanan_integritas",
+      "nama": "Keamanan Integritas",
+      "jumlah": 15
+    }
+  ],
+  "sumber": [
+    {
+      "nomor": 1,
+      "path": "PBPLANETBINTANGPUTIHBIRU.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 2,
+      "path": "PBPUSATBOARD.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 3,
+      "path": "PLANETBINTANG.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 4,
+      "path": "PLANETBINTANGPUTIHBIRU.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 5,
+      "path": "PUTIHBIRU.png",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 6,
+      "path": "_2606140406032.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 7,
+      "path": "globalptl.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 8,
+      "path": "DESAIN_PROJEK/2606191222201.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 9,
+      "path": "DESAIN_PROJEK/2606191223115.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 10,
+      "path": "DESAIN_PROJEK/LAYERALLUNIVERS.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 11,
+      "path": "DESAIN_PROJEK/NURNAISLI.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 12,
+      "path": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2608260135124.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 13,
+      "path": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061644522.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 14,
+      "path": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061647419.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 15,
+      "path": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061649287.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 16,
+      "path": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610091814245.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 17,
+      "path": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610221551221.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 18,
+      "path": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610231227446.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    },
+    {
+      "nomor": 19,
+      "path": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/WAKTUKALENDER.jpg",
+      "repo": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io"
+    }
+  ],
+  "gambar": [
+    {
+      "nama": "identitas_planetbintang",
+      "judul": "Identitas Planetbintang",
+      "kelompok": "identitas_merek",
+      "sumber": "PBPLANETBINTANGPUTIHBIRU.jpg",
+      "path": "identitas_planetbintang.svg"
+    },
+    {
+      "nama": "lambang_putih_biru",
+      "judul": "Lambang Putih Biru",
+      "kelompok": "identitas_merek",
+      "sumber": "PBPUSATBOARD.jpg",
+      "path": "lambang_putih_biru.svg"
+    },
+    {
+      "nama": "tanda_pb",
+      "judul": "Tanda Pb",
+      "kelompok": "identitas_merek",
+      "sumber": "PLANETBINTANG.jpg",
+      "path": "tanda_pb.svg"
+    },
+    {
+      "nama": "kepemilikan_merek",
+      "judul": "Kepemilikan Merek",
+      "kelompok": "identitas_merek",
+      "sumber": "PLANETBINTANGPUTIHBIRU.jpg",
+      "path": "kepemilikan_merek.svg"
+    },
+    {
+      "nama": "penciptaan_sistem",
+      "judul": "Penciptaan Sistem",
+      "kelompok": "identitas_merek",
+      "sumber": "PUTIHBIRU.png",
+      "path": "penciptaan_sistem.svg"
+    },
+    {
+      "nama": "struktur_perusahaan",
+      "judul": "Struktur Perusahaan",
+      "kelompok": "identitas_merek",
+      "sumber": "_2606140406032.jpg",
+      "path": "struktur_perusahaan.svg"
+    },
+    {
+      "nama": "identitas_pengelola",
+      "judul": "Identitas Pengelola",
+      "kelompok": "identitas_merek",
+      "sumber": "globalptl.jpg",
+      "path": "identitas_pengelola.svg"
+    },
+    {
+      "nama": "pengenal_global",
+      "judul": "Pengenal Global",
+      "kelompok": "identitas_merek",
+      "sumber": "DESAIN_PROJEK/2606191222201.jpg",
+      "path": "pengenal_global.svg"
+    },
+    {
+      "nama": "simbol_akar",
+      "judul": "Simbol Akar",
+      "kelompok": "identitas_merek",
+      "sumber": "DESAIN_PROJEK/2606191223115.jpg",
+      "path": "simbol_akar.svg"
+    },
+    {
+      "nama": "komunikasi_identitas",
+      "judul": "Komunikasi Identitas",
+      "kelompok": "identitas_merek",
+      "sumber": "DESAIN_PROJEK/LAYERALLUNIVERS.jpg",
+      "path": "komunikasi_identitas.svg"
+    },
+    {
+      "nama": "pedoman_merek",
+      "judul": "Pedoman Merek",
+      "kelompok": "identitas_merek",
+      "sumber": "DESAIN_PROJEK/NURNAISLI.jpg",
+      "path": "pedoman_merek.svg"
+    },
+    {
+      "nama": "standar_visual",
+      "judul": "Standar Visual",
+      "kelompok": "identitas_merek",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2608260135124.jpg",
+      "path": "standar_visual.svg"
+    },
+    {
+      "nama": "papan_identitas",
+      "judul": "Papan Identitas",
+      "kelompok": "identitas_merek",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061644522.jpg",
+      "path": "papan_identitas.svg"
+    },
+    {
+      "nama": "hubungan_pengguna",
+      "judul": "Hubungan Pengguna",
+      "kelompok": "identitas_merek",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061647419.jpg",
+      "path": "hubungan_pengguna.svg"
+    },
+    {
+      "nama": "peta_identitas",
+      "judul": "Peta Identitas",
+      "kelompok": "identitas_merek",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061649287.jpg",
+      "path": "peta_identitas.svg"
+    },
+    {
+      "nama": "arsitektur_utama",
+      "judul": "Arsitektur Utama",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "PLANETBINTANG.jpg",
+      "path": "arsitektur_utama.svg"
+    },
+    {
+      "nama": "susunan_lapisan",
+      "judul": "Susunan Lapisan",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "PLANETBINTANGPUTIHBIRU.jpg",
+      "path": "susunan_lapisan.svg"
+    },
+    {
+      "nama": "hubungan_layanan",
+      "judul": "Hubungan Layanan",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "PUTIHBIRU.png",
+      "path": "hubungan_layanan.svg"
+    },
+    {
+      "nama": "inti_sistem",
+      "judul": "Inti Sistem",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "_2606140406032.jpg",
+      "path": "inti_sistem.svg"
+    },
+    {
+      "nama": "gerbang_sistem",
+      "judul": "Gerbang Sistem",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "globalptl.jpg",
+      "path": "gerbang_sistem.svg"
+    },
+    {
+      "nama": "pengatur_proses",
+      "judul": "Pengatur Proses",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "DESAIN_PROJEK/2606191222201.jpg",
+      "path": "pengatur_proses.svg"
+    },
+    {
+      "nama": "peta_komponen",
+      "judul": "Peta Komponen",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "DESAIN_PROJEK/2606191223115.jpg",
+      "path": "peta_komponen.svg"
+    },
+    {
+      "nama": "struktur_runtime",
+      "judul": "Struktur Runtime",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "DESAIN_PROJEK/LAYERALLUNIVERS.jpg",
+      "path": "struktur_runtime.svg"
+    },
+    {
+      "nama": "penghubung_backend",
+      "judul": "Penghubung Backend",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "DESAIN_PROJEK/NURNAISLI.jpg",
+      "path": "penghubung_backend.svg"
+    },
+    {
+      "nama": "penghubung_frontend",
+      "judul": "Penghubung Frontend",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2608260135124.jpg",
+      "path": "penghubung_frontend.svg"
+    },
+    {
+      "nama": "jalur_data",
+      "judul": "Jalur Data",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061644522.jpg",
+      "path": "jalur_data.svg"
+    },
+    {
+      "nama": "peta_integrasi",
+      "judul": "Peta Integrasi",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061647419.jpg",
+      "path": "peta_integrasi.svg"
+    },
+    {
+      "nama": "lingkar_sistem",
+      "judul": "Lingkar Sistem",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061649287.jpg",
+      "path": "lingkar_sistem.svg"
+    },
+    {
+      "nama": "pemisahan_layanan",
+      "judul": "Pemisahan Layanan",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610091814245.jpg",
+      "path": "pemisahan_layanan.svg"
+    },
+    {
+      "nama": "arsitektur_berlapis",
+      "judul": "Arsitektur Berlapis",
+      "kelompok": "arsitektur_sistem",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610221551221.jpg",
+      "path": "arsitektur_berlapis.svg"
+    },
+    {
+      "nama": "protokol_pb",
+      "judul": "Protokol Pb",
+      "kelompok": "protokol_jaringan",
+      "sumber": "PUTIHBIRU.png",
+      "path": "protokol_pb.svg"
+    },
+    {
+      "nama": "alamat_pb",
+      "judul": "Alamat Pb",
+      "kelompok": "protokol_jaringan",
+      "sumber": "_2606140406032.jpg",
+      "path": "alamat_pb.svg"
+    },
+    {
+      "nama": "jalur_perutean",
+      "judul": "Jalur Perutean",
+      "kelompok": "protokol_jaringan",
+      "sumber": "globalptl.jpg",
+      "path": "jalur_perutean.svg"
+    },
+    {
+      "nama": "peta_domain",
+      "judul": "Peta Domain",
+      "kelompok": "protokol_jaringan",
+      "sumber": "DESAIN_PROJEK/2606191222201.jpg",
+      "path": "peta_domain.svg"
+    },
+    {
+      "nama": "gerbang_protokol",
+      "judul": "Gerbang Protokol",
+      "kelompok": "protokol_jaringan",
+      "sumber": "DESAIN_PROJEK/2606191223115.jpg",
+      "path": "gerbang_protokol.svg"
+    },
+    {
+      "nama": "pertukaran_pesan",
+      "judul": "Pertukaran Pesan",
+      "kelompok": "protokol_jaringan",
+      "sumber": "DESAIN_PROJEK/LAYERALLUNIVERS.jpg",
+      "path": "pertukaran_pesan.svg"
+    },
+    {
+      "nama": "pengalamatan_layanan",
+      "judul": "Pengalamatan Layanan",
+      "kelompok": "protokol_jaringan",
+      "sumber": "DESAIN_PROJEK/NURNAISLI.jpg",
+      "path": "pengalamatan_layanan.svg"
+    },
+    {
+      "nama": "peta_koneksi",
+      "judul": "Peta Koneksi",
+      "kelompok": "protokol_jaringan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2608260135124.jpg",
+      "path": "peta_koneksi.svg"
+    },
+    {
+      "nama": "jalur_komunikasi",
+      "judul": "Jalur Komunikasi",
+      "kelompok": "protokol_jaringan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061644522.jpg",
+      "path": "jalur_komunikasi.svg"
+    },
+    {
+      "nama": "struktur_url",
+      "judul": "Struktur Url",
+      "kelompok": "protokol_jaringan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061647419.jpg",
+      "path": "struktur_url.svg"
+    },
+    {
+      "nama": "resolusi_alamat",
+      "judul": "Resolusi Alamat",
+      "kelompok": "protokol_jaringan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061649287.jpg",
+      "path": "resolusi_alamat.svg"
+    },
+    {
+      "nama": "konektor_jaringan",
+      "judul": "Konektor Jaringan",
+      "kelompok": "protokol_jaringan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610091814245.jpg",
+      "path": "konektor_jaringan.svg"
+    },
+    {
+      "nama": "peta_endpoint",
+      "judul": "Peta Endpoint",
+      "kelompok": "protokol_jaringan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610221551221.jpg",
+      "path": "peta_endpoint.svg"
+    },
+    {
+      "nama": "alur_permintaan",
+      "judul": "Alur Permintaan",
+      "kelompok": "protokol_jaringan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610231227446.jpg",
+      "path": "alur_permintaan.svg"
+    },
+    {
+      "nama": "lapisan_transportasi",
+      "judul": "Lapisan Transportasi",
+      "kelompok": "protokol_jaringan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/WAKTUKALENDER.jpg",
+      "path": "lapisan_transportasi.svg"
+    },
+    {
+      "nama": "aksara_dasar",
+      "judul": "Aksara Dasar",
+      "kelompok": "bahasa_aksara",
+      "sumber": "globalptl.jpg",
+      "path": "aksara_dasar.svg"
+    },
+    {
+      "nama": "aksara_grafis",
+      "judul": "Aksara Grafis",
+      "kelompok": "bahasa_aksara",
+      "sumber": "DESAIN_PROJEK/2606191222201.jpg",
+      "path": "aksara_grafis.svg"
+    },
+    {
+      "nama": "peta_aksara",
+      "judul": "Peta Aksara",
+      "kelompok": "bahasa_aksara",
+      "sumber": "DESAIN_PROJEK/2606191223115.jpg",
+      "path": "peta_aksara.svg"
+    },
+    {
+      "nama": "tabel_aksara",
+      "judul": "Tabel Aksara",
+      "kelompok": "bahasa_aksara",
+      "sumber": "DESAIN_PROJEK/LAYERALLUNIVERS.jpg",
+      "path": "tabel_aksara.svg"
+    },
+    {
+      "nama": "susunan_huruf",
+      "judul": "Susunan Huruf",
+      "kelompok": "bahasa_aksara",
+      "sumber": "DESAIN_PROJEK/NURNAISLI.jpg",
+      "path": "susunan_huruf.svg"
+    },
+    {
+      "nama": "pola_kata",
+      "judul": "Pola Kata",
+      "kelompok": "bahasa_aksara",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2608260135124.jpg",
+      "path": "pola_kata.svg"
+    },
+    {
+      "nama": "struktur_kalimat",
+      "judul": "Struktur Kalimat",
+      "kelompok": "bahasa_aksara",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061644522.jpg",
+      "path": "struktur_kalimat.svg"
+    },
+    {
+      "nama": "relasi_bahasa",
+      "judul": "Relasi Bahasa",
+      "kelompok": "bahasa_aksara",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061647419.jpg",
+      "path": "relasi_bahasa.svg"
+    },
+    {
+      "nama": "simbol_bahasa",
+      "judul": "Simbol Bahasa",
+      "kelompok": "bahasa_aksara",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061649287.jpg",
+      "path": "simbol_bahasa.svg"
+    },
+    {
+      "nama": "papan_kata",
+      "judul": "Papan Kata",
+      "kelompok": "bahasa_aksara",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610091814245.jpg",
+      "path": "papan_kata.svg"
+    },
+    {
+      "nama": "transliterasi",
+      "judul": "Transliterasi",
+      "kelompok": "bahasa_aksara",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610221551221.jpg",
+      "path": "transliterasi.svg"
+    },
+    {
+      "nama": "peta_fonetik",
+      "judul": "Peta Fonetik",
+      "kelompok": "bahasa_aksara",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610231227446.jpg",
+      "path": "peta_fonetik.svg"
+    },
+    {
+      "nama": "susunan_teks",
+      "judul": "Susunan Teks",
+      "kelompok": "bahasa_aksara",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/WAKTUKALENDER.jpg",
+      "path": "susunan_teks.svg"
+    },
+    {
+      "nama": "tanda_baca",
+      "judul": "Tanda Baca",
+      "kelompok": "bahasa_aksara",
+      "sumber": "PBPLANETBINTANGPUTIHBIRU.jpg",
+      "path": "tanda_baca.svg"
+    },
+    {
+      "nama": "komposisi_aksara",
+      "judul": "Komposisi Aksara",
+      "kelompok": "bahasa_aksara",
+      "sumber": "PBPUSATBOARD.jpg",
+      "path": "komposisi_aksara.svg"
+    },
+    {
+      "nama": "tabel_simbol",
+      "judul": "Tabel Simbol",
+      "kelompok": "angka_perhitungan",
+      "sumber": "DESAIN_PROJEK/2606191223115.jpg",
+      "path": "tabel_simbol.svg"
+    },
+    {
+      "nama": "angka_dasar",
+      "judul": "Angka Dasar",
+      "kelompok": "angka_perhitungan",
+      "sumber": "DESAIN_PROJEK/LAYERALLUNIVERS.jpg",
+      "path": "angka_dasar.svg"
+    },
+    {
+      "nama": "nilai_tempat",
+      "judul": "Nilai Tempat",
+      "kelompok": "angka_perhitungan",
+      "sumber": "DESAIN_PROJEK/NURNAISLI.jpg",
+      "path": "nilai_tempat.svg"
+    },
+    {
+      "nama": "operasi_penjumlahan",
+      "judul": "Operasi Penjumlahan",
+      "kelompok": "angka_perhitungan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2608260135124.jpg",
+      "path": "operasi_penjumlahan.svg"
+    },
+    {
+      "nama": "operasi_pengurangan",
+      "judul": "Operasi Pengurangan",
+      "kelompok": "angka_perhitungan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061644522.jpg",
+      "path": "operasi_pengurangan.svg"
+    },
+    {
+      "nama": "operasi_perkalian",
+      "judul": "Operasi Perkalian",
+      "kelompok": "angka_perhitungan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061647419.jpg",
+      "path": "operasi_perkalian.svg"
+    },
+    {
+      "nama": "operasi_pembagian",
+      "judul": "Operasi Pembagian",
+      "kelompok": "angka_perhitungan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061649287.jpg",
+      "path": "operasi_pembagian.svg"
+    },
+    {
+      "nama": "rumus_perhitungan",
+      "judul": "Rumus Perhitungan",
+      "kelompok": "angka_perhitungan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610091814245.jpg",
+      "path": "rumus_perhitungan.svg"
+    },
+    {
+      "nama": "alur_algoritma",
+      "judul": "Alur Algoritma",
+      "kelompok": "angka_perhitungan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610221551221.jpg",
+      "path": "alur_algoritma.svg"
+    },
+    {
+      "nama": "peta_variabel",
+      "judul": "Peta Variabel",
+      "kelompok": "angka_perhitungan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610231227446.jpg",
+      "path": "peta_variabel.svg"
+    },
+    {
+      "nama": "relasi_nilai",
+      "judul": "Relasi Nilai",
+      "kelompok": "angka_perhitungan",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/WAKTUKALENDER.jpg",
+      "path": "relasi_nilai.svg"
+    },
+    {
+      "nama": "pola_bilangan",
+      "judul": "Pola Bilangan",
+      "kelompok": "angka_perhitungan",
+      "sumber": "PBPLANETBINTANGPUTIHBIRU.jpg",
+      "path": "pola_bilangan.svg"
+    },
+    {
+      "nama": "notasi_biner",
+      "judul": "Notasi Biner",
+      "kelompok": "angka_perhitungan",
+      "sumber": "PBPUSATBOARD.jpg",
+      "path": "notasi_biner.svg"
+    },
+    {
+      "nama": "konversi_angka",
+      "judul": "Konversi Angka",
+      "kelompok": "angka_perhitungan",
+      "sumber": "PLANETBINTANG.jpg",
+      "path": "konversi_angka.svg"
+    },
+    {
+      "nama": "papan_perhitungan",
+      "judul": "Papan Perhitungan",
+      "kelompok": "angka_perhitungan",
+      "sumber": "PLANETBINTANGPUTIHBIRU.jpg",
+      "path": "papan_perhitungan.svg"
+    },
+    {
+      "nama": "kalender_utama",
+      "judul": "Kalender Utama",
+      "kelompok": "kalender_waktu",
+      "sumber": "DESAIN_PROJEK/NURNAISLI.jpg",
+      "path": "kalender_utama.svg"
+    },
+    {
+      "nama": "peta_waktu",
+      "judul": "Peta Waktu",
+      "kelompok": "kalender_waktu",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2608260135124.jpg",
+      "path": "peta_waktu.svg"
+    },
+    {
+      "nama": "siklus_hari",
+      "judul": "Siklus Hari",
+      "kelompok": "kalender_waktu",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061644522.jpg",
+      "path": "siklus_hari.svg"
+    },
+    {
+      "nama": "siklus_bulan",
+      "judul": "Siklus Bulan",
+      "kelompok": "kalender_waktu",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061647419.jpg",
+      "path": "siklus_bulan.svg"
+    },
+    {
+      "nama": "siklus_tahun",
+      "judul": "Siklus Tahun",
+      "kelompok": "kalender_waktu",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061649287.jpg",
+      "path": "siklus_tahun.svg"
+    },
+    {
+      "nama": "garis_waktu",
+      "judul": "Garis Waktu",
+      "kelompok": "kalender_waktu",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610091814245.jpg",
+      "path": "garis_waktu.svg"
+    },
+    {
+      "nama": "zona_waktu",
+      "judul": "Zona Waktu",
+      "kelompok": "kalender_waktu",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610221551221.jpg",
+      "path": "zona_waktu.svg"
+    },
+    {
+      "nama": "penanda_tanggal",
+      "judul": "Penanda Tanggal",
+      "kelompok": "kalender_waktu",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610231227446.jpg",
+      "path": "penanda_tanggal.svg"
+    },
+    {
+      "nama": "jadwal_kegiatan",
+      "judul": "Jadwal Kegiatan",
+      "kelompok": "kalender_waktu",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/WAKTUKALENDER.jpg",
+      "path": "jadwal_kegiatan.svg"
+    },
+    {
+      "nama": "rentang_waktu",
+      "judul": "Rentang Waktu",
+      "kelompok": "kalender_waktu",
+      "sumber": "PBPLANETBINTANGPUTIHBIRU.jpg",
+      "path": "rentang_waktu.svg"
+    },
+    {
+      "nama": "urutan_peristiwa",
+      "judul": "Urutan Peristiwa",
+      "kelompok": "kalender_waktu",
+      "sumber": "PBPUSATBOARD.jpg",
+      "path": "urutan_peristiwa.svg"
+    },
+    {
+      "nama": "peta_kronologi",
+      "judul": "Peta Kronologi",
+      "kelompok": "kalender_waktu",
+      "sumber": "PLANETBINTANG.jpg",
+      "path": "peta_kronologi.svg"
+    },
+    {
+      "nama": "konversi_waktu",
+      "judul": "Konversi Waktu",
+      "kelompok": "kalender_waktu",
+      "sumber": "PLANETBINTANGPUTIHBIRU.jpg",
+      "path": "konversi_waktu.svg"
+    },
+    {
+      "nama": "siklus_kalender",
+      "judul": "Siklus Kalender",
+      "kelompok": "kalender_waktu",
+      "sumber": "PUTIHBIRU.png",
+      "path": "siklus_kalender.svg"
+    },
+    {
+      "nama": "papan_agenda",
+      "judul": "Papan Agenda",
+      "kelompok": "kalender_waktu",
+      "sumber": "_2606140406032.jpg",
+      "path": "papan_agenda.svg"
+    },
+    {
+      "nama": "tampilan_desktop",
+      "judul": "Tampilan Desktop",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061644522.jpg",
+      "path": "tampilan_desktop.svg"
+    },
+    {
+      "nama": "papan_sistem",
+      "judul": "Papan Sistem",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061647419.jpg",
+      "path": "papan_sistem.svg"
+    },
+    {
+      "nama": "susunan_jendela",
+      "judul": "Susunan Jendela",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061649287.jpg",
+      "path": "susunan_jendela.svg"
+    },
+    {
+      "nama": "menu_navigasi",
+      "judul": "Menu Navigasi",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610091814245.jpg",
+      "path": "menu_navigasi.svg"
+    },
+    {
+      "nama": "panel_aplikasi",
+      "judul": "Panel Aplikasi",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610221551221.jpg",
+      "path": "panel_aplikasi.svg"
+    },
+    {
+      "nama": "peta_layar",
+      "judul": "Peta Layar",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610231227446.jpg",
+      "path": "peta_layar.svg"
+    },
+    {
+      "nama": "ikon_sistem",
+      "judul": "Ikon Sistem",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/WAKTUKALENDER.jpg",
+      "path": "ikon_sistem.svg"
+    },
+    {
+      "nama": "kontrol_jendela",
+      "judul": "Kontrol Jendela",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "PBPLANETBINTANGPUTIHBIRU.jpg",
+      "path": "kontrol_jendela.svg"
+    },
+    {
+      "nama": "ruang_kerja",
+      "judul": "Ruang Kerja",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "PBPUSATBOARD.jpg",
+      "path": "ruang_kerja.svg"
+    },
+    {
+      "nama": "tampilan_responsif",
+      "judul": "Tampilan Responsif",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "PLANETBINTANG.jpg",
+      "path": "tampilan_responsif.svg"
+    },
+    {
+      "nama": "papan_beranda",
+      "judul": "Papan Beranda",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "PLANETBINTANGPUTIHBIRU.jpg",
+      "path": "papan_beranda.svg"
+    },
+    {
+      "nama": "susunan_panel",
+      "judul": "Susunan Panel",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "PUTIHBIRU.png",
+      "path": "susunan_panel.svg"
+    },
+    {
+      "nama": "navigasi_samping",
+      "judul": "Navigasi Samping",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "_2606140406032.jpg",
+      "path": "navigasi_samping.svg"
+    },
+    {
+      "nama": "navigasi_atas",
+      "judul": "Navigasi Atas",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "globalptl.jpg",
+      "path": "navigasi_atas.svg"
+    },
+    {
+      "nama": "peta_antarmuka",
+      "judul": "Peta Antarmuka",
+      "kelompok": "antarmuka_desktop",
+      "sumber": "DESAIN_PROJEK/2606191222201.jpg",
+      "path": "peta_antarmuka.svg"
+    },
+    {
+      "nama": "pusat_kendali",
+      "judul": "Pusat Kendali",
+      "kelompok": "pusat_kendali",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061649287.jpg",
+      "path": "pusat_kendali.svg"
+    },
+    {
+      "nama": "monitoring_sistem",
+      "judul": "Monitoring Sistem",
+      "kelompok": "pusat_kendali",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610091814245.jpg",
+      "path": "monitoring_sistem.svg"
+    },
+    {
+      "nama": "panel_status",
+      "judul": "Panel Status",
+      "kelompok": "pusat_kendali",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610221551221.jpg",
+      "path": "panel_status.svg"
+    },
+    {
+      "nama": "pemantauan_layanan",
+      "judul": "Pemantauan Layanan",
+      "kelompok": "pusat_kendali",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610231227446.jpg",
+      "path": "pemantauan_layanan.svg"
+    },
+    {
+      "nama": "ringkasan_operasi",
+      "judul": "Ringkasan Operasi",
+      "kelompok": "pusat_kendali",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/WAKTUKALENDER.jpg",
+      "path": "ringkasan_operasi.svg"
+    },
+    {
+      "nama": "indikator_kinerja",
+      "judul": "Indikator Kinerja",
+      "kelompok": "pusat_kendali",
+      "sumber": "PBPLANETBINTANGPUTIHBIRU.jpg",
+      "path": "indikator_kinerja.svg"
+    },
+    {
+      "nama": "papan_telemetri",
+      "judul": "Papan Telemetri",
+      "kelompok": "pusat_kendali",
+      "sumber": "PBPUSATBOARD.jpg",
+      "path": "papan_telemetri.svg"
+    },
+    {
+      "nama": "peta_peristiwa",
+      "judul": "Peta Peristiwa",
+      "kelompok": "pusat_kendali",
+      "sumber": "PLANETBINTANG.jpg",
+      "path": "peta_peristiwa.svg"
+    },
+    {
+      "nama": "arus_aktivitas",
+      "judul": "Arus Aktivitas",
+      "kelompok": "pusat_kendali",
+      "sumber": "PLANETBINTANGPUTIHBIRU.jpg",
+      "path": "arus_aktivitas.svg"
+    },
+    {
+      "nama": "laporan_sistem",
+      "judul": "Laporan Sistem",
+      "kelompok": "pusat_kendali",
+      "sumber": "PUTIHBIRU.png",
+      "path": "laporan_sistem.svg"
+    },
+    {
+      "nama": "pengelolaan_pengguna",
+      "judul": "Pengelolaan Pengguna",
+      "kelompok": "pusat_kendali",
+      "sumber": "_2606140406032.jpg",
+      "path": "pengelolaan_pengguna.svg"
+    },
+    {
+      "nama": "pengelolaan_aplikasi",
+      "judul": "Pengelolaan Aplikasi",
+      "kelompok": "pusat_kendali",
+      "sumber": "globalptl.jpg",
+      "path": "pengelolaan_aplikasi.svg"
+    },
+    {
+      "nama": "pusat_notifikasi",
+      "judul": "Pusat Notifikasi",
+      "kelompok": "pusat_kendali",
+      "sumber": "DESAIN_PROJEK/2606191222201.jpg",
+      "path": "pusat_notifikasi.svg"
+    },
+    {
+      "nama": "panel_administrasi",
+      "judul": "Panel Administrasi",
+      "kelompok": "pusat_kendali",
+      "sumber": "DESAIN_PROJEK/2606191223115.jpg",
+      "path": "panel_administrasi.svg"
+    },
+    {
+      "nama": "peta_pengawasan",
+      "judul": "Peta Pengawasan",
+      "kelompok": "pusat_kendali",
+      "sumber": "DESAIN_PROJEK/LAYERALLUNIVERS.jpg",
+      "path": "peta_pengawasan.svg"
+    },
+    {
+      "nama": "struktur_penyimpanan",
+      "judul": "Struktur Penyimpanan",
+      "kelompok": "penyimpanan_data",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610221551221.jpg",
+      "path": "struktur_penyimpanan.svg"
+    },
+    {
+      "nama": "pohon_direktori",
+      "judul": "Pohon Direktori",
+      "kelompok": "penyimpanan_data",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610231227446.jpg",
+      "path": "pohon_direktori.svg"
+    },
+    {
+      "nama": "peta_berkas",
+      "judul": "Peta Berkas",
+      "kelompok": "penyimpanan_data",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/WAKTUKALENDER.jpg",
+      "path": "peta_berkas.svg"
+    },
+    {
+      "nama": "basis_data",
+      "judul": "Basis Data",
+      "kelompok": "penyimpanan_data",
+      "sumber": "PBPLANETBINTANGPUTIHBIRU.jpg",
+      "path": "basis_data.svg"
+    },
+    {
+      "nama": "relasi_tabel",
+      "judul": "Relasi Tabel",
+      "kelompok": "penyimpanan_data",
+      "sumber": "PBPUSATBOARD.jpg",
+      "path": "relasi_tabel.svg"
+    },
+    {
+      "nama": "aliran_penyimpanan",
+      "judul": "Aliran Penyimpanan",
+      "kelompok": "penyimpanan_data",
+      "sumber": "PLANETBINTANG.jpg",
+      "path": "aliran_penyimpanan.svg"
+    },
+    {
+      "nama": "indeks_data",
+      "judul": "Indeks Data",
+      "kelompok": "penyimpanan_data",
+      "sumber": "PLANETBINTANGPUTIHBIRU.jpg",
+      "path": "indeks_data.svg"
+    },
+    {
+      "nama": "cadangan_data",
+      "judul": "Cadangan Data",
+      "kelompok": "penyimpanan_data",
+      "sumber": "PUTIHBIRU.png",
+      "path": "cadangan_data.svg"
+    },
+    {
+      "nama": "sinkronisasi_data",
+      "judul": "Sinkronisasi Data",
+      "kelompok": "penyimpanan_data",
+      "sumber": "_2606140406032.jpg",
+      "path": "sinkronisasi_data.svg"
+    },
+    {
+      "nama": "arsip_sistem",
+      "judul": "Arsip Sistem",
+      "kelompok": "penyimpanan_data",
+      "sumber": "globalptl.jpg",
+      "path": "arsip_sistem.svg"
+    },
+    {
+      "nama": "pengelolaan_berkas",
+      "judul": "Pengelolaan Berkas",
+      "kelompok": "penyimpanan_data",
+      "sumber": "DESAIN_PROJEK/2606191222201.jpg",
+      "path": "pengelolaan_berkas.svg"
+    },
+    {
+      "nama": "peta_repositori",
+      "judul": "Peta Repositori",
+      "kelompok": "penyimpanan_data",
+      "sumber": "DESAIN_PROJEK/2606191223115.jpg",
+      "path": "peta_repositori.svg"
+    },
+    {
+      "nama": "struktur_objek",
+      "judul": "Struktur Objek",
+      "kelompok": "penyimpanan_data",
+      "sumber": "DESAIN_PROJEK/LAYERALLUNIVERS.jpg",
+      "path": "struktur_objek.svg"
+    },
+    {
+      "nama": "gerbang_data",
+      "judul": "Gerbang Data",
+      "kelompok": "penyimpanan_data",
+      "sumber": "DESAIN_PROJEK/NURNAISLI.jpg",
+      "path": "gerbang_data.svg"
+    },
+    {
+      "nama": "peta_koleksi",
+      "judul": "Peta Koleksi",
+      "kelompok": "penyimpanan_data",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2608260135124.jpg",
+      "path": "peta_koleksi.svg"
+    },
+    {
+      "nama": "lapisan_keamanan",
+      "judul": "Lapisan Keamanan",
+      "kelompok": "keamanan_integritas",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/WAKTUKALENDER.jpg",
+      "path": "lapisan_keamanan.svg"
+    },
+    {
+      "nama": "identitas_akses",
+      "judul": "Identitas Akses",
+      "kelompok": "keamanan_integritas",
+      "sumber": "PBPLANETBINTANGPUTIHBIRU.jpg",
+      "path": "identitas_akses.svg"
+    },
+    {
+      "nama": "kendali_izin",
+      "judul": "Kendali Izin",
+      "kelompok": "keamanan_integritas",
+      "sumber": "PBPUSATBOARD.jpg",
+      "path": "kendali_izin.svg"
+    },
+    {
+      "nama": "validasi_data",
+      "judul": "Validasi Data",
+      "kelompok": "keamanan_integritas",
+      "sumber": "PLANETBINTANG.jpg",
+      "path": "validasi_data.svg"
+    },
+    {
+      "nama": "pemeriksaan_integritas",
+      "judul": "Pemeriksaan Integritas",
+      "kelompok": "keamanan_integritas",
+      "sumber": "PLANETBINTANGPUTIHBIRU.jpg",
+      "path": "pemeriksaan_integritas.svg"
+    },
+    {
+      "nama": "sidik_digital",
+      "judul": "Sidik Digital",
+      "kelompok": "keamanan_integritas",
+      "sumber": "PUTIHBIRU.png",
+      "path": "sidik_digital.svg"
+    },
+    {
+      "nama": "rantai_kepercayaan",
+      "judul": "Rantai Kepercayaan",
+      "kelompok": "keamanan_integritas",
+      "sumber": "_2606140406032.jpg",
+      "path": "rantai_kepercayaan.svg"
+    },
+    {
+      "nama": "peta_audit",
+      "judul": "Peta Audit",
+      "kelompok": "keamanan_integritas",
+      "sumber": "globalptl.jpg",
+      "path": "peta_audit.svg"
+    },
+    {
+      "nama": "perlindungan_layanan",
+      "judul": "Perlindungan Layanan",
+      "kelompok": "keamanan_integritas",
+      "sumber": "DESAIN_PROJEK/2606191222201.jpg",
+      "path": "perlindungan_layanan.svg"
+    },
+    {
+      "nama": "pemeriksaan_berkas",
+      "judul": "Pemeriksaan Berkas",
+      "kelompok": "keamanan_integritas",
+      "sumber": "DESAIN_PROJEK/2606191223115.jpg",
+      "path": "pemeriksaan_berkas.svg"
+    },
+    {
+      "nama": "pengamanan_sesi",
+      "judul": "Pengamanan Sesi",
+      "kelompok": "keamanan_integritas",
+      "sumber": "DESAIN_PROJEK/LAYERALLUNIVERS.jpg",
+      "path": "pengamanan_sesi.svg"
+    },
+    {
+      "nama": "gerbang_autentikasi",
+      "judul": "Gerbang Autentikasi",
+      "kelompok": "keamanan_integritas",
+      "sumber": "DESAIN_PROJEK/NURNAISLI.jpg",
+      "path": "gerbang_autentikasi.svg"
+    },
+    {
+      "nama": "peta_kebijakan",
+      "judul": "Peta Kebijakan",
+      "kelompok": "keamanan_integritas",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2608260135124.jpg",
+      "path": "peta_kebijakan.svg"
+    },
+    {
+      "nama": "pencatatan_log",
+      "judul": "Pencatatan Log",
+      "kelompok": "keamanan_integritas",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061644522.jpg",
+      "path": "pencatatan_log.svg"
+    },
+    {
+      "nama": "pemulihan_sistem",
+      "judul": "Pemulihan Sistem",
+      "kelompok": "keamanan_integritas",
+      "sumber": "CADANGAN_TEKS_BAHASA_KATA_ANGLA_SIMBOL_HITUNGAN_PENJUMLAHAN_RUMUS_ALGORITMA_KALENDER_WAKTU/2610061647419.jpg",
+      "path": "pemulihan_sistem.svg"
+    }
+  ]
+}
