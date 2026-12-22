@@ -3,3 +3,131 @@
 
 /* Penyempurnaan dasbor dan navigasi */
 .kepala{min-height:76px}.navigasi_kanan{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px}.navigasi_kanan .tautan{order:1;white-space:nowrap}.navigasi_kanan .tombol_pusat{order:2;min-width:112px;min-height:42px;border-radius:7px;letter-spacing:.05em;box-shadow:0 5px 16px #075fc426}.dasbor_ringkas{margin:34px 0 42px;padding:26px;background:linear-gradient(135deg,#fff,#edf6ff);border:1px solid #c5def1;box-shadow:0 14px 36px #174e7b0d}.dasbor_kepala{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.dasbor_kepala h2{margin:2px 0 4px;color:#123e69;font-size:clamp(22px,3vw,30px)}.dasbor_kepala p:not(.label){margin:0;color:#66819a}.status_dasbor{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #b9e8d0;background:#effcf5;color:#087b45;font-size:12px;font-weight:800;white-space:nowrap}.status_dasbor i{width:8px;height:8px;border-radius:50%;background:#10b76a;box-shadow:0 0 0 4px #10b76a20}.kartu_metrik{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kartu_metrik article{min-width:0;padding:17px 18px;background:#fff;border:1px solid #d1e3f1;border-top:3px solid #2789df}.kartu_metrik span,.kartu_metrik small{display:block;color:#68829b}.kartu_metrik span{font-size:12px;font-weight:700}.kartu_metrik strong{display:block;margin:5px 0;font-size:30px;line-height:1.2;color:#075fc4}.kartu_metrik small{font-size:11px}.akses_dasbor{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.akses_dasbor button{border:1px solid #b9d7ee;background:#f7fbff;color:#075fc4;padding:10px 14px;font:700 12px inherit;cursor:pointer}.akses_dasbor button:hover{background:#e5f3ff;border-color:#2789df}.controles input:focus,.controles select:focus,.masukan_pusat:focus,.akses_dasbor button:focus-visible,.tombol_pusat:focus-visible{outline:3px solid #70baff;outline-offset:2px}.kartu{border-radius:5px;box-shadow:0 5px 16px #164e7b08}.bagian{border-radius:5px}.utama>section>h2{color:#164e7b}@media(max-width:850px){.kartu_metrik{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.kepala{gap:10px}.merek{font-size:11px;letter-spacing:.06em}.navigasi_kanan{gap:7px}.navigasi_kanan .tautan{font-size:9px;padding:7px 8px}.navigasi_kanan .tombol_pusat{min-width:88px;padding:9px 8px;font-size:11px}.dasbor_ringkas{padding:17px;margin:24px 0 30px}.dasbor_kepala{align-items:flex-start;flex-direction:column}.kartu_metrik{gap:8px}.kartu_metrik article{padding:13px}.kartu_metrik strong{font-size:25px}.akses_dasbor button{flex:1 1 100%}}
+
+
+/* Standar visual √PB: tipografi, proporsi, dan komponen antarmuka */
+:root{
+  --biru:#145b9f;--biru2:#347fbd;--tinta:#173653;--redup:#657d94;
+  --garis:#d8e5f0;--latar:#f5f9fd;--putih:#fff;
+  --bayang:0 12px 34px rgba(25,66,105,.075);
+  --bayang_ringan:0 5px 18px rgba(25,66,105,.055);
+  --radius:12px;--radius_kecil:8px;
+}
+html{font-size:15px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.7;background:linear-gradient(145deg,#fbfdff 0%,#f2f7fc 55%,#edf4fb 100%);color:var(--tinta)}
+h1,h2,h3,h4,h5,h6{font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.25;letter-spacing:-.035em;font-weight:750;color:#174d7d}
+h1{font-size:clamp(2.15rem,4.4vw,3.65rem);line-height:1.08;letter-spacing:-.055em;margin:14px 0 20px}
+h2{font-size:clamp(1.35rem,2.4vw,1.8rem);margin:0 0 14px}
+h3{font-size:1.12rem;margin:20px 0 9px}
+p,li,td,th,label{font-size:inherit}
+p{margin:0 0 1em}
+small,.ringkasan,.kategori,.catatan{line-height:1.6}
+a{color:#216ca9;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#0b4e88}
+.kepala{min-height:76px;padding:15px max(24px,calc((100% - 1240px)/2));background:rgba(255,255,255,.94);border-bottom:1px solid #dce7f1;box-shadow:0 3px 15px rgba(25,66,105,.035);backdrop-filter:blur(12px)}
+.merek{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:850;letter-spacing:.035em;color:#155b9f}
+.merek span{font-weight:750;color:#284966}
+.tombol_pusat{min-height:44px;padding:10px 18px;border:1px solid #2d70aa;border-radius:8px;background:linear-gradient(135deg,#174f85,#246fae);font:700 13px/1.2 inherit;letter-spacing:.025em;box-shadow:0 5px 14px rgba(24,83,137,.13);transition:background .18s,transform .18s,box-shadow .18s}
+.tombol_pusat:hover{transform:translateY(-1px);background:linear-gradient(135deg,#123f6d,#1b619d);box-shadow:0 8px 18px rgba(24,83,137,.17)}
+.utama,.halaman{width:min(1200px,calc(100% - 48px))}
+.utama{padding:clamp(42px,6vw,76px) 0 88px}
+.halaman{max-width:960px;padding:52px 0 76px}
+.label,.pengenal{font-size:10px;font-weight:850;letter-spacing:.16em;line-height:1.5;color:#477da8}
+.pengantar{max-width:790px;font-size:clamp(1rem,1.5vw,1.13rem);line-height:1.8;color:#607a93}
+.hero{gap:clamp(28px,4vw,54px)}
+.hero_gambar{padding:10px;border:1px solid #dce7f1;border-radius:var(--radius);box-shadow:var(--bayang)}
+.hero_gambar img{border-radius:7px}
+.meta{gap:8px;margin:24px 0}
+.pill{padding:7px 11px;border-radius:6px;background:#f8fbfe;border-color:#dce7f1;font-size:10px;letter-spacing:.045em;color:#526f89}
+.controles{gap:10px;margin:28px 0 20px}
+.controles input,.controles select,.masukan_pusat{min-height:48px;border:1px solid #d3e1ed;border-radius:8px;padding:11px 14px;background:#fff;color:var(--tinta);font:500 14px/1.4 Inter,"Segoe UI",Arial,sans-serif;box-shadow:0 2px 7px rgba(25,66,105,.025)}
+.controles input::placeholder,.masukan_pusat::placeholder{color:#91a4b7}
+.daftar{gap:16px}
+.kartu{min-height:202px;gap:11px;padding:22px;border:1px solid #dce7f1;border-radius:10px;background:rgba(255,255,255,.94);box-shadow:var(--bayang_ringan);transition:transform .2s,border-color .2s,box-shadow .2s}
+.kartu:hover{transform:translateY(-3px);border-color:#9fc2df;box-shadow:0 13px 28px rgba(25,66,105,.10)}
+.kartu .nomor{font-size:10px;letter-spacing:.12em;color:#6385a4}
+.kartu h2{font-size:17px;line-height:1.4;letter-spacing:-.025em;color:#185b94}
+.kartu p{font-size:13px;line-height:1.65;color:#687f95}
+.kategori{font-size:10px;letter-spacing:.025em;color:#7890a5}
+.bagian,.dasbor_ringkas,.isi_dokumen,.panel_sumber{border:1px solid #dce7f1;border-radius:var(--radius);background:rgba(255,255,255,.96);box-shadow:var(--bayang_ringan)}
+.bagian{padding:clamp(22px,3vw,32px);margin-top:48px}
+.bagian h2,.isi_dokumen h2,.panel_sumber h2{font-size:clamp(1.3rem,2.3vw,1.65rem);color:#185b94}
+.bagian p,.isi_dokumen p,.panel_sumber p{color:#607990}
+.gambar_utama{padding:14px;border:1px solid #dce7f1;border-radius:var(--radius);box-shadow:var(--bayang_ringan)}
+.isi_dokumen,.panel_sumber{padding:clamp(22px,3vw,32px)}
+.isi_dokumen li{padding:0 0 13px 6px;line-height:1.75}
+.catatan{padding:15px 18px;border:1px solid #dce9f4;border-left:3px solid #6c9fc9;border-radius:0 8px 8px 0;background:#f5f9fd;color:#5c748b}
+.kaki{padding:25px 18px;border-color:#dce7f1;background:rgba(255,255,255,.72);font-size:10px;font-weight:700;letter-spacing:.12em;color:#71869a}
+.dasbor_ringkas{padding:clamp(22px,3vw,32px);margin:36px 0 48px;background:linear-gradient(145deg,#fff,#f6faff)}
+.dasbor_kepala h2{font-size:clamp(1.4rem,2.5vw,1.9rem)}
+.status_dasbor{border-radius:6px;font-size:11px}
+.kartu_metrik{gap:14px}
+.kartu_metrik article{padding:19px;border:1px solid #dce7f1;border-top:2px solid #7ba9d0;border-radius:9px;box-shadow:0 3px 12px rgba(25,66,105,.035)}
+.kartu_metrik span{font-size:11px;letter-spacing:.01em;color:#617b93}
+.kartu_metrik strong{font-size:clamp(1.55rem,2.5vw,1.9rem);font-weight:760;letter-spacing:-.04em;color:#195b94}
+.kartu_metrik small{font-size:10px;color:#8295a8}
+.akses_dasbor button,.aksi_pusat,.tab_pusat button{min-height:40px;padding:9px 14px;border:1px solid #d3e1ed;border-radius:7px;background:#fff;color:#245e91;font:650 12px/1.3 Inter,"Segoe UI",Arial,sans-serif;transition:background .16s,border-color .16s,color .16s}
+.akses_dasbor button:hover,.aksi_pusat:hover{background:#edf5fc;border-color:#a9c6df}
+.lapisan_pusat{background:rgba(9,27,47,.58);backdrop-filter:blur(5px);padding:22px}
+.pusat_sistem{width:min(1160px,100%);max-height:92vh;border:1px solid #294f73;border-radius:14px;box-shadow:0 28px 80px rgba(0,20,42,.28);background:#f7fafd;color:#1d3d5b}
+.kepala_pusat{padding:24px 28px;background:#fff;border-bottom:1px solid #dce7f1}
+.kepala_pusat h2{font-size:1.55rem;color:#174d7d}
+.kepala_pusat p{margin:5px 0 0;font-size:12px;color:#6c849a}
+.kepala_pusat .label{color:#4c7da6}
+.tutup_pusat{width:40px;height:40px;border:1px solid #d5e1eb;border-radius:8px;background:#f5f8fb;color:#315c7e;font-size:24px}
+.tab_pusat{gap:7px;padding:13px 22px;background:#fff;border-bottom:1px solid #dce7f1}
+.tab_pusat button{background:#f7fafd;color:#56728c}
+.tab_pusat button.aktif{background:#e8f2fb;border-color:#a9c7e1;color:#155b98}
+.isi_pusat{min-height:300px;padding:24px;background:#f7fafd;color:#294761}
+.grid_metrik{gap:13px}
+.grid_metrik article,.panel_pusat{padding:19px;background:#fff;border:1px solid #dce7f1;border-radius:9px;box-shadow:0 3px 12px rgba(25,66,105,.035)}
+.grid_metrik span,.grid_metrik small,.panel_pusat p{font-size:12px;line-height:1.65;color:#6b8298}
+.grid_metrik strong{font-size:25px;font-weight:750;color:#195b94}
+.panel_pusat h3{font-size:16px;color:#1c5688}
+.peringatan_pusat{border:1px solid #eadfbe;border-radius:7px;background:#fff9e9;color:#80642e!important}
+.daftar_repo{gap:10px}
+.repo_item,.berkas_item{padding:12px 14px;border:1px solid #dce7f1;border-radius:7px;background:#fff;color:#294c6a;font:500 12px/1.55 Inter,"Segoe UI",Arial,sans-serif}
+.repo_item:hover,.berkas_item:hover{background:#f0f6fc;border-color:#a9c6df}
+.repo_item small{font-size:10px;color:#71889e}
+.pohon_repo{border:1px solid #dce7f1;border-radius:8px;background:#fff;padding:10px}
+.berkas_item{margin:2px 0}
+.pratinjau_berkas{border:1px solid #dce7f1;border-radius:8px;background:#102b45;color:#d8e9f8;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.tautan_dokumen{gap:8px}
+.tautan_dokumen a{display:block;padding:10px 12px;border:1px solid #dce7f1;border-radius:7px;background:#fff;color:#24699f;text-decoration:none;font-size:12px}
+.tautan_dokumen a:hover{background:#f0f6fc;border-color:#a9c6df}
+@media(max-width:850px){
+ .utama,.halaman{width:min(100% - 36px,720px)}
+ .hero{grid-template-columns:1fr}
+ .daftar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ html{font-size:14px}
+ .kepala{min-height:64px;padding:12px 14px;gap:8px}
+ .merek{font-size:11px;letter-spacing:.015em;gap:7px}
+ .merek span{font-size:11px}
+ .utama,.halaman{width:calc(100% - 28px)}
+ .utama{padding:34px 0 58px}
+ .halaman{padding:30px 0 52px}
+ .daftar{grid-template-columns:1fr;gap:11px}
+ .kartu{min-height:0;padding:18px}
+ .controles{grid-template-columns:1fr;margin:22px 0 16px}
+ .bagian,.isi_dokumen,.panel_sumber{padding:19px}
+ .dasbor_ringkas{padding:18px;margin:25px 0 34px}
+ .dasbor_kepala{align-items:flex-start;flex-direction:column}
+ .kartu_metrik{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .kartu_metrik article{padding:13px}
+ .akses_dasbor button{flex:1 1 100%}
+ .lapisan_pusat{padding:7px}
+ .pusat_sistem{max-height:96vh;border-radius:10px}
+ .kepala_pusat{padding:17px}
+ .tab_pusat{padding:10px;gap:6px}
+ .tab_pusat button{flex:1 1 calc(50% - 6px);font-size:11px}
+ .isi_pusat{padding:12px}
+ .grid_metrik{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .grid_metrik article,.panel_pusat{padding:13px}
+ .daftar_repo{grid-template-columns:1fr}
+ .navigasi_bawah{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
