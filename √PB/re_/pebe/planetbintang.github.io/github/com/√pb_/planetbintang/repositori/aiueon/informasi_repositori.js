@@ -1,0 +1,1 @@
+window.PB_REPOSITORI_INFO={"nama":"aiueon","nama_penuh":"planetbintang/aiueon","akses":"private","cabang_utama":"io","alamat_sumber":"https://github.com/planetbintang/aiueon","arsip":false,"status_isi":"metadata_tersimpan_isi_belum_diimpor","direktori_lokal":"aiueon"};

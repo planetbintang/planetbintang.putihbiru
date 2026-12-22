@@ -1,0 +1,1 @@
+window.PB_REPOSITORI_INFO={"nama":"lisensimediadigital","nama_penuh":"planetbintang/lisensimediadigital","akses":"private","cabang_utama":"io","alamat_sumber":"https://github.com/planetbintang/lisensimediadigital","arsip":false,"status_isi":"metadata_tersimpan_isi_belum_diimpor","direktori_lokal":"lisensimediadigital"};

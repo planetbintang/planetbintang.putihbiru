@@ -1,0 +1,1 @@
+window.PB_REPOSITORI_INFO={"nama":"datapost","nama_penuh":"planetbintang/datapost","akses":"private","cabang_utama":"io","alamat_sumber":"https://github.com/planetbintang/datapost","arsip":false,"status_isi":"metadata_tersimpan_isi_belum_diimpor","direktori_lokal":"datapost"};

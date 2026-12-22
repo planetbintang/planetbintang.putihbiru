@@ -1,0 +1,1 @@
+window.PB_REPOSITORI_INFO={"nama":"webaplikasi","nama_penuh":"planetbintang/webaplikasi","akses":"private","cabang_utama":"io","alamat_sumber":"https://github.com/planetbintang/webaplikasi","arsip":false,"status_isi":"metadata_tersimpan_isi_belum_diimpor","direktori_lokal":"webaplikasi"};

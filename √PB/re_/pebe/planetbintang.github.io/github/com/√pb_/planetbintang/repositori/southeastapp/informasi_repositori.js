@@ -1,0 +1,1 @@
+window.PB_REPOSITORI_INFO={"nama":"southeastapp","nama_penuh":"planetbintang/southeastapp","akses":"private","cabang_utama":"io","alamat_sumber":"https://github.com/planetbintang/southeastapp","arsip":false,"status_isi":"metadata_tersimpan_isi_belum_diimpor","direktori_lokal":"southeastapp"};

@@ -1,0 +1,1 @@
+window.PB_REPOSITORI_INFO={"nama":"PERUSAHAANBISNIS","nama_penuh":"planetbintang/PERUSAHAANBISNIS","akses":"private","cabang_utama":"io","alamat_sumber":"https://github.com/planetbintang/PERUSAHAANBISNIS","arsip":false,"status_isi":"metadata_tersimpan_isi_belum_diimpor","direktori_lokal":"perusahaanbisnis"};

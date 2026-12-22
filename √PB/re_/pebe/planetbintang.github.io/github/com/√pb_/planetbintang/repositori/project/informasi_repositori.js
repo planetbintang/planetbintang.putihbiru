@@ -1,0 +1,1 @@
+window.PB_REPOSITORI_INFO={"nama":"project","nama_penuh":"planetbintang/project","akses":"private","cabang_utama":"main","alamat_sumber":"https://github.com/planetbintang/project","arsip":false,"status_isi":"metadata_tersimpan_isi_belum_diimpor","direktori_lokal":"project"};

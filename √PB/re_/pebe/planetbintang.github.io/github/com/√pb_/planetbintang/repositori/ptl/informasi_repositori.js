@@ -1,0 +1,1 @@
+window.PB_REPOSITORI_INFO={"nama":"ptl","nama_penuh":"planetbintang/ptl","akses":"private","cabang_utama":"digital","alamat_sumber":"https://github.com/planetbintang/ptl","arsip":false,"status_isi":"metadata_tersimpan_isi_belum_diimpor","direktori_lokal":"ptl"};
