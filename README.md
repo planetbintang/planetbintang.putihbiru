@@ -1,9 +1,9 @@
 # Dokumentasi Sistem PlanetBintang PutihBiru
 
-Situs dokumentasi berisi 83 dokumen sistem berbahasa Indonesia, termasuk 10 dokumen khusus integrasi lintas repositori yang membahas planetbintang.io, planetbintang.com, planetbintang.github.io, index.html.app, lingkungan .L, PB_INTI_CIPTAAN, protokol PB, runtime, keamanan, penyimpanan, pemantauan, dan audit.
+Pusat dokumentasi memuat 83 dokumen sistem berbahasa Indonesia, indeks pencarian, dan ilustrasi vektor garis. Dokumentasi terbaru menambahkan sepuluh pembahasan fitur lintas repositori untuk planetbintang.io, planetbintang.com, publikasi GitHub Pages, lingkungan .L, PBKI, antarmuka, penyimpanan, keamanan, API, monitoring, dan peta ketergantungan.
 
-Ilustrasi dokumentasi menggunakan aset vektor garis putih dan biru yang disimpan di direktori `gambar/`. Rujukan aset arsip PB_INTI_CIPTAAN dibatasi pada berkas yang terverifikasi pada cabang `io`; ilustrasi baru dibuat sebagai aset dokumentasi tersendiri. Berkas dan fitur lama yang masih digunakan tetap dipertahankan.
+Sumber gambar katalog diperiksa pada repositori `planetbintang/PB_INTI_CIPTAAN` cabang `io`. Seluruh 19 jalur gambar sumber yang tercatat pada `planetbintang/data_vektor.json` berhasil ditemukan. Sepuluh ilustrasi vektor dokumentasi baru disimpan pada `gambar_vektor_dokumentasi/`.
 
-Situs ini diterbitkan dari cabang `io`. Tidak ada alur kerja GitHub Actions yang dibuat.
+Situs ini diterbitkan dari cabang `io`. Perubahan dilakukan langsung pada berkas repositori; tidak ada GitHub Actions workflow yang dibuat.
 
 Buka `index.html` untuk memulai.
