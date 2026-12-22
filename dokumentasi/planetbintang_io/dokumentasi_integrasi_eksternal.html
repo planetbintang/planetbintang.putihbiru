@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Dokumentasi integrasi eksternal PlanetBintang untuk API, identitas, webhook, DNS, TLS, pertukaran data, keamanan, dan pemantauan.">
+<title>DOKUMENTASI INTEGRASI EKSTERNAL · PLANETBINTANG</title>
+<link rel="stylesheet" href="./tampilan_dokumentasi.css?v=20261221">
+</head>
+<body>
+<header class="kepala"><div class="bungkus"><div class="merek">√PB · PLANETBINTANG PUTIHBIRU</div><a class="kembali" href="../../index.html">← KEMBALI KE BERANDA</a></div></header>
+<main class="bungkus utama">
+<p class="pengenal">PEDOMAN KONEKSI ANTARSISTEM</p>
+<h1>DOKUMENTASI INTEGRASI EKSTERNAL</h1>
+<p class="pengantar">Pedoman penghubungan layanan PlanetBintang dengan penyedia, aplikasi, jaringan, sistem pembayaran, identitas, penyimpanan, kecerdasan buatan, dan layanan pihak ketiga lainnya.</p>
+<nav class="navigasi_dokumen" aria-label="Dokumentasi terkait">
+<h2>DOKUMENTASI TERKAIT</h2>
+<div class="daftar_tautan"><a href="./dokumentasi_seluruh_sistem_akar.html">Dokumentasi seluruh sistem</a><a href="./dokumentasi_pengembang.html">Dokumentasi pengembang</a><a href="./protokol_pb_uri_dan_routing.html">Protokol dan perutean PB</a><a href="./pusat_data_dan_penyimpanan_pb.html">Pusat data dan penyimpanan</a></div>
+</nav>
+<section class="panel"><h2>1. Tujuan dan prinsip integrasi</h2>
+<p>Integrasi eksternal menyediakan jalur komunikasi yang terkendali antara sistem PlanetBintang dan layanan di luar kendali langsungnya. Setiap koneksi harus memiliki tujuan bisnis atau teknis, pemilik, ruang lingkup data, dasar kewenangan, kontrak, dan prosedur penghentian.</p>
+<ul class="rincian">
+<li>Gunakan antarmuka resmi dan dokumentasi teknis penyedia.</li>
+<li>Berikan hak akses minimum yang diperlukan dan batasi masa berlaku kredensial.</li>
+<li>Pisahkan konfigurasi pengembangan, pengujian, dan produksi.</li>
+<li>Jangan menganggap layanan terhubung hanya karena alamat atau tombol integrasi telah dibuat.</li>
+<li>Jangan menampilkan nama penyedia atau status kemitraan sebagai fakta tanpa verifikasi dan persetujuan.</li>
+</ul></section>
+<section class="panel"><h2>2. Jenis integrasi yang didukung sebagai pola</h2>
+<table class="tabel"><thead><tr><th>Jenis koneksi</th><th>Tujuan</th><th>Prasyarat</th></tr></thead><tbody>
+<tr><td>API berbasis HTTP</td><td>Pertukaran data dan pemanggilan fungsi layanan.</td><td>Kontrak rute, metode, autentikasi, skema data, batas waktu, dan pembatasan laju.</td></tr>
+<tr><td>OAuth dan identitas</td><td>Otorisasi pengguna melalui penyedia identitas eksternal.</td><td>Registrasi aplikasi, URI pengalihan yang tepat, cakupan izin minimum, validasi keadaan, dan pengelolaan token.</td></tr>
+<tr><td>Webhook</td><td>Pemberitahuan peristiwa dari layanan eksternal.</td><td>Validasi tanda tangan, waktu kejadian, pencegahan pemutaran ulang, idempotensi, dan antrean pemrosesan.</td></tr>
+<tr><td>DNS dan TLS</td><td>Resolusi nama dan komunikasi web terenkripsi.</td><td>Delegasi sah, catatan DNS tervalidasi, sertifikat tepercaya, pembaruan, dan pemantauan.</td></tr>
+<tr><td>Penyimpanan berkas</td><td>Pertukaran objek dan arsip.</td><td>Kontrol akses, enkripsi, batas ukuran, pemeriksaan tipe, retensi, dan penghapusan.</td></tr>
+<tr><td>Kecerdasan buatan</td><td>Pemanggilan model atau agen eksternal.</td><td>Persetujuan penggunaan data, perlindungan rahasia, batas biaya, kebijakan keluaran, dan pencatatan aman.</td></tr>
+<tr><td>Pembayaran dan transaksi</td><td>Pemrosesan transaksi melalui penyedia yang sah.</td><td>Verifikasi penyedia, pengamanan data transaksi, konfirmasi server-ke-server, rekonsiliasi, dan penanganan sengketa.</td></tr>
+<tr><td>Pesan dan komunikasi</td><td>Pengiriman surel, pesan, atau pemberitahuan.</td><td>Persetujuan penerima, pengendalian laju, templat aman, dan pencatatan status pengiriman.</td></tr>
+</tbody></table>
+<p>Daftar ini merupakan pola arsitektur yang dapat diterapkan. Daftar bukan pernyataan bahwa semua jenis koneksi telah dikonfigurasi atau aktif.</p></section>
+<section class="panel"><h2>3. Registrasi koneksi eksternal</h2>
+<p>Setiap koneksi harus memiliki catatan kendali dengan bidang berikut:</p>
+<table class="tabel"><thead><tr><th>Bidang</th><th>Isi yang diwajibkan</th></tr></thead><tbody>
+<tr><td>Identitas koneksi</td><td>Nama layanan, tujuan, pemilik internal, dan lingkungan.</td></tr>
+<tr><td>Kontak dan kewenangan</td><td>Pihak pengelola, dasar penggunaan, persetujuan, dan jalur dukungan.</td></tr>
+<tr><td>Alamat layanan</td><td>Alamat dasar dan rute yang disetujui; hindari alamat uji pada konfigurasi produksi.</td></tr>
+<tr><td>Autentikasi</td><td>Jenis autentikasi, lokasi rahasia, cakupan izin, masa berlaku, dan prosedur rotasi.</td></tr>
+<tr><td>Data</td><td>Jenis data yang dikirim/diterima, klasifikasi, retensi, dan dasar pemrosesan.</td></tr>
+<tr><td>Operasional</td><td>Batas waktu, kuota, pembatasan laju, kebijakan percobaan ulang, dan sasaran ketersediaan.</td></tr>
+<tr><td>Penghentian</td><td>Cara mencabut token, menonaktifkan webhook, menghapus data, dan menutup koneksi.</td></tr>
+</tbody></table></section>
+<section class="panel"><h2>4. Keamanan kredensial dan identitas</h2>
+<ul class="rincian">
+<li>Simpan kunci API, token akses, rahasia klien, kata sandi, dan kunci privat di pengelola rahasia, bukan pada kode sumber atau berkas publik.</li>
+<li>Gunakan OAuth dengan alur yang sesuai jenis klien. Aplikasi publik tidak boleh menyimpan rahasia klien yang tidak dapat dilindungi.</li>
+<li>Validasi parameter pengalihan secara ketat dan cegah pengalihan ke alamat yang tidak terdaftar.</li>
+<li>Batasi cakupan izin, pengguna, alamat asal, dan lingkungan sesuai kebutuhan.</li>
+<li>Rotasi kredensial secara berkala dan segera cabut kredensial yang bocor atau tidak lagi digunakan.</li>
+<li>Jangan mencatat token lengkap, kode otorisasi, data pembayaran, atau isi rahasia dalam log.</li>
+</ul></section>
+<section class="panel"><h2>5. Kontrak API dan pertukaran data</h2>
+<p>Kontrak API harus mendefinisikan rute, metode, format media, skema permintaan dan jawaban, autentikasi, izin, kode status, batas ukuran, batas waktu, kuota, versi, serta kebijakan kompatibilitas.</p>
+<ul class="rincian">
+<li>Validasi data masuk di sisi server dan tolak bidang yang tidak dikenal bila kontrak mensyaratkannya.</li>
+<li>Normalisasi waktu ke format yang disepakati dan sertakan zona waktu saat diperlukan.</li>
+<li>Gunakan pengenal korelasi untuk menelusuri satu rangkaian permintaan tanpa membuka data pribadi.</li>
+<li>Gunakan idempotency key untuk operasi yang dapat menimbulkan transaksi atau perubahan data ganda.</li>
+<li>Hindari mengirim data lebih banyak daripada yang diperlukan untuk tujuan integrasi.</li>
+<li>Versikan kontrak dan sediakan masa transisi untuk perubahan yang tidak kompatibel.</li>
+</ul></section>
+<section class="panel"><h2>6. Webhook dan pemrosesan peristiwa</h2>
+<ol class="rincian">
+<li>Daftarkan alamat penerima HTTPS dan batasi jenis peristiwa yang diterima.</li>
+<li>Validasi tanda tangan pesan menggunakan rahasia yang disimpan aman.</li>
+<li>Periksa waktu, identitas peristiwa, dan pengenal unik untuk menolak pemutaran ulang.</li>
+<li>Masukkan peristiwa yang sah ke antrean sebelum pemrosesan yang memerlukan waktu lama.</li>
+<li>Pastikan pemrosesan idempoten agar pengiriman ulang tidak menggandakan perubahan.</li>
+<li>Catat hasil secara aman dan sediakan mekanisme pengiriman ulang atau pemeriksaan manual.</li>
+</ol></section>
+<section class="panel"><h2>7. Jaringan, DNS, dan TLS</h2>
+<ul class="rincian">
+<li>Gunakan HTTPS dengan TLS modern dan sertifikat yang valid untuk nama layanan.</li>
+<li>Validasi sertifikat dan nama host; jangan menonaktifkan pemeriksaan TLS untuk mengatasi masalah koneksi.</li>
+<li>Batasi koneksi keluar ke tujuan yang diperlukan dan cegah akses ke alamat jaringan internal yang tidak diizinkan.</li>
+<li>Kelola DNS melalui pemegang kewenangan yang sah, dokumentasikan perubahan, dan verifikasi propagasi.</li>
+<li>Pantau kedaluwarsa domain, sertifikat, perubahan DNS, serta kegagalan koneksi.</li>
+</ul></section>
+<section class="panel"><h2>8. Ketahanan dan penanganan kegagalan</h2>
+<table class="tabel"><thead><tr><th>Kondisi</th><th>Penanganan</th></tr></thead><tbody>
+<tr><td>Batas waktu habis</td><td>Gunakan batas waktu yang wajar, hentikan permintaan yang menggantung, dan laporkan status gangguan.</td></tr>
+<tr><td>Gangguan sementara</td><td>Lakukan percobaan ulang terbatas dengan jeda bertambah dan unsur acak.</td></tr>
+<tr><td>Kuota terlampaui</td><td>Hormati petunjuk batas kuota dan jadwalkan ulang pekerjaan.</td></tr>
+<tr><td>Data tidak sah</td><td>Tolak data, catat kode kesalahan, dan jangan meneruskan muatan yang gagal divalidasi.</td></tr>
+<tr><td>Gangguan berkepanjangan</td><td>Aktifkan pemutus rangkaian, antrean tertunda, atau mode layanan terbatas.</td></tr>
+<tr><td>Respons tidak konsisten</td><td>Hentikan pemrosesan otomatis dan lakukan rekonsiliasi sebelum perubahan lanjutan.</td></tr>
+</tbody></table></section>
+<section class="panel"><h2>9. Privasi, kepatuhan, dan retensi</h2>
+<ul class="rincian">
+<li>Tentukan pengendali dan pemroses data, tujuan, dasar kewenangan, serta pihak penerima data.</li>
+<li>Minimalkan data pribadi dan data sensitif yang dikirim ke pihak eksternal.</li>
+<li>Pastikan ketentuan retensi, penghapusan, lokasi pemrosesan, dan penanganan permintaan subjek data.</li>
+<li>Periksa ketentuan layanan, lisensi, batas penggunaan, dan persyaratan lintas wilayah sebelum integrasi.</li>
+<li>Catat persetujuan dan perubahan kebijakan yang memengaruhi pertukaran data.</li>
+</ul></section>
+<section class="panel"><h2>10. Pemantauan dan audit</h2>
+<p>Pantau ketersediaan, latensi, tingkat kesalahan, pemakaian kuota, biaya, kegagalan autentikasi, umur kredensial, dan perubahan konfigurasi. Gunakan pengenal korelasi untuk menghubungkan catatan tanpa menyimpan rahasia.</p>
+<p>Audit harus dapat menjawab siapa yang mengaktifkan koneksi, kapan perubahan dilakukan, data apa yang dipertukarkan, izin apa yang digunakan, hasil pengujian, dan bagaimana koneksi dihentikan.</p></section>
+<section class="panel"><h2>11. Pengujian dan pengaktifan integrasi</h2>
+<ol class="rincian">
+<li>Pastikan pemilik layanan dan kewenangan penggunaan telah diverifikasi.</li>
+<li>Uji koneksi pada lingkungan pengujian dengan data buatan yang tidak sensitif.</li>
+<li>Uji autentikasi, izin, format data, kuota, batas waktu, pengulangan, dan respons kesalahan.</li>
+<li>Uji penolakan permintaan tidak sah, tanda tangan webhook palsu, serta percobaan pemutaran ulang.</li>
+<li>Verifikasi pencatatan, pemantauan, pencabutan kredensial, dan prosedur pemulihan.</li>
+<li>Aktifkan produksi setelah peninjauan dan persetujuan pemilik sistem.</li>
+<li>Periksa koneksi nyata dan catat bukti hasil setelah aktivasi.</li>
+</ol></section>
+<section class="panel"><h2>12. Penghentian dan pencabutan koneksi</h2>
+<p>Penghentian harus mencabut token dan kunci, menonaktifkan webhook, menghapus izin yang tidak lagi dibutuhkan, menutup rute jaringan, menghentikan pekerjaan terjadwal, serta menangani data yang masih tersimpan sesuai kebijakan retensi. Simpan catatan audit penghentian tanpa menyimpan rahasia.</p></section>
+<section class="panel"><h2>13. Status dan batas dokumentasi</h2>
+<p>Dokumen ini menetapkan standar integrasi dan pengendalian. Tidak ada penyedia, koneksi, kemitraan, atau layanan eksternal yang dinyatakan aktif hanya berdasarkan adanya penjelasan ini. Status AKTIF memerlukan bukti konfigurasi sah, pengujian berhasil, pemantauan, persetujuan, dan pemeriksaan layanan nyata.</p>
+<div class="catatan"><b>Ketentuan:</b> seluruh kredensial tetap privat. Dokumentasi publik hanya menampilkan arsitektur, aturan, dan status yang telah diverifikasi; identitas sumber internal serta inventaris repositori tidak dipublikasikan.</div></section>
+</main>
+<footer class="kaki"><div class="bungkus">PLANETBINTANG · PEDOMAN INTEGRASI EKSTERNAL · BAHASA INDONESIA</div></footer>
+</body></html>
