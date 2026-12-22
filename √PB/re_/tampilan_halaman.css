@@ -1014,3 +1014,51 @@ footer{border-top:1px solid var(--gh_garis);background:#fff}
 .pb_halaman_aksi a,.pb_halaman_aksi button{font-size:12px;padding:6px 10px}
 @media(max-width:850px){.pb_halaman_grid{grid-template-columns:1fr}.pb_halaman_samping{max-height:260px}.isi{padding:16px}.pb_halaman_git{padding:0 16px 20px}}
 @media(max-width:600px){.kepala{padding:12px 14px}.kepala nav{gap:12px}.pb_toolbar{display:grid;grid-template-columns:1fr}.pb_halaman_tabel{font-size:12px}}
+
+/* Standar visual dan tata letak bersama seluruh halaman PlanetBintang */
+:root{
+ --gh_biru:#0969da;
+ --gh_biru_tua:#0550ae;
+ --gh_tinta:#1f2328;
+ --gh_redup:#656d76;
+ --gh_garis:#d1d9e0;
+ --gh_latar:#f6f8fa;
+ --gh_putih:#fff;
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:var(--gh_putih);color:var(--gh_tinta);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.kepala{background:#f6f8fa;color:var(--gh_tinta);border-bottom:1px solid var(--gh_garis)}
+.kepala .merek,.kepala a{color:var(--gh_tinta)}
+.kepala .merek span{background:#fff;border:1px solid var(--gh_garis);color:var(--gh_biru)}
+.isi{max-width:1440px}
+.pb_hero,.pb_panel,.pb_toolbar{border:1px solid var(--gh_garis);border-radius:7px;background:#fff;box-shadow:none}
+.pb_hero{border-inline-start:3px solid var(--gh_biru)}
+.pb_hero h1{color:var(--gh_tinta);font-weight:650}
+.pb_simbol{border:1px solid var(--gh_garis);border-radius:7px;background:#fff;color:var(--gh_biru)}
+.pb_panel h2{color:var(--gh_tinta);font-weight:650}
+.pb_panel p{color:var(--gh_redup)}
+.pb_panel output{display:block;min-height:24px;margin-top:8px;color:var(--gh_redup);overflow-wrap:anywhere}
+.pb_toolbar{background:#f6f8fa}
+button,.tombol{border:1px solid var(--gh_garis);border-radius:6px;background:#f6f8fa;color:var(--gh_tinta);font-weight:600}
+button:hover,.tombol:hover{background:#eef1f4}
+button.primer,.tombol.primer,[data-fungsi]:focus-visible{border-color:var(--gh_biru);background:var(--gh_biru);color:#fff}
+a{color:var(--gh_biru)}
+input,select,textarea{border:1px solid var(--gh_garis);border-radius:6px;background:#fff;color:var(--gh_tinta)}
+input:focus,select:focus,textarea:focus{border-color:var(--gh_biru);outline:2px solid #ddf4ff}
+.pb_panel[id^="panel_"]{scroll-margin-top:18px}
+.pb_indeks_fungsi{margin:16px 0;padding:14px;border:1px solid var(--gh_garis);border-radius:7px;background:#fff}
+.pb_indeks_fungsi>strong{display:block;margin-bottom:9px;font-size:13px}
+.pb_indeks_daftar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 12px;max-height:240px;overflow:auto}
+.pb_indeks_daftar a{padding:6px 8px;border-radius:5px;background:#f6f8fa;font-size:11px;text-decoration:none;overflow-wrap:anywhere}
+.pb_indeks_daftar a:hover{background:#ddf4ff;color:#0550ae}
+.pb_indeks_daftar a[hidden]{display:none}
+.pb_ke_atas{position:fixed;right:18px;bottom:18px;z-index:50;width:40px;height:40px;border:1px solid var(--gh_garis);border-radius:50%;background:#fff;color:var(--gh_biru);box-shadow:0 2px 8px #1f23281a;font-size:20px}
+.pb_ke_atas:hover{background:#ddf4ff}
+.pb_panel[hidden]{display:none!important}
+.pb_panel:focus-within{border-color:#9ec5fe}
+.pb_halaman_live,.pb_halaman_samping,.pb_halaman_data{border-color:var(--gh_garis);border-radius:7px}
+.pb_halaman_live_kepala{background:#f6f8fa}
+.pb_halaman_tab a.aktif{border-bottom-color:var(--gh_biru)}
+@media(max-width:850px){.pb_indeks_daftar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pb_indeks_daftar{grid-template-columns:1fr}.pb_hero{align-items:flex-start;flex-direction:column}.isi{padding:14px}.pb_ke_atas{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
