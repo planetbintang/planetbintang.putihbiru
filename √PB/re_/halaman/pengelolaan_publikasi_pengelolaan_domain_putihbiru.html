@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5faff"><meta name="description" content="Pusat pembuatan dan pengelolaan ruang nama serta subdomain PlanetBintang PutihBiru."><title>Pengelolaan Domain PutihBiru · PlanetBintang</title><link rel="stylesheet" href="../domain_putihbiru.css"></head>
+<body><header class="kepala"><a href="../index.html" class="merek">√PB <span>PLANETBINTANG</span></a><span class="status">PB:// PENGELOLAAN DOMAIN</span></header>
+<main class="isi"><p class="jejak"><a href="../index.html">√PB</a> / Pengelolaan Publikasi / Pengelolaan Domain .putihbiru</p>
+<section class="hero"><p class="label">PUSAT IDENTITAS ALAMAT</p><h1>Pengelolaan Domain PutihBiru</h1><p>Buat rancangan subdomain, susun rekaman DNS, catat pemetaan repositori, dan siapkan konfigurasi penerbitan.</p><span class="status_lokal">PENGELOLAAN KONFIGURASI LOKAL</span></section>
+<section class="panel"><h2>Buat subdomain</h2><form id="formDomain">
+<label>Nama subdomain<input id="namaDomain" name="namaDomain" required maxlength="63" placeholder="misalnya aplikasi" autocomplete="off"></label>
+<label>Domain induk publik yang telah terdaftar<input id="domainInduk" name="domainInduk" required placeholder="misalnya putihbiru.id" autocomplete="off"></label>
+<label>Alamat tujuan DNS<input id="tujuanDns" name="tujuanDns" placeholder="misalnya planetbintang.github.io" autocomplete="off"></label>
+<label>Repositori tujuan<input id="repositori" name="repositori" placeholder="planetbintang/nama_repositori" autocomplete="off"></label>
+<button type="submit">Buat rancangan subdomain</button></form><div id="hasilDomain" class="hasil" aria-live="polite">Belum ada rancangan domain.</div></section>
+<section class="panel"><h2>Daftar domain tersimpan</h2><p>Daftar ini disimpan pada penyimpanan peramban perangkat ini. Data tidak otomatis dikirim ke penyedia DNS.</p><div id="daftarDomain" class="daftar"></div><div class="aksi"><button id="eksporJson" type="button">Ekspor data JSON</button><button id="eksporDns" type="button" class="sekunder">Ekspor rekaman DNS</button></div></section>
+<section class="panel catatan"><h2>Persyaratan aktivasi publik</h2><ul><li>Domain induk harus benar-benar terdaftar dan berada dalam kendali pemilik yang berwenang.</li><li>Tambahkan rekaman DNS pada penyedia DNS domain induk sesuai hasil ekspor.</li><li>Atur tujuan penerapan pada layanan hosting atau GitHub Pages yang digunakan.</li><li>Aktifkan HTTPS setelah DNS mengarah dengan benar dan verifikasi domain selesai.</li><li>Nama ruang .putihbiru yang belum memiliki delegasi DNS hanya merupakan identitas internal, bukan domain publik yang dapat diakses di internet.</li></ul></section></main>
+<script src="../domain_putihbiru.js" defer></script></body></html>
