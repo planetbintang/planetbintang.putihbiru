@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Prinsip validasi, keamanan protokol, integrasi desktop, batas backend, dan status pengembangan PB.">
+<title>KEAMANAN INTEGRASI DAN STATUS PENGEMBANGAN PB · PLANETBINTANG</title>
+<link rel="stylesheet" href="./tampilan_dokumentasi.css?v=20261221">
+</head>
+<body>
+<header class="kepala"><div class="bungkus"><div class="merek">√PB · PLANETBINTANG PUTIHBIRU</div><a class="kembali" href="../../index.html">← KEMBALI KE DOKUMENTASI INDUK</a></div></header>
+<main class="bungkus utama">
+<p class="pengenal">DOKUMENTASI 10 DARI 10 · SISTEM PB</p>
+<h1>10 — KEAMANAN INTEGRASI DAN STATUS PENGEMBANGAN PB</h1>
+<p class="pengantar">Prinsip validasi, keamanan protokol, integrasi desktop, batas backend, dan status pengembangan PB.</p><nav class="navigasi_dokumen" aria-label="Daftar Dokumentasi 1 sampai 10"><h2>DAFTAR DOKUMENTASI 1–10</h2><ol><li><a href="./identitas_dan_ruang_lingkup_pb.html"><span class="nomor_dokumen">01</span><span class="nama_dokumen">DOKUMENTASI UTAMA 23 POIN SISTEM PB</span></a></li><li><a href="./arsitektur_dan_komponen_inti.html"><span class="nomor_dokumen">02</span><span class="nama_dokumen">ARSITEKTUR DAN KOMPONEN INTI PB</span></a></li><li><a href="./pusat_data_dan_penyimpanan_pb.html"><span class="nomor_dokumen">03</span><span class="nama_dokumen">PUSAT DATA DAN PENYIMPANAN PB</span></a></li><li><a href="./fungsi_dan_layanan_utama_pb.html"><span class="nomor_dokumen">04</span><span class="nama_dokumen">FUNGSI DAN LAYANAN UTAMA PB</span></a></li><li><a href="./konfigurasi_produksi_dan_infrastruktur_pb.html"><span class="nomor_dokumen">05</span><span class="nama_dokumen">KONFIGURASI PRODUKSI DAN INFRASTRUKTUR PB</span></a></li><li><a href="./ekstensi_format_dan_penamaan_pb.html"><span class="nomor_dokumen">06</span><span class="nama_dokumen">EKSTENSI FORMAT DAN PENAMAAN PB</span></a></li><li><a href="./board_keyboard_dan_antarmuka_pb.html"><span class="nomor_dokumen">07</span><span class="nama_dokumen">BOARD KEYBOARD DAN ANTARMUKA PB</span></a></li><li><a href="./protokol_pb_uri_dan_routing.html"><span class="nomor_dokumen">08</span><span class="nama_dokumen">PROTOKOL PB URI DAN ROUTING</span></a></li><li><a href="./browserview_webview_dan_manajemen_jendela.html"><span class="nomor_dokumen">09</span><span class="nama_dokumen">BROWSERVIEW WEBVIEW DAN MANAJEMEN JENDELA</span></a></li><li><a href="./keamanan_integrasi_dan_status_pengembangan_pb.html" class="aktif" aria-current="page"><span class="nomor_dokumen">10</span><span class="nama_dokumen">KEAMANAN INTEGRASI DAN STATUS PENGEMBANGAN PB</span></a></li></ol></nav>
+<section class="panel" id="protokol_keamanan"><h2>DOKUMENTASI 22 — KEAMANAN, VALIDASI, DAN PENANGANAN KEGAGALAN</h2>
+<ol class="rincian"><li><b>Validasi skema:</b> hanya skema yang didukung yang diterima.</li><li><b>Validasi rute:</b> rute internal dicocokkan dengan pola dan daftar izin.</li><li><b>Validasi aplikasi:</b> aplikasi harus terdaftar dan aktif sebelum dibuka.</li><li><b>Validasi masukan:</b> parameter, fragmen, dan karakter khusus diproses secara aman.</li><li><b>Pembatasan akses:</b> aplikasi hanya menerima izin yang dibutuhkan.</li><li><b>Isolasi konteks:</b> konten web tidak diberi hak istimewa sistem secara langsung.</li><li><b>Transportasi:</b> komunikasi web sensitif menggunakan HTTPS/WSS dan validasi sertifikat.</li><li><b>Penanganan kesalahan:</b> kegagalan parser, rute, registri, runtime, atau jaringan menghasilkan pesan terkontrol.</li><li><b>Pencatatan:</b> peristiwa keamanan dan kesalahan dicatat tanpa membocorkan rahasia atau kredensial.</li><li><b>Pengujian:</b> rute valid, rute tidak dikenal, skema berbahaya, masukan rusak, dan akses tanpa izin harus diuji.</li></ol>
+<div class="catatan">Bagian ini menetapkan prinsip keamanan yang diperlukan untuk implementasi protokol. Ini bukan klaim bahwa seluruh pengujian atau kontrol keamanan tersebut telah lulus pada sistem produksi.</div></section><section class="panel" id="protokol_integrasi"><h2>DOKUMENTASI 23 — INTEGRASI DESKTOP DAN STATUS PENGEMBANGAN PB</h2>
+<p>Arsitektur PB memisahkan bidang kendali dan bidang backend. Bidang kendali mengelola navigasi, registri, tampilan, dan pengaturan aplikasi. Bidang backend menyediakan layanan data atau operasi server yang tidak semestinya dijalankan langsung oleh antarmuka.</p>
+<ul class="rincian"><li><b>BrowserView:</b> menerima navigasi dan menampilkan konten.</li><li><b>Router:</b> menerjemahkan alamat PB menjadi tujuan internal.</li><li><b>Application Registry:</b> memastikan tujuan aplikasi termasuk daftar izin.</li><li><b>Window Manager:</b> menempatkan aplikasi ke dalam lingkungan desktop.</li><li><b>Runtime:</b> memuat dan mengelola pelaksanaan komponen.</li><li><b>System API:</b> menjadi gerbang akses terhadap kemampuan sistem.</li><li><b>Backend Plane:</b> menangani operasi layanan yang memerlukan server, basis data, atau otorisasi sisi server.</li></ul>
+<h3>Rujukan struktur pengembangan yang pernah dicatat</h3>
+<ul class="rincian"><li><span class="kode">.L/routing/</span> — rancangan router dan registri rute.</li><li><span class="kode">.L/protocol/</span> — antarmuka pengelolaan protokol dan ekstensi.</li><li><span class="kode">BrowserView/</span> — protokol WebView dan tampilan peramban.</li><li><span class="kode">.L/backend/</span> — rancangan layanan backend dan skema data.</li></ul>
+<p><b>Status:</b> dokumentasi menggabungkan rancangan visual PB dengan struktur dan istilah protokol yang tercatat pada pengembangan repositori .L. Catatan pengembangan terdahulu menyebut backend masih memerlukan penerapan/deployment. Karena itu, keberadaan rancangan atau berkas sumber tidak otomatis berarti layanan backend telah tersedia di produksi.</p>
+</section>
+<section class="panel"><h2>NAVIGASI DOKUMENTASI</h2><div class="daftar_tautan">
+<a href="../../index.html">Dokumen induk</a>
+<a href="./dokumentasi_seluruh_sistem_akar.html">Seluruh sistem direktori √</a>
+<a href="./ekstensi_format_dan_penamaan_pb.html">Ekstensi format dan penamaan</a>
+<a href="./pusat_data_dan_penyimpanan_pb.html">Pusat data dan penyimpanan</a>
+<a href="./rincian_operasional_sistem_pb.html">Rincian operasional</a>
+<a href="browserview_webview_dan_manajemen_jendela.html">Dokumen sebelumnya</a><a href="dokumentasi_seluruh_sistem_akar.html">Dokumen berikutnya</a>
+</div></section>
+</main>
+<footer class="kaki"><div class="bungkus">PLANETBINTANG · √PB · DOKUMENTASI SISTEM · CABANG SUMBER: io</div></footer>
+</body></html>
