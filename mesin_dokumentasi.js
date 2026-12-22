@@ -35,6 +35,21 @@ daftarDokumen.push(
 );
 tampilkan();
 
+
+daftarDokumen.push(
+{judul:"Situs Utama planetbintang.io dan Ruang √PB",alamat:"dokumentasi/sistem_situs_utama_io.html",kategori:"Arsitektur PlanetBintang",uraian:"Fitur situs utama, antarmuka desktop, pencarian repositori, pengelola perangkat, direktori √PB, dan konfigurasi domain.",nomor:64},
+{judul:"Portal planetbintang.com dan Sistem PBKI",alamat:"dokumentasi/sistem_domain_portal_com.html",kategori:"Arsitektur PlanetBintang",uraian:"Portal utama, aplikasi PBKI, komponen situs, RILE Manager, navigasi, modal, dan batas integrasi backend.",nomor:65},
+{judul:"Portal Repositori dan Publikasi GitHub Pages",alamat:"dokumentasi/portal_repositori_github_pages.html",kategori:"Tata Kelola Sistem",uraian:"Pemetaan repositori Pages, pemeriksaan cabang, domain, TLS, serta batas bukti untuk nama repositori historis.",nomor:66},
+{judul:"Lingkungan Kerja .L dan Layanan Peramban",alamat:"dokumentasi/lingkungan_kerja_l_dan_peramban.html",kategori:"Arsitektur PlanetBintang",uraian:"Ruang .L, Reic MyBrowser MCP, batas baca-saja, allowlist HTTPS, DNS, token, dan hosting layanan.",nomor:67},
+{judul:"Antarmuka Aplikasi, Menu, dan Navigasi",alamat:"dokumentasi/antarmuka_aplikasi_dan_navigasi.html",kategori:"Arsitektur PlanetBintang",uraian:"Kerangka antarmuka, menu, modal, panel geser, jendela layanan, pencarian, notifikasi, dan penyimpanan lokal.",nomor:68},
+{judul:"Mesin PBKI dan Ekstensi Internal PlanetBintang",alamat:"dokumentasi/mesin_pbki_dan_ekstensi_internal.html",kategori:"Bahasa dan Aksara",uraian:"PBKI, kelompok dokumentasi bahasa, fungsi, simbol, sintaks, PBInti, dan keluarga ekstensi internal.",nomor:69},
+{judul:"Penyimpanan Data dan Pengelolaan Berkas",alamat:"dokumentasi/penyimpanan_data_dan_pengelolaan_berkas.html",kategori:"Arsitektur PlanetBintang",uraian:"Pemetaan data, penyimpanan lokal, YAML, JSON, aset SVG, inventaris, pencadangan, dan batas basis data.",nomor:70},
+{judul:"Keamanan, Akses, dan Integritas Sistem",alamat:"dokumentasi/keamanan_akses_dan_integritas.html",kategori:"Tata Kelola Sistem",uraian:"Hak minimum, validasi masukan, HTTPS, DNS, token, audit, hash berkas, dan kriteria status verifikasi.",nomor:71},
+{judul:"Integrasi API, Monitoring, dan Trafik",alamat:"dokumentasi/integrasi_api_dan_pemantauan.html",kategori:"Arsitektur PlanetBintang",uraian:"GitHub API, pembacaan laman, monitoring, trafik, status layanan, File Manager, dan audit integrasi.",nomor:72},
+{judul:"Peta Fitur dan Ketergantungan Lintas Repositori",alamat:"dokumentasi/peta_fitur_lintas_repositori.html",kategori:"Arsitektur PlanetBintang",uraian:"Peta fitur lima repositori, PB_INTI_CIPTAAN, protokol, ekstensi, aset gambar, dan batas perubahan.",nomor:73}
+);
+tampilkan();
+
 // Tindakan pintasan dasbor
  document.querySelectorAll("[data-lompat]").forEach(b=>b.addEventListener("click",()=>{const el=document.getElementById(b.dataset.lompat);if(el){el.focus();el.scrollIntoView({behavior:"smooth",block:"center"})}}));
  document.querySelectorAll("[data-buka-panel]").forEach(b=>b.addEventListener("click",()=>{const pemicu=document.getElementById("bukaPusat");if(pemicu)pemicu.click();const tab=document.querySelector('[data-tab="'+b.dataset.bukaPanel+'"]');if(tab)tab.click()}));
