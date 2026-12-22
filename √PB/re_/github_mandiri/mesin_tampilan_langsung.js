@@ -69,7 +69,7 @@ async function muatPohon(){
   pohon=(d.tree||[]).filter(x=>x.path===awalan||x.path.startsWith(awalan+"/")).map(x=>({...x,name:x.path.split("/").pop()}));
   waktuMuat=new Date();el("pb_pembaruan").textContent="Diperbarui "+waktuMuat.toLocaleTimeString("id-ID");
   el("pb_jumlah_total").textContent=pohon.filter(x=>x.type==="blob").length+" berkas";
-  gambarSemua();status("Terhubung · "+pohon.filter(x=>x.type==="blob").length+" berkas dan direktori terbaca.");
+  gambarSemua();if(terpilih)bukaBerkas(terpilih);status("Terhubung · "+pohon.filter(x=>x.type==="blob").length+" berkas dan direktori terbaca.");
   if(!pohon.length)status("Tidak ditemukan isi pada "+awalan+".");
  }catch(e){status("Gagal memuat: "+e.message);}
 }
