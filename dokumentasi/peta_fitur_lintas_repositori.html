@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Pemetaan fitur pada planetbintang.io, planetbintang.com, repositori portal Pages, index.html.app .L, serta PB_INTI_CIPTAAN.">
+<title>Peta Fitur dan Ketergantungan Lintas Repositori · PLANETBINTANG PUTIHBIRU</title>
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">PLANETBINTANG <span>PUTIHBIRU</span></a><a class="tautan" href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="halaman">
+<p class="label">Arsitektur Lintas Repositori · DOKUMENTASI SISTEM</p>
+<h1>Peta Fitur dan Ketergantungan Lintas Repositori</h1>
+<p class="pengantar">Pemetaan fitur pada planetbintang.io, planetbintang.com, repositori portal Pages, index.html.app .L, serta PB_INTI_CIPTAAN.</p>
+<figure class="gambar_utama"><img src="../gambar/arsitektur_lintas_repositori.svg" alt="Diagram vektor garis Peta Fitur dan Ketergantungan Lintas Repositori"><figcaption>Diagram vektor garis untuk menjelaskan hubungan komponen dan alur sistem.</figcaption></figure>
+<section class="isi_dokumen">
+<h2>Ruang lingkup dan bukti</h2>
+<p>Dokumen ini disusun dari pemeriksaan berkas repositori yang dapat dibaca pada cabang io. Keterangan mengenai fitur membedakan antara berkas tersedia, perilaku yang tampak pada kode, konfigurasi yang tercatat, dan layanan yang belum terhubung.</p>
+<ol><li><strong>Tujuan peta.</strong> Dokumen ini menghubungkan peran repositori yang diminta ke lokasi fitur dan bukti berkas.<ul><li>Peta tidak menggantikan dokumentasi teknis pada masing-masing repositori.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>planetbintang.io.</strong> Repositori ini memuat portal utama, antarmuka desktop, dokumentasi, konfigurasi domain, dan direktori √PB.<ul><li>Cabang io menjadi acuan pemeriksaan pada pembaruan ini.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>planetbintang.com.</strong> Repositori ini memuat sistem utama, PBKI, komponen situs, dokumentasi, dan ekstensi internal.<ul><li>Dokumentasi sumber menyatakan backend jarak jauh belum terhubung.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>planetbintang.github.io.</strong> Nama ini tidak menghasilkan pohon berkas yang dapat dibaca pada pemeriksaan langsung.<ul><li>Metadata lookup mengembalikan pb.planetbintang; hubungan penggantian nama belum dipastikan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>index.html.app.</strong> Repositori ini memuat ruang .L dan subdirektori layanan peramban MCP.<ul><li>Dokumen merujuk pada berkas yang dapat dibaca dan tidak menganggap semua subdirektori telah diverifikasi.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>PB_INTI_CIPTAAN.</strong> Repositori ini menjadi sumber pembanding gambar dan bahan ciptaan.<ul><li>Daftar aset harus dicocokkan terhadap jalur dan SHA pada cabang io.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pemisahan sumber dan target.</strong> planetbintang.putihbiru adalah target dokumentasi; repositori lain menjadi sumber pembacaan.<ul><li>Perubahan yang dilakukan pada tugas ini hanya ditujukan ke repositori target.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Keterkaitan protokol.</strong> PB:// menjadi skema alamat internal yang dijelaskan oleh dokumentasi.<ul><li>Penggunaan skema tidak dengan sendirinya membuat browser sistem mengenalinya.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Keluarga ekstensi.</strong> Ekstensi .aeea, .ae, .ea, .ieje, dan .nz dicatat sebagai format internal.<ul><li>Setiap format memerlukan aturan pembacaan dan validasi yang teruji.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Aset gambar.</strong> Aset visual lama diperiksa terhadap inventaris PB_INTI_CIPTAAN.<ul><li>Aset yang tidak memiliki pasangan sumber diganti dengan SVG baru.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Rujukan gambar.</strong> Setiap dokumen menggunakan jalur gambar relatif yang sesuai dengan lokasi HTML.<ul><li>Pemeriksaan tautan harus memastikan tidak ada gambar yang menghasilkan 404.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Perubahan aman.</strong> Berkas lama dipertahankan kecuali aset yang diminta untuk diganti.<ul><li>Penghapusan fitur atau kode lain tidak termasuk dalam ruang lingkup.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Publikasi.</strong> Pembaruan pada cabang io tidak otomatis membuktikan status GitHub Pages atau domain.<ul><li>Status publikasi harus diperiksa dari pengaturan Pages dan alamat yang aktif.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Riwayat perubahan.</strong> Commit dokumentasi harus memuat daftar berkas yang ditambahkan, diubah, dan dihapus.<ul><li>Riwayat commit menjadi dasar penelusuran perubahan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pemeriksaan penerimaan.</strong> Penerimaan mencakup 10 dokumen, indeks 63 entri, gambar SVG, dan tidak adanya rujukan gambar usang.<ul><li>Status layanan backend, trafik permanen, DNS, dan TLS tetap dilaporkan terpisah.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li></ol>
+<h2>Kontrak pemeriksaan</h2>
+<pre><code>repositori_target = "planetbintang/planetbintang.putihbiru";
+cabang_target = "io";
+jumlah_poin = 15;
+langkah = ["periksa_sumber", "validasi_rujukan", "uji_tampilan", "catat_hasil"];
+status_berkas = "lulus_ditampilkan";
+status_layanan = "perlu_verifikasi_terpisah";</code></pre>
+<h2>Kriteria pemeliharaan</h2>
+<ul>
+<li>Pertahankan kode lama dan seluruh fitur yang tidak termasuk ruang lingkup penggantian.</li>
+<li>Gunakan penamaan berkas berbahasa Indonesia, huruf kecil, dan garis bawah bila diperlukan.</li>
+<li>Jangan menyatakan backend, autentikasi, DNS, TLS, atau trafik permanen aktif tanpa hasil pemeriksaan langsung.</li>
+<li>Perbarui indeks dokumentasi setiap kali dokumen ditambah, dipindahkan, atau dihapus.</li>
+<li>Periksa seluruh gambar dan tautan relatif setelah setiap perubahan.</li>
+</ul>
+</section>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · DOKUMENTASI SISTEM · CABANG io</footer>
+<script src="../mesin_rincian_dokumen.js" defer></script>
+</body>
+</html>
