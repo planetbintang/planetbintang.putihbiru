@@ -52,7 +52,7 @@ const ambilPohon=async()=>{try{const d=await api('git/trees/io?recursive=1');tam
 const pasangPemuatanGitHub=()=>{$$('[data-pb-api]').forEach(e=>e.addEventListener('click',()=>{const k=e.dataset.pbApi;const fungsi={repositori:ambilRepositori,cabang:ambilCabang,masalah:ambilMasalah,permintaan:ambilPermintaan,rilis:ambilRilis,komit:ambilKomit,tag:ambilTag,bahasa:ambilBahasa,pohon:ambilPohon}[k];if(fungsi)fungsi()}))};
 const pasang=()=>{pulihkanForm();pencarian();tombolSalin();tombolUnduh();konfirmasi();alihPanel();tabel();formulir();tautanAktif();pintasan();waktu();validasi();hitungKarakter();jaringan();tema();tombolCetak();tombolSegarkan();aksesibilitas();tautanAman();pasangPemuatanGitHub()};
 window.PB_HALAMAN={nama,api,status,riwayat,simpan,baca,unduh,salin,aman};
-document.addEventListener('DOMContentLoaded',pasang,{once:true});if(document.readyState!=='loading')pasang();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pasang,{once:true});else pasang();
 const kosongBagian_55=()=>{const e=document.querySelector('[data-pb-bagian="55"]');return !e||!e.textContent.trim()};
 const periksa_56=()=>document.querySelector('[data-pb-periksa="56"]')!==null;
 const bacaBagian_57=()=>{const e=document.querySelector('[data-pb-bagian="57"]');return e?e.textContent.trim():''};
