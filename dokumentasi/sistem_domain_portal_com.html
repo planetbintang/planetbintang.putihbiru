@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Rangkuman portal utama planetbintang.com, direktori komponen situs, aplikasi PBKI, dan ekstensi internal.">
+<title>Portal planetbintang.com dan Sistem PBKI · PLANETBINTANG PUTIHBIRU</title>
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../index.html">PLANETBINTANG <span>PUTIHBIRU</span></a><a class="tautan" href="../index.html">KEMBALI KE DOKUMENTASI</a></header>
+<main class="halaman">
+<p class="label">Sistem Situs · DOKUMENTASI SISTEM</p>
+<h1>Portal planetbintang.com dan Sistem PBKI</h1>
+<p class="pengantar">Rangkuman portal utama planetbintang.com, direktori komponen situs, aplikasi PBKI, dan ekstensi internal.</p>
+<figure class="gambar_utama"><img src="../gambar/gerbang_pebe_pb.svg" alt="Diagram vektor garis Portal planetbintang.com dan Sistem PBKI"><figcaption>Diagram vektor garis untuk menjelaskan hubungan komponen dan alur sistem.</figcaption></figure>
+<section class="isi_dokumen">
+<h2>Ruang lingkup dan bukti</h2>
+<p>Dokumen ini disusun dari pemeriksaan berkas repositori yang dapat dibaca pada cabang io. Keterangan mengenai fitur membedakan antara berkas tersedia, perilaku yang tampak pada kode, konfigurasi yang tercatat, dan layanan yang belum terhubung.</p>
+<ol><li><strong>Kedudukan repositori.</strong> planetbintang.com pada cabang io memiliki struktur antarmuka, dokumentasi, aplikasi, ekstensi internal, dan komponen situs.<ul><li>Struktur direktori menjadi bukti cakupan sumber, bukan bukti bahwa setiap layanan sudah terhubung.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Halaman utama.</strong> index.html menyajikan portal sistem utama dan memuat lembar gaya serta skrip pengendali antarmuka.<ul><li>Perubahan harus menjaga tautan berkas dan pemuatan urutan skrip.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Navigasi utama.</strong> Navigasi menyediakan akses Beranda, Aplikasi, PBKI, Dokumentasi, dan Pengaturan.<ul><li>Setiap tujuan membuka tampilan sesuai jenis layanan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Direktori aplikasi.</strong> Daftar aplikasi mencakup PBKI, Direktori PB, PB Pencarian, Dokumentasi, RILE Manager, Pengaturan, dan Peramban Internal.<ul><li>Daftar aplikasi perlu dibedakan dari aplikasi yang benar-benar terhubung ke layanan jarak jauh.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Modal konten.</strong> Mesin utama membangun modal, memasukkan konten, mengatur fokus, dan mengunci gulir saat dialog terbuka.<ul><li>Penutupan modal harus memulihkan isi dan keadaan halaman.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>PBKI tertanam.</strong> PBKI dimuat melalui iframe dari Aplikasi/PBKI/index.html di dalam modal PlanetBintang.<ul><li>Ruang kerja tetap berada dalam wadah antarmuka utama.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>RILE Manager.</strong> Panel kendali menampilkan status antarmuka, navigasi, penyimpanan lokal, peladen, basis data, autentikasi, dan mesin peramban.<ul><li>Label status harus mengikuti hasil pemeriksaan yang tersedia.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pencarian internal.</strong> Pencarian menerima alamat atau nama sistem dengan awalan pb://.<ul><li>Indeks internal harus menyediakan pemetaan yang valid untuk setiap alamat.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pengaturan lokal.</strong> Preferensi tertentu disimpan pada penyimpanan lokal peramban dan riwayat pencarian dapat dibersihkan.<ul><li>Penyimpanan lokal berlaku pada perangkat dan profil peramban yang sama.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Pemberitahuan.</strong> Fungsi pemberitahuan menampilkan pesan sistem dengan batas waktu tampilan.<ul><li>Pesan harus membedakan keberhasilan, informasi, dan kegagalan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Komponen situs.</strong> Pustaka komponen menyediakan pembentuk elemen, tombol, kartu, modal, panel geser, formulir, pencarian, navigasi, dan notifikasi.<ul><li>Teks dimasukkan sebagai teks aman, bukan HTML mentah.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Catatan aktivitas.</strong> Komponen aktivitas menyediakan pencatatan dan langganan peristiwa antarkomponen.<ul><li>Pelepas langganan perlu dipanggil ketika komponen tidak lagi digunakan.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Dokumentasi PBKI.</strong> Dokumentasi PBKI terbagi ke dalam kelompok bahasa, fungsi, integrasi, pengembang, simbol, dan sintaks.<ul><li>Setiap kelompok memiliki indeks tersendiri.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Ketetapan PBInti.</strong> Dokumentasi komponen menetapkan PBInti sebagai otoritas arsitektur inti dan menyebut REIC sebagai catatan historis atau kompatibilitas.<ul><li>Migrasi kode harus diperiksa sebelum mengubah nama atau menghapus jalur lama.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li>
+<li><strong>Batas backend.</strong> Dokumentasi sistem menyatakan peladen, basis data jarak jauh, autentikasi, dan pendaftaran belum terhubung.<ul><li>Jangan menyatakan transaksi akun atau penyimpanan permanen aktif tanpa layanan pendukung.</li><li>Catat bukti berkas, hasil pemeriksaan, versi cabang, dan perubahan yang berkaitan dengan pokok bahasan ini.</li></ul></li></ol>
+<h2>Kontrak pemeriksaan</h2>
+<pre><code>repositori_target = "planetbintang/planetbintang.putihbiru";
+cabang_target = "io";
+jumlah_poin = 15;
+langkah = ["periksa_sumber", "validasi_rujukan", "uji_tampilan", "catat_hasil"];
+status_berkas = "lulus_ditampilkan";
+status_layanan = "perlu_verifikasi_terpisah";</code></pre>
+<h2>Kriteria pemeliharaan</h2>
+<ul>
+<li>Pertahankan kode lama dan seluruh fitur yang tidak termasuk ruang lingkup penggantian.</li>
+<li>Gunakan penamaan berkas berbahasa Indonesia, huruf kecil, dan garis bawah bila diperlukan.</li>
+<li>Jangan menyatakan backend, autentikasi, DNS, TLS, atau trafik permanen aktif tanpa hasil pemeriksaan langsung.</li>
+<li>Perbarui indeks dokumentasi setiap kali dokumen ditambah, dipindahkan, atau dihapus.</li>
+<li>Periksa seluruh gambar dan tautan relatif setelah setiap perubahan.</li>
+</ul>
+</section>
+</main>
+<footer class="kaki">PLANETBINTANG PUTIHBIRU · DOKUMENTASI SISTEM · CABANG io</footer>
+<script src="../mesin_rincian_dokumen.js" defer></script>
+</body>
+</html>
