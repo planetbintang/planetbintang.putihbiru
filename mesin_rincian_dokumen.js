@@ -71,7 +71,7 @@
       const judul = teks(poin.firstChild && poin.firstChild.textContent) || teks(poin.textContent).slice(0, 100);
       tambahRincian(poin, judul, nomor++);
     });
-    utama.querySelectorAll("main > section, main > .panel").forEach((bagian) => {
+    utama.querySelectorAll(":scope > section, :scope > .panel").forEach((bagian) => {
       if (bagian.closest("article.sistem") || bagian.classList.contains("alat") || bagian.classList.contains("hero")) return;
       const kepala = bagian.querySelector(":scope > h2, :scope > h3");
       if (kepala) tambahRincian(bagian, teks(kepala.textContent), nomor++);
