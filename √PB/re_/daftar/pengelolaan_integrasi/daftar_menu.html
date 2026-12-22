@@ -1,1 +1,617 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daftar pengelolaan integrasi · PlanetBintang</title><link rel="stylesheet" href="../../tampilan_halaman.css"></head><body><header class="kepala"><a class="merek" href="../../index.html">√PB <span>PLANETBINTANG</span></a><nav><a href="../../index.html">Beranda</a></nav></header><main class="isi" data-data-sistem="daftar/pengelolaan_integrasi/daftar_menu"><p>Memuat daftar menu…</p></main><footer>PLANETBINTANG · PB://</footer><script src="daftar_menu.js" defer></script><script src="../../mesin_data.js" defer></script></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sistem Pengelolaan Integrasi PlanetBintang untuk GitHub, publikasi repositori, dan domain .putihbiru.">
+<title>Pengelolaan Integrasi · PlanetBintang PB://</title>
+<link rel="stylesheet" href="../../../tampilan.css">
+<link rel="stylesheet" href="../../../tampilan_halaman.css">
+<link rel="stylesheet" href="../../../standar_antarmuka.css">
+</head>
+<body>
+<header class="kepala"><a class="merek" href="../../../index.html">√PB <span>PLANETBINTANG</span></a><nav><a href="../../../index.html">Pusat Kendali</a><a href="../../../halaman/pengelolaan_publikasi_pengelolaan_domain_putihbiru.html">Domain .putihbiru</a><span class="status">PB:// AKTIF</span></nav></header>
+<main class="isi"><p class="jejak">PLANETBINTANG / √PB / PENGELOLAAN INTEGRASI</p>
+<section class="pb_hero"><div><small>RUANG KERJA MANDIRI</small><h1>Pengelolaan Integrasi</h1><p>Pengelolaan pengelolaan integrasi terintegrasi dengan sistem GitHub, pengaturan repositori, publikasi Pages, dan ruang nama internal .putihbiru.</p><div class="pb_meta"><span>GitHub</span><span>Pages</span><span>PB://</span><span>.putihbiru</span></div></div><div class="pb_simbol" aria-hidden="true">√</div></section>
+<section class="pb_toolbar"><label>Repositori<input id="namaRepositori" placeholder="pemilik/nama_repositori"></label><label>Cabang<input id="cabangKerja" value="io"></label><label>Ruang nama<input id="ruangDomain" value="putihbiru"></label><button id="muatRepositori" type="button">Muat data</button></section>
+<section class="pb_panel"><h2>Koneksi dan hak akses</h2><label class="pb_cari">Token GitHub<input id="tokenGitHub" type="password" autocomplete="off"></label><div class="pb_tindakan"><button id="simpanToken" type="button">Simpan sesi</button><button id="hapusToken" type="button">Akhiri sesi</button><button id="ujiKoneksi" type="button">Uji koneksi</button></div><p id="statusKoneksi" role="status">Belum terhubung.</p></section>
+<section class="pb_panel"><h2>Pengelolaan Pengelolaan Integrasi</h2><form id="formBerkas"><label>Jalur berkas<input id="jalurBerkas" required placeholder="direktori/berkas.html"></label><label>Pesan perubahan<input id="pesanPerubahan" value="Perbarui Pengelolaan Integrasi PlanetBintang"></label><label class="pb_lebar">Isi berkas<textarea id="isiBerkas" rows="7" required></textarea></label><button type="submit">Simpan ke GitHub</button></form><p id="statusBerkas" role="status"></p></section>
+<section class="pb_panel"><h2>Publikasi repositori</h2><p>Periksa cabang publikasi, sumber direktori, status halaman, dan pemetaan domain sebelum melakukan perubahan.</p><div class="pb_tindakan"><button id="periksaPages" type="button">Periksa GitHub Pages</button><button id="periksaDomain" type="button">Periksa .putihbiru</button><button id="catatDomain" type="button">Catat domain</button></div><div id="hasilPublikasi" role="status"></div></section>
+<section class="pb_panel"><h2>Subdomain internal .putihbiru</h2><form id="formDomain"><label>Nama subdomain<input id="namaSubdomain" required></label><label>Tujuan repositori<input id="tujuanDomain" placeholder="pemilik/repositori"></label><button type="submit">Catat subdomain</button></form><div id="daftarDomain"></div></section>
+<section class="pb_panel"><h2>Pencarian data</h2><label class="pb_cari">Kata kunci<input id="cariData" type="search"></label><div id="hasilData" aria-live="polite">Belum ada data.</div></section>
+<section class="pb_panel"><h2>Riwayat aktivitas</h2><ol id="riwayatAktivitas"><li>Sistem siap.</li></ol></section>
+<section class="pb_panel" id="panel_ringkasan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 001</small><h2>Ringkasan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// RINGKASAN</span></div>
+<p>Kelola ringkasan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_ringkasan" data-masukan="ringkasan" placeholder="Masukkan ringkasan"></label><label>Status proses<select id="status_ringkasan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="ringkasan">Jalankan Ringkasan</button></div>
+<output id="hasil_ringkasan" aria-live="polite">Menunggu tindakan ringkasan.</output>
+</section>
+<section class="pb_panel" id="panel_identitas">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 002</small><h2>Identitas Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// IDENTITAS</span></div>
+<p>Kelola identitas pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_identitas" data-masukan="identitas" placeholder="Masukkan identitas"></label><label>Status proses<select id="status_identitas"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="identitas">Jalankan Identitas</button></div>
+<output id="hasil_identitas" aria-live="polite">Menunggu tindakan identitas.</output>
+</section>
+<section class="pb_panel" id="panel_repositori">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 003</small><h2>Repositori Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// REPOSITORI</span></div>
+<p>Kelola repositori pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_repositori" data-masukan="repositori" placeholder="Masukkan repositori"></label><label>Status proses<select id="status_repositori"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="repositori">Jalankan Repositori</button></div>
+<output id="hasil_repositori" aria-live="polite">Menunggu tindakan repositori.</output>
+</section>
+<section class="pb_panel" id="panel_berkas">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 004</small><h2>Berkas Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// BERKAS</span></div>
+<p>Kelola berkas pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_berkas" data-masukan="berkas" placeholder="Masukkan berkas"></label><label>Status proses<select id="status_berkas"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="berkas">Jalankan Berkas</button></div>
+<output id="hasil_berkas" aria-live="polite">Menunggu tindakan berkas.</output>
+</section>
+<section class="pb_panel" id="panel_direktori">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 005</small><h2>Direktori Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// DIREKTORI</span></div>
+<p>Kelola direktori pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_direktori" data-masukan="direktori" placeholder="Masukkan direktori"></label><label>Status proses<select id="status_direktori"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="direktori">Jalankan Direktori</button></div>
+<output id="hasil_direktori" aria-live="polite">Menunggu tindakan direktori.</output>
+</section>
+<section class="pb_panel" id="panel_cabang">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 006</small><h2>Cabang Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// CABANG</span></div>
+<p>Kelola cabang pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_cabang" data-masukan="cabang" placeholder="Masukkan cabang"></label><label>Status proses<select id="status_cabang"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="cabang">Jalankan Cabang</button></div>
+<output id="hasil_cabang" aria-live="polite">Menunggu tindakan cabang.</output>
+</section>
+<section class="pb_panel" id="panel_komit">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 007</small><h2>Komit Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KOMIT</span></div>
+<p>Kelola komit pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_komit" data-masukan="komit" placeholder="Masukkan komit"></label><label>Status proses<select id="status_komit"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="komit">Jalankan Komit</button></div>
+<output id="hasil_komit" aria-live="polite">Menunggu tindakan komit.</output>
+</section>
+<section class="pb_panel" id="panel_riwayat">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 008</small><h2>Riwayat Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// RIWAYAT</span></div>
+<p>Kelola riwayat pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_riwayat" data-masukan="riwayat" placeholder="Masukkan riwayat"></label><label>Status proses<select id="status_riwayat"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="riwayat">Jalankan Riwayat</button></div>
+<output id="hasil_riwayat" aria-live="polite">Menunggu tindakan riwayat.</output>
+</section>
+<section class="pb_panel" id="panel_tag">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 009</small><h2>Tag Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// TAG</span></div>
+<p>Kelola tag pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_tag" data-masukan="tag" placeholder="Masukkan tag"></label><label>Status proses<select id="status_tag"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="tag">Jalankan Tag</button></div>
+<output id="hasil_tag" aria-live="polite">Menunggu tindakan tag.</output>
+</section>
+<section class="pb_panel" id="panel_rilis">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 010</small><h2>Rilis Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// RILIS</span></div>
+<p>Kelola rilis pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_rilis" data-masukan="rilis" placeholder="Masukkan rilis"></label><label>Status proses<select id="status_rilis"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="rilis">Jalankan Rilis</button></div>
+<output id="hasil_rilis" aria-live="polite">Menunggu tindakan rilis.</output>
+</section>
+<section class="pb_panel" id="panel_masalah">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 011</small><h2>Masalah Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// MASALAH</span></div>
+<p>Kelola masalah pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_masalah" data-masukan="masalah" placeholder="Masukkan masalah"></label><label>Status proses<select id="status_masalah"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="masalah">Jalankan Masalah</button></div>
+<output id="hasil_masalah" aria-live="polite">Menunggu tindakan masalah.</output>
+</section>
+<section class="pb_panel" id="panel_diskusi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 012</small><h2>Diskusi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// DISKUSI</span></div>
+<p>Kelola diskusi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_diskusi" data-masukan="diskusi" placeholder="Masukkan diskusi"></label><label>Status proses<select id="status_diskusi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="diskusi">Jalankan Diskusi</button></div>
+<output id="hasil_diskusi" aria-live="polite">Menunggu tindakan diskusi.</output>
+</section>
+<section class="pb_panel" id="panel_permintaan_penggabungan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 013</small><h2>Permintaan Penggabungan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PERMINTAAN_PENGGABUNGAN</span></div>
+<p>Kelola permintaan penggabungan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_permintaan_penggabungan" data-masukan="permintaan_penggabungan" placeholder="Masukkan permintaan penggabungan"></label><label>Status proses<select id="status_permintaan_penggabungan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="permintaan_penggabungan">Jalankan Permintaan Penggabungan</button></div>
+<output id="hasil_permintaan_penggabungan" aria-live="polite">Menunggu tindakan permintaan penggabungan.</output>
+</section>
+<section class="pb_panel" id="panel_proyek">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 014</small><h2>Proyek Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PROYEK</span></div>
+<p>Kelola proyek pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_proyek" data-masukan="proyek" placeholder="Masukkan proyek"></label><label>Status proses<select id="status_proyek"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="proyek">Jalankan Proyek</button></div>
+<output id="hasil_proyek" aria-live="polite">Menunggu tindakan proyek.</output>
+</section>
+<section class="pb_panel" id="panel_wiki">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 015</small><h2>Wiki Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// WIKI</span></div>
+<p>Kelola wiki pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_wiki" data-masukan="wiki" placeholder="Masukkan wiki"></label><label>Status proses<select id="status_wiki"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="wiki">Jalankan Wiki</button></div>
+<output id="hasil_wiki" aria-live="polite">Menunggu tindakan wiki.</output>
+</section>
+<section class="pb_panel" id="panel_kolaborator">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 016</small><h2>Kolaborator Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KOLABORATOR</span></div>
+<p>Kelola kolaborator pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_kolaborator" data-masukan="kolaborator" placeholder="Masukkan kolaborator"></label><label>Status proses<select id="status_kolaborator"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="kolaborator">Jalankan Kolaborator</button></div>
+<output id="hasil_kolaborator" aria-live="polite">Menunggu tindakan kolaborator.</output>
+</section>
+<section class="pb_panel" id="panel_tim">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 017</small><h2>Tim Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// TIM</span></div>
+<p>Kelola tim pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_tim" data-masukan="tim" placeholder="Masukkan tim"></label><label>Status proses<select id="status_tim"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="tim">Jalankan Tim</button></div>
+<output id="hasil_tim" aria-live="polite">Menunggu tindakan tim.</output>
+</section>
+<section class="pb_panel" id="panel_aturan_cabang">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 018</small><h2>Aturan Cabang Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// ATURAN_CABANG</span></div>
+<p>Kelola aturan cabang pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_aturan_cabang" data-masukan="aturan_cabang" placeholder="Masukkan aturan cabang"></label><label>Status proses<select id="status_aturan_cabang"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="aturan_cabang">Jalankan Aturan Cabang</button></div>
+<output id="hasil_aturan_cabang" aria-live="polite">Menunggu tindakan aturan cabang.</output>
+</section>
+<section class="pb_panel" id="panel_keamanan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 019</small><h2>Keamanan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KEAMANAN</span></div>
+<p>Kelola keamanan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_keamanan" data-masukan="keamanan" placeholder="Masukkan keamanan"></label><label>Status proses<select id="status_keamanan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="keamanan">Jalankan Keamanan</button></div>
+<output id="hasil_keamanan" aria-live="polite">Menunggu tindakan keamanan.</output>
+</section>
+<section class="pb_panel" id="panel_peringatan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 020</small><h2>Peringatan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PERINGATAN</span></div>
+<p>Kelola peringatan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_peringatan" data-masukan="peringatan" placeholder="Masukkan peringatan"></label><label>Status proses<select id="status_peringatan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="peringatan">Jalankan Peringatan</button></div>
+<output id="hasil_peringatan" aria-live="polite">Menunggu tindakan peringatan.</output>
+</section>
+<section class="pb_panel" id="panel_kerentanan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 021</small><h2>Kerentanan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KERENTANAN</span></div>
+<p>Kelola kerentanan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_kerentanan" data-masukan="kerentanan" placeholder="Masukkan kerentanan"></label><label>Status proses<select id="status_kerentanan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="kerentanan">Jalankan Kerentanan</button></div>
+<output id="hasil_kerentanan" aria-live="polite">Menunggu tindakan kerentanan.</output>
+</section>
+<section class="pb_panel" id="panel_kunci_akses">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 022</small><h2>Kunci Akses Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KUNCI_AKSES</span></div>
+<p>Kelola kunci akses pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_kunci_akses" data-masukan="kunci_akses" placeholder="Masukkan kunci akses"></label><label>Status proses<select id="status_kunci_akses"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="kunci_akses">Jalankan Kunci Akses</button></div>
+<output id="hasil_kunci_akses" aria-live="polite">Menunggu tindakan kunci akses.</output>
+</section>
+<section class="pb_panel" id="panel_webhook">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 023</small><h2>Webhook Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// WEBHOOK</span></div>
+<p>Kelola webhook pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_webhook" data-masukan="webhook" placeholder="Masukkan webhook"></label><label>Status proses<select id="status_webhook"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="webhook">Jalankan Webhook</button></div>
+<output id="hasil_webhook" aria-live="polite">Menunggu tindakan webhook.</output>
+</section>
+<section class="pb_panel" id="panel_integrasi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 024</small><h2>Integrasi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// INTEGRASI</span></div>
+<p>Kelola integrasi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_integrasi" data-masukan="integrasi" placeholder="Masukkan integrasi"></label><label>Status proses<select id="status_integrasi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="integrasi">Jalankan Integrasi</button></div>
+<output id="hasil_integrasi" aria-live="polite">Menunggu tindakan integrasi.</output>
+</section>
+<section class="pb_panel" id="panel_organisasi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 025</small><h2>Organisasi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// ORGANISASI</span></div>
+<p>Kelola organisasi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_organisasi" data-masukan="organisasi" placeholder="Masukkan organisasi"></label><label>Status proses<select id="status_organisasi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="organisasi">Jalankan Organisasi</button></div>
+<output id="hasil_organisasi" aria-live="polite">Menunggu tindakan organisasi.</output>
+</section>
+<section class="pb_panel" id="panel_anggota">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 026</small><h2>Anggota Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// ANGGOTA</span></div>
+<p>Kelola anggota pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_anggota" data-masukan="anggota" placeholder="Masukkan anggota"></label><label>Status proses<select id="status_anggota"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="anggota">Jalankan Anggota</button></div>
+<output id="hasil_anggota" aria-live="polite">Menunggu tindakan anggota.</output>
+</section>
+<section class="pb_panel" id="panel_undangan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 027</small><h2>Undangan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// UNDANGAN</span></div>
+<p>Kelola undangan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_undangan" data-masukan="undangan" placeholder="Masukkan undangan"></label><label>Status proses<select id="status_undangan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="undangan">Jalankan Undangan</button></div>
+<output id="hasil_undangan" aria-live="polite">Menunggu tindakan undangan.</output>
+</section>
+<section class="pb_panel" id="panel_publikasi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 028</small><h2>Publikasi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PUBLIKASI</span></div>
+<p>Kelola publikasi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_publikasi" data-masukan="publikasi" placeholder="Masukkan publikasi"></label><label>Status proses<select id="status_publikasi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="publikasi">Jalankan Publikasi</button></div>
+<output id="hasil_publikasi" aria-live="polite">Menunggu tindakan publikasi.</output>
+</section>
+<section class="pb_panel" id="panel_sumber_pages">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 029</small><h2>Sumber Pages Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// SUMBER_PAGES</span></div>
+<p>Kelola sumber pages pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_sumber_pages" data-masukan="sumber_pages" placeholder="Masukkan sumber pages"></label><label>Status proses<select id="status_sumber_pages"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="sumber_pages">Jalankan Sumber Pages</button></div>
+<output id="hasil_sumber_pages" aria-live="polite">Menunggu tindakan sumber pages.</output>
+</section>
+<section class="pb_panel" id="panel_status_pages">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 030</small><h2>Status Pages Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// STATUS_PAGES</span></div>
+<p>Kelola status pages pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_status_pages" data-masukan="status_pages" placeholder="Masukkan status pages"></label><label>Status proses<select id="status_status_pages"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="status_pages">Jalankan Status Pages</button></div>
+<output id="hasil_status_pages" aria-live="polite">Menunggu tindakan status pages.</output>
+</section>
+<section class="pb_panel" id="panel_domain">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 031</small><h2>Domain Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// DOMAIN</span></div>
+<p>Kelola domain pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_domain" data-masukan="domain" placeholder="Masukkan domain"></label><label>Status proses<select id="status_domain"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="domain">Jalankan Domain</button></div>
+<output id="hasil_domain" aria-live="polite">Menunggu tindakan domain.</output>
+</section>
+<section class="pb_panel" id="panel_subdomain">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 032</small><h2>Subdomain Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// SUBDOMAIN</span></div>
+<p>Kelola subdomain pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_subdomain" data-masukan="subdomain" placeholder="Masukkan subdomain"></label><label>Status proses<select id="status_subdomain"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="subdomain">Jalankan Subdomain</button></div>
+<output id="hasil_subdomain" aria-live="polite">Menunggu tindakan subdomain.</output>
+</section>
+<section class="pb_panel" id="panel_konfigurasi_dns">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 033</small><h2>Konfigurasi DNS Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KONFIGURASI_DNS</span></div>
+<p>Kelola konfigurasi dns pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_konfigurasi_dns" data-masukan="konfigurasi_dns" placeholder="Masukkan konfigurasi dns"></label><label>Status proses<select id="status_konfigurasi_dns"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="konfigurasi_dns">Jalankan Konfigurasi DNS</button></div>
+<output id="hasil_konfigurasi_dns" aria-live="polite">Menunggu tindakan konfigurasi dns.</output>
+</section>
+<section class="pb_panel" id="panel_sertifikat_https">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 034</small><h2>Sertifikat HTTPS Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// SERTIFIKAT_HTTPS</span></div>
+<p>Kelola sertifikat https pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_sertifikat_https" data-masukan="sertifikat_https" placeholder="Masukkan sertifikat https"></label><label>Status proses<select id="status_sertifikat_https"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="sertifikat_https">Jalankan Sertifikat HTTPS</button></div>
+<output id="hasil_sertifikat_https" aria-live="polite">Menunggu tindakan sertifikat https.</output>
+</section>
+<section class="pb_panel" id="panel_metadata">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 035</small><h2>Metadata Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// METADATA</span></div>
+<p>Kelola metadata pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_metadata" data-masukan="metadata" placeholder="Masukkan metadata"></label><label>Status proses<select id="status_metadata"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="metadata">Jalankan Metadata</button></div>
+<output id="hasil_metadata" aria-live="polite">Menunggu tindakan metadata.</output>
+</section>
+<section class="pb_panel" id="panel_statistik">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 036</small><h2>Statistik Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// STATISTIK</span></div>
+<p>Kelola statistik pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_statistik" data-masukan="statistik" placeholder="Masukkan statistik"></label><label>Status proses<select id="status_statistik"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="statistik">Jalankan Statistik</button></div>
+<output id="hasil_statistik" aria-live="polite">Menunggu tindakan statistik.</output>
+</section>
+<section class="pb_panel" id="panel_bahasa_pemrograman">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 037</small><h2>Bahasa Pemrograman Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// BAHASA_PEMROGRAMAN</span></div>
+<p>Kelola bahasa pemrograman pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_bahasa_pemrograman" data-masukan="bahasa_pemrograman" placeholder="Masukkan bahasa pemrograman"></label><label>Status proses<select id="status_bahasa_pemrograman"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="bahasa_pemrograman">Jalankan Bahasa Pemrograman</button></div>
+<output id="hasil_bahasa_pemrograman" aria-live="polite">Menunggu tindakan bahasa pemrograman.</output>
+</section>
+<section class="pb_panel" id="panel_lisensi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 038</small><h2>Lisensi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// LISENSI</span></div>
+<p>Kelola lisensi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_lisensi" data-masukan="lisensi" placeholder="Masukkan lisensi"></label><label>Status proses<select id="status_lisensi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="lisensi">Jalankan Lisensi</button></div>
+<output id="hasil_lisensi" aria-live="polite">Menunggu tindakan lisensi.</output>
+</section>
+<section class="pb_panel" id="panel_topik">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 039</small><h2>Topik Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// TOPIK</span></div>
+<p>Kelola topik pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_topik" data-masukan="topik" placeholder="Masukkan topik"></label><label>Status proses<select id="status_topik"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="topik">Jalankan Topik</button></div>
+<output id="hasil_topik" aria-live="polite">Menunggu tindakan topik.</output>
+</section>
+<section class="pb_panel" id="panel_kontributor">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 040</small><h2>Kontributor Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KONTRIBUTOR</span></div>
+<p>Kelola kontributor pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_kontributor" data-masukan="kontributor" placeholder="Masukkan kontributor"></label><label>Status proses<select id="status_kontributor"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="kontributor">Jalankan Kontributor</button></div>
+<output id="hasil_kontributor" aria-live="polite">Menunggu tindakan kontributor.</output>
+</section>
+<section class="pb_panel" id="panel_aktivitas">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 041</small><h2>Aktivitas Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// AKTIVITAS</span></div>
+<p>Kelola aktivitas pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_aktivitas" data-masukan="aktivitas" placeholder="Masukkan aktivitas"></label><label>Status proses<select id="status_aktivitas"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="aktivitas">Jalankan Aktivitas</button></div>
+<output id="hasil_aktivitas" aria-live="polite">Menunggu tindakan aktivitas.</output>
+</section>
+<section class="pb_panel" id="panel_pemberitahuan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 042</small><h2>Pemberitahuan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PEMBERITAHUAN</span></div>
+<p>Kelola pemberitahuan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pemberitahuan" data-masukan="pemberitahuan" placeholder="Masukkan pemberitahuan"></label><label>Status proses<select id="status_pemberitahuan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pemberitahuan">Jalankan Pemberitahuan</button></div>
+<output id="hasil_pemberitahuan" aria-live="polite">Menunggu tindakan pemberitahuan.</output>
+</section>
+<section class="pb_panel" id="panel_preferensi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 043</small><h2>Preferensi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PREFERENSI</span></div>
+<p>Kelola preferensi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_preferensi" data-masukan="preferensi" placeholder="Masukkan preferensi"></label><label>Status proses<select id="status_preferensi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="preferensi">Jalankan Preferensi</button></div>
+<output id="hasil_preferensi" aria-live="polite">Menunggu tindakan preferensi.</output>
+</section>
+<section class="pb_panel" id="panel_sesi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 044</small><h2>Sesi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// SESI</span></div>
+<p>Kelola sesi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_sesi" data-masukan="sesi" placeholder="Masukkan sesi"></label><label>Status proses<select id="status_sesi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="sesi">Jalankan Sesi</button></div>
+<output id="hasil_sesi" aria-live="polite">Menunggu tindakan sesi.</output>
+</section>
+<section class="pb_panel" id="panel_aplikasi_berizin">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 045</small><h2>Aplikasi Berizin Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// APLIKASI_BERIZIN</span></div>
+<p>Kelola aplikasi berizin pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_aplikasi_berizin" data-masukan="aplikasi_berizin" placeholder="Masukkan aplikasi berizin"></label><label>Status proses<select id="status_aplikasi_berizin"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="aplikasi_berizin">Jalankan Aplikasi Berizin</button></div>
+<output id="hasil_aplikasi_berizin" aria-live="polite">Menunggu tindakan aplikasi berizin.</output>
+</section>
+<section class="pb_panel" id="panel_audit">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 046</small><h2>Audit Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// AUDIT</span></div>
+<p>Kelola audit pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_audit" data-masukan="audit" placeholder="Masukkan audit"></label><label>Status proses<select id="status_audit"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="audit">Jalankan Audit</button></div>
+<output id="hasil_audit" aria-live="polite">Menunggu tindakan audit.</output>
+</section>
+<section class="pb_panel" id="panel_validasi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 047</small><h2>Validasi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// VALIDASI</span></div>
+<p>Kelola validasi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_validasi" data-masukan="validasi" placeholder="Masukkan validasi"></label><label>Status proses<select id="status_validasi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="validasi">Jalankan Validasi</button></div>
+<output id="hasil_validasi" aria-live="polite">Menunggu tindakan validasi.</output>
+</section>
+<section class="pb_panel" id="panel_pencarian">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 048</small><h2>Pencarian Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENCARIAN</span></div>
+<p>Kelola pencarian pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pencarian" data-masukan="pencarian" placeholder="Masukkan pencarian"></label><label>Status proses<select id="status_pencarian"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pencarian">Jalankan Pencarian</button></div>
+<output id="hasil_pencarian" aria-live="polite">Menunggu tindakan pencarian.</output>
+</section>
+<section class="pb_panel" id="panel_penyaringan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 049</small><h2>Penyaringan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENYARINGAN</span></div>
+<p>Kelola penyaringan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_penyaringan" data-masukan="penyaringan" placeholder="Masukkan penyaringan"></label><label>Status proses<select id="status_penyaringan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="penyaringan">Jalankan Penyaringan</button></div>
+<output id="hasil_penyaringan" aria-live="polite">Menunggu tindakan penyaringan.</output>
+</section>
+<section class="pb_panel" id="panel_pengurutan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 050</small><h2>Pengurutan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENGURUTAN</span></div>
+<p>Kelola pengurutan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pengurutan" data-masukan="pengurutan" placeholder="Masukkan pengurutan"></label><label>Status proses<select id="status_pengurutan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pengurutan">Jalankan Pengurutan</button></div>
+<output id="hasil_pengurutan" aria-live="polite">Menunggu tindakan pengurutan.</output>
+</section>
+<section class="pb_panel" id="panel_ekspor_data">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 051</small><h2>Ekspor Data Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// EKSPOR_DATA</span></div>
+<p>Kelola ekspor data pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_ekspor_data" data-masukan="ekspor_data" placeholder="Masukkan ekspor data"></label><label>Status proses<select id="status_ekspor_data"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="ekspor_data">Jalankan Ekspor Data</button></div>
+<output id="hasil_ekspor_data" aria-live="polite">Menunggu tindakan ekspor data.</output>
+</section>
+<section class="pb_panel" id="panel_impor_data">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 052</small><h2>Impor Data Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// IMPOR_DATA</span></div>
+<p>Kelola impor data pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_impor_data" data-masukan="impor_data" placeholder="Masukkan impor data"></label><label>Status proses<select id="status_impor_data"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="impor_data">Jalankan Impor Data</button></div>
+<output id="hasil_impor_data" aria-live="polite">Menunggu tindakan impor data.</output>
+</section>
+<section class="pb_panel" id="panel_pemulihan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 053</small><h2>Pemulihan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PEMULIHAN</span></div>
+<p>Kelola pemulihan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pemulihan" data-masukan="pemulihan" placeholder="Masukkan pemulihan"></label><label>Status proses<select id="status_pemulihan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pemulihan">Jalankan Pemulihan</button></div>
+<output id="hasil_pemulihan" aria-live="polite">Menunggu tindakan pemulihan.</output>
+</section>
+<section class="pb_panel" id="panel_cadangan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 054</small><h2>Cadangan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// CADANGAN</span></div>
+<p>Kelola cadangan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_cadangan" data-masukan="cadangan" placeholder="Masukkan cadangan"></label><label>Status proses<select id="status_cadangan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="cadangan">Jalankan Cadangan</button></div>
+<output id="hasil_cadangan" aria-live="polite">Menunggu tindakan cadangan.</output>
+</section>
+<section class="pb_panel" id="panel_pengaturan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 055</small><h2>Pengaturan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENGATURAN</span></div>
+<p>Kelola pengaturan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pengaturan" data-masukan="pengaturan" placeholder="Masukkan pengaturan"></label><label>Status proses<select id="status_pengaturan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pengaturan">Jalankan Pengaturan</button></div>
+<output id="hasil_pengaturan" aria-live="polite">Menunggu tindakan pengaturan.</output>
+</section>
+<section class="pb_panel" id="panel_hak_akses">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 056</small><h2>Hak Akses Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// HAK_AKSES</span></div>
+<p>Kelola hak akses pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_hak_akses" data-masukan="hak_akses" placeholder="Masukkan hak akses"></label><label>Status proses<select id="status_hak_akses"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="hak_akses">Jalankan Hak Akses</button></div>
+<output id="hasil_hak_akses" aria-live="polite">Menunggu tindakan hak akses.</output>
+</section>
+<section class="pb_panel" id="panel_token">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 057</small><h2>Token Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// TOKEN</span></div>
+<p>Kelola token pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_token" data-masukan="token" placeholder="Masukkan token"></label><label>Status proses<select id="status_token"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="token">Jalankan Token</button></div>
+<output id="hasil_token" aria-live="polite">Menunggu tindakan token.</output>
+</section>
+<section class="pb_panel" id="panel_koneksi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 058</small><h2>Koneksi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KONEKSI</span></div>
+<p>Kelola koneksi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_koneksi" data-masukan="koneksi" placeholder="Masukkan koneksi"></label><label>Status proses<select id="status_koneksi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="koneksi">Jalankan Koneksi</button></div>
+<output id="hasil_koneksi" aria-live="polite">Menunggu tindakan koneksi.</output>
+</section>
+<section class="pb_panel" id="panel_penerapan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 059</small><h2>Penerapan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENERAPAN</span></div>
+<p>Kelola penerapan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_penerapan" data-masukan="penerapan" placeholder="Masukkan penerapan"></label><label>Status proses<select id="status_penerapan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="penerapan">Jalankan Penerapan</button></div>
+<output id="hasil_penerapan" aria-live="polite">Menunggu tindakan penerapan.</output>
+</section>
+<section class="pb_panel" id="panel_lingkungan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 060</small><h2>Lingkungan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// LINGKUNGAN</span></div>
+<p>Kelola lingkungan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_lingkungan" data-masukan="lingkungan" placeholder="Masukkan lingkungan"></label><label>Status proses<select id="status_lingkungan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="lingkungan">Jalankan Lingkungan</button></div>
+<output id="hasil_lingkungan" aria-live="polite">Menunggu tindakan lingkungan.</output>
+</section>
+<section class="pb_panel" id="panel_pemeriksaan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 061</small><h2>Pemeriksaan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PEMERIKSAAN</span></div>
+<p>Kelola pemeriksaan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pemeriksaan" data-masukan="pemeriksaan" placeholder="Masukkan pemeriksaan"></label><label>Status proses<select id="status_pemeriksaan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pemeriksaan">Jalankan Pemeriksaan</button></div>
+<output id="hasil_pemeriksaan" aria-live="polite">Menunggu tindakan pemeriksaan.</output>
+</section>
+<section class="pb_panel" id="panel_kesehatan_sistem">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 062</small><h2>Kesehatan Sistem Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KESEHATAN_SISTEM</span></div>
+<p>Kelola kesehatan sistem pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_kesehatan_sistem" data-masukan="kesehatan_sistem" placeholder="Masukkan kesehatan sistem"></label><label>Status proses<select id="status_kesehatan_sistem"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="kesehatan_sistem">Jalankan Kesehatan Sistem</button></div>
+<output id="hasil_kesehatan_sistem" aria-live="polite">Menunggu tindakan kesehatan sistem.</output>
+</section>
+<section class="pb_panel" id="panel_antrean">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 063</small><h2>Antrean Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// ANTREAN</span></div>
+<p>Kelola antrean pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_antrean" data-masukan="antrean" placeholder="Masukkan antrean"></label><label>Status proses<select id="status_antrean"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="antrean">Jalankan Antrean</button></div>
+<output id="hasil_antrean" aria-live="polite">Menunggu tindakan antrean.</output>
+</section>
+<section class="pb_panel" id="panel_tugas">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 064</small><h2>Tugas Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// TUGAS</span></div>
+<p>Kelola tugas pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_tugas" data-masukan="tugas" placeholder="Masukkan tugas"></label><label>Status proses<select id="status_tugas"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="tugas">Jalankan Tugas</button></div>
+<output id="hasil_tugas" aria-live="polite">Menunggu tindakan tugas.</output>
+</section>
+<section class="pb_panel" id="panel_jadwal">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 065</small><h2>Jadwal Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// JADWAL</span></div>
+<p>Kelola jadwal pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_jadwal" data-masukan="jadwal" placeholder="Masukkan jadwal"></label><label>Status proses<select id="status_jadwal"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="jadwal">Jalankan Jadwal</button></div>
+<output id="hasil_jadwal" aria-live="polite">Menunggu tindakan jadwal.</output>
+</section>
+<section class="pb_panel" id="panel_catatan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 066</small><h2>Catatan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// CATATAN</span></div>
+<p>Kelola catatan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_catatan" data-masukan="catatan" placeholder="Masukkan catatan"></label><label>Status proses<select id="status_catatan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="catatan">Jalankan Catatan</button></div>
+<output id="hasil_catatan" aria-live="polite">Menunggu tindakan catatan.</output>
+</section>
+<section class="pb_panel" id="panel_dokumentasi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 067</small><h2>Dokumentasi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// DOKUMENTASI</span></div>
+<p>Kelola dokumentasi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_dokumentasi" data-masukan="dokumentasi" placeholder="Masukkan dokumentasi"></label><label>Status proses<select id="status_dokumentasi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="dokumentasi">Jalankan Dokumentasi</button></div>
+<output id="hasil_dokumentasi" aria-live="polite">Menunggu tindakan dokumentasi.</output>
+</section>
+<section class="pb_panel" id="panel_versi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 068</small><h2>Versi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// VERSI</span></div>
+<p>Kelola versi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_versi" data-masukan="versi" placeholder="Masukkan versi"></label><label>Status proses<select id="status_versi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="versi">Jalankan Versi</button></div>
+<output id="hasil_versi" aria-live="polite">Menunggu tindakan versi.</output>
+</section>
+<section class="pb_panel" id="panel_perubahan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 069</small><h2>Perubahan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PERUBAHAN</span></div>
+<p>Kelola perubahan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_perubahan" data-masukan="perubahan" placeholder="Masukkan perubahan"></label><label>Status proses<select id="status_perubahan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="perubahan">Jalankan Perubahan</button></div>
+<output id="hasil_perubahan" aria-live="polite">Menunggu tindakan perubahan.</output>
+</section>
+<section class="pb_panel" id="panel_persetujuan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 070</small><h2>Persetujuan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PERSETUJUAN</span></div>
+<p>Kelola persetujuan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_persetujuan" data-masukan="persetujuan" placeholder="Masukkan persetujuan"></label><label>Status proses<select id="status_persetujuan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="persetujuan">Jalankan Persetujuan</button></div>
+<output id="hasil_persetujuan" aria-live="polite">Menunggu tindakan persetujuan.</output>
+</section>
+<section class="pb_panel" id="panel_peninjauan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 071</small><h2>Peninjauan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENINJAUAN</span></div>
+<p>Kelola peninjauan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_peninjauan" data-masukan="peninjauan" placeholder="Masukkan peninjauan"></label><label>Status proses<select id="status_peninjauan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="peninjauan">Jalankan Peninjauan</button></div>
+<output id="hasil_peninjauan" aria-live="polite">Menunggu tindakan peninjauan.</output>
+</section>
+<section class="pb_panel" id="panel_pengujian">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 072</small><h2>Pengujian Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENGUJIAN</span></div>
+<p>Kelola pengujian pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pengujian" data-masukan="pengujian" placeholder="Masukkan pengujian"></label><label>Status proses<select id="status_pengujian"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pengujian">Jalankan Pengujian</button></div>
+<output id="hasil_pengujian" aria-live="polite">Menunggu tindakan pengujian.</output>
+</section>
+<section class="pb_panel" id="panel_paket">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 073</small><h2>Paket Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PAKET</span></div>
+<p>Kelola paket pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_paket" data-masukan="paket" placeholder="Masukkan paket"></label><label>Status proses<select id="status_paket"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="paket">Jalankan Paket</button></div>
+<output id="hasil_paket" aria-live="polite">Menunggu tindakan paket.</output>
+</section>
+<section class="pb_panel" id="panel_dependensi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 074</small><h2>Dependensi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// DEPENDENSI</span></div>
+<p>Kelola dependensi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_dependensi" data-masukan="dependensi" placeholder="Masukkan dependensi"></label><label>Status proses<select id="status_dependensi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="dependensi">Jalankan Dependensi</button></div>
+<output id="hasil_dependensi" aria-live="polite">Menunggu tindakan dependensi.</output>
+</section>
+<section class="pb_panel" id="panel_cache">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 075</small><h2>Cache Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// CACHE</span></div>
+<p>Kelola cache pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_cache" data-masukan="cache" placeholder="Masukkan cache"></label><label>Status proses<select id="status_cache"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="cache">Jalankan Cache</button></div>
+<output id="hasil_cache" aria-live="polite">Menunggu tindakan cache.</output>
+</section>
+<section class="pb_panel" id="panel_penyimpanan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 076</small><h2>Penyimpanan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENYIMPANAN</span></div>
+<p>Kelola penyimpanan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_penyimpanan" data-masukan="penyimpanan" placeholder="Masukkan penyimpanan"></label><label>Status proses<select id="status_penyimpanan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="penyimpanan">Jalankan Penyimpanan</button></div>
+<output id="hasil_penyimpanan" aria-live="polite">Menunggu tindakan penyimpanan.</output>
+</section>
+<section class="pb_panel" id="panel_pencatatan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 077</small><h2>Pencatatan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENCATATAN</span></div>
+<p>Kelola pencatatan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pencatatan" data-masukan="pencatatan" placeholder="Masukkan pencatatan"></label><label>Status proses<select id="status_pencatatan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pencatatan">Jalankan Pencatatan</button></div>
+<output id="hasil_pencatatan" aria-live="polite">Menunggu tindakan pencatatan.</output>
+</section>
+<section class="pb_panel" id="panel_pelaporan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 078</small><h2>Pelaporan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PELAPORAN</span></div>
+<p>Kelola pelaporan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pelaporan" data-masukan="pelaporan" placeholder="Masukkan pelaporan"></label><label>Status proses<select id="status_pelaporan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pelaporan">Jalankan Pelaporan</button></div>
+<output id="hasil_pelaporan" aria-live="polite">Menunggu tindakan pelaporan.</output>
+</section>
+<section class="pb_panel" id="panel_konfigurasi_runtime">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 079</small><h2>Konfigurasi Runtime Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KONFIGURASI_RUNTIME</span></div>
+<p>Kelola konfigurasi runtime pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_konfigurasi_runtime" data-masukan="konfigurasi_runtime" placeholder="Masukkan konfigurasi runtime"></label><label>Status proses<select id="status_konfigurasi_runtime"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="konfigurasi_runtime">Jalankan Konfigurasi Runtime</button></div>
+<output id="hasil_konfigurasi_runtime" aria-live="polite">Menunggu tindakan konfigurasi runtime.</output>
+</section>
+<section class="pb_panel" id="panel_rute_internal">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 080</small><h2>Rute Internal Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// RUTE_INTERNAL</span></div>
+<p>Kelola rute internal pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_rute_internal" data-masukan="rute_internal" placeholder="Masukkan rute internal"></label><label>Status proses<select id="status_rute_internal"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="rute_internal">Jalankan Rute Internal</button></div>
+<output id="hasil_rute_internal" aria-live="polite">Menunggu tindakan rute internal.</output>
+</section>
+<section class="pb_panel" id="panel_tata_kelola">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 081</small><h2>Tata Kelola Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// TATA_KELOLA</span></div>
+<p>Kelola tata kelola pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_tata_kelola" data-masukan="tata_kelola" placeholder="Masukkan tata kelola"></label><label>Status proses<select id="status_tata_kelola"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="tata_kelola">Jalankan Tata Kelola</button></div>
+<output id="hasil_tata_kelola" aria-live="polite">Menunggu tindakan tata kelola.</output>
+</section>
+<section class="pb_panel" id="panel_kebijakan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 082</small><h2>Kebijakan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KEBIJAKAN</span></div>
+<p>Kelola kebijakan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_kebijakan" data-masukan="kebijakan" placeholder="Masukkan kebijakan"></label><label>Status proses<select id="status_kebijakan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="kebijakan">Jalankan Kebijakan</button></div>
+<output id="hasil_kebijakan" aria-live="polite">Menunggu tindakan kebijakan.</output>
+</section>
+<section class="pb_panel" id="panel_kepemilikan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 083</small><h2>Kepemilikan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// KEPEMILIKAN</span></div>
+<p>Kelola kepemilikan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_kepemilikan" data-masukan="kepemilikan" placeholder="Masukkan kepemilikan"></label><label>Status proses<select id="status_kepemilikan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="kepemilikan">Jalankan Kepemilikan</button></div>
+<output id="hasil_kepemilikan" aria-live="polite">Menunggu tindakan kepemilikan.</output>
+</section>
+<section class="pb_panel" id="panel_pendaftaran_domain">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 084</small><h2>Pendaftaran Domain Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENDAFTARAN_DOMAIN</span></div>
+<p>Kelola pendaftaran domain pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pendaftaran_domain" data-masukan="pendaftaran_domain" placeholder="Masukkan pendaftaran domain"></label><label>Status proses<select id="status_pendaftaran_domain"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pendaftaran_domain">Jalankan Pendaftaran Domain</button></div>
+<output id="hasil_pendaftaran_domain" aria-live="polite">Menunggu tindakan pendaftaran domain.</output>
+</section>
+<section class="pb_panel" id="panel_pemetaan_host">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 085</small><h2>Pemetaan Host Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PEMETAAN_HOST</span></div>
+<p>Kelola pemetaan host pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pemetaan_host" data-masukan="pemetaan_host" placeholder="Masukkan pemetaan host"></label><label>Status proses<select id="status_pemetaan_host"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pemetaan_host">Jalankan Pemetaan Host</button></div>
+<output id="hasil_pemetaan_host" aria-live="polite">Menunggu tindakan pemetaan host.</output>
+</section>
+<section class="pb_panel" id="panel_pemeriksaan_dns">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 086</small><h2>Pemeriksaan DNS Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PEMERIKSAAN_DNS</span></div>
+<p>Kelola pemeriksaan dns pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pemeriksaan_dns" data-masukan="pemeriksaan_dns" placeholder="Masukkan pemeriksaan dns"></label><label>Status proses<select id="status_pemeriksaan_dns"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pemeriksaan_dns">Jalankan Pemeriksaan DNS</button></div>
+<output id="hasil_pemeriksaan_dns" aria-live="polite">Menunggu tindakan pemeriksaan dns.</output>
+</section>
+<section class="pb_panel" id="panel_pemeriksaan_tls">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 087</small><h2>Pemeriksaan TLS Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PEMERIKSAAN_TLS</span></div>
+<p>Kelola pemeriksaan tls pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pemeriksaan_tls" data-masukan="pemeriksaan_tls" placeholder="Masukkan pemeriksaan tls"></label><label>Status proses<select id="status_pemeriksaan_tls"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pemeriksaan_tls">Jalankan Pemeriksaan TLS</button></div>
+<output id="hasil_pemeriksaan_tls" aria-live="polite">Menunggu tindakan pemeriksaan tls.</output>
+</section>
+<section class="pb_panel" id="panel_publikasi_repositori">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 088</small><h2>Publikasi Repositori Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PUBLIKASI_REPOSITORI</span></div>
+<p>Kelola publikasi repositori pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_publikasi_repositori" data-masukan="publikasi_repositori" placeholder="Masukkan publikasi repositori"></label><label>Status proses<select id="status_publikasi_repositori"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="publikasi_repositori">Jalankan Publikasi Repositori</button></div>
+<output id="hasil_publikasi_repositori" aria-live="polite">Menunggu tindakan publikasi repositori.</output>
+</section>
+<section class="pb_panel" id="panel_pengaturan_cabang">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 089</small><h2>Pengaturan Cabang Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENGATURAN_CABANG</span></div>
+<p>Kelola pengaturan cabang pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pengaturan_cabang" data-masukan="pengaturan_cabang" placeholder="Masukkan pengaturan cabang"></label><label>Status proses<select id="status_pengaturan_cabang"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pengaturan_cabang">Jalankan Pengaturan Cabang</button></div>
+<output id="hasil_pengaturan_cabang" aria-live="polite">Menunggu tindakan pengaturan cabang.</output>
+</section>
+<section class="pb_panel" id="panel_pengaturan_akun">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 090</small><h2>Pengaturan Akun Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENGATURAN_AKUN</span></div>
+<p>Kelola pengaturan akun pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pengaturan_akun" data-masukan="pengaturan_akun" placeholder="Masukkan pengaturan akun"></label><label>Status proses<select id="status_pengaturan_akun"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pengaturan_akun">Jalankan Pengaturan Akun</button></div>
+<output id="hasil_pengaturan_akun" aria-live="polite">Menunggu tindakan pengaturan akun.</output>
+</section>
+<section class="pb_panel" id="panel_pengaturan_organisasi">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 091</small><h2>Pengaturan Organisasi Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENGATURAN_ORGANISASI</span></div>
+<p>Kelola pengaturan organisasi pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pengaturan_organisasi" data-masukan="pengaturan_organisasi" placeholder="Masukkan pengaturan organisasi"></label><label>Status proses<select id="status_pengaturan_organisasi"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pengaturan_organisasi">Jalankan Pengaturan Organisasi</button></div>
+<output id="hasil_pengaturan_organisasi" aria-live="polite">Menunggu tindakan pengaturan organisasi.</output>
+</section>
+<section class="pb_panel" id="panel_pengelolaan_data">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 092</small><h2>Pengelolaan Data Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENGELOLAAN_DATA</span></div>
+<p>Kelola pengelolaan data pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pengelolaan_data" data-masukan="pengelolaan_data" placeholder="Masukkan pengelolaan data"></label><label>Status proses<select id="status_pengelolaan_data"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pengelolaan_data">Jalankan Pengelolaan Data</button></div>
+<output id="hasil_pengelolaan_data" aria-live="polite">Menunggu tindakan pengelolaan data.</output>
+</section>
+<section class="pb_panel" id="panel_pemantauan_trafik">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 093</small><h2>Pemantauan Trafik Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PEMANTAUAN_TRAFIK</span></div>
+<p>Kelola pemantauan trafik pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pemantauan_trafik" data-masukan="pemantauan_trafik" placeholder="Masukkan pemantauan trafik"></label><label>Status proses<select id="status_pemantauan_trafik"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pemantauan_trafik">Jalankan Pemantauan Trafik</button></div>
+<output id="hasil_pemantauan_trafik" aria-live="polite">Menunggu tindakan pemantauan trafik.</output>
+</section>
+<section class="pb_panel" id="panel_status_layanan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 094</small><h2>Status Layanan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// STATUS_LAYANAN</span></div>
+<p>Kelola status layanan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_status_layanan" data-masukan="status_layanan" placeholder="Masukkan status layanan"></label><label>Status proses<select id="status_status_layanan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="status_layanan">Jalankan Status Layanan</button></div>
+<output id="hasil_status_layanan" aria-live="polite">Menunggu tindakan status layanan.</output>
+</section>
+<section class="pb_panel" id="panel_pemulihan_galat">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 095</small><h2>Pemulihan Galat Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PEMULIHAN_GALAT</span></div>
+<p>Kelola pemulihan galat pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pemulihan_galat" data-masukan="pemulihan_galat" placeholder="Masukkan pemulihan galat"></label><label>Status proses<select id="status_pemulihan_galat"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pemulihan_galat">Jalankan Pemulihan Galat</button></div>
+<output id="hasil_pemulihan_galat" aria-live="polite">Menunggu tindakan pemulihan galat.</output>
+</section>
+<section class="pb_panel" id="panel_pusat_bantuan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 096</small><h2>Pusat Bantuan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PUSAT_BANTUAN</span></div>
+<p>Kelola pusat bantuan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pusat_bantuan" data-masukan="pusat_bantuan" placeholder="Masukkan pusat bantuan"></label><label>Status proses<select id="status_pusat_bantuan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pusat_bantuan">Jalankan Pusat Bantuan</button></div>
+<output id="hasil_pusat_bantuan" aria-live="polite">Menunggu tindakan pusat bantuan.</output>
+</section>
+<section class="pb_panel" id="panel_pencarian_global">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 097</small><h2>Pencarian Global Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// PENCARIAN_GLOBAL</span></div>
+<p>Kelola pencarian global pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_pencarian_global" data-masukan="pencarian_global" placeholder="Masukkan pencarian global"></label><label>Status proses<select id="status_pencarian_global"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="pencarian_global">Jalankan Pencarian Global</button></div>
+<output id="hasil_pencarian_global" aria-live="polite">Menunggu tindakan pencarian global.</output>
+</section>
+<section class="pb_panel" id="panel_riwayat_perubahan">
+<div class="pb_panel_tajuk"><div><small>FUNGSI 098</small><h2>Riwayat Perubahan Pengelolaan Integrasi</h2></div><span class="pb_label">PB:// RIWAYAT_PERUBAHAN</span></div>
+<p>Kelola riwayat perubahan pada ruang pengelolaan integrasi. Sistem memeriksa data, menampilkan status, dan mencatat aktivitas sebelum perubahan diterapkan.</p>
+<div class="pb_toolbar"><label>Nama atau identitas<input id="nilai_riwayat_perubahan" data-masukan="riwayat_perubahan" placeholder="Masukkan riwayat perubahan"></label><label>Status proses<select id="status_riwayat_perubahan"><option value="diperiksa">Perlu diperiksa</option><option value="siap">Siap diproses</option><option value="ditahan">Ditahan</option></select></label><button type="button" data-fungsi="riwayat_perubahan">Jalankan Riwayat Perubahan</button></div>
+<output id="hasil_riwayat_perubahan" aria-live="polite">Menunggu tindakan riwayat perubahan.</output>
+</section>
+</main>
+<footer>PlanetBintang · PB:// · Sistem mandiri GitHub dan domain .putihbiru</footer>
+<script src="../../../standar_antarmuka.js" defer></script>
+<script src="../../../mesin.js" defer></script>
+<script src="daftar_menu.js" defer></script>
+</body>
+</html>
