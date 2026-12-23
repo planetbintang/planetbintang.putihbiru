@@ -46,8 +46,8 @@ function gambar(){
  const sesuai=dokumen.filter(x=>(!k||x.kategori===k)&&(!q||(x.judul+" "+x.path+" "+x.kategori).toLocaleLowerCase("id").includes(q)));
  const kelompok=x=>{
   const t=(x.path+" "+x.judul).toLocaleLowerCase("id");
-  if(/protokol|ekstensi|sistem.?inti|pb.?core|pb.?protocol|pebe|aeea|ieje|reic|root.?bus|bus.?sistem|routing|perutean|\\.nz|\\.ae|\\.ea/.test(t))return "inti";
-  if(/runtime|engine|arsitektur|komponen|framework|mesin|antarmuka|halaman_sistem|re_\\/halaman/.test(t))return "arsitektur";
+  if(/protokol|ekstensi|sistem.?inti|pb.?core|pb.?protocol|pebe|aeea|ieje|reic|root.?bus|bus.?sistem|routing|perutean|\.nz|\.ae|\.ea/.test(t))return "inti";
+  if(/runtime|engine|arsitektur|komponen|framework|mesin|antarmuka|halaman_sistem|re_\/halaman/.test(t))return "arsitektur";
   if(/github|repositori|repository|cabang|commit|kode|publikasi|pages|pengembangan|git_mandiri/.test(t))return "repositori";
   if(/aplikasi|layanan|browser|peramban|pencarian|berita|produk|payment|pembayaran|domain|subdomain|website/.test(t))return "layanan";
   if(/keamanan|admin|administrasi|akun|identitas|akses|izin|lisensi|sertifikasi|pemantauan|trafik|audit|tata_kelola/.test(t))return "tataKelola";
