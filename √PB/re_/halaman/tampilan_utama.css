@@ -47,3 +47,16 @@ a{color:var(--pb_utama_biru)}
 
 /* Penyempurnaan akses, kontras, dan tata letak direktori utama */
 .tombol_ringan:focus-visible,.tombol_hijau:focus-visible,.tombol_biru:focus-visible,.tab_repo a:focus-visible{outline:3px solid #80bfff;outline-offset:2px}.tab_repo a{transition:background .16s,color .16s,border-color .16s}.tab_repo a:hover{background:#f3f8ff;color:#0969da}.isi_baca a{display:inline-flex;align-items:center;gap:6px;margin:8px 8px 0 0;padding:8px 12px;border:1px solid #b6d7f5;border-radius:6px;background:#f0f6ff;color:#0969da;font-weight:650;font-size:12px}.isi_baca a:hover{background:#e3f0ff;text-decoration:none}.alat_berkas{gap:9px;flex-wrap:wrap}.cari_berkas{min-width:180px}.tabel_berkas{overflow-x:auto}.judul_tabel,.baris_berkas{min-width:560px}@media(max-width:650px){.bungkus{padding:0 12px}.kepala_repo{align-items:flex-start;padding:18px 0}.judul_repo{align-items:flex-start}.pemilik_repo{flex-wrap:wrap;font-size:15px}.alat_berkas>*{flex:1 1 auto}.cari_berkas{flex:1 1 100%;order:3}.tombol_hijau,.tombol_biru{min-height:38px}.isi_baca{padding:16px}}
+
+
+/* Ukuran ikon seragam pada tampilan utama */
+.tab_repo a{min-height:44px;gap:8px;font-size:12px}
+.tab_repo .ikon_tab{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;flex:0 0 19px;font-size:17px;line-height:1;color:#0969da}
+.kartu_utama a{align-items:flex-start}
+.kartu_utama b{display:flex;align-items:center;gap:9px;min-height:24px;font-size:12px;line-height:1.35}
+.kartu_utama .ikon_kartu{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:0 0 23px;border:1px solid #d5e4f5;border-radius:6px;background:#f0f6ff;color:#0969da;font-size:17px;line-height:1}
+@media(max-width:650px){
+ .tab_repo.terbuka a{min-height:42px;gap:7px;font-size:11px}
+ .tab_repo .ikon_tab{width:18px;height:18px;flex-basis:18px;font-size:16px}
+ .kartu_utama .ikon_kartu{width:22px;height:22px;flex-basis:22px;font-size:16px}
+}
