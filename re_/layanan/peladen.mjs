@@ -36,7 +36,7 @@ function kirim(res, kode, isi) {
 function asalAman(req, res) {
   const asal = req.headers.origin;
   if (!asal) return true;
-  if (asalDiizinkan.size && !asalDiizinkan.has(asal)) { kirim(res, 403, { galat: 'Asal permintaan tidak diizinkan.' }); return false; }
+  if (!asalDiizinkan.has(asal)) { kirim(res, 403, { galat: 'Asal permintaan tidak diizinkan.' }); return false; }
   res.setHeader('access-control-allow-origin', asal);
   res.setHeader('vary', 'Origin');
   res.setHeader('access-control-allow-headers', 'content-type, authorization');
