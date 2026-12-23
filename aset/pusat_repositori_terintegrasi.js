@@ -35,9 +35,9 @@
       const jawaban = await fetch("./aset/data_repositori_planetbintang.json", {cache:"no-store"});
       if (!jawaban.ok) throw new Error("Daftar repositori tidak dapat dibaca.");
       const data = await jawaban.json();
-      repositori = Array.isArray(data.repositori) ? data.repositori : [];
+      repositori = (Array.isArray(data.repositori) ? data.repositori : []).filter((item) => item.tampilkan_publik !== false);
       tampilkan();
-      if (info) info.textContent = "Data katalog " + (data.diperbarui ? new Date(data.diperbarui).toLocaleString("id-ID") : "tersedia") + ". Sinkronisasi langsung memerlukan layanan server dan autentikasi GitHub.";
+      if (info) info.textContent = "Data katalog " + (data.diperbarui ? new Date(data.diperbarui).toLocaleString("id-ID") : "tersedia") + ". Repositori satu karakter disembunyikan dari direktori publik; sumber asli tetap dipertahankan. Sinkronisasi langsung memerlukan layanan server dan autentikasi GitHub.";
     } catch (kesalahan) {
       if (daftar) daftar.innerHTML = '<p class="kosong_repositori_pb">Data repositori gagal dimuat. Periksa berkas katalog dan koneksi situs.</p>';
       if (info) info.textContent = kesalahan.message;
