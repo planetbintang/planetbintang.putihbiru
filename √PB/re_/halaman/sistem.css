@@ -94,3 +94,6 @@ footer a{margin-left:auto}
 }
 @media(max-width:420px){.grid_ringkas{grid-template-columns:1fr}.tab_sistem button{padding:10px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Ruang kerja 320 tampilan sistem */
+.pb320_daftar{margin:0;padding:13px 30px;color:var(--pb-teks);font-size:12px;line-height:1.9}.pb320_daftar li{padding:2px 0}.hasil{line-height:1.7}.panel_data .daftar{min-width:0}.panel_data .baris_data{min-width:0;overflow-wrap:anywhere}.panel_data .baris_data b{color:var(--pb-teks)}
