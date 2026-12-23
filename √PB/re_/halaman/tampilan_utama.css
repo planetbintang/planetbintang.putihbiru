@@ -1,3 +1,4 @@
+@import url("../../../aset/aksen_visual_planetbintang.css");
 :root{color-scheme:light;--teks:#1f2328;--redup:#656d76;--garis:#d1d9e0;--latar:#f6f8fa;--biru:#0969da;--hijau:#1f883d;--putih:#fff}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--teks);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:var(--biru);text-decoration:none}a:hover{text-decoration:underline}
 .bilah_global{height:64px;padding:0 30px;display:flex;align-items:center;gap:17px;background:#f6f8fa;border-bottom:1px solid var(--garis)}
