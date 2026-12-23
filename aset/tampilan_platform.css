@@ -65,3 +65,48 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.susunan{grid-template-columns:1fr}.sisi{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.sisi strong{grid-column:1/-1}.sisi a{min-width:0}.konten{min-width:0}}
 @media(max-width:620px){.kepala{height:auto;min-height:62px;flex-wrap:wrap;padding:10px 13px}.cari{order:3;width:100%;min-width:0}.akun{margin-left:auto}.navigasi_pb{top:0;padding:8px 10px}.utama{padding:14px 12px 36px}.judul{align-items:flex-start;flex-direction:column;padding:21px}.judul h1{font-size:29px}.pusat_pb{padding:15px}.sisi{grid-template-columns:1fr 1fr}.sisi a{font-size:12px;padding:8px}.pb_status_grid{grid-template-columns:1fr}.pb_url_daftar{grid-template-columns:1fr}.pb_url_daftar b{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* Penyempurnaan visual Putih Biru untuk seluruh ruang kerja */
+:root{--b:#075fc4;--b2:#0b72df;--t:#172b49;--m:#5d6d82;--g:#d9e3ef;--l:#f3f7fc;--biru_muda:#edf5ff;--bayang:0 8px 24px rgba(23,54,93,.055);--radius:12px}
+body{background:#f4f7fc;color:var(--t);letter-spacing:.002em}
+button,input,select,textarea{font:inherit}
+a{color:#075fc4}
+.kepala{background:#fff;border-bottom:1px solid #dce5f0;box-shadow:0 3px 16px rgba(20,50,85,.045);backdrop-filter:none}
+.merek{color:#17365d;font-weight:800;letter-spacing:.035em}
+.cari input,.masukan,.baris input,.kendali_repositori_pb input,.kendali_repositori_pb select{border:1px solid #cbd8e8;border-radius:8px;background:#fff;min-height:41px}
+.cari input:focus,.masukan:focus,.baris input:focus,.kendali_repositori_pb input:focus,.kendali_repositori_pb select:focus{outline:3px solid rgba(9,105,218,.13);border-color:#6ca7e8}
+.akun a{font-weight:600;color:#3d526d}
+.navigasi_pb{background:#fff;border-bottom:1px solid #dce5f0;box-shadow:0 4px 15px rgba(23,54,93,.035)}
+.navigasi_pb a{border-radius:8px;color:#40546e;font-weight:650}
+.navigasi_pb a:hover,.navigasi_pb a:focus-visible{background:#edf5ff;color:#0759b5;border-color:#c9def7}
+.utama{max-width:1560px}
+.judul{border:1px solid #cbdcf0;border-radius:16px;background:linear-gradient(120deg,#fff 0%,#f4f8ff 58%,#eaf3ff 100%);box-shadow:0 12px 32px rgba(23,54,93,.055)}
+.judul h1{color:#17365d;letter-spacing:-.045em;font-weight:780}
+.judul>span,.tag,.pb_tag{border:1px solid #c2d9f3;background:#f2f7ff;color:#0759b5;border-radius:999px}
+.pusat_pb{border:1px solid #dce5f0;border-radius:13px;background:#fff;box-shadow:var(--bayang)}
+.pusat_pb h2{color:#17365d;font-weight:750;letter-spacing:-.025em}
+.pusat_pb p{line-height:1.65}
+.pb_dok_grid a,.pb_status_grid>div,.pb_domain,.kartu_repositori_pb{border-color:#dce5f0;border-radius:10px;box-shadow:0 2px 8px rgba(23,54,93,.025)}
+.pb_dok_grid a{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.pb_dok_grid a:hover{transform:translateY(-2px);border-color:#91b9e7;background:#f8fbff;box-shadow:0 9px 20px rgba(23,54,93,.07)}
+.pb_dok_grid b,.kartu_repositori_pb h3{color:#183a63}
+.pb_dok_grid span,.pb_status_grid span{color:#607188;line-height:1.6}
+.pb_tombol,.kendali_repositori_pb button,.tombol.primer,.tombol_biru,.tombol_hijau{background:#0969da!important;border:1px solid #0969da!important;color:#fff!important;border-radius:8px;font-weight:700;box-shadow:0 2px 5px rgba(9,105,218,.12)}
+.pb_tombol:hover,.kendali_repositori_pb button:hover,.tombol.primer:hover,.tombol_biru:hover,.tombol_hijau:hover{background:#0550ae!important;border-color:#0550ae!important}
+.tombol,.pb_tag,.pb_tombol,.kendali_repositori_pb button{min-height:38px}
+#daftar_repositori_pb{gap:12px}
+.kartu_repositori_pb{padding:16px;transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+.kartu_repositori_pb:hover{border-color:#9abfe9;transform:translateY(-1px);box-shadow:0 8px 20px rgba(23,54,93,.06)}
+.status.publik{background:#edf5ff;color:#0759b5}.status.privat{background:#f1f4f8;color:#526176}
+.pb_domain{background:#f6f9fe}
+.pb_status_grid>div{background:#fbfdff}
+.pb_catatan{border-left-color:#2477d4;background:#f3f8ff;color:#52657e}
+.integritas_pb{border-color:#cbdcf0;border-left-color:#0969da;border-radius:10px;background:#fff;box-shadow:var(--bayang)}
+.sisi{border-color:#dce5f0;border-radius:12px;box-shadow:var(--bayang)}
+.sisi a{border-radius:8px}
+.ringkasan,.konten>div{border-color:#dce5f0;border-radius:12px;box-shadow:var(--bayang)}
+.kaki{border-color:#dce5f0;background:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(9,105,218,.2);outline-offset:2px}
+@media(max-width:620px){.judul{border-radius:12px}.pusat_pb{border-radius:11px}.navigasi_pb{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
