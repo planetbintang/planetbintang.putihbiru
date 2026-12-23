@@ -5,6 +5,8 @@ const cari=document.getElementById("cari_dokumen");
 const jumlah=document.getElementById("jumlah_dokumen");
 const wadahInti=document.getElementById("daftar_dokumen_inti");
 const jumlahInti=document.getElementById("jumlah_dokumentasi_inti");
+const wadahVektor=document.getElementById("daftar_dokumen_vektor");
+const jumlahVektor=document.getElementById("jumlah_dokumentasi_vektor");
 const wadahKelompok={
  arsitektur:document.getElementById("daftar_dokumen_arsitektur"),
  repositori:document.getElementById("daftar_dokumen_repositori_utama"),
@@ -44,8 +46,26 @@ function isiKategori(){
 function gambar(){
  const q=(cari?.value||"").trim().toLocaleLowerCase("id"),k=saring?.value||"";
  const sesuai=dokumen.filter(x=>(!k||x.kategori===k)&&(!q||(x.judul+" "+x.path+" "+x.kategori).toLocaleLowerCase("id").includes(q)));
+ const dokumenVektor=new Set([
+ "dokumentasi/bahasa_pbki_ekstensi_internal.html",
+ "dokumentasi/mesin_pbki_dan_ekstensi_internal.html",
+ "dokumentasi/sistem_situs_utama_io.html",
+ "dokumentasi/fitur_situs_utama_io.html",
+ "dokumentasi/keamanan_akses_integritas.html",
+ "dokumentasi/api_monitoring_trafik.html",
+ "dokumentasi/fitur_antarmuka_navigasi_aplikasi.html",
+ "dokumentasi/integrasi_api_dan_pemantauan.html",
+ "dokumentasi/lingkungan_kerja_l_dan_peramban.html",
+ "dokumentasi/portal_repositori_github_pages.html",
+ "dokumentasi/antarmuka_aplikasi_dan_navigasi.html",
+ "dokumentasi/penyimpanan_data_dan_pengelolaan_berkas.html",
+ "dokumentasi/sistem_domain_portal_com.html",
+ "dokumentasi/keamanan_akses_dan_integritas.html",
+ "dokumentasi/planetbintang_io/identitas_dan_ruang_lingkup_pb.html"
+ ]);
  const kelompok=x=>{
   const t=(x.path+" "+x.judul).toLocaleLowerCase("id");
+  if(dokumenVektor.has(x.path))return "vektor";
   if(/protokol|ekstensi|sistem.?inti|pb.?core|pb.?protocol|pebe|aeea|ieje|reic|root.?bus|bus.?sistem|routing|perutean|\.nz|\.ae|\.ea/.test(t))return "inti";
   if(/runtime|engine|arsitektur|komponen|framework|mesin|antarmuka|halaman_sistem|re_\/halaman/.test(t))return "arsitektur";
   if(/github|repositori|repository|cabang|commit|kode|publikasi|pages|pengembangan|git_mandiri/.test(t))return "repositori";
@@ -54,10 +74,12 @@ function gambar(){
   if(/data|penyimpanan|database|basis_data|arsip_data|log|catatan/.test(t))return "data";
   return "umum";
  };
- const kelompokTerpilih={inti:[],arsitektur:[],repositori:[],layanan:[],tataKelola:[],data:[],umum:[]};
+ const kelompokTerpilih={vektor:[],inti:[],arsitektur:[],repositori:[],layanan:[],tataKelola:[],data:[],umum:[]};
  sesuai.forEach(x=>kelompokTerpilih[kelompok(x)].push(x));
  const kartu=x=>'<a href="./'+x.path.split("/").map(encodeURIComponent).join("/")+'"><b>'+aman(x.judul)+'</b><span>'+aman(x.kategori)+' · '+aman(x.path)+'</span></a>';
  if(jumlah)jumlah.textContent=sesuai.length.toLocaleString("id-ID")+" dari "+dokumen.length.toLocaleString("id-ID")+" dokumen dan halaman";
+ if(jumlahVektor)jumlahVektor.textContent=kelompokTerpilih.vektor.length.toLocaleString("id-ID")+" dokumen bergambar vektor";
+ if(wadahVektor)wadahVektor.innerHTML=kelompokTerpilih.vektor.length?kelompokTerpilih.vektor.map(kartu).join(""):'<div class="kosong">Tidak ada dokumen bergambar vektor yang cocok dengan pencarian dan kategori.</div>';
  if(jumlahInti)jumlahInti.textContent=kelompokTerpilih.inti.length.toLocaleString("id-ID")+" dokumen prioritas";
  if(wadahInti)wadahInti.innerHTML=kelompokTerpilih.inti.length?kelompokTerpilih.inti.map(kartu).join(""):'<div class="kosong">Tidak ada dokumen inti yang cocok dengan pencarian dan kategori.</div>';
  Object.entries(wadahKelompok).forEach(([nama,elemen])=>{
