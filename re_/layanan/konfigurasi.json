@@ -1,0 +1,11 @@
+{
+  "nama": "PLANETBINTANG re_",
+  "versi": "1.0.0",
+  "alamat_api": "/api",
+  "direktori_antarmuka": "../halaman/.halaman",
+  "direktori_penyimpanan": "../penyimpanan",
+  "batas_ukuran_permintaan_byte": 1048576,
+  "masa_sesi_menit": 480,
+  "metode_akun": "scrypt",
+  "catatan": "Gunakan HTTPS dan atur ASAL_DIIZINKAN pada lingkungan produksi."
+}

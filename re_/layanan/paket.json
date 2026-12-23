@@ -1,0 +1,9 @@
+{
+  "name": "planetbintang-re-layanan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Layanan mandiri untuk sistem re_ PlanetBintang",
+  "engines": { "node": ">=20" },
+  "scripts": { "mulai": "node peladen.mjs", "periksa": "node --check peladen.mjs" }
+}

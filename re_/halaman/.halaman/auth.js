@@ -1,12 +1,22 @@
-const AUTH_USERS='datanz-auth-v1';const AUTH_SESSION='datanz-session';const AUTH_METRICS='datanz-auth-metrics';
-const authRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};const authWrite=(key,value)=>localStorage.setItem(key,JSON.stringify(value));const authId=()=>crypto.randomUUID?crypto.randomUUID():'akun-'+Date.now();
-async function authHash(value){const bytes=new TextEncoder().encode(value);const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function authMetric(kind){const m=authRead(AUTH_METRICS,{events:0,logins:0,registers:0,reads:0,queries:0});m.events++;if(kind==='login')m.logins++;if(kind==='register')m.registers++;if(kind==='read')m.reads++;if(kind==='query')m.queries++;authWrite(AUTH_METRICS,m);return m}
-function updateAccountMonitor(){const m=authRead(AUTH_METRICS,{events:0,logins:0,registers:0,reads:0,queries:0});const views=Number(sessionStorage.getItem('all_views')||0);const el=document.getElementById('accountMonitor');if(el)el.textContent=`${m.events} event · ${views} tampilan · ${m.queries} pencarian`}
-const panel=document.getElementById('accountPanel'),form=document.getElementById('accountForm'),title=document.getElementById('accountTitle'),submit=document.getElementById('accountSubmit'),switcher=document.getElementById('switchAuth'),status=document.getElementById('accountStatus'),email=document.getElementById('accountEmail'),password=document.getElementById('accountPassword');let mode='login';
-function openAccount(){if(!panel)return;panel.hidden=false;const session=authRead(AUTH_SESSION,null);if(session){title.textContent=`Halo, ${session.email}`;submit.textContent='Keluar';switcher.hidden=true;email.hidden=true;password.hidden=true}else{title.textContent='Masuk ke sistem';submit.textContent='Masuk';switcher.hidden=false;email.hidden=false;password.hidden=false}}
+const AUTH_SESSION='pb_re_session';
+const panel=document.getElementById('accountPanel'),form=document.getElementById('accountForm'),title=document.getElementById('accountTitle'),submit=document.getElementById('accountSubmit'),switcher=document.getElementById('switchAuth'),status=document.getElementById('accountStatus'),email=document.getElementById('accountEmail'),password=document.getElementById('accountPassword');
+let mode='login';
+function session(){try{return JSON.parse(sessionStorage.getItem(AUTH_SESSION)||'null')}catch{return null}}
+function openAccount(){if(!panel)return;panel.hidden=false;const current=session();if(current){title.textContent='Akun '+current.pengguna.email;submit.textContent='Keluar';switcher.hidden=true;email.hidden=true;password.hidden=true}else{title.textContent=mode==='login'?'Masuk ke sistem':'Daftar akun';submit.textContent=mode==='login'?'Masuk':'Buat akun';switcher.hidden=false;email.hidden=false;password.hidden=false}}
 function closeAccount(){if(panel){panel.hidden=true;status.textContent=''}}
-document.getElementById('accountButton')?.addEventListener('click',openAccount);document.getElementById('accountClose')?.addEventListener('click',closeAccount);
-switcher?.addEventListener('click',()=>{mode=mode==='login'?'register':'login';title.textContent=mode==='login'?'Masuk ke sistem':'Daftar akun';submit.textContent=mode==='login'?'Masuk':'Buat akun';switcher.textContent=mode==='login'?'Belum punya akun? Daftar':'Sudah punya akun? Masuk';status.textContent=''});
-form?.addEventListener('submit',async e=>{e.preventDefault();const current=authRead(AUTH_SESSION,null);if(current){localStorage.removeItem(AUTH_SESSION);authMetric('logout');status.textContent='Sesi lokal ditutup.';openAccount();return}const address=email.value.trim().toLowerCase(),secret=password.value;if(!address||secret.length<8){status.textContent='Email dan kata sandi minimal 8 karakter wajib diisi.';return}const users=authRead(AUTH_USERS,[]);if(mode==='register'){if(users.some(u=>u.email===address)){status.textContent='Akun lokal sudah terdaftar.';return}const newUser={id:authId(),email:address,hash:await authHash(secret),created_at:new Date().toISOString()};users.push(newUser);authWrite(AUTH_USERS,users);authWrite(AUTH_SESSION,{id:newUser.id,email:address,created_at:newUser.created_at});authMetric('register');status.textContent='Akun lokal dibuat dan session aktif.'}else{const secretHash=await authHash(secret);const user=users.find(u=>u.email===address&&u.hash===secretHash);if(!user){status.textContent='Email atau kata sandi salah.';return}authWrite(AUTH_SESSION,{id:user.id,email:user.email,created_at:new Date().toISOString()});authMetric('login');status.textContent='Login berhasil.'}openAccount();updateAccountMonitor()});
-document.addEventListener('click',e=>{if(e.target.closest('.read'))authMetric('read');if(e.target.closest('#searchButton')||e.target.closest('[data-query]'))authMetric('query');updateAccountMonitor()});updateAccountMonitor();setInterval(updateAccountMonitor,1500);
+document.getElementById('accountButton')?.addEventListener('click',openAccount);
+document.getElementById('accountClose')?.addEventListener('click',closeAccount);
+switcher?.addEventListener('click',()=>{mode=mode==='login'?'register':'login';title.textContent=mode==='login'?'Masuk ke sistem':'Daftar akun';submit.textContent=mode==='login'?'Masuk':'Buat akun';switcher.textContent=mode==='login'?'Belum punya akun? Daftar':'Sudah punya akun? Masuk';status.textContent='Kata sandi minimal sepuluh karakter.'});
+form?.addEventListener('submit',async e=>{
+ e.preventDefault();
+ try {
+  if(session()){await PBAPI.keluar();sessionStorage.removeItem(AUTH_SESSION);sessionStorage.removeItem('pb_re_token');status.textContent='Sesi peladen ditutup.';openAccount();return}
+  const alamat=email.value.trim().toLowerCase(),rahasia=password.value;
+  const hasil=mode==='register'?await PBAPI.daftar(alamat,rahasia):await PBAPI.masuk(alamat,rahasia);
+  sessionStorage.setItem('pb_re_token',hasil.token);sessionStorage.setItem(AUTH_SESSION,JSON.stringify({pengguna:hasil.pengguna,kedaluwarsa:hasil.kedaluwarsa}));
+  status.textContent=mode==='register'?'Akun berhasil dibuat pada peladen.':'Berhasil masuk ke peladen.';
+  form.reset();openAccount();
+ } catch(err){status.textContent=err.message}
+});
+document.addEventListener('click',e=>{if(e.target.closest('.read')){}});
+window.addEventListener('pb:layanan',e=>{const note=document.querySelector('.account-note');if(note)note.textContent=e.detail.aktif?'Akun tersambung ke layanan peladen.':'Layanan akun memerlukan peladen Node.js aktif; mode GitHub Pages hanya baca.'});
