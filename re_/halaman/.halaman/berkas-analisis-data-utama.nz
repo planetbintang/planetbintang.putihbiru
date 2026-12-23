@@ -1,0 +1,5 @@
+# Pointer mesin nz
+corpus=nz/korpus-ilmu-pengetahuan-10000.nz
+rentang_poin=1061-1070
+jumlah_poin=10000
+format=gzip+utf8
