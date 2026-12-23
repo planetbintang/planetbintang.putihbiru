@@ -47,13 +47,8 @@ function gambar(){
  const q=(cari?.value||"").trim().toLocaleLowerCase("id"),k=saring?.value||"";
  const sesuai=dokumen.filter(x=>(!k||x.kategori===k)&&(!q||(x.judul+" "+x.path+" "+x.kategori).toLocaleLowerCase("id").includes(q)));
  const dokumenVektor=new Set([
- "dokumentasi/bahasa_pbki_ekstensi_internal.html",
  "dokumentasi/mesin_pbki_dan_ekstensi_internal.html",
  "dokumentasi/sistem_situs_utama_io.html",
- "dokumentasi/fitur_situs_utama_io.html",
- "dokumentasi/keamanan_akses_integritas.html",
- "dokumentasi/api_monitoring_trafik.html",
- "dokumentasi/fitur_antarmuka_navigasi_aplikasi.html",
  "dokumentasi/integrasi_api_dan_pemantauan.html",
  "dokumentasi/lingkungan_kerja_l_dan_peramban.html",
  "dokumentasi/portal_repositori_github_pages.html",
