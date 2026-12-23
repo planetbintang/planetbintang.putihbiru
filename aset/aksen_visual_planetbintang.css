@@ -182,3 +182,22 @@ p,li,label,small,td,th,span{ text-shadow:none }
   :where(.sisi){max-height:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Kontras teks untuk aturan halaman lama dan gaya sebaris */
+p,li,label,small,td,th,span,.pesan_komit,.waktu,.waktu_komit,
+.kategori,.catatan,.deskripsi_repo,.pb_dok_grid span,.pb_status_grid span{
+  color:#a9c1dc!important;
+}
+h1,h2,h3,h4,h5,h6,b,strong,
+.merek,.merek span,.global_kiri strong,.judul h1,.judul .label,
+.pusat_pb h2,.pb_dok_grid b,.kartu_repositori_pb h3,
+.ringkasan h2,.konten h2,.dasbor_kepala h2{
+  color:#f2f8ff!important;
+}
+label{color:#c5d9ed!important}
+:where(.judul,.pusat_pb,.ringkasan,.konten>div,.bagian,.kartu,.kartu_repositori_pb,
+.dasbor_ringkas,.isi_dokumen,.panel_sumber,.beranda_utama,.direktori_repositori_sistem,
+.panel,.readme,.area_fungsi,.baca_saya,.kartu_metrik article,.grid_metrik article,
+.panel_pusat,.pb_status_grid>div,.pb_domain,.pb_dok_grid a){
+  color:#eaf4ff!important;
+}
