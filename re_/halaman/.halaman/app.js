@@ -11,7 +11,7 @@ const state = {
 const READER_PAGE_SIZE = 100;
 const GRID_PAGE_SIZE = 24;
 const sampleFiles = [
-  ['Berkas analisis data', 'Sumber .nz lokal', 'berkas-analisis-data-utama.nz']
+  ['Berkas analisis data', 'Sumber .nz lokal', '.io/konfigurasi-biologi.nz']
 ];
 
 function updateClock() {

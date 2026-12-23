@@ -1,7 +1,7 @@
 {
-  "catalog_file_count": 1,
+  "catalog_file_count": 2,
   "source_repository": "planetbintang/index.html.app",
   "source_branch": "io",
   "mode": "salinan_terverifikasi",
-  "catatan": "Indeks hanya memuat berkas sumber yang disalin bersama sistem ini."
+  "catatan": "Katalog lokal berisi berkas .nz yang benar-benar disalin ke dalam sistem ini."
 }
