@@ -3,7 +3,7 @@
   "repositori": "planetbintang/planetbintang.putihbiru",
   "cabang": "io",
   "jumlah": 320,
-  "catatan": "Pemetaan ini menghubungkan 320 halaman HTML yang sudah ada pada √PB/re_/halaman. Rincian fungsi dan tata letak menjadi spesifikasi antarmuka; fungsi yang memerlukan autentikasi atau layanan server harus memakai konektor backend resmi.",
+  "catatan": "Peta ini memuat 320 tampilan individual. Setiap tampilan dibuka melalui mesin ruang kerja internal √PB/re_/halaman/sistem.html dengan identitas, tujuan, tata letak, komponen, data, fungsi, dan interaksi masing-masing. Berkas HTML sumber tetap disimpan di √PB/re_/halaman. Pembacaan data publik dilakukan melalui API; operasi tulis ke repositori memerlukan backend terautentikasi dan izin yang sah.",
   "tampilan": [
     {
       "judul": "Beranda",
@@ -8005,5 +8005,8 @@
       ],
       "status": "Halaman sumber tersedia"
     }
-  ]
+  ],
+  "pengelola": "planetbintang/planetbintang.putihbiru",
+  "cabang_pengelola": "io",
+  "mesin_ruang_kerja": "../halaman/sistem.html"
 }
