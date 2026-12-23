@@ -4,12 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Antarmuka pengelolaan kode dan berkas PlanetBintang.">
-<title>planetbintang.putihbiru · halaman</title>
+<meta name="description" content="Pusat sistem PlanetBintang untuk repositori, kode, kolaborasi, keamanan, dan administrasi.">
+<title>PLANETBINTANG · Pusat Sistem PB</title>
 <link rel="stylesheet" href="tampilan_utama.css">
 <link rel="stylesheet" href="peta_navigasi.css">
 <script src="peta_navigasi.js" defer></script>
 <script src="mesin_tampilan_utama.js" defer></script>
+<style>
+.beranda_utama{margin:22px 0 18px;padding:24px;border:1px solid #d1d9e0;border-radius:9px;background:#fff}
+.beranda_kepala{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.label_utama{font-size:10px;font-weight:750;letter-spacing:.12em;color:#0969da}
+.beranda_kepala h1{margin:7px 0;font-size:clamp(24px,4vw,34px);letter-spacing:-.04em;color:#172b4d}
+.beranda_kepala p{max-width:650px;margin:0;color:#596579;font-size:13px;line-height:1.65}
+.status_utama{padding:7px 10px;border:1px solid #b6d7f5;border-radius:6px;background:#f0f6ff;color:#0969da;font-size:10px;font-weight:750;white-space:nowrap}
+.beranda_aksi{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0}
+.beranda_aksi a{padding:9px 13px;border:1px solid #0969da;border-radius:6px;background:#0969da;color:#fff;font-size:12px;font-weight:650}
+.beranda_aksi a:hover{background:#0550ae;text-decoration:none}
+.kartu_utama{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.kartu_utama a{display:flex;flex-direction:column;gap:6px;min-height:75px;padding:13px;border:1px solid #d8dee4;border-radius:7px;color:#172b4d;background:#fff}
+.kartu_utama a:hover{border-color:#80b7ee;background:#f6faff;text-decoration:none}
+.kartu_utama b{font-size:12px}.kartu_utama span{font-size:10px;line-height:1.5;color:#656d76}
+@media(max-width:900px){.kartu_utama{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.beranda_utama{padding:16px}.beranda_kepala{flex-direction:column}.kartu_utama{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.kartu_utama{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="bilah_global">
@@ -32,14 +50,14 @@
 <a href="./sistem.html?menu=Tindakan&fitur=Semua%20alur%20kerja">▷ Tindakan</a>
 <a href="./sistem.html?menu=Proyek&fitur=Semua%20proyek">▦ Proyek</a>
 <a href="./sistem.html?menu=Diskusi&fitur=Semua%20diskusi">☷ Diskusi</a>
-<a href="./sistem.html?menu=Wiki%20dan%20Dokumentasi&fitur=Halaman%20utama">▧ Wiki dan Dokumentasi</a>
-<a href="../../../index.html#daftar_dokumen">▤ Dokumentasi Repositori</a>
+<a href="./sistem.html?menu=Wiki%20dan%20Dokumentasi&fitur=Halaman%20utama">▧ Pusat Pengetahuan</a>
 <a href="./sistem.html?menu=Keamanan&fitur=Ikhtisar%20keamanan">◇ Keamanan</a>
 <a href="./sistem.html?menu=Wawasan&fitur=Grafik%20kontribusi">◷ Wawasan</a>
 <a href="./sistem.html?menu=Organisasi%20dan%20Tim&fitur=Dasbor%20organisasi">♙ Organisasi dan Tim</a>
 <a href="./sistem.html?menu=Integrasi%20dan%20Aplikasi&fitur=Aplikasi%20terpasang">⌁ Integrasi dan Aplikasi</a>
 <a href="./sistem.html?menu=Pengaturan&fitur=Pengaturan%20umum">⚙ Pengaturan</a>
 </nav>
+<section class="beranda_utama" aria-labelledby="judul_beranda"><div class="beranda_kepala"><div><span class="label_utama">√ / PB:// · RUANG KERJA DIGITAL</span><h1 id="judul_beranda">PLANETBINTANG</h1><p>Pusat kendali repositori, kode sumber, kolaborasi, keamanan, proyek, integrasi, dan administrasi.</p></div><span class="status_utama">SISTEM UTAMA</span></div><div class="beranda_aksi"><a href="./sistem.html?menu=Repositori&fitur=Semua%20repositori">Buka repositori</a><a href="./sistem.html?menu=Kode&fitur=Daftar%20berkas">Jelajahi kode</a><a href="./sistem.html?menu=Pengaturan&fitur=Pengaturan%20umum">Pengaturan sistem</a></div><div class="kartu_utama"><a href="./sistem.html?menu=Beranda&fitur=Ringkasan%20aktivitas"><b>⌂ Beranda</b><span>Ringkasan aktivitas dan pemberitahuan</span></a><a href="./sistem.html?menu=Repositori&fitur=Semua%20repositori"><b>▤ Repositori</b><span>Kelola sumber kode dan direktori</span></a><a href="./sistem.html?menu=Kode&fitur=Daftar%20berkas"><b>⌘ Kode</b><span>Berkas, cabang, komit, dan perubahan</span></a><a href="./sistem.html?menu=Masalah&fitur=Semua%20masalah"><b>◎ Masalah</b><span>Pelacakan tugas dan penyelesaian</span></a><a href="./sistem.html?menu=Permintaan%20Tarik&fitur=Semua%20permintaan%20tarik"><b>⑂ Permintaan Tarik</b><span>Tinjauan dan penggabungan perubahan</span></a><a href="./sistem.html?menu=Proyek&fitur=Semua%20proyek"><b>▦ Proyek</b><span>Papan kerja, target, dan tenggat</span></a><a href="./sistem.html?menu=Diskusi&fitur=Semua%20diskusi"><b>☷ Diskusi</b><span>Kolaborasi dan pembahasan tim</span></a><a href="./sistem.html?menu=Keamanan&fitur=Ikhtisar%20keamanan"><b>◇ Keamanan</b><span>Perlindungan kode dan akses</span></a><a href="./sistem.html?menu=Wawasan&fitur=Grafik%20kontribusi"><b>◷ Wawasan</b><span>Analitik dan aktivitas repositori</span></a><a href="./sistem.html?menu=Organisasi%20dan%20Tim&fitur=Dasbor%20organisasi"><b>♙ Organisasi</b><span>Anggota, tim, dan kewenangan</span></a><a href="./sistem.html?menu=Integrasi%20dan%20Aplikasi&fitur=Aplikasi%20terpasang"><b>⌁ Integrasi</b><span>Aplikasi, API, dan konektor</span></a><a href="./sistem.html?menu=Pengaturan&fitur=Pengaturan%20umum"><b>⚙ Pengaturan</b><span>Konfigurasi ruang kerja</span></a></div></section>
 <section id="peta_navigasi" class="peta_navigasi" aria-label="Peta seluruh menu PlanetBintang"></section>
 <main class="isi_repo">
 <div class="jalur"><a href="./sistem.html?menu=Repositori&fitur=Ringkasan%20repositori">planetbintang.putihbiru</a><span>/</span><a href="./sistem.html?menu=Kode&fitur=Daftar%20folder">√PB</a><span>/</span><a href="./sistem.html?menu=Kode&fitur=Daftar%20folder">re_</a><span>/</span><strong>halaman</strong></div>
@@ -55,19 +73,15 @@
 <div id="daftar_berkas"><div class="memuat">Mengambil isi direktori dari PlanetBintang…</div></div>
 <div class="kaki_tabel" id="kaki_tabel">Memuat jumlah berkas…</div>
 </section>
-<section class="baca_saya" id="baca_saya">
-<div class="judul_baca"><span>▤</span><strong>Dokumentasi direktori</strong><span class="garis"></span></div>
-<div class="isi_baca"><h2>√PB / re_ / halaman</h2><p>Direktori ini memuat antarmuka repositori, navigasi, pengelolaan kode, kolaborasi, keamanan, publikasi, dan seluruh komponen pendukung. Dokumentasi HTML repositori ditampilkan terpisah agar berkas sistem dan naskah dokumentasi tetap terkelola dengan jelas.</p><a href="../../../index.html#daftar_dokumen">Buka seluruh dokumentasi HTML</a><a href="../../../dokumentasi/">Buka folder dokumentasi</a></div>
-</section>
 </main>
 <aside class="sisi_repo">
-<section class="tentang"><h2>Tentang</h2><p>Direktori halaman antarmuka dan fungsi sistem PlanetBintang.</p><a href="./sistem.html?menu=Repositori&fitur=Ringkasan%20repositori">⌁ Situs repositori</a><div class="topik"><span>planetbintang</span><span>putihbiru</span><span>antarmuka</span></div><div class="angka_repo"><span>☆ <b id="jumlah_bintang">—</b> bintang</span><span>⑂ <b id="jumlah_fork">—</b> fork</span><span>◉ <b id="jumlah_pengamat">—</b> pengamat</span></div></section>
+<section class="tentang"><h2>Sistem PlanetBintang</h2><p>Ruang kerja utama untuk pengelolaan kode, layanan, kolaborasi, dan infrastruktur digital.</p><a href="./sistem.html?menu=Repositori&fitur=Ringkasan%20repositori">⌁ Situs repositori</a><div class="topik"><span>planetbintang</span><span>putihbiru</span><span>antarmuka</span></div><div class="angka_repo"><span>☆ <b id="jumlah_bintang">—</b> bintang</span><span>⑂ <b id="jumlah_fork">—</b> fork</span><span>◉ <b id="jumlah_pengamat">—</b> pengamat</span></div></section>
 <section class="rilis"><h2>Rilis</h2><p id="rilis_terakhir">Memeriksa rilis terbaru…</p><a href="./sistem.html?menu=Repositori&fitur=Rilis">Lihat seluruh rilis</a></section>
 <section class="bahasa"><h2>Bahasa</h2><div class="bar_bahasa"><span></span></div><small>HTML · CSS · JavaScript</small></section>
 <section class="tautan_samping"><h2>Sumber daya</h2><a href="./sistem.html?menu=Kode&fitur=Riwayat%20perubahan">Riwayat komit</a><a href="./sistem.html?menu=Kode&fitur=Cabang">Cabang</a><a href="./sistem.html?menu=Kode&fitur=Tag">Tag</a></section>
 </aside>
 </div>
-<footer class="kaki_global"><span>√ PlanetBintang</span><span>Antarmuka repositori · Cabang io</span><a href="./sistem.html?menu=Wiki%20dan%20Dokumentasi&fitur=Panduan%20penggunaan">Dokumentasi PlanetBintang</a></footer>
+<footer class="kaki_global"><span>√ PlanetBintang</span><span>Antarmuka repositori · Cabang io</span><a href="./sistem.html?menu=Beranda&fitur=Ringkasan%20aktivitas">Beranda Sistem</a></footer>
 </div>
 </body>
 </html>
