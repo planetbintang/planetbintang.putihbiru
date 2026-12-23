@@ -10,6 +10,8 @@
   const info = akar.querySelector("[data-info-repositori]");
   const tombolMuat = akar.querySelector("[data-muat-repositori]");
   let repositori = [];
+  const alamatSkrip = document.currentScript?.src;
+  const alamatKatalog = alamatSkrip ? new URL("data_repositori_planetbintang.json", alamatSkrip).href : "./aset/data_repositori_planetbintang.json";
   const aman = (nilai) => String(nilai ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function gambarKartu(item) {
     const privat = item.akses === "private";
@@ -32,7 +34,7 @@
   async function muat() {
     if (tombolMuat) { tombolMuat.disabled = true; tombolMuat.textContent = "Memuat…"; }
     try {
-      const jawaban = await fetch("./aset/data_repositori_planetbintang.json", {cache:"no-store"});
+      const jawaban = await fetch(alamatKatalog, {cache:"no-store"});
       if (!jawaban.ok) throw new Error("Daftar repositori tidak dapat dibaca.");
       const data = await jawaban.json();
       repositori = (Array.isArray(data.repositori) ? data.repositori : []).filter((item) => {
