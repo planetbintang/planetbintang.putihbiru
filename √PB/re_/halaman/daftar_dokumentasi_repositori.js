@@ -5,6 +5,14 @@ const cari=document.getElementById("cari_dokumen");
 const jumlah=document.getElementById("jumlah_dokumen");
 const wadahInti=document.getElementById("daftar_dokumen_inti");
 const jumlahInti=document.getElementById("jumlah_dokumentasi_inti");
+const wadahKelompok={
+ arsitektur:document.getElementById("daftar_dokumen_arsitektur"),
+ repositori:document.getElementById("daftar_dokumen_repositori_utama"),
+ layanan:document.getElementById("daftar_dokumen_layanan"),
+ tataKelola:document.getElementById("daftar_dokumen_tata_kelola"),
+ data:document.getElementById("daftar_dokumen_data"),
+ umum:document.getElementById("daftar_dokumen_umum")
+};
 const saring=document.getElementById("filter_kategori_dokumen");
 if(!wadah)return;
 const akar="https://api.github.com/repos/planetbintang/planetbintang.putihbiru";
@@ -36,14 +44,27 @@ function isiKategori(){
 function gambar(){
  const q=(cari?.value||"").trim().toLocaleLowerCase("id"),k=saring?.value||"";
  const sesuai=dokumen.filter(x=>(!k||x.kategori===k)&&(!q||(x.judul+" "+x.path+" "+x.kategori).toLocaleLowerCase("id").includes(q)));
- const inti=x=>/(protokol|ekstensi|sistem.?inti|pb.?core|pb.?protocol|pebe|aeea|ieje|reic|runtime|root.?bus|bus.?sistem|routing|perutean|\.nz|\.ae|\.ea)/i.test(x.path+" "+x.judul);
- const prioritas=sesuai.filter(inti);
- const umum=sesuai.filter(x=>!inti(x));
+ const kelompok=x=>{
+  const t=(x.path+" "+x.judul).toLocaleLowerCase("id");
+  if(/protokol|ekstensi|sistem.?inti|pb.?core|pb.?protocol|pebe|aeea|ieje|reic|root.?bus|bus.?sistem|routing|perutean|\\.nz|\\.ae|\\.ea/.test(t))return "inti";
+  if(/runtime|engine|arsitektur|komponen|framework|mesin|antarmuka|halaman_sistem|re_\\/halaman/.test(t))return "arsitektur";
+  if(/github|repositori|repository|cabang|commit|kode|publikasi|pages|pengembangan|git_mandiri/.test(t))return "repositori";
+  if(/aplikasi|layanan|browser|peramban|pencarian|berita|produk|payment|pembayaran|domain|subdomain|website/.test(t))return "layanan";
+  if(/keamanan|admin|administrasi|akun|identitas|akses|izin|lisensi|sertifikasi|pemantauan|trafik|audit|tata_kelola/.test(t))return "tataKelola";
+  if(/data|penyimpanan|database|basis_data|arsip_data|log|catatan/.test(t))return "data";
+  return "umum";
+ };
+ const kelompokTerpilih={inti:[],arsitektur:[],repositori:[],layanan:[],tataKelola:[],data:[],umum:[]};
+ sesuai.forEach(x=>kelompokTerpilih[kelompok(x)].push(x));
  const kartu=x=>'<a href="./'+x.path.split("/").map(encodeURIComponent).join("/")+'"><b>'+aman(x.judul)+'</b><span>'+aman(x.kategori)+' · '+aman(x.path)+'</span></a>';
  if(jumlah)jumlah.textContent=sesuai.length.toLocaleString("id-ID")+" dari "+dokumen.length.toLocaleString("id-ID")+" dokumen dan halaman";
- if(jumlahInti)jumlahInti.textContent=prioritas.length.toLocaleString("id-ID")+" dokumen prioritas";
- if(wadahInti)wadahInti.innerHTML=prioritas.length?prioritas.map(kartu).join(""):'<div class="kosong">Tidak ada dokumen inti yang cocok dengan pencarian dan kategori.</div>';
- wadah.innerHTML=umum.length?umum.map(kartu).join(""):'<div class="kosong">Tidak ada dokumentasi lainnya yang sesuai dengan pencarian dan kategori.</div>';
+ if(jumlahInti)jumlahInti.textContent=kelompokTerpilih.inti.length.toLocaleString("id-ID")+" dokumen prioritas";
+ if(wadahInti)wadahInti.innerHTML=kelompokTerpilih.inti.length?kelompokTerpilih.inti.map(kartu).join(""):'<div class="kosong">Tidak ada dokumen inti yang cocok dengan pencarian dan kategori.</div>';
+ Object.entries(wadahKelompok).forEach(([nama,elemen])=>{
+  if(!elemen)return;
+  const daftar=kelompokTerpilih[nama]||[];
+  elemen.innerHTML=daftar.length?daftar.map(kartu).join(""):'<div class="kosong">Belum ada dokumen pada kelompok ini.</div>';
+ });
 }
 async function mulai(){
  try{
