@@ -62,25 +62,37 @@ function formulir(){
  let bidang=kategori==="repositori"?[["Nama repositori","nama","text"],["Deskripsi","deskripsi","text"],["Visibilitas","visibilitas","select"]]:kategori==="masalah"?[["Judul masalah","judul","text"],["Label","label","text"],["Uraian","uraian","textarea"]]:kategori==="kode"?[["Jalur berkas","nama","text"],["Cabang","cabang","text"],["Isi berkas","isi","textarea"]]:[["Nama "+fitur.toLocaleLowerCase("id"),"nama","text"],["Keterangan","keterangan","textarea"]];
  return '<section class="panel_data"><h2>Pengelolaan '+aman(fitur)+'</h2><form class="formulir" id="form_aksi">'+bidang.map(f=>'<label class="'+(f[2]==="textarea"?"lebar":"")+'">'+aman(f[0])+(f[2]==="textarea"?'<textarea name="'+f[1]+'" placeholder="Masukkan '+aman(f[0].toLocaleLowerCase("id"))+'"></textarea>':f[2]==="select"?'<select name="'+f[1]+'"><option value="public">Publik</option><option value="private">Privat</option></select>':'<input name="'+f[1]+'" required placeholder="'+aman(f[0])+'">')+"</label>").join("")+'<div class="lebar"><button class="tombol primer" type="submit">Simpan rancangan</button> <span class="tag">Penyimpanan lokal perangkat</span></div></form><div class="hasil" id="hasil_aksi" role="status">Rancangan belum dikirim ke repositori. Operasi tulis memerlukan autentikasi server PlanetBintang.</div></section>';
 }
-async function ambil(url){const r=await fetch(url,{headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});if(!r.ok)throw Error("Layanan data menjawab "+r.status);return r.json()}
+async function ambil(url){const r=await fetch(url,{headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});if(r.status===204)return {status:204};if(!r.ok){let rincian="";try{const d=await r.json();rincian=d.message||""}catch{}throw Error("Layanan data menjawab "+r.status+(rincian?" · "+rincian:""))}const tipe=r.headers.get("content-type")||"";if(!tipe.includes("json"))return {status:r.status,pesan:"Layanan tidak mengirim data JSON."};return r.json()}
 function susunBaris(arr){return arr.map(x=>{const judul=x.name||x.title||x.path||x.full_name||x.sha||"Data layanan";const keterangan=x.description||x.commit?.message||x.state||x.path||"Data diterima";const waktu=x.updated_at||x.created_at||x.commit?.author?.date;const label=x.state||x.visibility||(waktu?new Date(waktu).toLocaleDateString("id-ID"):"Tersedia");const tujuan=x.path?"./sistem.html?menu=Kode&fitur=Daftar%20berkas&path="+encodeURIComponent(x.path)+"&cabang=io":"";return baris(judul,String(keterangan).split("\n")[0].slice(0,160),label,tujuan)}).join("")}
 async function muatData(){
  isi.innerHTML='<div class="memuat" role="status">Mengambil data layanan PlanetBintang…</div>';
  try{
   let url="";
-  if(kategori==="repositori")url="https://api.github.com/users/planetbintang/repos?per_page=100&sort=updated";
-  else if(kategori==="masalah")url=api+"/issues?state="+(fitur.toLocaleLowerCase("id").includes("tertutup")?"closed":"open")+"&per_page=50";
-  else if(kategori==="tarik")url=api+"/pulls?state="+(fitur.toLocaleLowerCase("id").includes("tertutup")?"closed":"open")+"&per_page=50";
-  else if(kategori==="kode"||kategori==="wiki")url=api+"/contents?ref=io";
+  const namaFitur=fitur.toLocaleLowerCase("id");
+  if(kategori==="repositori"){
+   if(namaFitur.includes("privat")||namaFitur.includes("internal"))url="";
+   else if(namaFitur.includes("berbintang"))url="https://api.github.com/users/planetbintang/starred?per_page=100";
+   else url="https://api.github.com/users/planetbintang/repos?type=all&per_page=100&sort=updated";
+  }
+  else if(kategori==="masalah")url=api+"/issues?state="+(namaFitur.includes("tertutup")?"closed":"open")+"&per_page=50";
+  else if(kategori==="tarik")url=api+"/pulls?state="+(namaFitur.includes("tertutup")?"closed":"open")+"&per_page=50";
+  else if(kategori==="kode"){
+   if(namaFitur.includes("cabang"))url=api+"/branches?per_page=100";
+   else if(namaFitur.includes("tag"))url=api+"/tags?per_page=100";
+   else if(namaFitur.includes("commit")||namaFitur.includes("perubahan"))url=api+"/commits?per_page=50";
+   else if(namaFitur.includes("readme"))url=api+"/readme?ref=io";
+   else if(namaFitur.includes("lisensi"))url=api+"/license";
+   else if(namaFitur.includes("folder")||namaFitur.includes("berkas")||namaFitur.includes("direktori"))url=api+"/contents?ref=io";
+  }
   else if(kategori==="tindakan")url=api+"/actions/workflows?per_page=50";
   else if(kategori==="wawasan")url=api+"/commits?per_page=30";
-  else if(kategori==="keamanan")url=api+"/vulnerability-alerts";
-  else if(kategori==="organisasi")url="https://api.github.com/orgs/planetbintang/repos?per_page=50";
-  else if(kategori==="integrasi")url=api+"/hooks";
   else if(kategori==="pengaturan")url=api;
-  if(!url){isi.innerHTML=tabel(panelNama,baris("Sumber data khusus belum tersedia","Tampilan menu tetap aktif; data ini memerlukan konektor server yang sesuai.","Konektor diperlukan"));status("MENUNGGU KONEKTOR");return}
+  if(!url){const privat=kategori==="repositori"&&(namaFitur.includes("privat")||namaFitur.includes("internal"));const penjelasan=privat?"Daftar repositori privat dan internal memerlukan autentikasi akun serta izin baca yang sah. Sistem tidak menampilkan data privat melalui akses publik.":"Fitur ini memerlukan konektor khusus atau izin server. Ruang kerja dan navigasi tetap tersedia tanpa menampilkan data yang tidak dapat diverifikasi.";isi.innerHTML=tabel(panelNama,baris(privat?"Autentikasi diperlukan":"Konektor khusus diperlukan",penjelasan,privat?"MEMERLUKAN AKSES":"MENUNGGU KONEKTOR"))+'<p class="hasil">Tidak ada perubahan yang dikirim ke repositori.</p>';status(privat?"AUTENTIKASI DIPERLUKAN":"MENUNGGU KONEKTOR");return}
   const hasil=await ambil(url);
   dataAktual=Array.isArray(hasil)?hasil:(hasil.workflows||[hasil]);
+  if(kategori==="repositori"&&namaFitur.includes("fork"))dataAktual=dataAktual.filter(x=>x.fork);
+  if(kategori==="repositori"&&namaFitur.includes("diarsipkan"))dataAktual=dataAktual.filter(x=>x.archived);
+  if(kategori==="tarik"&&namaFitur.includes("draf"))dataAktual=dataAktual.filter(x=>x.draft);
   isi.innerHTML=metrik(["Jumlah hasil",dataAktual.length,"Data yang diterima"],["Sumber","Layanan GitHub","Pembacaan langsung"],["Tampilan","PlanetBintang","Tetap internal"])+tabel(panelNama,susunBaris(dataAktual))+'<div class="aksi"><button class="tombol" id="muat_ulang" type="button">Muat ulang</button><button class="tombol" id="unduh_data" type="button">Unduh data JSON</button></div>';
   $("muat_ulang").addEventListener("click",muatData);
   $("unduh_data").addEventListener("click",()=>unduh("data_"+grup[0]+".json",JSON.stringify(dataAktual,null,2)));
