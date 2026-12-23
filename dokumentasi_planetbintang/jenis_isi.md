@@ -1,13 +1,13 @@
-# Jenis Isi — planetbintang.putihbiru
+# Pokok Isi Sistem PlanetBintang PutihBiru
 
-Repositori ini merupakan **Pusat sistem PlanetBintang PutihBiru**. Isi utama mencakup antarmuka web, aset visual, pengendali navigasi, dokumentasi, data indeks, konfigurasi penerbitan, dan integrasi sistem.
+**Fokus:** pusat antarmuka dan dokumentasi PlanetBintang.
 
 - Halaman utama dan komponen antarmuka.
-- Aset tampilan putih biru dan gaya responsif.
-- Skrip navigasi, pencarian, dan pengelolaan daftar.
-- Dokumentasi fungsi, arsitektur, dan prosedur.
-- Indeks repositori dan rujukan lintas sistem.
+- Identitas visual putih dan biru.
+- Navigasi, pencarian, dan pengelolaan daftar.
+- Indeks dokumentasi lintas repositori.
+- Tautan menuju sistem dan layanan terkait.
 - Konfigurasi cabang penerbitan dan domain.
-- Pemeriksaan keamanan, akses, dan integritas.
+- Informasi keamanan, akses, dan integritas.
 
-Setiap uraian harus sesuai dengan berkas yang benar-benar ada pada cabang `io`. Rahasia dan data pengguna tidak boleh dimasukkan ke berkas publik.
+**Acuan:** isi harus sesuai dengan berkas yang tersedia pada cabang `io`. Jangan memasukkan rahasia atau data pribadi ke berkas publik.
