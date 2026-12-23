@@ -281,3 +281,99 @@ body:has(> .kepala) .utama{max-width:1680px;margin:0 auto;padding:24px clamp(14p
  #dokumentasi .pb_dok_grid,#daftar_dokumen_repositori{grid-template-columns:minmax(0,1fr);gap:8px}
  #dokumentasi .pb_dok_grid a,#daftar_dokumen_repositori>a{min-height:0;padding:14px!important}
 }
+
+
+/* Aksen akhir putih: identitas biru malam dipertahankan, seluruh penanda interaktif menjadi putih. */
+:root{
+ --pb_biru:#ffffff!important;
+ --pb_sian:#f4f7fb!important;
+ --pb_garis:#d5deea!important;
+ --pb_teks:#ffffff!important;
+ --pb_redup:#d0d9e5!important;
+}
+a,a:hover,a:focus-visible,
+.nama_berkas,.ikon_file,.peta_submenu a,.peta_kaki a,
+.pb_domain code,.pb_status_grid b,.pb_url_daftar b{
+ color:#ffffff!important;
+}
+:where(header,.kepala,.bilah_global,.kepala_repo,.navigasi_pb,.tab_repo,.tab_pusat,.kepala_pusat){
+ border-color:rgba(255,255,255,.48)!important;
+}
+:where(.logo,.avatar,.ikon_repo,.simbol,.ikon_kartu,.ikon_tab){
+ border-color:rgba(255,255,255,.72)!important;
+ color:#ffffff!important;
+}
+:where(.judul,.pusat_pb,.ringkasan,.konten>div,.bagian,.kartu,.kartu_repositori_pb,
+.dasbor_ringkas,.isi_dokumen,.panel_sumber,.beranda_utama,.direktori_repositori_sistem,
+.panel,.readme,.area_fungsi,.baca_saya,.panel_pusat,.pb_status_grid>div,
+.pb_domain,.pb_dok_grid a,.integritas_pb){
+ border-color:rgba(255,255,255,.42)!important;
+}
+:where(.judul,.pusat_pb,.ringkasan,.konten>div,.bagian,.kartu,.kartu_repositori_pb,
+.dasbor_ringkas,.isi_dokumen,.panel_sumber,.beranda_utama,.direktori_repositori_sistem,
+.panel,.readme,.area_fungsi,.baca_saya,.panel_pusat,.pb_status_grid>div,
+.pb_domain,.pb_dok_grid a)::before{
+ background:linear-gradient(90deg,#ffffff,#dce5ef 42%,transparent 88%)!important;
+ opacity:.72!important;
+}
+.navigasi_pb a:hover,.navigasi_pb a:focus-visible,
+.sisi a:hover,.sisi a.aktif,.tab_repo a:hover,.tab_repo a.aktif{
+ background:linear-gradient(100deg,rgba(255,255,255,.16),rgba(255,255,255,.07))!important;
+ color:#ffffff!important;
+ border-color:rgba(255,255,255,.72)!important;
+}
+.tab_repo a.aktif{border-bottom-color:#ffffff!important}
+:where(input,select,textarea,.masukan,.masukan_pusat,.cari_berkas,
+.pilih_cabang,.kendali_repositori_pb input,.kendali_repositori_pb select,
+.kendali_direktori input,.kendali_direktori select):focus{
+ outline:2px solid rgba(255,255,255,.34)!important;
+ border-color:#ffffff!important;
+}
+:where(button,.tombol,.tombol_ringan,.aksi_pusat,.tab_pusat button,
+.akses_dasbor button,.kendali_repositori_pb button,.pb_tombol,
+.tombol_biru,.tombol_hijau,.beranda_aksi a){
+ color:#071629!important;
+ background:linear-gradient(180deg,#ffffff,#dce5ef)!important;
+ border:1px solid #ffffff!important;
+ box-shadow:0 4px 14px rgba(0,0,0,.22)!important;
+}
+:where(button,.tombol,.tombol_ringan,.aksi_pusat,.tab_pusat button,
+.akses_dasbor button,.kendali_repositori_pb button,.pb_tombol,
+.tombol_biru,.tombol_hijau,.beranda_aksi a):hover{
+ color:#04101f!important;
+ background:linear-gradient(180deg,#ffffff,#cbd6e3)!important;
+ border-color:#ffffff!important;
+}
+:where(.tombol_ringan,.tombol,.aksi_pusat,.tab_pusat button:not(.aktif)){
+ color:#ffffff!important;
+ background:rgba(255,255,255,.09)!important;
+ border-color:rgba(255,255,255,.52)!important;
+}
+:where(.status,.tag,.pb_tag,.pill,.lencana,.publik,.status_utama){
+ color:#ffffff!important;
+ background:rgba(255,255,255,.10)!important;
+ border-color:rgba(255,255,255,.48)!important;
+}
+:where(.pb_catatan,.catatan,.peringatan_pusat,.catatan_direktori){
+ border-color:rgba(255,255,255,.42)!important;
+ border-left-color:#ffffff!important;
+}
+:where(.tab_pusat button.aktif){
+ background:rgba(255,255,255,.18)!important;
+ color:#ffffff!important;
+ border-color:#ffffff!important;
+}
+#dokumentasi .label,#daftar_dokumen .label{color:#ffffff!important}
+#dokumentasi .pb_dok_grid a,#daftar_dokumen_repositori>a{
+ border-color:rgba(255,255,255,.42)!important;
+}
+#dokumentasi .pb_dok_grid a:hover,#daftar_dokumen_repositori>a:hover{
+ border-color:#ffffff!important;
+ background:linear-gradient(145deg,#18304b,#0b1c31)!important;
+}
+#dokumentasi .pb_dok_grid b,#daftar_dokumen_repositori>a b{color:#ffffff!important}
+#dokumentasi .pb_dok_grid span,#daftar_dokumen_repositori>a span{color:#d0d9e5!important}
+.utama>.judul{
+ border-color:rgba(255,255,255,.48)!important;
+}
+#pages_pb .pb_domain{border-color:rgba(255,255,255,.42)!important}
