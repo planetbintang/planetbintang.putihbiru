@@ -1,7 +1,12 @@
-# Integrasi dan Kode Sistem — planetbintang.putihbiru
+# Pokok Integrasi dan Kode PlanetBintang PutihBiru
 
-Kode berikut aktif pada peramban untuk mendaftarkan pusat sistem dan menerbitkan peristiwa yang dapat diterima komponen lain.
+## Tujuan
+- Mendaftarkan identitas sistem pada objek `window.PB`.
+- Mengirim peristiwa `pb:sistem:terdaftar`.
+- Meneruskan data pendaftaran ke indeks dokumentasi.
+- Menjadi jembatan komunikasi antarkomponen pada peramban.
 
+## Kode pendaftaran
 ```javascript
 (function () {
   "use strict";
@@ -21,13 +26,19 @@ Kode berikut aktif pada peramban untuk mendaftarkan pusat sistem dan menerbitkan
 })();
 ```
 
-## Penerima peristiwa
+## Kode penerima peristiwa
 ```javascript
 window.addEventListener("pb:sistem:terdaftar", function (event) {
   const sistem = event.detail;
   if (!sistem || !sistem.nama) return;
-  document.dispatchEvent(new CustomEvent("pb:indeks:diperbarui", {detail: sistem}));
+  document.dispatchEvent(new CustomEvent("pb:indeks:diperbarui", {
+    detail: sistem
+  }));
 });
 ```
 
-Kode ini mengaktifkan komunikasi peristiwa pada peramban. Akses repositori privat, penyimpanan, autentikasi, dan operasi tulis tetap harus melalui layanan backend dengan otorisasi yang sah.
+## Batas integrasi
+- Kode berjalan pada lingkungan peramban.
+- Kode ini tidak menyediakan autentikasi atau penyimpanan backend.
+- Akses repositori privat dan operasi tulis wajib melalui backend dengan otorisasi.
+- Status aktif harus dibuktikan melalui pengujian koneksi dan fungsi.
