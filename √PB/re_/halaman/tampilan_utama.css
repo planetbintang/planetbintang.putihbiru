@@ -60,3 +60,51 @@ a{color:var(--pb_utama_biru)}
  .tab_repo .ikon_tab{width:18px;height:18px;flex-basis:18px;font-size:16px}
  .kartu_utama .ikon_kartu{width:22px;height:22px;flex-basis:22px;font-size:16px}
 }
+
+
+/* Standar aksen elegan modern elit untuk seluruh sub tampilan √PB */
+:root{--teks:#172b49;--redup:#5d6d82;--garis:#d9e3ef;--latar:#f4f7fc;--biru:#0969da;--biru_tua:#174a78;--biru_pucat:#edf5ff;--bayang:0 8px 24px rgba(23,54,93,.055)}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{background:var(--latar);color:var(--teks);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6}
+a{color:#075fc4}
+.bilah_global{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.98);border-bottom:1px solid var(--garis);box-shadow:0 3px 16px rgba(23,54,93,.045)}
+.logo{border-radius:9px;background:#edf5ff;border:1px solid #c5daf2;color:#075fc4;font-weight:800}
+.logo:hover{background:#e2efff;color:#064da3}
+.global_kiri,.global_kanan a{color:#40546e}
+.global_kiri .jalur_planetbintang,.global_kiri .jalur_protokol{color:#075fc4}
+.avatar{border-radius:9px;border-color:#cbd8e8;background:#f7faff;color:#075fc4}
+.bungkus{max-width:1580px}
+.kepala_repo{min-height:112px}
+.ikon_repo{border-radius:10px;background:#f4f8ff;border-color:#d5e2f1;color:#075fc4}
+.pemilik_repo{color:#17365d}
+.tombol_ringan,.tombol_hijau,.tombol_biru{min-height:36px;border-radius:8px;font-weight:650}
+.tombol_ringan{border-color:#d5dfeb;background:#fff;color:#354b66}
+.tombol_ringan:hover{background:#f2f7fd;border-color:#b8cce3}
+.tombol_hijau,.tombol_biru{background:#0969da;color:#fff;border-color:#0969da}
+.tombol_hijau:hover,.tombol_biru:hover{background:#0550ae}
+.tab_repo{gap:6px;border-color:var(--garis)}
+.tab_repo a{padding:13px 12px;border-radius:8px 8px 0 0;color:#435770;font-weight:600}
+.tab_repo a:hover{background:#f0f6ff;color:#0759b5}
+.tab_repo a.aktif{color:#0759b5;border-bottom:3px solid #0969da;background:#f7faff}
+.isi_repo{padding-top:25px}
+.alat_berkas,.alat,.baris{gap:9px}
+.pilih_cabang,.cari_berkas,.masukan,.alat input,.alat select{border-color:#cbd8e8;border-radius:8px;background:#fff;min-height:38px}
+.cari_berkas:focus-within{border-color:#6ca7e8;box-shadow:0 0 0 3px rgba(9,105,218,.12)}
+.ringkasan_komit{background:#f4f8fe;border-color:var(--garis);border-radius:10px 10px 0 0}
+.tabel_berkas{border-color:var(--garis);border-radius:0 0 10px 10px}
+.judul_tabel{background:#f9fbfe;border-color:var(--garis)}
+.baris_berkas{border-color:#edf1f6}
+.baris_berkas:hover{background:#f3f8ff}
+.nama_berkas{color:#075fc4}
+.baca_saya,.panel,.readme,.area_fungsi,.panel_pratinjau,.editor_markdown_pb,.panel_sumber_git_pb,.panduan_readme_pb{border-color:var(--garis);border-radius:11px;box-shadow:var(--bayang);background:#fff}
+.judul_baca,.ringkasan_komit,.kepala_pratinjau,.tab_editor_pb,.aksi_editor_pb{background:#f5f8fd;border-color:var(--garis)}
+.isi_baca{padding:clamp(18px,3vw,30px)}
+.isi_baca h2{color:#17365d;border-color:var(--garis)}
+.sisi_repo{color:#344b66}
+.sisi_repo h2{color:#17365d}
+.topik span{background:#edf5ff;color:#0759b5}
+.bilah_global button,.tombol,.tombol_ringan,.tombol_hijau,.tombol_biru,.alat button,.aksi button{border-radius:8px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(9,105,218,.2);outline-offset:2px}
+@media(max-width:760px){.bilah_global{padding:0 14px}.bungkus{padding:0 16px}.kepala_repo{padding:15px 0;align-items:flex-start;flex-direction:column}.aksi_repo{flex-wrap:wrap}.isi_repo{width:100%;padding:18px 0 32px}.sisi_repo{position:static;width:100%;margin:0;padding:0 0 20px}.judul_tabel,.baris_berkas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.judul_tabel span:last-child,.baris_berkas .waktu_komit{display:none}}
+@media(max-width:520px){.bilah_global{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 12px}.global_kiri{flex:1;min-width:0;flex-wrap:wrap;font-size:11px}.global_kanan{gap:8px}.bungkus{padding:0 12px}.pemilik_repo{font-size:16px;flex-wrap:wrap}.tab_repo a{padding:11px 9px;font-size:11px}.alat_berkas{flex-wrap:wrap}.cari_berkas{flex-basis:100%;max-width:none}.alat_berkas .tombol_hijau{margin-left:0}.isi_baca{padding:16px}.isi_baca h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
