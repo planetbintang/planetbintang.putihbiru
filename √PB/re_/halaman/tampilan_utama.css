@@ -41,3 +41,6 @@ body{background:#fff;color:#1f2328}
 .peta_submenu a,.peta_kaki a{color:var(--pb_utama_biru)}
 .baris_berkas:hover{background:#f6f8fa}
 a{color:var(--pb_utama_biru)}
+
+/* Navigasi ringkas pada layar kecil */
+@media(max-width:650px){.tab_repo{display:none}.tab_repo.terbuka{display:flex;flex-wrap:wrap;overflow:visible;white-space:normal}.tab_repo.terbuka a{flex:1 1 42%;min-width:130px}.tombol_menu{min-width:34px;min-height:34px;border:1px solid var(--pb_utama_garis);border-radius:6px;background:#fff;color:var(--pb_utama_biru);cursor:pointer}.tombol_menu:focus-visible{outline:3px solid #80b7ff;outline-offset:2px}}
