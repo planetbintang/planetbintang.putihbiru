@@ -17,9 +17,10 @@ if(judul&&!document.querySelector(".integritas_pb")){
 }
 const susunan=utama.querySelector(".susunan");
 if(susunan){
+ let bagianTerakhir=susunan;
  ["dokumentasi","daftar_dokumen"].forEach(id=>{
   const bagian=document.getElementById(id);
-  if(bagian)susunan.insertAdjacentElement("afterend",bagian);
+  if(bagian){bagianTerakhir.insertAdjacentElement("afterend",bagian);bagianTerakhir=bagian;}
  });
 }
 const cari=document.getElementById("cariHalaman");
