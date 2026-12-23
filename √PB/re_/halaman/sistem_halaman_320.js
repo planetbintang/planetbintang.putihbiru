@@ -42,7 +42,7 @@ function endpoint(){
  if(g.includes("dokumentasi"))return api+"/contents/dokumentasi?ref=io";
  if(g.includes("keamanan"))return api+"/contents?ref=io";
  if(g.includes("wawasan"))return api+"/commits?per_page=30";
- if(g.includes("repositori"))return api;
+ if(g.includes("repositori")){if(judul.includes("rilis"))return api+"/releases?per_page=30";if(judul.includes("berkas")||judul.includes("direktori")||judul.includes("cabang")||judul.includes("tag")||judul.includes("komit"))return api+"/git/trees/io?recursive=1";return api;}
  if(g.includes("pengaturan"))return api;
  return api+"/events?per_page=30";
 }
