@@ -19,6 +19,6 @@ async function muatRilis(){try{const r=await minta(dasar+"/releases/latest");$("
 async function muat(){ $("daftar_berkas").innerHTML='<div class="memuat">Mengambil isi direktori…</div>';try{const ref=$("pilih_cabang").value||cabangAwal;semua=await ambilBerkas(ref);await muatKomit(ref);gambarDaftar($("cari_berkas").value);$("kaki_tabel").textContent="Menampilkan "+semua.length+" berkas pada cabang "+ref+"."; }catch(e){$("daftar_berkas").innerHTML='<div class="memuat">'+aman(e.message)+'. Muat ulang halaman atau pilih cabang lain.</div>';}}
 $("cari_berkas").addEventListener("input",e=>gambarDaftar(e.target.value));
 $("pilih_cabang").addEventListener("change",muat);
-$("buka_menu").addEventListener("click",()=>document.querySelector(".tab_repo").classList.toggle("terbuka"));
+$("buka_menu").addEventListener("click",()=>{const nav=document.querySelector(".tab_repo"),tombol=$("buka_menu"),terbuka=nav.classList.toggle("terbuka");tombol.setAttribute("aria-expanded",String(terbuka));tombol.setAttribute("aria-label",terbuka?"Tutup navigasi":"Buka navigasi");});
 (async()=>{await Promise.all([muatMetadata(),muatCabang(),muatRilis()]);await muat();})();
 })();
