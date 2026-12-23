@@ -927,5 +927,5 @@
   ],
   "jumlah_tampil_publik": 56,
   "jumlah_disembunyikan": 36,
-  "kebijakan_tampilan": "Repositori bernama satu karakter A-Z, a-z, atau 0-9 disembunyikan dari direktori publik; repositori sumber tidak dihapus."
+  "kebijakan_tampilan": "Repositori bernama tepat satu karakter A-Z, a-z, atau 0-9 tidak ditampilkan dalam daftar repositori publik. Data repositori asli tetap dipertahankan."
 }
