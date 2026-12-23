@@ -36,7 +36,17 @@
     if (textCache.has(safePath)) return textCache.get(safePath);
     const pending = (async () => {
       if (safePath === legacyCorpusPath) throw new Error('Korpus lama telah dilepas dari beranda; buka file .nz sumber lain.');
-      const response = await fetch(urlForPath(safePath), { cache: 'force-cache' });
+      let response;
+      if (globalThis.PBAPI) {
+        try {
+          const apiStatus = await globalThis.PBAPI.periksa();
+          if (apiStatus.aktif) {
+            const remote = await globalThis.PBAPI.minta('/berkas/' + safePath.split('/').map(encodeURIComponent).join('/'));
+            return String(remote.isi || '');
+          }
+        } catch (_) { /* Gunakan berkas statis jika layanan tidak tersedia. */ }
+      }
+      response = await fetch(urlForPath(safePath), { cache: 'force-cache' });
       if (!response.ok) throw new Error(`Berkas ${safePath} tidak tersedia (HTTP ${response.status}).`);
       const bytes = new Uint8Array(await response.arrayBuffer());
       let text;
@@ -129,6 +139,16 @@
   async function searchFiles(query = '', limit = 24, onProgress = () => {}) {
     const summary = await readSummary();
     const q = String(query || '').trim().toLocaleLowerCase('id-ID');
+    if (globalThis.PBAPI) {
+      try {
+        const apiStatus = await globalThis.PBAPI.periksa();
+        if (apiStatus.aktif) {
+          const remote = await globalThis.PBAPI.minta('/berkas?cari=' + encodeURIComponent(q));
+          const items = (remote.hasil || []).map(filePath => ({path:filePath,title:filePath.split('/').pop().replace(/\.nz$/i,'').replace(/[-_]+/g,' ')}));
+          return {items,total:remote.jumlah||items.length,scanned:remote.jumlah||items.length,truncated:!!remote.dibatasi,query:q};
+        }
+      } catch (_) { /* Katalog statis menjadi jalur cadangan. */ }
+    }
     const items = [];
     let scanned = 0;
     let truncated = false;
