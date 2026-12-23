@@ -231,8 +231,22 @@ body:has(> .kepala) .utama{max-width:1680px;margin:0 auto;padding:24px clamp(14p
 #dokumentasi .label,#daftar_dokumen .label{color:#55c5ff!important;letter-spacing:.12em}
 #dokumentasi h2,#daftar_dokumen h2{font-size:clamp(20px,2vw,27px);letter-spacing:-.02em}
 #dokumentasi .pb_dok_grid,#daftar_dokumen_repositori{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ align-items:stretch;
+ gap:12px;
+ width:100%;
 }
+#daftar_dokumen_repositori>a{
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+#daftar_dokumen_repositori>a b{display:block;line-height:1.45}
+#daftar_dokumen_repositori>a span{display:block;margin-top:9px;font-size:11px;line-height:1.5}
+#daftar_dokumen_repositori>.kosong{grid-column:1/-1}
 #dokumentasi .pb_dok_grid a,#daftar_dokumen_repositori>a{
  min-height:104px;padding:16px!important;
  border:1px solid #1c5484!important;border-radius:10px!important;
@@ -251,7 +265,13 @@ body:has(> .kepala) .utama{max-width:1680px;margin:0 auto;padding:24px clamp(14p
 #jumlah_dokumen{font-size:12px;letter-spacing:.04em}
 #pages_pb{scroll-margin-top:18px}
 #pages_pb .pb_domain{background:linear-gradient(110deg,#0d3156,#0a2039)!important}
-@media(max-width:900px){
+@media(max-width:1100px){
+ #dokumentasi .pb_dok_grid,#daftar_dokumen_repositori{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ #dokumentasi .pb_dok_grid,#daftar_dokumen_repositori{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
  #dokumentasi .pb_dok_grid,#daftar_dokumen_repositori{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
