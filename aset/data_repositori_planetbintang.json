@@ -1,0 +1,836 @@
+{
+  "pemilik": "planetbintang",
+  "sumber": "GitHub API melalui koneksi akun",
+  "jumlah": 92,
+  "diperbarui": "2026-12-23T02:39:53.895Z",
+  "repositori": [
+    {
+      "nama": "pencarianutama",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/pencarianutama",
+      "alamat": "https://github.com/planetbintang/pencarianutama",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "hubcodepanel",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/hubcodepanel",
+      "alamat": "https://github.com/planetbintang/hubcodepanel",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "launcerutama",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/launcerutama",
+      "alamat": "https://github.com/planetbintang/launcerutama",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "elit..",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/elit..",
+      "alamat": "https://github.com/planetbintang/elit..",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "Reber",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/Reber",
+      "alamat": "https://github.com/planetbintang/Reber",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "payment",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/payment",
+      "alamat": "https://github.com/planetbintang/payment",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "rep",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/rep",
+      "alamat": "https://github.com/planetbintang/rep",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "project",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/project",
+      "alamat": "https://github.com/planetbintang/project",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "meapp",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/meapp",
+      "alamat": "https://github.com/planetbintang/meapp",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "myapp",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/myapp",
+      "alamat": "https://github.com/planetbintang/myapp",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "io",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/io",
+      "alamat": "https://github.com/planetbintang/io",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "menu",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/menu",
+      "alamat": "https://github.com/planetbintang/menu",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "0",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/0",
+      "alamat": "https://github.com/planetbintang/0",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "1",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/1",
+      "alamat": "https://github.com/planetbintang/1",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "2",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/2",
+      "alamat": "https://github.com/planetbintang/2",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "3",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/3",
+      "alamat": "https://github.com/planetbintang/3",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "4",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/4",
+      "alamat": "https://github.com/planetbintang/4",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "5",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/5",
+      "alamat": "https://github.com/planetbintang/5",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "6",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/6",
+      "alamat": "https://github.com/planetbintang/6",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "7",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/7",
+      "alamat": "https://github.com/planetbintang/7",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "8",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/8",
+      "alamat": "https://github.com/planetbintang/8",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "9",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/9",
+      "alamat": "https://github.com/planetbintang/9",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "lisensimediadigital",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/lisensimediadigital",
+      "alamat": "https://github.com/planetbintang/lisensimediadigital",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "southeastapp",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/southeastapp",
+      "alamat": "https://github.com/planetbintang/southeastapp",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "ptl",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/ptl",
+      "alamat": "https://github.com/planetbintang/ptl",
+      "cabang_utama": "digital",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "Profile",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/Profile",
+      "alamat": "https://github.com/planetbintang/Profile",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "modeperbaikan",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/modeperbaikan",
+      "alamat": "https://github.com/planetbintang/modeperbaikan",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": ".southeastapp.digital",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/.southeastapp.digital",
+      "alamat": "https://github.com/planetbintang/.southeastapp.digital",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "Docs",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/Docs",
+      "alamat": "https://github.com/planetbintang/Docs",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "cd",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/cd",
+      "alamat": "https://github.com/planetbintang/cd",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "bank",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/bank",
+      "alamat": "https://github.com/planetbintang/bank",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "aiueon",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/aiueon",
+      "alamat": "https://github.com/planetbintang/aiueon",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "file.online",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/file.online",
+      "alamat": "https://github.com/planetbintang/file.online",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "jenis",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/jenis",
+      "alamat": "https://github.com/planetbintang/jenis",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "datapost",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/datapost",
+      "alamat": "https://github.com/planetbintang/datapost",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "...",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/...",
+      "alamat": "https://github.com/planetbintang/...",
+      "cabang_utama": "i",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "Dashboard",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/Dashboard",
+      "alamat": "https://github.com/planetbintang/Dashboard",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "public_html",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/public_html",
+      "alamat": "https://github.com/planetbintang/public_html",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "pemilik",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/pemilik",
+      "alamat": "https://github.com/planetbintang/pemilik",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "ptlstudio",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/ptlstudio",
+      "alamat": "https://github.com/planetbintang/ptlstudio",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": ".sumberkode",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/.sumberkode",
+      "alamat": "https://github.com/planetbintang/.sumberkode",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "index.html.app",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/index.html.app",
+      "alamat": "https://github.com/planetbintang/index.html.app",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "browser",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/browser",
+      "alamat": "https://github.com/planetbintang/browser",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "al.l",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/al.l",
+      "alamat": "https://github.com/planetbintang/al.l",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "pb.planetbintang",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/pb.planetbintang",
+      "alamat": "https://github.com/planetbintang/pb.planetbintang",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "100.100.100.10",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/100.100.100.10",
+      "alamat": "https://github.com/planetbintang/100.100.100.10",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "aireber",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/aireber",
+      "alamat": "https://github.com/planetbintang/aireber",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "appmanusim",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/appmanusim",
+      "alamat": "https://github.com/planetbintang/appmanusim",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "PUTIHBIRU",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/PUTIHBIRU",
+      "alamat": "https://github.com/planetbintang/PUTIHBIRU",
+      "cabang_utama": "io",
+      "akses": "public",
+      "arsip": false
+    },
+    {
+      "nama": ".run",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/.run",
+      "alamat": "https://github.com/planetbintang/.run",
+      "cabang_utama": "io",
+      "akses": "public",
+      "arsip": false
+    },
+    {
+      "nama": "view",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/view",
+      "alamat": "https://github.com/planetbintang/view",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "A",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/A",
+      "alamat": "https://github.com/planetbintang/A",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "B",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/B",
+      "alamat": "https://github.com/planetbintang/B",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "C",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/C",
+      "alamat": "https://github.com/planetbintang/C",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "D",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/D",
+      "alamat": "https://github.com/planetbintang/D",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "E",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/E",
+      "alamat": "https://github.com/planetbintang/E",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "G",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/G",
+      "alamat": "https://github.com/planetbintang/G",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "F",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/F",
+      "alamat": "https://github.com/planetbintang/F",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "H",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/H",
+      "alamat": "https://github.com/planetbintang/H",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "I",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/I",
+      "alamat": "https://github.com/planetbintang/I",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "j",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/j",
+      "alamat": "https://github.com/planetbintang/j",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "K",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/K",
+      "alamat": "https://github.com/planetbintang/K",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "l",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/l",
+      "alamat": "https://github.com/planetbintang/l",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "m",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/m",
+      "alamat": "https://github.com/planetbintang/m",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "N",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/N",
+      "alamat": "https://github.com/planetbintang/N",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "O",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/O",
+      "alamat": "https://github.com/planetbintang/O",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "P",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/P",
+      "alamat": "https://github.com/planetbintang/P",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "q",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/q",
+      "alamat": "https://github.com/planetbintang/q",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "R",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/R",
+      "alamat": "https://github.com/planetbintang/R",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "S",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/S",
+      "alamat": "https://github.com/planetbintang/S",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "T",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/T",
+      "alamat": "https://github.com/planetbintang/T",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "u",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/u",
+      "alamat": "https://github.com/planetbintang/u",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "V",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/V",
+      "alamat": "https://github.com/planetbintang/V",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "W",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/W",
+      "alamat": "https://github.com/planetbintang/W",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "x",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/x",
+      "alamat": "https://github.com/planetbintang/x",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "Y",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/Y",
+      "alamat": "https://github.com/planetbintang/Y",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "Z",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/Z",
+      "alamat": "https://github.com/planetbintang/Z",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "sy",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/sy",
+      "alamat": "https://github.com/planetbintang/sy",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "isi",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/isi",
+      "alamat": "https://github.com/planetbintang/isi",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "ol",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/ol",
+      "alamat": "https://github.com/planetbintang/ol",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "www",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/www",
+      "alamat": "https://github.com/planetbintang/www",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "webaplikasi",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/webaplikasi",
+      "alamat": "https://github.com/planetbintang/webaplikasi",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "airefer",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/airefer",
+      "alamat": "https://github.com/planetbintang/airefer",
+      "cabang_utama": "main",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": ".io",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/.io",
+      "alamat": "https://github.com/planetbintang/.io",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "planetbintang.io",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/planetbintang.io",
+      "alamat": "https://github.com/planetbintang/planetbintang.io",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": ".github",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/.github",
+      "alamat": "https://github.com/planetbintang/.github",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "PERUSAHAANBISNIS",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/PERUSAHAANBISNIS",
+      "alamat": "https://github.com/planetbintang/PERUSAHAANBISNIS",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "transparansi-android-google-samsung",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/transparansi-android-google-samsung",
+      "alamat": "https://github.com/planetbintang/transparansi-android-google-samsung",
+      "cabang_utama": "io",
+      "akses": "private",
+      "arsip": false
+    },
+    {
+      "nama": "planetbintang.com",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/planetbintang.com",
+      "alamat": "https://github.com/planetbintang/planetbintang.com",
+      "cabang_utama": "io",
+      "akses": "public",
+      "arsip": false
+    },
+    {
+      "nama": "PB_INTI_CIPTAAN",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/PB_INTI_CIPTAAN",
+      "alamat": "https://github.com/planetbintang/PB_INTI_CIPTAAN",
+      "cabang_utama": "io",
+      "akses": "public",
+      "arsip": false
+    },
+    {
+      "nama": "putihbiru.planetbintang",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/putihbiru.planetbintang",
+      "alamat": "https://github.com/planetbintang/putihbiru.planetbintang",
+      "cabang_utama": "io",
+      "akses": "public",
+      "arsip": false
+    },
+    {
+      "nama": "planetbintang.putihbiru",
+      "pemilik": "planetbintang",
+      "repositori": "planetbintang/planetbintang.putihbiru",
+      "alamat": "https://github.com/planetbintang/planetbintang.putihbiru",
+      "cabang_utama": "io",
+      "akses": "public",
+      "arsip": false
+    }
+  ]
+}
