@@ -3,6 +3,8 @@
 const wadah=document.getElementById("daftar_dokumen_repositori");
 const cari=document.getElementById("cari_dokumen");
 const jumlah=document.getElementById("jumlah_dokumen");
+const wadahInti=document.getElementById("daftar_dokumen_inti");
+const jumlahInti=document.getElementById("jumlah_dokumentasi_inti");
 const saring=document.getElementById("filter_kategori_dokumen");
 if(!wadah)return;
 const akar="https://api.github.com/repos/planetbintang/planetbintang.putihbiru";
@@ -33,9 +35,15 @@ function isiKategori(){
 }
 function gambar(){
  const q=(cari?.value||"").trim().toLocaleLowerCase("id"),k=saring?.value||"";
- const hasil=dokumen.filter(x=>(!k||x.kategori===k)&&(!q||(x.judul+" "+x.path+" "+x.kategori).toLocaleLowerCase("id").includes(q)));
- if(jumlah)jumlah.textContent=hasil.length.toLocaleString("id-ID")+" dari "+dokumen.length.toLocaleString("id-ID")+" dokumen dan halaman";
- wadah.innerHTML=hasil.length?hasil.map(x=>'<a href="./'+x.path.split("/").map(encodeURIComponent).join("/")+'"><b>'+aman(x.judul)+'</b><span>'+aman(x.kategori)+' · '+aman(x.path)+'</span></a>').join(""):'<div class="kosong">Tidak ada dokumen yang sesuai dengan pencarian dan kategori.</div>';
+ const sesuai=dokumen.filter(x=>(!k||x.kategori===k)&&(!q||(x.judul+" "+x.path+" "+x.kategori).toLocaleLowerCase("id").includes(q)));
+ const inti=x=>/(protokol|ekstensi|sistem.?inti|pb.?core|pb.?protocol|pebe|aeea|ieje|reic|runtime|root.?bus|bus.?sistem|routing|perutean|\\.nz|\\.ae|\\.ea)/i.test(x.path+" "+x.judul);
+ const prioritas=sesuai.filter(inti);
+ const umum=sesuai.filter(x=>!inti(x));
+ const kartu=x=>'<a href="./'+x.path.split("/").map(encodeURIComponent).join("/")+'"><b>'+aman(x.judul)+'</b><span>'+aman(x.kategori)+' · '+aman(x.path)+'</span></a>';
+ if(jumlah)jumlah.textContent=sesuai.length.toLocaleString("id-ID")+" dari "+dokumen.length.toLocaleString("id-ID")+" dokumen dan halaman";
+ if(jumlahInti)jumlahInti.textContent=prioritas.length.toLocaleString("id-ID")+" dokumen prioritas";
+ if(wadahInti)wadahInti.innerHTML=prioritas.length?prioritas.map(kartu).join(""):'<div class="kosong">Tidak ada dokumen inti yang cocok dengan pencarian dan kategori.</div>';
+ wadah.innerHTML=umum.length?umum.map(kartu).join(""):'<div class="kosong">Tidak ada dokumentasi lainnya yang sesuai dengan pencarian dan kategori.</div>';
 }
 async function mulai(){
  try{
