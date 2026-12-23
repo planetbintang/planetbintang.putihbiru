@@ -377,3 +377,126 @@ a,a:hover,a:focus-visible,
  border-color:rgba(255,255,255,.48)!important;
 }
 #pages_pb .pb_domain{border-color:rgba(255,255,255,.42)!important}
+
+
+/* Tema utama Putih Biru PlanetBintang: lapisan akhir untuk seluruh halaman. */
+:root{
+ color-scheme:light!important;
+ --pb_latar:#f4f8fd!important;--pb_panel:#ffffff!important;--pb_panel_2:#f7faff!important;
+ --pb_garis:#d8e4f2!important;--pb_biru:#1769c2!important;--pb_sian:#5b9de0!important;
+ --pb_teks:#183454!important;--pb_redup:#60758e!important;
+ --t:#183454!important;--m:#60758e!important;--g:#d8e4f2!important;--l:#f4f8fd!important;
+}
+html,body{
+ color-scheme:light!important;background:#f4f8fd!important;background-image:none!important;
+ color:#183454!important;
+}
+body,body *{scrollbar-color:#b9cde3 #f2f6fb}
+h1,h2,h3,h4,h5,h6,b,strong,.merek,.merek span,.judul h1,.pusat_pb h2,
+.pb_dok_grid b,.kartu_repositori_pb h3,.ringkasan h2,.konten h2,.sisi strong{
+ color:#183454!important;text-shadow:none!important;
+}
+p,li,label,small,td,th,span,.pesan_komit,.waktu,.kategori,.catatan,
+.deskripsi_repo,.pb_dok_grid span,.pb_status_grid span,.judul p{
+ color:#60758e!important;text-shadow:none!important;
+}
+a,.peta_submenu a,.peta_kaki a,.nama_berkas,.ikon_file{color:#1769c2!important}
+a:hover,a:focus-visible{color:#084f9d!important}
+:where(header,.kepala,.bilah_global,.kepala_repo,.navigasi_pb,.tab_repo,.tab_pusat,.kepala_pusat){
+ background:#fff!important;color:#183454!important;border-color:#d8e4f2!important;
+ box-shadow:0 3px 14px rgba(28,70,116,.045)!important;
+}
+.kepala,.bilah_global{backdrop-filter:none!important}
+:where(.utama,.halaman,.wadah,.bungkus,.konten,.isi_repo){color:#183454!important}
+:where(.judul,.pusat_pb,.ringkasan,.konten>div,.bagian,.kartu,.kartu_repositori_pb,
+.dasbor_ringkas,.isi_dokumen,.panel_sumber,.beranda_utama,.direktori_repositori_sistem,
+.panel,.readme,.area_fungsi,.baca_saya,.panel_sumber_git_pb,.panduan_readme_pb,
+.kartu_metrik article,.grid_metrik article,.panel_pusat,.sisi,.sisi_repo,
+.direktori_kepala,.pb_status_grid>div,.pb_domain,.pb_dok_grid a,
+.daftar_direktori .kartu_repositori_pb,.integritas_pb){
+ background:#fff!important;color:#183454!important;border:1px solid #d8e4f2!important;
+ border-radius:12px!important;box-shadow:0 5px 20px rgba(28,70,116,.055)!important;
+}
+:where(.judul,.pusat_pb,.ringkasan,.konten>div,.bagian,.kartu,.kartu_repositori_pb,
+.dasbor_ringkas,.isi_dokumen,.panel_sumber,.beranda_utama,.direktori_repositori_sistem,
+.panel,.readme,.area_fungsi,.baca_saya,.kartu_metrik article,.grid_metrik article,
+.panel_pusat,.pb_status_grid>div,.pb_domain,.pb_dok_grid a)::before{display:none!important}
+.utama>.judul{
+ background:linear-gradient(120deg,#fff 0%,#f3f8ff 62%,#eaf3ff 100%)!important;
+ border:1px solid #cbdcf0!important;box-shadow:0 10px 28px rgba(28,70,116,.07)!important;
+}
+#dokumentasi,#daftar_dokumen{
+ background:linear-gradient(135deg,#fff 0%,#f8fbff 100%)!important;
+ border:1px solid #d4e2f1!important;box-shadow:0 6px 22px rgba(28,70,116,.055)!important;
+}
+#dokumentasi .pb_dok_grid a,#daftar_dokumen_repositori>a{
+ background:#fff!important;border:1px solid #d8e4f2!important;
+ box-shadow:0 2px 9px rgba(28,70,116,.035)!important;
+}
+#dokumentasi .pb_dok_grid a:hover,#daftar_dokumen_repositori>a:hover{
+ background:#f1f7ff!important;border-color:#7eafe3!important;
+}
+#dokumentasi .pb_dok_grid b,#daftar_dokumen_repositori>a b{color:#183454!important}
+#dokumentasi .pb_dok_grid span,#daftar_dokumen_repositori>a span{color:#60758e!important}
+.navigasi_pb a,.sisi a,.tab_repo a{color:#405a78!important}
+.navigasi_pb a:hover,.navigasi_pb a:focus-visible,.sisi a:hover,.sisi a.aktif,
+.tab_repo a:hover,.tab_repo a.aktif{
+ background:#eaf3ff!important;color:#0759b5!important;border-color:#c5dbf4!important;
+}
+.sisi{background:#fff!important}
+:where(input,select,textarea,.masukan,.masukan_pusat,.cari_berkas,.pilih_cabang,
+.kendali_repositori_pb input,.kendali_repositori_pb select,.kendali_direktori input,
+.kendali_direktori select){
+ color:#183454!important;background:#fff!important;border:1px solid #cbd8e8!important;
+ box-shadow:none!important;
+}
+:where(input,textarea)::placeholder{color:#8192a8!important;opacity:1}
+:where(input,select,textarea):focus{outline:3px solid rgba(23,105,194,.14)!important;border-color:#6ca7e8!important}
+:where(button,.tombol,.tombol_ringan,.aksi_pusat,.tab_pusat button,.akses_dasbor button,
+.kendali_repositori_pb button,.pb_tombol,.tombol_biru,.tombol_hijau,.beranda_aksi a){
+ color:#fff!important;background:#1769c2!important;border:1px solid #1769c2!important;
+ border-radius:7px!important;box-shadow:none!important;
+}
+:where(button,.tombol,.tombol_ringan,.aksi_pusat,.tab_pusat button,.akses_dasbor button,
+.kendali_repositori_pb button,.pb_tombol,.tombol_biru,.tombol_hijau,.beranda_aksi a):hover{
+ color:#fff!important;background:#0d55a5!important;border-color:#0d55a5!important;
+}
+:where(.tombol_ringan,.tombol,.aksi_pusat,.tab_pusat button:not(.aktif)){
+ color:#1769c2!important;background:#f2f7fd!important;border-color:#cbdcf0!important;
+}
+:where(.status,.tag,.pb_tag,.pill,.lencana,.publik,.status_utama){
+ color:#175da8!important;background:#edf5ff!important;border:1px solid #c9def5!important;
+}
+:where(.tabel_berkas,.tabel_berkas td,.judul_tabel,.baris_berkas,.ringkasan_komit,
+.readme_kepala,.judul_baca,.kepala_pratinjau,.tab_editor_pb,.aksi_editor_pb,
+.kaki_tabel,.paginasi_berkas){background:#fff!important;color:#183454!important;border-color:#e1e9f2!important}
+:where(.tabel_berkas tr:hover,.baris_berkas:hover){background:#f4f8fd!important}
+:where(pre,.pratinjau_berkas,.isi_pratinjau,.berkas_diff_pb pre,.langkah_klon_pb code,
+.langkah_klon_pb pre){background:#f5f8fc!important;color:#263d58!important;border:1px solid #dce5ef!important}
+:where(code){color:#175da8!important}
+:where(.pb_catatan,.catatan,.peringatan_pusat,.catatan_direktori){
+ background:#f3f8ff!important;color:#536b86!important;border:1px solid #d5e4f4!important;
+ border-left:3px solid #6ca7e8!important;
+}
+:where(.lapisan_pusat){background:rgba(20,45,75,.35)!important;backdrop-filter:blur(3px)!important}
+:where(.pusat_sistem){background:#fff!important;color:#183454!important;border:1px solid #d5e1ef!important;box-shadow:0 24px 65px rgba(25,55,90,.2)!important}
+:where(.kepala_pusat,.isi_pusat,.tab_pusat){background:#fff!important;color:#183454!important;border-color:#d8e4f2!important}
+:where(.tab_pusat button.aktif){background:#eaf3ff!important;color:#0759b5!important;border-color:#b8d2ef!important}
+:where(.notifikasi){background:#183454!important;color:#fff!important;border:1px solid #183454!important}
+:where(.kaki,.kaki_global){background:#fff!important;color:#60758e!important;border-color:#d8e4f2!important}
+:where(.pb_domain code,.pb_status_grid b,.pb_url_daftar b){color:#175da8!important}
+:where(.integritas_pb .tanda){background:#edf5ff!important;color:#1769c2!important}
+:where(.peta_navigasi,.peta_item,.kartu_utama a){background:#fff!important;border-color:#d8e4f2!important;color:#183454!important}
+:where(.hero_gambar,.gambar_utama){background:#f4f8fd!important;border-color:#d8e4f2!important}
+:where(.daftar_lokal .item_lokal,.sisi_panel,.rilis,.bahasa,.tautan_samping){border-color:#e1e9f2!important}
+:where(.topik span){background:#edf5ff!important;color:#175da8!important}
+:where(.status.publik){background:#edf5ff!important;color:#175da8!important}
+:where(.status.privat){background:#f2f4f7!important;color:#596579!important}
+:where(.kosong,.kosong_repositori_pb,.kosong_direktori,.keadaan_kosong){color:#71839a!important}
+:where(hr){border-color:#d8e4f2!important}
+@media(max-width:760px){
+ :where(.kepala,.bilah_global){background:#fff!important}
+ :where(.utama,.wadah,.bungkus){color:#183454!important}
+ :where(.sisi){max-height:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
