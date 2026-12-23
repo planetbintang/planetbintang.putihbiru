@@ -36,7 +36,7 @@ function isiKategori(){
 function gambar(){
  const q=(cari?.value||"").trim().toLocaleLowerCase("id"),k=saring?.value||"";
  const sesuai=dokumen.filter(x=>(!k||x.kategori===k)&&(!q||(x.judul+" "+x.path+" "+x.kategori).toLocaleLowerCase("id").includes(q)));
- const inti=x=>/(protokol|ekstensi|sistem.?inti|pb.?core|pb.?protocol|pebe|aeea|ieje|reic|runtime|root.?bus|bus.?sistem|routing|perutean|\\.nz|\\.ae|\\.ea)/i.test(x.path+" "+x.judul);
+ const inti=x=>/(protokol|ekstensi|sistem.?inti|pb.?core|pb.?protocol|pebe|aeea|ieje|reic|runtime|root.?bus|bus.?sistem|routing|perutean|\.nz|\.ae|\.ea)/i.test(x.path+" "+x.judul);
  const prioritas=sesuai.filter(inti);
  const umum=sesuai.filter(x=>!inti(x));
  const kartu=x=>'<a href="./'+x.path.split("/").map(encodeURIComponent).join("/")+'"><b>'+aman(x.judul)+'</b><span>'+aman(x.kategori)+' · '+aman(x.path)+'</span></a>';
