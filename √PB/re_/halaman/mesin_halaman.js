@@ -59,3 +59,4 @@ const aktifkanHalaman=konfigurasi=>{const namaHalaman=konfigurasi.nama||nama;aka
 window.PB_HALAMAN={nama,api,status,riwayat,simpan,baca,unduh,salin,aman,aktifkan:aktifkanHalaman};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pasang,{once:true});else pasang();
 })();
+(()=>{if(document.querySelector("script[data-pb-akun]"))return;const s=document.createElement("script");s.src="../integrasi_akun_reic.js";s.defer=true;s.dataset.pbAkun="aktif";document.head.append(s)})();
