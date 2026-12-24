@@ -1,22 +1,35 @@
 {
-  "nama_sistem": "Pusat Sistem dan Distribusi Kode √PB",
-  "pemilik_repositori": "planetbintang",
+  "nama_sistem": "Sistem Inti √PB PlanetBintang PutihBiru",
+  "identitas": "√(√PB) = √'(√PLANETBINTANG)(√PUTIHBIRU)'",
+  "makna": "√PB merupakan inti gabungan identitas dan sistem PlanetBintang serta PutihBiru.",
   "repositori": "planetbintang/planetbintang.putihbiru",
   "cabang_sumber": "io",
   "direktori_pusat": "√PB/",
+  "direktori_inti": {
+    "acct": "√PB/acct/",
+    "sys": "√PB/sys/",
+    "storage": "√PB/storage/"
+  },
+  "berkas_inti": {
+    "acct": "√PB/acct/identitas_inti.json",
+    "sys": "√PB/sys/daftar_sistem_inti.json",
+    "storage": "√PB/storage/kebijakan_penyimpanan.json"
+  },
   "direktori_sumber_sistem": "√PB/re_/",
   "halaman_pusat": "√PB/index.html",
-  "halaman_utama_publikasi": "index.html",
   "penyedia_publikasi": "GitHub Pages",
   "metode_publikasi": "Penerbitan cabang tanpa GitHub Actions",
-  "folder_sumber_pages_didukung": ["/ (root)", "/docs"],
+  "folder_sumber_pages_didukung": [
+    "/(root)",
+    "/docs"
+  ],
   "folder_pusat_sistem": "/(√PB)",
   "folder_pusat_sistem_dapat_dipilih_langsung_di_pages": false,
-  "status_pusat_sistem": "berkas_ditambahkan_ke_cabang_io",
-  "status_publikasi_pages": "mengikuti_pengaturan_pages_repositori",
+  "status_pusat_sistem": "struktur_inti_acct_sys_storage_dibuat_di_cabang_io",
   "prinsip_pengelolaan": [
     "Pertahankan seluruh berkas dan fitur lama",
-    "Gunakan direktori √PB sebagai pusat sistem dan indeks distribusi kode",
+    "Gunakan √PB sebagai pusat sistem",
+    "Pisahkan identitas, sistem, dan penyimpanan",
     "Jangan membuat atau menjalankan GitHub Actions",
     "Jangan mengubah repositori lain"
   ]
