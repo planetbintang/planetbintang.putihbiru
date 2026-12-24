@@ -44,9 +44,31 @@ footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--garis);color:
 <tr><td>PutihBiru</td><td>Rp60.000.000</td><td>Rp252.000.000</td></tr>
 <tr><th>Jumlah awal</th><th>Rp162.000.000</th><th>Rp660.000.000</th></tr>
 </tbody></table>
+
+<h2>4. Daftar harga jual indikatif setiap unit sistem</h2>
+<p>Bagian ini mencatat harga penawaran awal per unit paket sistem. Untuk sementara, rentang harga mengikuti estimasi biaya penggantian yang sudah tersedia. Karena belum ada audit fungsi, bukti kepemilikan, pengujian penerimaan, data pelanggan, dan pembanding transaksi, angka ini adalah <strong>harga penawaran indikatif internal</strong>—bukan harga pasar terverifikasi, bukan nilai transaksi, dan bukan penilaian independen. Harga final wajib ditetapkan setelah ruang lingkup setiap unit dan hak yang dialihkan disepakati.</p>
+<table><thead><tr><th>Unit yang ditawarkan</th><th>Ruang lingkup unit</th><th>Harga penawaran awal</th><th>Status harga</th></tr></thead><tbody>
+<tr><td><strong>Paket Sistem PlanetBintang</strong></td><td>Sistem induk PlanetBintang dan komponen yang terbukti termasuk dalam paket, seperti √ OS, PB Protocol, ROOT BUS AEEA, REIC, RILE Manager, VMDESKTOPREIC, serta aplikasi dan layanan terkait.</td><td><strong>Rp102.000.000–Rp408.000.000</strong></td><td>Rentang indikatif; rincian komponen dan hak yang dialihkan harus diverifikasi.</td></tr>
+<tr><td><strong>Paket Sistem PutihBiru</strong></td><td>Platform PutihBiru, antarmuka, dokumentasi, integrasi, dan komponen pendukung yang terbukti menjadi bagian paket.</td><td><strong>Rp60.000.000–Rp252.000.000</strong></td><td>Rentang indikatif; rincian komponen dan hak yang dialihkan harus diverifikasi.</td></tr>
+<tr><th colspan="2">Jumlah indikatif kedua paket</th><th>Rp162.000.000–Rp660.000.000</th><th>Bukan nilai jual seluruh perusahaan.</th></tr>
+</tbody></table>
+<h3>4.1 Unit komponen di dalam paket</h3>
+<p>Komponen berikut dicatat sebagai unit inventaris yang harus diuji satu per satu. Komponen tidak diberi harga jual terpisah pada tahap ini agar tidak terjadi penghitungan ganda terhadap harga paket induk.</p>
+<table><thead><tr><th>Unit komponen</th><th>Penetapan harga saat ini</th><th>Ketentuan</th></tr></thead><tbody>
+<tr><td>√ OS</td><td>Termasuk paket induk jika terbukti menjadi aset paket PlanetBintang.</td><td>Harga terpisah menunggu audit fungsi, dependensi, dan kepemilikan.</td></tr>
+<tr><td>PB Protocol dan ekstensi internal</td><td>Termasuk paket induk jika terbukti menjadi aset paket PlanetBintang.</td><td>Nilai terpisah memerlukan spesifikasi, implementasi aktif, lisensi, dan bukti orisinalitas.</td></tr>
+<tr><td>ROOT BUS AEEA dan REIC</td><td>Termasuk paket induk jika terbukti menjadi aset paket PlanetBintang.</td><td>Harga terpisah menunggu pemetaan arsitektur dan pengujian integrasi.</td></tr>
+<tr><td>REICSS, REICJS, REICDB, REICG, AE, EA, IEJE, dan NZ</td><td>Termasuk paket induk jika terbukti menjadi aset paket PlanetBintang.</td><td>Harga terpisah ditetapkan setelah setiap komponen dibuktikan berjalan dan dapat dialihkan.</td></tr>
+<tr><td>RILE Manager</td><td>Termasuk paket induk jika terbukti menjadi aset paket PlanetBintang.</td><td>Harga terpisah menunggu inventaris fitur dan uji penerimaan.</td></tr>
+<tr><td>VMDESKTOPREIC</td><td>Termasuk paket induk jika terbukti menjadi aset paket PlanetBintang.</td><td>Harga terpisah menunggu verifikasi runtime, kompatibilitas, dan status operasional.</td></tr>
+<tr><td>Aplikasi dan layanan terkait</td><td>Termasuk paket sesuai daftar aset yang disepakati.</td><td>Setiap aplikasi harus memiliki identitas, fungsi, dependensi, dan status kepemilikan yang jelas.</td></tr>
+<tr><td>Platform PutihBiru</td><td>Termasuk Paket Sistem PutihBiru.</td><td>Harga terpisah menunggu pemisahan aset dan pengujian.</td></tr>
+</tbody></table>
+<div class="peringatan"><strong>Ketentuan transaksi:</strong> harga penawaran bukan bukti bahwa sistem telah laku atau memiliki pembeli. Sebelum penjualan, tetapkan apakah transaksi mencakup lisensi atau pengalihan hak cipta, kode sumber, merek, domain, data, dukungan, pemeliharaan, pajak, dan kewajiban keamanan. Jangan menjual komponen yang haknya belum dimiliki atau yang juga menjadi dependensi unit lain.</div>
+
 <div class="peringatan"><strong>Batas penggunaan angka:</strong> Rp162–660 juta adalah estimasi biaya penggantian awal untuk dua kelompok sistem, bukan nilai keseluruhan organisasi, bukan pendapatan, bukan nilai pasar, dan bukan hasil audit independen. Jangan menjumlahkannya lagi dengan nilai repositori yang sama tanpa eliminasi duplikasi.</div>
 
-<h2>4. Komponen aset yang wajib dinilai</h2>
+<h2>5. Komponen aset yang wajib dinilai</h2>
 <ol>
 <li><strong>Aset organisasi:</strong> struktur tata kelola, proses operasional, administrasi, kontrak, dan hak kepemilikan.</li>
 <li><strong>Aset teknologi:</strong> √ OS, PB Protocol, ROOT BUS AEEA, REIC, REICSS, REICJS, REICDB, REICG, AE, EA, IEJE, dan NZ; masing-masing harus dibuktikan melalui kode dan pengujian.</li>
@@ -56,7 +78,7 @@ footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--garis);color:
 <li><strong>Aset komersial:</strong> pelanggan, pengguna aktif, kontrak, lisensi, transaksi, pendapatan berulang, dan saluran distribusi.</li>
 </ol>
 
-<h2>5. Metode dan rumus valuasi</h2>
+<h2>6. Metode dan rumus valuasi</h2>
 <h3>5.1 Pendekatan biaya</h3>
 <p>Biaya penggantian dihitung dari jam kerja terverifikasi dikalikan tarif per peran, ditambah biaya perangkat, layanan, pengujian, migrasi, dan dokumentasi. Kurangi keusangan teknologi, kode tidak aktif, komponen duplikat, serta biaya perbaikan.</p>
 <p><code>Nilai biaya = biaya tenaga kerja + biaya infrastruktur + biaya pengujian + biaya pengalihan - keusangan - duplikasi</code></p>
@@ -68,7 +90,7 @@ footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--garis);color:
 <p><code>Nilai ekuitas = nilai operasi + aset nonoperasional - utang - kewajiban lain</code></p>
 <p>Nilai operasi direkonsiliasi dari pendekatan pendapatan, pasar, dan biaya. Nilai merek, kode, protokol, dan aplikasi yang sudah menghasilkan arus kas tidak boleh dihitung dua kali.</p>
 
-<h2>6. Status pembuktian dan pengendalian mutu</h2>
+<h2>7. Status pembuktian dan pengendalian mutu</h2>
 <table><thead><tr><th>Unsur</th><th>Status</th><th>Bukti yang diperlukan</th></tr></thead><tbody>
 <tr><td>Jumlah repositori</td><td>Teramati pada pencarian</td><td>Ekspor daftar repositori, waktu pengambilan, dan cakupan akses.</td></tr>
 <tr><td>Ukuran repositori</td><td>Metadata GitHub</td><td>Pengukuran ulang dan pemisahan kode, aset biner, serta riwayat.</td></tr>
@@ -78,10 +100,10 @@ footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--garis);color:
 <tr><td>Utang dan kewajiban</td><td>Belum diaudit</td><td>Buku besar, kewajiban kontraktual, pajak, dan komitmen layanan.</td></tr>
 </tbody></table>
 
-<h2>7. Target strategis satu miliar dolar</h2>
+<h2>8. Target strategis satu miliar dolar</h2>
 <div class="kartu"><div class="label">Target strategis, bukan hasil penilaian</div><div class="angka">US$1.000.000.000+</div><p>Target ini tidak boleh ditampilkan sebagai nilai perusahaan aktual sebelum didukung laporan keuangan, bukti pendapatan dan pelanggan, hak kepemilikan aset, penilaian independen, serta transaksi pembanding yang relevan.</p></div>
 
-<h2>8. Tahapan audit lanjutan</h2>
+<h2>9. Tahapan audit lanjutan</h2>
 <ol>
 <li>Bekukan tanggal acuan dan ekspor inventaris seluruh repositori yang dapat diakses.</li>
 <li>Kelompokkan repositori menurut sistem induk, produk, layanan, arsip, dan infrastruktur.</li>
@@ -96,7 +118,7 @@ footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--garis);color:
 <li>Terbitkan laporan valuasi dengan asumsi, tanggal, rentang nilai, risiko, dan tingkat keyakinan.</li>
 </ol>
 
-<h2>9. Kesimpulan pencatatan</h2>
+<h2>10. Kesimpulan pencatatan</h2>
 <p>Data yang tersedia saat ini cukup untuk membentuk inventaris awal dan menetapkan ruang lingkup audit, tetapi belum cukup untuk menetapkan satu angka valuasi keseluruhan organisasi. Estimasi Rp162–660 juta hanya menjadi catatan biaya penggantian awal dua kelompok sistem. Nilai perusahaan final menunggu pemeriksaan aset unik, fungsi aktif, kepemilikan, pendapatan, dan kewajiban.</p>
 <footer>Dokumen kerja valuasi organisasi PlanetBintang. Angka bersifat indikatif sesuai bukti yang tersedia pada tanggal pencatatan dan harus diperbarui setelah audit. Dokumen ini bukan laporan penilai independen, opini kewajaran, atau laporan keuangan teraudit.</footer>
 </main></body></html>
