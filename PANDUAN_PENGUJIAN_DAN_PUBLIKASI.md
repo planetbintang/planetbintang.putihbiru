@@ -52,3 +52,13 @@ Integrasi tulis membutuhkan backend terautentikasi, kontrol akses per pengguna, 
 - Pisahkan data konfigurasi, data pengguna, dan data publik.
 - Siapkan cadangan sebelum perubahan produksi.
 - Uji prosedur pemulihan dan rollback.
+
+## Pengujian pemetaan PEBE
+
+Jalankan pengujian unit dengan Node.js 20 atau lebih baru:
+
+```sh
+node --test tests/uji_pebe.mjs
+```
+
+Pengujian mencakup validasi IPv4/IPv6, nama host, pembacaan komentar dan alias, deteksi alamat tidak sah, deteksi nama host ganda, serta penulisan ulang data yang sah. Pengujian unit ini tidak menerapkan perubahan ke berkas hosts sistem operasi dan tidak menguji DNS otoritatif.
