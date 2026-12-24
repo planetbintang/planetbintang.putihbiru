@@ -1,0 +1,19 @@
+{
+  "nama": "acct",
+  "peran": "Pengelolaan identitas, organisasi, akun, hak akses, dan otorisasi √PB",
+  "inti": "√(√PB) = √'(√PLANETBINTANG)(√PUTIHBIRU)'",
+  "ruang_lingkup": [
+    "identitas_organisasi",
+    "akun_pengguna",
+    "peran_dan_hak_akses",
+    "autentikasi",
+    "otorisasi",
+    "jejak_perubahan"
+  ],
+  "prinsip": [
+    "Hak akses minimum",
+    "Identitas diverifikasi sebelum diberi kewenangan",
+    "Rahasia autentikasi tidak disimpan dalam repositori publik",
+    "Setiap perubahan kewenangan dicatat"
+  ]
+}
