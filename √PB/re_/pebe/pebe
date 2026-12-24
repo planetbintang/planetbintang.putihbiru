@@ -350,3 +350,56 @@ Status publikasi: perlu diverifikasi melalui status GitHub Pages setelah perubah
 
 CATATAN VALIDITAS
 Berkas ini merupakan daftar struktur dan konfigurasi pusat PEBE. Keberadaan catatan konfigurasi tidak dengan sendirinya membuktikan bahwa domain, host, server, DNS, atau layanan eksternal telah terhubung dan aktif.
+
+KONFIGURASI PUSAT PEBE
+======================
+
+IDENTITAS PUSAT
+Nama sistem       : PEBE
+Nama organisasi   : PLANETBINTANG & PUTIHBIRU
+Repositori utama  : planetbintang/planetbintang.putihbiru
+Cabang sumber     : io
+Lokasi pusat      : √PB/re_/pebe/
+Berkas pusat      : √PB/re_/pebe/pebe
+Status konfigurasi: DEFINISI PUSAT REPOSITORI
+
+FUNGSI PUSAT
+1. Menjadi rujukan pemetaan domain, subdomain, alamat IP, DNS, nameserver, host, sertifikat TLS, jaringan, dan repositori.
+2. Menjadi indeks pusat untuk inventaris aset infrastruktur PlanetBintang.
+3. Menyatukan identitas aset dengan pemilik, layanan, lokasi pengelolaan, status, sumber data, dan waktu pemeriksaan.
+4. Menyediakan acuan struktur untuk pengembangan antarmuka, mesin pemetaan, penyimpanan, dan dokumentasi PEBE.
+5. Mempertahankan berkas dan fitur yang telah ada; perubahan dilakukan secara bertahap tanpa menghapus komponen lama.
+
+SUMBER KEBENARAN
+- Struktur kode dan konfigurasi tersimpan pada repositori utama di cabang io.
+- Data DNS publik diperoleh melalui penyedia DNS yang dinyatakan oleh mesin pemeriksa.
+- Data domain, registrar, nameserver, server, dan kepemilikan hanya dianggap terverifikasi jika didukung sumber resmi atau bukti akses yang sah.
+- Data lokal peramban bukan basis data pusat dan tidak otomatis tersinkronisasi antarperangkat.
+- Informasi yang belum diperiksa diberi status BELUM DIVERIFIKASI, bukan dianggap aktif.
+
+KOMPONEN PEMETAAN
+- DOMAIN: nama domain, subdomain, status, masa berlaku, dan sumber registrasi.
+- DNS: A, AAAA, CNAME, MX, NS, TXT, CAA, dan SOA.
+- IP: IPv4, IPv6, catatan asal data, dan waktu pemeriksaan.
+- NAMESERVER: nama server nama, penyedia, dan hasil delegasi.
+- HOST: penyedia hosting, alamat layanan, jenis layanan, dan status pemeriksaan.
+- TLS: penerbit, masa berlaku, nama umum, dan status validasi sertifikat.
+- JARINGAN: hubungan antarlayanan, titik akses, dan dependensi.
+- REPOSITORI: pemilik, nama repositori, cabang, jalur penerapan, dan sumber kode.
+- PEMANTAUAN: hasil pemeriksaan, waktu pemeriksaan, riwayat perubahan, dan pesan kesalahan.
+
+ATURAN INTEGRASI
+1. Seluruh komponen PEBE membaca identitas pusat dari konfigurasi ini.
+2. Setiap aset memiliki identitas unik dan jenis aset yang jelas.
+3. Hubungan domain ke DNS, IP, host, TLS, dan repositori dicatat sebagai relasi, bukan dugaan.
+4. Setiap hasil pemeriksaan menyimpan sumber, waktu, dan status validasi.
+5. Kegagalan koneksi tidak boleh mengubah data terakhir yang valid tanpa catatan.
+6. Data rahasia, kata sandi, token, dan kunci akses tidak boleh ditulis ke berkas publik.
+7. Akses pengubahan konfigurasi pusat harus dibatasi pada pengelola yang berwenang.
+8. Pengembangan berikutnya harus mempertahankan kompatibilitas berkas index.html, tampilan.css, dan mesin.js yang sudah ada.
+
+BATAS OPERASIONAL
+Konfigurasi ini menetapkan acuan pusat pada tingkat repositori. Berkas ini tidak dengan sendirinya memberikan kendali registrar, akses panel DNS, akses server, akses basis data jarak jauh, atau pemantauan waktu nyata. Integrasi operasional untuk layanan tersebut memerlukan kredensial resmi, layanan backend, penyimpanan bersama, dan pemeriksaan konektivitas yang benar-benar aktif.
+
+AKHIR KONFIGURASI PUSAT PEBE
+
