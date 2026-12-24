@@ -267,7 +267,9 @@
     });
 
     utama.querySelectorAll(".isi_dokumen > ol > li, main > ol > li").forEach((poin) => {
-      const label = poin.querySelector(":scope > strong, :scope > b, :scope > h2, :scope > h3");\n      const isiPoin = rapikan(poin.textContent);\n      const judul = (label ? rapikan(isiPoin.slice(label.textContent.length)).replace(/^[:.\\s]+/, "") : isiPoin).slice(0, 150) || "Poin dokumentasi";
+      const label = poin.querySelector(":scope > strong, :scope > b, :scope > h2, :scope > h3");
+      const isiPoin = rapikan(poin.textContent);
+      const judul = (label ? rapikan(isiPoin.slice(label.textContent.length)).replace(/^[:.\\s]+/, "") : isiPoin).slice(0, 150) || "Poin dokumentasi";
       tambahRincian(poin, judul, nomor++, konteksHalaman + " " + ambilKonteks(poin));
     });
 
