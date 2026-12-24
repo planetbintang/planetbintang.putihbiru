@@ -34,3 +34,6 @@ jobs:
             echo "Memeriksa $file"
             node --check "$file"
           done < <(find . -type f -name '*.js' -not -path './.git/*' -print0)
+      - name: Periksa sintaks layanan Node.js re_
+        run: npm run periksa
+        working-directory: re_/layanan
