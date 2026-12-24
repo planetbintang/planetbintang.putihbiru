@@ -93,6 +93,7 @@ function perbaruiRingkasan() {
 }
 async function bangunInventaris() {
   const tombol=elemen("jalankan_pemindaian");
+  keadaan.berkas=[];keadaan.sistem=[];keadaan.validasi=[];
   tombol.disabled=true;tombol.textContent="Memindai repositori…";
   tulisStatus("Mengambil data repositori","#1769b2");
   try {
