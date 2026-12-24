@@ -85,7 +85,7 @@ async function muatData(){
    else if(namaFitur.includes("folder")||namaFitur.includes("berkas")||namaFitur.includes("direktori"))url=api+"/contents?ref=io";
   }
   else if(kategori==="tindakan")url=api+"/actions/workflows?per_page=50";
-  else if(kategori==="proyek")url=api+"/projects?state=open&per_page=50";
+  else if(kategori==="proyek")url=api+"/milestones?state=all&per_page=50";
   else if(kategori==="diskusi")url=api+"/discussions?per_page=50";
   else if(kategori==="wiki")url=api+"/git/trees/io?recursive=1";
   else if(kategori==="keamanan")url=api+"/git/trees/io?recursive=1";
