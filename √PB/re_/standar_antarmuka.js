@@ -644,8 +644,6 @@ buatKepala();muatData();timer=setInterval(muatData,60000);
 window.addEventListener("pagehide",()=>clearInterval(timer));
 })();
 
-})();
-
 /* Penghubung pasangan gaya dan fungsi setiap halaman */
 (()=>{
 "use strict";
