@@ -184,9 +184,14 @@ function hentikanSesi(){
  clearTimeout(pengaturSesi);clearInterval(pengaturHitung);gambarSesi();hitungMundur();
  simpanCatatan({waktu:new Date().toISOString(),status:"Sesi dihentikan",ringkasan:"Tidak ada pemindaian berkala berikutnya sampai sesi dimulai kembali."});
 }
-\nelemen("mulai_sesi").addEventListener("click",mulaiSesi);\nelemen("hentikan_sesi").addEventListener("click",hentikanSesi);\nelemen("jalankan_pemindaian").addEventListener("click",bangunInventaris);
+
+elemen("mulai_sesi").addEventListener("click",mulaiSesi);
+elemen("hentikan_sesi").addEventListener("click",hentikanSesi);
+elemen("jalankan_pemindaian").addEventListener("click",bangunInventaris);
 elemen("unduh_inventaris").addEventListener("click",unduhData);
 elemen("periksa_layanan").addEventListener("click",periksaBackend);
 ["cari_sistem","filter_status","filter_kategori"].forEach(id=>elemen(id).addEventListener(id==="cari_sistem"?"input":"change",gambar));
+gambarSesi();
+if(bacaSesi()?.aktif) jadwalkanSesi();
 bangunInventaris();
 })();
