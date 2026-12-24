@@ -403,3 +403,37 @@ Konfigurasi ini menetapkan acuan pusat pada tingkat repositori. Berkas ini tidak
 
 AKHIR KONFIGURASI PUSAT PEBE
 
+KONFIGURASI PEMETAAN HOSTS
+==========================
+
+Format setiap baris mengikuti format berkas hosts:
+ALAMAT_IP    NAMA_HOST    [ALIAS_HOST]
+
+# Pemetaan loopback IPv4 untuk perangkat lokal
+127.0.0.1    localhost
+127.0.0.1    pebe.local
+
+# Pemetaan loopback IPv6 untuk perangkat lokal
+::1          localhost
+::1          ip6-localhost
+::1          ip6-loopback
+
+# Daftar nama host PlanetBintang.
+# Alamat IP tidak diisi dengan nilai perkiraan.
+# Isi alamat IP setelah hasil DNS atau konfigurasi server diverifikasi.
+# ALAMAT_IP_TERVERIFIKASI    planetbintang.com
+# ALAMAT_IP_TERVERIFIKASI    www.planetbintang.com
+# ALAMAT_IP_TERVERIFIKASI    planetbintang.io
+# ALAMAT_IP_TERVERIFIKASI    www.planetbintang.io
+# ALAMAT_IP_TERVERIFIKASI    planetbintang.github.io
+
+# Catatan operasional:
+# 1. Baris bertanda pagar adalah komentar dan tidak diterapkan sebagai pemetaan.
+# 2. Entri localhost hanya berlaku pada perangkat yang membaca berkas hosts ini.
+# 3. Berkas PEBE di repositori merupakan inventaris konfigurasi, bukan berkas hosts sistem operasi yang aktif.
+# 4. Perubahan berkas ini tidak mengubah DNS publik, registrar, nameserver, atau alamat server.
+# 5. Gunakan alamat IP hasil pemeriksaan resmi sebelum mengaktifkan pemetaan domain.
+# 6. Jangan memasukkan alamat IP tebakan atau alamat IP sementara sebagai data terverifikasi.
+
+AKHIR PEMETAAN HOSTS PEBE
+
