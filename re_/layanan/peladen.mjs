@@ -17,6 +17,29 @@ const host = process.env.HOST || '127.0.0.1';
 const asalDiizinkan = new Set((process.env.ASAL_DIIZINKAN || '').split(',').map(x => x.trim()).filter(Boolean));
 const batasTubuh = 1024 * 1024;
 const sesi = new Map();
+const jendelaLaju = new Map();
+const satuMenit = 60_000;
+
+function batasiLaju(req, res) {
+  const sekarang = Date.now();
+  const kategori = req.url.startsWith('/api/akun/') ? 'akun' : 'umum';
+  const kunci = (req.socket.remoteAddress || 'tidak-diketahui') + ':' + kategori;
+  const lama = jendelaLaju.get(kunci);
+  const batas = kategori === 'akun' ? 10 : 180;
+  const catatan = !lama || sekarang - lama.mulai >= satuMenit
+    ? { mulai:sekarang, jumlah:1 }
+    : { mulai:lama.mulai, jumlah:lama.jumlah + 1 };
+  jendelaLaju.set(kunci, catatan);
+  if (jendelaLaju.size > 10_000) {
+    for (const [key, value] of jendelaLaju) {
+      if (sekarang - value.mulai >= satuMenit) jendelaLaju.delete(key);
+    }
+  }
+  if (catatan.jumlah <= batas) return true;
+  res.setHeader('retry-after', String(Math.max(1, Math.ceil((satuMenit - (sekarang - catatan.mulai)) / 1000))));
+  kirim(res, 429, { galat:'Terlalu banyak permintaan. Coba kembali sebentar lagi.' });
+  return false;
+}
 
 async function bacaJson(lokasi, awal) {
   try { return JSON.parse(await readFile(lokasi, 'utf8')); }
@@ -73,8 +96,16 @@ async function berkasPublik(req, res, url) {
   if (!lokasi.startsWith(akarSitus + path.sep) && lokasi !== akarSitus) throw Object.assign(new Error('Jalur di luar direktori situs.'), { status: 403 });
   const data = await readFile(lokasi);
   const jenis = ({ '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.nz':'text/plain; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg' })[path.extname(lokasi).toLowerCase()] || 'application/octet-stream';
-  res.writeHead(200, { 'content-type': jenis, 'x-content-type-options':'nosniff', 'cache-control': jenis.includes('javascript') || jenis.includes('css') ? 'no-cache' : 'public, max-age=60' });
-  res.end(data);
+  res.writeHead(200, {
+    'content-type': jenis,
+    'content-length': data.length,
+    'x-content-type-options':'nosniff',
+    'x-frame-options':'SAMEORIGIN',
+    'referrer-policy':'strict-origin-when-cross-origin',
+    'permissions-policy':'camera=(), microphone=(), geolocation=()',
+    'cache-control': jenis.includes('javascript') || jenis.includes('css') || jenis.includes('html') ? 'no-cache' : 'public, max-age=60'
+  });
+  res.end(req.method === 'HEAD' ? undefined : data);
 }
 async function tanganiApi(req, res, url) {
   const rute = url.pathname;
@@ -161,6 +192,7 @@ const server = http.createServer(async (req,res) => {
     const url = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
     if (!asalAman(req,res)) return;
     if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+    if (!batasiLaju(req,res)) return;
     if (url.pathname.startsWith('/api/')) return await tanganiApi(req,res,url);
     if (!['GET','HEAD'].includes(req.method)) return kirim(res,405,{galat:'Metode tidak didukung.'});
     return await berkasPublik(req,res,url);
@@ -172,4 +204,8 @@ const server = http.createServer(async (req,res) => {
 await mkdir(akarSimpan,{recursive:true});
 if (!existsSync(berkasAkun)) await tulisAman(berkasAkun,[]);
 if (!existsSync(berkasData)) await tulisAman(berkasData,{});
+server.headersTimeout = 15_000;
+server.requestTimeout = 30_000;
+server.keepAliveTimeout = 5_000;
+server.maxRequestsPerSocket = 1_000;
 server.listen(port,host,()=>console.log(`PLANETBINTANG re_ berjalan pada http://${host}:${port}`));
