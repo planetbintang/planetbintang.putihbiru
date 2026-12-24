@@ -15,7 +15,7 @@ async function ambil(url){const r=await fetch(url,{headers:{Accept:"application/
 function gambarRepositori(){
  const cari=(el("pb_cari_repositori")?.value||"").toLocaleLowerCase("id");
  const daftar=repositori.filter(r=>(r.name+" "+(r.description||"")).toLocaleLowerCase("id").includes(cari));
- el("pb_daftar_repositori").innerHTML=daftar.map(r=>'<button class="pb_kartu_repo '+(aktif?.name===r.name?"aktif":"")+'" data-repo="'+aman(r.name)+'"><span class="pb_kartu_repo_simbol">▦</span><span class="pb_kartu_repo_teks"><strong>'+aman(r.name)+'</strong><small>'+aman(r.description||"Repositori PlanetBintang")+'</small></span><span class="pb_kartu_repo_cabang">⑂ '+aman(r.default_branch)+'</span></button>').join("")||'<p class="pb_kosong">Repositori tidak ditemukan.</p>';
+ el("pb_daftar_repositori").innerHTML=daftar.map(r=>'<button class="pb_kartu_repo '+(aktif?.name===r.name?"aktif":"")+'" data-repo="'+aman(r.name)+'"><span class="pb_kartu_repo_simbol">▦</span><span class="pb_kartu_repo_teks"><strong>'+aman(r.name)+'</strong><small>'+aman(r.description||"Repositori PlanetBintang")+'</small></span><span class="pb_kartu_repo_cabang">⑂ '+aman(r.branch)+'</span></button>').join("")||'<p class="pb_kosong">Repositori tidak ditemukan.</p>';
 }
 async function muatRepositori(){
  el("pb_ringkasan_repositori").textContent="Mengambil daftar repositori publik…";
@@ -25,7 +25,7 @@ async function muatRepositori(){
   repositori=hasil.filter(r=>r.private===false).map(r=>({name:r.name,description:r.description,branch:r.default_branch,html_url:r.html_url,updated_at:r.updated_at,private:false,archived:r.archived})).sort((a,b)=>a.name.localeCompare(b.name,"id"));
   el("pb_ringkasan_repositori").textContent=repositori.length+" repositori publik aktif · isi dibaca langsung dari GitHub";
   gambarRepositori();
-  const pilihan=repositori.find(r=>r.name===repoAwal)||repositori[0];if(pilihan)await pilihRepositori(pilihan.name);
+  const pilihan=repositori.find(r=>r.name===aktif?.name)||repositori.find(r=>r.name===repoAwal)||repositori[0];if(pilihan)await pilihRepositori(pilihan.name);
  }catch(e){el("pb_ringkasan_repositori").textContent="Daftar repositori tidak dapat dimuat: "+e.message;status("Periksa koneksi atau batas permintaan GitHub API.");}
 }
 async function pilihRepositori(nama){
