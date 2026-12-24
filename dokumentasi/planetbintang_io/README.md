@@ -6,6 +6,7 @@ Sumber asal: https://github.com/planetbintang/planetbintang.io/tree/io
 
 Dokumen yang dihimpun:
 - [Dokumentasi seluruh sistem akar](./dokumentasi_seluruh_sistem_akar.html)
+- [Penilaian aset dan valuasi legal PlanetBintang PutihBiru](./penilaian_aset_dan_valuasi_legal_planetbintang_putihbiru.html)
 - [Identitas dan ruang lingkup PB](./identitas_dan_ruang_lingkup_pb.html)
 - [Arsitektur dan komponen inti PB](./arsitektur_dan_komponen_inti.html)
 - [Pusat data dan penyimpanan PB](./pusat_data_dan_penyimpanan_pb.html)
