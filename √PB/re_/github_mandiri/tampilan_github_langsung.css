@@ -93,3 +93,25 @@
 .pb_penjelajah_kode{scroll-margin-top:12px}
 .pb_penjelajah_kode .pb_repo_grid{margin-top:4px}
 @media(max-width:760px){.pb_kartu_repositori{grid-template-columns:1fr}.pb_daftar_repositori_kepala .pb_repo_cari{margin-left:0;max-width:none}.pb_daftar_repositori{padding:10px}.pb_kartu_repo{padding:9px}.pb_kartu_repo_cabang{display:none}}
+
+
+/* Skala tipografi konsisten untuk Penjelajah Kode Lintas Repositori */
+body{font-size:14px!important;line-height:1.6!important}
+.pb_github_kepala,.pb_repo_area,.pb_halaman_git{font-size:14px}
+.pb_repo_judul h1,.pb_mandiri_identitas h1{font-size:clamp(24px,2.2vw,30px)!important;line-height:1.25!important}
+.pb_repo_judul p,.pb_halaman_data,.pb_halaman_live_isi{font-size:14px!important;line-height:1.6!important}
+.pb_github_kepala nav a,.pb_repo_tab a,.pb_halaman_tab a,.pb_mandiri_kepala nav a{font-size:13px!important;line-height:1.45!important}
+.pb_repo_lencana,.pb_status,.pb_redup,.pb_ringkas,.pb_sha,.pb_pratinjau_tajuk small,
+.pb_kartu_repo_teks small,.pb_catatan_privasi,.pb_kaki,.pb_halaman_status,
+.pb_halaman_data small,.pb_halaman_cip{font-size:12px!important;line-height:1.5!important}
+.pb_samping h2,.pb_kotak_tajuk strong,.pb_daftar_repositori_kepala strong,
+.pb_halaman_live_kepala h2{font-size:15px!important;line-height:1.4!important}
+.pb_pohon_item,.pb_berkas_fila,.pb_kartu_repo,.pb_repo_tombol,
+.pb_repo_cari input,.pb_halaman_aksi button,.pb_halaman_aksi a{font-size:14px!important;line-height:1.5!important}
+.pb_pratinjau_aksi a{font-size:13px!important}
+.pb_kode{font-size:13px!important;line-height:1.65!important}
+@media(max-width:760px){
+ .pb_repo_judul h1,.pb_mandiri_identitas h1{font-size:24px!important}
+ .pb_github_kepala nav a,.pb_repo_tab a,.pb_halaman_tab a,.pb_mandiri_kepala nav a{font-size:12px!important}
+ .pb_berkas_fila,.pb_pohon_item,.pb_kartu_repo,.pb_repo_tombol{font-size:14px!important}
+}
