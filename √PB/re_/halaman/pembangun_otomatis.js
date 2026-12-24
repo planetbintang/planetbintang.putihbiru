@@ -110,7 +110,7 @@ async function bangunInventaris() {
   }
 }
 function unduhData() {
-  const data={nama_sistem:"Pembangun Otomatis PlanetBintang",repositori:KONFIGURASI.repositori,cabang:KONFIGURASI.cabang,akar:KONFIGURASI.akar,waktu_pemindaian:keadaan.waktu,status_layanan_backend:keadaan.layanan,ringkasan:{jumlah_berkas:keadaan.berkas.length,jumlah_kelompok:keadaan.sistem.length,jumlah_lengkap:keadaan.sistem.filter(x=>x.status==="lengkap").length,jumlah_masalah:keadaan.validasi.filter(x=>!x.ok).length},sistem:keadaan.sistem.map(s=>({nama:s.nama,kategori:s.kategori,status:s.status,jumlah_berkas:s.jumlah,berkas:s.berkas.map(b=>({jalur:b.jalur,sha:b.sha,ukuran:b.ukuran}))})),validasi:keadaan.validasi};
+  const data={nama_sistem:"Pembangun Otomatis PlanetBintang",repositori:KONFIGURASI.repositori,cabang:KONFIGURASI.cabang,akar:KONFIGURASI.akar,waktu_pemindaian:keadaan.waktu,status_layanan_backend:keadaan.layanan,ringkasan:{jumlah_berkas:keadaan.berkas.length,jumlah_kelompok:keadaan.sistem.length,jumlah_lengkap:keadaan.sistem.filter(x=>x.status==="lengkap").length,jumlah_masalah:keadaan.validasi.filter(x=>!x.ok).length},sistem:keadaan.sistem.map(s=>({nama:s.nama,kategori:s.kategori,status:s.status,jumlah_berkas:s.jumlah,berkas:s.berkas.map(b=>({jalur:b.jalur,sha:b.sha,ukuran:b.ukuran}))})),validasi:keadaan.validasi,catatan_sesi:bacaCatatan()};
   const alamat=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
   const tautan=document.createElement("a");tautan.href=alamat;tautan.download="daftar_data_pembangunan_planetbintang.json";tautan.click();URL.revokeObjectURL(alamat);
 }
