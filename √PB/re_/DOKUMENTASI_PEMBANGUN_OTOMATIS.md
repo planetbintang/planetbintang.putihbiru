@@ -17,7 +17,7 @@
 4. Daftar Sistem Dibangun — daftar komponen dan status implementasi yang dapat ditinjau.
 5. Dokumentasi Pembangunan dan Manajemen — catatan ruang lingkup, status, aturan, dan kontrak backend.
 
-## Fungsi yang aktif pada antarmuka
+## Fungsi yang dibangun pada antarmuka
 - Pemindaian otomatis dimulai ketika halaman dibuka.
 - Pemindaian dapat dijalankan ulang melalui tombol kendali.
 - Pohon repositori dibaca dari GitHub API pada cabang `io`.
@@ -56,8 +56,13 @@
 5. Tekan **Unduh daftar data** untuk menyimpan hasil pemeriksaan dalam JSON.
 6. Tekan **Periksa layanan backend** untuk menguji endpoint kesehatan REIC.
 
-## Batas operasional saat ini
-- Sistem antarmuka, pemindaian pohon repositori publik, pengelompokan, validasi metadata, penyaringan, dan ekspor JSON tersedia pada sisi peramban.
+## Status penerapan dan batas operasional saat ini
+- Status kode: tersimpan pada cabang `io`.
+- Status runtime GitHub Pages: belum diverifikasi melalui uji halaman langsung.
+- Status backend REIC: belum tersambung dan belum boleh dinyatakan aktif.
+
+
+- Kode antarmuka, pemindaian pohon repositori publik, pengelompokan, validasi metadata, penyaringan, dan ekspor JSON telah dipasang pada cabang `io`; pelaksanaan langsung tetap memerlukan halaman berhasil dipublikasikan dan diuji.
 - Sistem ini belum menulis berkas baru ke cabang Git secara otomatis.
 - Sistem ini belum menjalankan kompilasi, uji integrasi server, atau penerapan ke VPS.
 - GitHub Pages merupakan penyaji berkas statis; ia tidak menyediakan proses server untuk menyimpan token rahasia atau menjalankan perintah pembangunan.
