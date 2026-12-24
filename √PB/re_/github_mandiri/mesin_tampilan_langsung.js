@@ -1,7 +1,7 @@
 (()=> {
 "use strict";
 const akar=document.querySelector("[data-pb-penjelajah]");if(!akar)return;
-const pemilik=akar.dataset.pemilik||"planetbintang",repoAwal=akar.dataset.repositori||"planetbintang.putihbiru";
+const pemilik=akar.dataset.pemilik||"planetbintang",repoAwal=(new URLSearchParams(location.search).get("repo")||akar.dataset.repositori||"planetbintang.putihbiru");
 const cabangAwal=akar.dataset.cabang||"io",el=id=>document.getElementById(id);
 const aman=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ukuran=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB";
@@ -22,7 +22,7 @@ async function muatRepositori(){
  try{
   let hasil=[],halaman=1;
   while(halaman<=10){const bagian=await ambil("https://api.github.com/users/"+pemilik+"/repos?type=public&per_page=100&sort=updated&page="+halaman);hasil.push(...bagian);if(bagian.length<100)break;halaman++;}
-  repositori=hasil.filter(r=>!r.archived).map(r=>({name:r.name,description:r.description,branch:r.default_branch,html_url:r.html_url,updated_at:r.updated_at,private:r.private})).sort((a,b)=>a.name.localeCompare(b.name,"id"));
+  repositori=hasil.map(r=>({name:r.name,description:r.description,branch:r.default_branch,html_url:r.html_url,updated_at:r.updated_at,private:r.private,archived:r.archived})).sort((a,b)=>a.name.localeCompare(b.name,"id"));
   el("pb_ringkasan_repositori").textContent=repositori.length+" repositori publik aktif · isi dibaca langsung dari GitHub";
   gambarRepositori();
   const pilihan=repositori.find(r=>r.name===repoAwal)||repositori[0];if(pilihan)await pilihRepositori(pilihan.name);
