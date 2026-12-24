@@ -1,0 +1,67 @@
+{
+  "nama": "Daftar Sistem Pembangunan PlanetBintang",
+  "versi_skema": "1.0",
+  "repositori": "planetbintang/planetbintang.putihbiru",
+  "cabang": "io",
+  "lokasi_sumber": "√PB/re_/",
+  "pengelola": "Pembangun Otomatis PlanetBintang",
+  "komponen_pembangun": [
+    {
+      "nama": "Antarmuka Pembangun Otomatis",
+      "berkas": "√PB/re_/halaman/pembangun_otomatis.html",
+      "status": "terpasang"
+    },
+    {
+      "nama": "Gaya Pembangun Otomatis",
+      "berkas": "√PB/re_/halaman/pembangun_otomatis.css",
+      "status": "terpasang"
+    },
+    {
+      "nama": "Mesin Pemindaian dan Validasi",
+      "berkas": "√PB/re_/halaman/pembangun_otomatis.js",
+      "status": "terpasang"
+    },
+    {
+      "nama": "Daftar Sistem Dibangun",
+      "berkas": "√PB/re_/data/daftar_sistem_dibangun.json",
+      "status": "terpasang"
+    },
+    {
+      "nama": "Dokumentasi Pembangunan dan Manajemen",
+      "berkas": "√PB/re_/DOKUMENTASI_PEMBANGUN_OTOMATIS.md",
+      "status": "terpasang"
+    }
+  ],
+  "kemampuan_aktif": [
+    "Pemindaian pohon berkas repositori publik",
+    "Pengelompokan sistem berdasarkan jalur dan jenis berkas",
+    "Pemeriksaan keberadaan berkas inti",
+    "Pemeriksaan ukuran dan identitas SHA",
+    "Penyusunan inventaris JSON yang dapat diunduh",
+    "Penyaringan daftar sistem berdasarkan kategori dan status"
+  ],
+  "kemampuan_belum_aktif": [
+    "Penulisan otomatis ke repositori melalui backend",
+    "Eksekusi kompilasi dan pengujian server",
+    "Penerapan ke server produksi",
+    "Manajemen status lintas pengguna"
+  ],
+  "kontrak_backend": {
+    "dasar": "/api/reic/v1/pembangunan",
+    "rute": [
+      "POST /pemindaian",
+      "POST /pembangunan",
+      "GET /pembangunan",
+      "GET /pembangunan/{id}",
+      "POST /pembangunan/{id}/hentikan",
+      "GET /kesehatan"
+    ],
+    "status_integrasi": "belum diverifikasi"
+  },
+  "aturan_status": {
+    "terdeteksi": "Berkas ditemukan dari pohon Git.",
+    "lengkap": "Berkas halaman dan skrip atau gaya ditemukan.",
+    "aktif": "Layanan merespons pemeriksaan kesehatan yang berhasil.",
+    "perlu_perbaikan": "Pemeriksaan menemukan berkas inti hilang atau masalah integritas."
+  }
+}\n
