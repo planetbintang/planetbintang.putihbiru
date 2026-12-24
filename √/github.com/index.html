@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Gerbang GitHub pada ruang direktori √:/ PlanetBintang.">
+<meta name="description" content="Pusat akses GitHub dan indeks direktori repositori PlanetBintang dari ruang √:/.">
 <title>github.com · √:/</title>
 <style>
-:root{color-scheme:light;--biru:#1456a0;--biru_muda:#eaf3ff;--teks:#172b45;--garis:#d9e5f2}
-*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--teks);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{width:min(920px,calc(100% - 32px));margin:48px auto;background:#fff;border:1px solid var(--garis);border-radius:18px;padding:clamp(22px,5vw,42px)}
-.jalur{font-size:13px;color:#58708d;letter-spacing:.04em}.lambang{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--biru_muda);color:var(--biru);font-weight:800;font-size:22px}
-h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:18px 0 8px}p{color:#52677f}
-.daftar{display:grid;gap:12px;margin-top:26px}.tautan{display:block;padding:16px 18px;border:1px solid var(--garis);border-radius:12px;color:var(--biru);text-decoration:none;font-weight:650}.tautan:hover{background:var(--biru_muda)}small{display:block;color:#647991;font-weight:400;margin-top:3px}
-footer{margin-top:26px;border-top:1px solid var(--garis);padding-top:18px;color:#647991;font-size:13px}
+:root{color-scheme:light;--biru:#1456a0;--biru_muda:#eaf3ff;--teks:#172b45;--redup:#60758d;--garis:#d9e5f2}
+*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--teks);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1080px,calc(100% - 32px));margin:32px auto;background:#fff;border:1px solid var(--garis);border-radius:18px;padding:clamp(20px,4vw,40px)}
+.jalur{font-size:13px;color:var(--redup);letter-spacing:.04em}.lambang{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--biru_muda);color:var(--biru);font-weight:800;font-size:22px;margin-top:16px}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.2;margin:14px 0 8px}h2{font-size:19px;margin:30px 0 12px}p{color:#52677f;margin:8px 0}
+.daftar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:11px;margin-top:18px}
+.tautan{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--garis);border-radius:12px;color:var(--biru);text-decoration:none;min-width:0}
+.tautan:hover{background:var(--biru_muda);border-color:#b8d2f1}.ikon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:9px;background:var(--biru_muda);font-weight:750}
+.nama{font-weight:700;overflow-wrap:anywhere}.uraian{display:block;color:var(--redup);font-size:12px;font-weight:400}
+.catatan{margin-top:22px;padding:14px 16px;background:#f5f8fc;border:1px solid var(--garis);border-radius:12px;color:#52677f;font-size:13px}
+footer{margin-top:26px;border-top:1px solid var(--garis);padding-top:16px;color:var(--redup);font-size:13px}
 </style>
 </head>
 <body>
@@ -20,14 +24,35 @@ footer{margin-top:26px;border-top:1px solid var(--garis);padding-top:18px;color:
 <div class="jalur">√:/github.com/</div>
 <div class="lambang">√</div>
 <h1>github.com</h1>
-<p>Direktori ini menjadi titik akses GitHub dari ruang alamat √:/. Layanan GitHub tetap berada pada domain dan infrastruktur resminya; direktori ini menyimpan pintasan serta pemetaan repositori PlanetBintang.</p>
+<p>Gerbang GitHub dan indeks direktori repositori <strong>planetbintang/planetbintang.putihbiru</strong>, cabang <strong>io</strong>. Pilih direktori untuk membuka sumber aslinya di GitHub.</p>
+<h2>Akses GitHub</h2>
 <section class="daftar" aria-label="Akses GitHub">
-<a class="tautan" href="https://github.com/">GitHub — Situs resmi<small>https://github.com/</small></a>
-<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io">Repositori PlanetBintang PutihBiru<small>Cabang sumber: io</small></a>
-<a class="tautan" href="https://api.github.com/repos/planetbintang/planetbintang.putihbiru/contents?ref=io">GitHub Contents API<small>Daftar berkas dan direktori pada cabang io</small></a>
-<a class="tautan" href="../../index.html">Kembali ke halaman utama √</a>
+<a class="tautan" href="https://github.com/"><span class="ikon">GH</span><span><span class="nama">GitHub resmi</span><span class="uraian">https://github.com/</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io"><span class="ikon">PB</span><span><span class="nama">Repositori PlanetBintang PutihBiru</span><span class="uraian">Cabang sumber io</span></span></a>
+<a class="tautan" href="https://api.github.com/repos/planetbintang/planetbintang.putihbiru/contents?ref=io"><span class="ikon">API</span><span><span class="nama">GitHub Contents API</span><span class="uraian">Daftar konten cabang io</span></span></a>
 </section>
-<footer>PlanetBintang · Pemetaan direktori √:/ · Tujuan eksternal dibuka pada domain GitHub resmi.</footer>
+<h2>Direktori repositori yang sudah ada</h2>
+<p>Daftar ini menghubungkan direktori lama pada repositori. Sumber aslinya tetap berada di lokasi semula; tidak dipindahkan atau digandakan.</p>
+<section class="daftar" aria-label="Indeks direktori repositori">
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/%E2%88%9APB"><span class="ikon">√</span><span><span class="nama">√PB/</span><span class="uraian">Pusat sistem inti</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/acct"><span class="ikon">▣</span><span><span class="nama">acct/</span><span class="uraian">Identitas dan akun</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/sys"><span class="ikon">⚙</span><span><span class="nama">sys/</span><span class="uraian">Sistem inti</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/storage"><span class="ikon">▤</span><span><span class="nama">storage/</span><span class="uraian">Penyimpanan data</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/arsip_dokumentasi"><span class="ikon">▧</span><span><span class="nama">arsip_dokumentasi/</span><span class="uraian">Arsip dokumentasi</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/aset"><span class="ikon">▧</span><span><span class="nama">aset/</span><span class="uraian">Aset antarmuka dan sistem</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/data"><span class="ikon">▤</span><span><span class="nama">data/</span><span class="uraian">Data dan indeks sistem</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/dokumentasi"><span class="ikon">▤</span><span><span class="nama">dokumentasi/</span><span class="uraian">Dokumentasi sistem</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/dokumentasi_planetbintang"><span class="ikon">▤</span><span><span class="nama">dokumentasi_planetbintang/</span><span class="uraian">Dokumentasi PlanetBintang</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/gambar"><span class="ikon">▧</span><span><span class="nama">gambar/</span><span class="uraian">Berkas gambar</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/gambar_vektor_dokumentasi"><span class="ikon">▧</span><span><span class="nama">gambar_vektor_dokumentasi/</span><span class="uraian">Gambar vektor dokumentasi</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/planetbintang"><span class="ikon">PB</span><span><span class="nama">planetbintang/</span><span class="uraian">Direktori PlanetBintang</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/re_"><span class="ikon">RE</span><span><span class="nama">re_/</span><span class="uraian">Direktori REIC</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/tests"><span class="ikon">✓</span><span><span class="nama">tests/</span><span class="uraian">Pengujian sistem</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/%E2%88%9A"><span class="ikon">√</span><span><span class="nama">√/</span><span class="uraian">Ruang direktori √</span></span></a>
+<a class="tautan" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io/%E2%88%9A/putihbiru"><span class="ikon">PB</span><span><span class="nama">√/putihbiru/</span><span class="uraian">Direktori PutihBiru di dalam √/</span></span></a>
+</section>
+<div class="catatan">Indeks ini menampilkan 16 direktori yang telah terverifikasi pada cabang io. Berkas pengelolaan_domain_putihbiru.html yang sudah ada tetap berada langsung di dalam √/. GitHub dan infrastrukturnya tetap merupakan layanan eksternal.</div>
+<footer>PlanetBintang · Pemetaan direktori √:/ · <a href="../../index.html">Kembali ke halaman utama √</a></footer>
 </main>
 </body>
 </html>
