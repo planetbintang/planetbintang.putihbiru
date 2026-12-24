@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="PEBE, pusat pemetaan host, domain, alamat IP, DNS, nameserver, sertifikat, dan infrastruktur PlanetBintang.">
+<title>PEBE · Pusat Pemetaan Infrastruktur PlanetBintang</title>
+<link rel="stylesheet" href="tampilan.css">
+<script src="mesin.js" defer></script>
+</head>
+<body>
+<header class="kepala">
+ <a class="merek" href="../index.html"><span>√</span><span><b>PLANETBINTANG</b><small>PEBE · PUSAT PEMETAAN</small></span></a>
+ <div class="kepala_aksi"><span class="status_sistem"><i></i> PUSAT KENDALI</span><button id="ekspor" class="tombol sekunder">Ekspor data</button><label class="tombol sekunder unggah">Impor data<input id="impor" type="file" accept="application/json"></label></div>
+</header>
+<main class="wadah">
+ <section class="hero">
+  <div><p class="alis">PB://PEBE · INFRASTRUKTUR DIGITAL</p><h1>Pemetaan Pusat</h1><p class="ringkas">Inventaris dan pemeriksaan hubungan domain, host, alamat IP, DNS, nameserver, sertifikat, dan repositori PlanetBintang.</p></div>
+  <div class="hero_kartu"><span>ASET TERDAFTAR</span><strong id="jumlah_aset">0</strong><small>Domain dan host dalam inventaris lokal</small></div>
+ </section>
+ <section class="metrik" aria-label="Ringkasan pemetaan">
+  <article><span>DOMAIN</span><b id="jumlah_domain">0</b><small>Terdaftar di inventaris</small></article>
+  <article><span>HOST</span><b id="jumlah_host">0</b><small>Server dan layanan</small></article>
+  <article><span>ALAMAT IP</span><b id="jumlah_ip">0</b><small>IPv4 dan IPv6</small></article>
+  <article><span>PEMERIKSAAN DNS</span><b id="jumlah_pemeriksaan">0</b><small>Pemeriksaan berhasil</small></article>
+ </section>
+ <nav class="tab" aria-label="Bagian PEBE">
+  <a href="#peta" class="aktif">Peta infrastruktur</a><a href="#inventaris">Inventaris aset</a><a href="#tambah">Tambah aset</a><a href="#riwayat">Riwayat pemeriksaan</a>
+ </nav>
+ <section class="panel" id="peta">
+  <div class="judul_panel"><div><p class="alis">VISUALISASI HUBUNGAN</p><h2>Peta Infrastruktur</h2><p>Relasi domain → DNS → alamat IP → host → layanan.</p></div><button class="tombol utama" id="periksa_semua">Periksa semua domain</button></div>
+  <div class="alur" id="alur"><div class="simpul"><small>SUMBER</small><b>Domain</b><span>Nama layanan</span></div><span class="panah">→</span><div class="simpul"><small>RESOLUSI</small><b>DNS</b><span>Record dan nameserver</span></div><span class="panah">→</span><div class="simpul"><small>JARINGAN</small><b>IP</b><span>IPv4 dan IPv6</span></div><span class="panah">→</span><div class="simpul"><small>INFRASTRUKTUR</small><b>Host</b><span>Server dan penyedia</span></div></div>
+  <p class="catatan">Peta hubungan dibentuk dari data inventaris dan hasil resolusi DNS. Informasi registrar, kepemilikan, lokasi server, dan konfigurasi privat hanya dapat diisi dari sumber yang berwenang.</p>
+ </section>
+ <section class="panel" id="inventaris">
+  <div class="judul_panel"><div><p class="alis">DAFTAR ASET</p><h2>Inventaris Infrastruktur</h2></div><div class="kendali"><input id="cari" type="search" placeholder="Cari domain, host, IP…" aria-label="Cari inventaris"><select id="saring"><option value="semua">Semua jenis</option><option value="domain">Domain</option><option value="host">Host</option></select></div></div>
+  <div class="tabel_bungkus"><table><thead><tr><th>Nama aset</th><th>Jenis</th><th>Alamat atau tujuan</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="baris_aset"><tr><td colspan="5" class="kosong">Belum ada aset tambahan.</td></tr></tbody></table></div>
+ </section>
+ <section class="panel" id="tambah">
+  <div class="judul_panel"><div><p class="alis">PENGELOLAAN DATA</p><h2>Tambah Aset Infrastruktur</h2><p>Data disimpan pada penyimpanan peramban perangkat ini.</p></div></div>
+  <form id="form_aset" class="form_grid">
+   <label>Jenis aset<select id="jenis" required><option value="domain">Domain</option><option value="host">Host atau server</option></select></label>
+   <label>Nama domain atau host<input id="nama" required placeholder="contoh: planetbintang.com" autocomplete="off"></label>
+   <label>Alamat IP atau tujuan<input id="tujuan" placeholder="IPv4, IPv6, atau nama host"></label>
+   <label>Penyedia atau lokasi<input id="penyedia" placeholder="Nama penyedia / pusat data"></label>
+   <label class="lebar">Catatan<textarea id="catatan" rows="2" placeholder="Fungsi layanan, pemilik aset, atau keterangan"></textarea></label>
+   <div class="lebar aksi_form"><button class="tombol utama" type="submit">Simpan aset</button><button class="tombol sekunder" type="reset">Kosongkan</button></div>
+  </form>
+ </section>
+ <section class="panel" id="pemeriksaan">
+  <div class="judul_panel"><div><p class="alis">PEMERIKSAAN PUBLIK</p><h2>Periksa DNS dan Resolusi Host</h2><p>Gunakan domain yang telah terdaftar atau masukkan nama domain untuk pemeriksaan.</p></div></div>
+  <form id="form_periksa" class="baris_periksa"><input id="domain_periksa" required placeholder="planetbintang.com" aria-label="Domain yang diperiksa"><button class="tombol utama" type="submit">Periksa sekarang</button></form>
+  <div id="hasil_dns" class="hasil_dns" aria-live="polite"><p>Hasil pemeriksaan akan ditampilkan di sini.</p></div>
+  <p class="catatan">Pemeriksaan memakai DNS-over-HTTPS publik Google. Hasil bergantung pada resolver dan waktu pemeriksaan; hasil ini bukan pemindaian jaringan internal, verifikasi kepemilikan, atau audit keamanan menyeluruh.</p>
+ </section>
+ <section class="panel" id="riwayat">
+  <div class="judul_panel"><div><p class="alis">JEJAK OPERASIONAL</p><h2>Riwayat Pemeriksaan</h2></div><button id="hapus_riwayat" class="tombol sekunder">Bersihkan riwayat</button></div>
+  <div id="daftar_riwayat" class="riwayat"><p>Belum ada pemeriksaan.</p></div>
+ </section>
+ <footer>√ OS INDONESIA · PEBE · Pusat Pemetaan Infrastruktur PlanetBintang <span>Data lokal perangkat · Pemeriksaan DNS publik</span></footer>
+</main>
+</body>
+</html>
