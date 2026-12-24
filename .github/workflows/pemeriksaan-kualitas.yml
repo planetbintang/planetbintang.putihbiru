@@ -1,0 +1,36 @@
+name: Pemeriksaan kualitas PlanetBintang
+
+on:
+  push:
+    branches: [io]
+  pull_request:
+    branches: [io]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pemeriksaan:
+    name: Validasi situs dan sintaks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil sumber
+        uses: actions/checkout@v4
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validasi struktur HTML dan aset
+        run: python tests/validate_site.py
+      - name: Periksa sintaks seluruh JavaScript
+        shell: bash
+        run: |
+          while IFS= read -r -d '' file; do
+            echo "Memeriksa $file"
+            node --check "$file"
+          done < <(find . -type f -name '*.js' -not -path './.git/*' -print0)
