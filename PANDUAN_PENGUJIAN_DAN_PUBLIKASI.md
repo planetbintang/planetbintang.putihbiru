@@ -1,36 +1,54 @@
-# Panduan pengujian dan publikasi PlanetBintang PutihBiru
+# Panduan Pengujian dan Publikasi PlanetBintang PutihBiru
 
-## Alur perubahan yang disarankan
+## Alur perubahan
 
-1. Kerjakan perubahan pada cabang pengembangan atau cabang kerja.
-2. Jalankan pemeriksaan lokal: `python tests/validate_site.py`.
-3. Periksa sintaks berkas JavaScript dengan Node.js: `node --check nama-berkas.js`.
-4. Tinjau perubahan dan pastikan berkas lama yang tidak terkait tidak ikut berubah.
-5. Gabungkan perubahan ke cabang `io` setelah pemeriksaan lulus.
-6. Periksa hasil situs pada desktop dan ponsel setelah publikasi.
+1. Pastikan repositori yang dikerjakan adalah `planetbintang/planetbintang.putihbiru`.
+2. Gunakan cabang `io` sebagai cabang sumber yang ditetapkan.
+3. Periksa perubahan yang sudah ada sebelum mengubah berkas.
+4. Jalankan pemeriksaan lokal dan uji sintaks untuk berkas yang berubah.
+5. Tinjau perubahan agar fitur lama yang tidak terkait tetap dipertahankan.
+6. Publikasikan melalui mekanisme hosting yang memang telah dikonfigurasi.
+7. Periksa halaman utama, navigasi, gambar, dokumentasi, dan tautan setelah publikasi.
 
-## Pemeriksaan otomatis
+## Pemeriksaan manual
 
-GitHub Actions menjalankan pemeriksaan struktur HTML, referensi aset lokal, jangkar halaman, dan sintaks seluruh berkas JavaScript setiap ada push atau pull request ke `io`. Pemeriksaan ini adalah gerbang kualitas statis; bukan pengganti uji browser, uji keamanan, atau uji beban.
+Dari direktori akar repositori, jalankan:
 
-## Publikasi website
+```sh
+python tests/validate_site.py
+```
 
-1. Tentukan layanan hosting atau server tujuan dan pastikan layanan tersebut mendukung berkas statis HTML, CSS, JavaScript, serta aset proyek.
-2. Pilih metode publikasi yang didukung oleh penyedia: integrasi Git, pipeline CI/CD, atau unggah berkas melalui panel pengelolaan hosting.
-3. Hubungkan repositori `planetbintang/planetbintang.putihbiru` dan pilih cabang `io` jika penyedia mendukung deployment berbasis Git.
-4. Pastikan direktori publikasi mengarah ke folder yang benar dan tidak menimpa situs atau berkas lain.
-5. Jalankan publikasi setelah pemeriksaan berhasil, kemudian uji halaman utama, navigasi, gambar, editor, dokumentasi, serta tautan.
-6. Periksa log proses publikasi dan log server jika ada berkas yang tidak termuat.
+Untuk setiap berkas JavaScript yang berubah, jalankan:
 
-Konfigurasi domain, sertifikat TLS, kredensial, layanan hosting, dan status deployment tidak dapat disimpulkan dari isi repositori. Panduan ini tidak mengklaim bahwa server atau domain sudah terhubung.
+```sh
+node --check jalur/berkas.js
+```
 
-## Batas fitur Studio Kode saat ini
+Pemeriksaan tersebut hanya mencakup validasi statis yang disebutkan oleh alatnya. Pemeriksaan ini bukan pengganti uji peramban, uji keamanan, uji integrasi backend, atau uji beban.
 
-Studio Kode PB saat ini adalah editor sisi peramban. Draf disimpan pada `localStorage` perangkat pengguna; ekspor proyek menghasilkan berkas JSON. Pratinjau berjalan di iframe bersandbox. Editor ini belum menulis langsung ke GitHub, belum menjalankan kode server-side, belum menyediakan kolaborasi multi-pengguna, dan belum menerbitkan perubahan ke server produksi. Fitur tersebut memerlukan backend terautentikasi, kontrol akses, validasi input, pencatatan audit, serta konfigurasi deployment yang aman.
+## Publikasi tanpa pembuatan workflow
 
-## Keamanan operasional
+Pilih mekanisme publikasi yang telah tersedia pada penyedia hosting. Pastikan cabang sumber `io`, direktori publikasi, domain, DNS, dan sertifikat TLS sesuai. Jangan menimpa direktori situs lain. Panduan ini tidak meminta pembuatan atau pelaksanaan GitHub Actions.
 
-- Jangan menaruh token GitHub atau rahasia server di HTML/JavaScript yang dikirim ke browser.
-- Operasi tulis repositori harus dilakukan melalui backend dengan token berhak minimum dan pemeriksaan izin per pengguna.
-- Batasi jenis berkas dan ukuran unggahan, validasi jalur, dan cegah path traversal.
-- Uji pemulihan cadangan dan siapkan cara rollback sebelum perubahan produksi.
+Status publikasi harus diverifikasi pada panel penyedia dan dengan membuka alamat situs melalui HTTPS. Isi repositori saja tidak dapat membuktikan bahwa hosting, DNS, atau sertifikat sudah aktif.
+
+## Pusat pemetaan PEBE
+
+Berkas akar `pebe` menggunakan format baris seperti hosts: alamat IP diikuti nama host dan alias opsional. Hanya pemetaan dengan alamat yang sudah diverifikasi yang boleh diaktifkan. Baris domain publik yang masih berupa komentar tidak boleh dianggap sebagai pemetaan aktif.
+
+PEBE adalah sumber konfigurasi di repositori. Agar pemetaan berlaku pada server atau perangkat, diperlukan proses penerapan yang sesuai dengan sistem operasi dan hak administrator. Berkas ini tidak mengubah DNS otoritatif dan tidak otomatis memasang pemetaan pada mesin pengguna.
+
+## Batas Studio Kode
+
+Studio Kode PB saat ini merupakan editor sisi peramban. Draf disimpan pada `localStorage`, ekspor proyek menghasilkan berkas, dan pratinjau berjalan di iframe bersandbox. Editor belum menulis langsung ke GitHub, belum menjalankan kode server-side, dan belum menerbitkan perubahan ke server produksi.
+
+Integrasi tulis membutuhkan backend terautentikasi, kontrol akses per pengguna, validasi jalur dan isi berkas, perlindungan CSRF, pencatatan audit, pembatasan laju, serta penyimpanan rahasia di sisi server.
+
+## Keamanan dan pemulihan
+
+- Jangan menaruh token GitHub, kata sandi hosting, atau rahasia server dalam HTML dan JavaScript publik.
+- Gunakan hak akses minimum.
+- Validasi masukan dan cegah path traversal.
+- Pisahkan data konfigurasi, data pengguna, dan data publik.
+- Siapkan cadangan sebelum perubahan produksi.
+- Uji prosedur pemulihan dan rollback.
