@@ -1,3 +1,4 @@
+import {bacaPemetaanHost, tulisPemetaanHost} from "./pemetaan_host.js";
 (()=>{"use strict";
 const kunci="pb_pebe_inventaris_v1",kunciRiwayat="pb_pebe_riwayat_v1";
 const contoh=[{id:"domain_utama",jenis:"domain",nama:"planetbintang.com",tujuan:"",penyedia:"PlanetBintang",catatan:"Domain utama yang perlu diverifikasi melalui pengelola DNS resmi."},{id:"domain_situs",jenis:"domain",nama:"planetbintang.io",tujuan:"",penyedia:"PlanetBintang",catatan:"Domain layanan dan publikasi."},{id:"host_pages",jenis:"host",nama:"planetbintang.github.io",tujuan:"GitHub Pages",penyedia:"GitHub",catatan:"Host publikasi situs; alamat IP dapat berubah mengikuti infrastruktur penyedia."}];
@@ -27,6 +28,12 @@ el("periksa_semua").addEventListener("click",async()=>{const domains=[...new Set
 el("ekspor").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({nama:"PEBE",versi:1,dibuat:new Date().toISOString(),aset,riwayat},null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="data_pebe.json";a.click();URL.revokeObjectURL(u)});
 el("impor").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.aset))throw Error("Format inventaris tidak ditemukan.");if(!confirm("Ganti inventaris lokal dengan "+d.aset.length+" aset dari berkas?"))return;aset=d.aset.filter(x=>x&&["domain","host"].includes(x.jenis)&&x.nama);riwayat=Array.isArray(d.riwayat)?d.riwayat.slice(0,80):riwayat;simpan();simpanRiwayat();gambar();alert("Impor data selesai.")}catch(err){alert("Berkas tidak dapat diimpor: "+err.message)}e.target.value=""});
 el("hapus_riwayat").addEventListener("click",()=>{if(confirm("Bersihkan seluruh riwayat pemeriksaan lokal?")){riwayat=[];simpanRiwayat();gambar()}});
+const isiPebe=el("isi_pebe"),hasilPebe=el("hasil_pebe");
+function tampilkanValidasi(){const r=bacaPemetaanHost(isiPebe.value);const daftar=r.pemetaan.map(x=>'<tr><td>'+x.baris+'</td><td><code>'+aman(x.alamat)+'</code></td><td>'+aman(x.host)+'</td></tr>').join("");const salah=r.kesalahan.map(x=>'<li>Baris '+x.baris+': '+aman(x.pesan)+'</li>').join("");hasilPebe.innerHTML='<p><strong>'+(r.sah?"Pemetaan sah":"Ditemukan kesalahan")+'</strong> · '+r.pemetaan.length+' nama host · '+r.kesalahan.length+' kesalahan</p>'+(r.pemetaan.length?'<div class="tabel_bungkus"><table><thead><tr><th>Baris</th><th>Alamat IP</th><th>Nama host</th></tr></thead><tbody>'+daftar+'</tbody></table></div>':"")+(salah?'<ul>'+salah+'</ul>':"");return r}
+el("berkas_pebe").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1048576){hasilPebe.textContent="Berkas melebihi batas 1 MiB.";e.target.value="";return}isiPebe.value=await f.text();tampilkanValidasi()});
+el("validasi_pebe").addEventListener("click",tampilkanValidasi);
+el("ekspor_pebe").addEventListener("click",()=>{const r=tampilkanValidasi();if(!r.sah){alert("Perbaiki kesalahan sebelum mengekspor pemetaan.");return}const b=new Blob([tulisPemetaanHost(r.pemetaan)],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="pebe_hosts";a.click();URL.revokeObjectURL(u)});
+isiPebe.value="127.0.0.1 localhost\n::1 localhost\n";tampilkanValidasi();
 document.querySelectorAll(".tab a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".tab a").forEach(b=>b.classList.remove("aktif"));a.classList.add("aktif")}));
 gambar();
 })();
