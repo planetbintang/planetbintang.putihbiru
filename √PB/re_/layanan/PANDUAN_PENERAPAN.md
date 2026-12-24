@@ -43,3 +43,13 @@ Layanan ini hanya melayani planetbintang/planetbintang.putihbiru pada cabang io.
 
 ## Status
 Kode backend telah disediakan sebagai sumber penerapan. GitHub Pages tidak menjalankan Node.js. Server, DNS/proksi, HTTPS, variabel lingkungan, dan basis data harus dipasang pada infrastruktur PlanetBintang. Jangan menyatakan backend aktif sebelum pemeriksaan kesehatan domain produksi berhasil.
+
+
+## Integrasi akun dan organisasi
+- PATCH /api/reic/v1/profil memperbarui nama, nama tampilan, biografi, dan situs pengguna.
+- POST /api/reic/v1/kata_sandi memeriksa kata sandi lama sebelum memperbarui hash.
+- GET /api/reic/v1/sesi dan DELETE /api/reic/v1/sesi/lain menampilkan dan mencabut sesi pengguna.
+- GET /api/reic/v1/aktivitas menampilkan catatan milik pengguna.
+- GET dan PATCH /api/reic/v1/preferensi menyimpan bahasa, zona waktu, dan pilihan notifikasi.
+- Rute /api/reic/v1/organisasi/* dibatasi untuk pemilik dan administrator. Pengelolaan tidak dapat memberikan peran pemilik melalui panel.
+- Akun pemilik awal dibentuk dari variabel lingkungan server; tidak ada kata sandi pemilik yang ditanam di kode sumber.
