@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="PlanetBintang — pusat jelajah pengetahuan dengan tampilan grid dan daftar, bersumber langsung dari file .nz." />
   <title>PLANETBINTANG — Pusat Pengetahuan</title>
   <link rel="stylesheet" href="style.css" />
@@ -85,7 +85,12 @@
       </aside>
     </section>
 
-    <section class="section" id="ruangData"><div class="section-head"><div><p class="eyebrow">PENYIMPANAN TERHUBUNG</p><h2>Pengelolaan data</h2><p class="news-deck">Operasi data pribadi tersimpan pada peladen re_ setelah masuk.</p></div></div><div class="filesystem-browser"><label for="dataKoleksi">Kelompok data</label><input id="dataKoleksi" value="catatan" maxlength="48"><label for="dataIsi">Isi rekaman dalam JSON</label><textarea id="dataIsi" rows="6">{\n  "judul": "Catatan PlanetBintang",\n  "isi": "Data tersimpan pada peladen."\n}</textarea><input id="dataId" placeholder="ID rekaman terpilih" readonly><div class="file-examples"><button id="dataMuat" type="button">Muat data</button><button id="dataSimpan" type="button">Simpan data</button><button id="dataHapus" type="button">Hapus data</button></div><p id="dataStatus" class="file-status" role="status">Masuk untuk menggunakan penyimpanan data.</p><div id="dataDaftar" class="index-grid"></div></div></section>\n\n    <section class="section" id="media">
+    <section class="section" id="ruangData"><div class="section-head"><div><p class="eyebrow">PENYIMPANAN TERHUBUNG</p><h2>Pengelolaan data</h2><p class="news-deck">Operasi data pribadi tersimpan pada peladen re_ setelah masuk.</p></div></div><div class="filesystem-browser"><label for="dataKoleksi">Kelompok data</label><input id="dataKoleksi" value="catatan" maxlength="48"><label for="dataIsi">Isi rekaman dalam JSON</label><textarea id="dataIsi" rows="6">{
+  "judul": "Catatan PlanetBintang",
+  "isi": "Data tersimpan pada peladen."
+}</textarea><input id="dataId" placeholder="ID rekaman terpilih" readonly><div class="file-examples"><button id="dataMuat" type="button">Muat data</button><button id="dataSimpan" type="button">Simpan data</button><button id="dataHapus" type="button">Hapus data</button></div><p id="dataStatus" class="file-status" role="status">Masuk untuk menggunakan penyimpanan data.</p><div id="dataDaftar" class="index-grid"></div></div></section>
+
+    <section class="section" id="media">
       <div class="section-head"><div><p class="eyebrow">ILUSTRASI ANTARMUKA</p><h2>Contoh visual</h2></div></div>
       <p class="media-disclaimer">Visual berikut adalah ilustrasi tampilan, bukan media yang diklaim berasal dari file `.nz`.</p>
       <div class="media-grid">
