@@ -76,7 +76,7 @@ Rancangan arsitektur penghubung untuk mengoordinasikan komunikasi antara sistem 
 
 **Status dokumentasi:** rancangan arsitektur tercatat; koneksi aktif dan mekanisme pengiriman data harus dibuktikan melalui pengujian.
 
-### 2.6 √ OS
+### 2.6 √OS
 
 Lingkungan operasi terpadu yang dirancang sebagai ruang kerja dan pengelolaan layanan PlanetBintang.
 
