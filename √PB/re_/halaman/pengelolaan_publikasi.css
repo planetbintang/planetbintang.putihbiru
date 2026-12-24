@@ -5,3 +5,6 @@ body[data-pb-halaman="pengelolaan_publikasi"] .pb_hero h1{color:var(--pb_aksen_h
 body[data-pb-halaman="pengelolaan_publikasi"] .pb_panel h2{border-bottom:1px solid var(--pb_garis);padding-bottom:8px}
 body[data-pb-halaman="pengelolaan_publikasi"] [data-fungsi="publikasi"]{border-color:var(--pb_aksen_halaman);background:var(--pb_aksen_halaman);color:#fff}
 @media(max-width:720px){body[data-pb-halaman="pengelolaan_publikasi"] .pb_hero{align-items:flex-start;gap:12px}}
+
+/* PB PLATFORM GLOBAL */
+:root{--pb-biru:#174f91;--pb-biru-muda:#eaf3fc;--pb-putih:#fff;--pb-teks:#172b43;--pb-garis:#d8e3ef}html{font-family:Inter,system-ui,sans-serif;color:var(--pb-teks);background:var(--pb-putih)}body{line-height:1.55}button,input,select,textarea{font:inherit}:focus-visible{outline:3px solid #6ba8e8;outline-offset:2px}img,svg,video{max-width:100%}@media(max-width:720px){table{display:block;overflow-x:auto;max-width:100%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
