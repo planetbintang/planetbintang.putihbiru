@@ -206,3 +206,37 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* Penyelarasan tombol REGISTRASI dan MASUK pada header utama. */
+.kepala .pb_akun_utama{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  min-width:0;
+}
+.kepala .pb_akun_utama > #buka_masuk,
+.kepala .pb_akun_utama > #buka_daftar{
+  display:inline-flex!important;
+  flex:0 0 96px!important;
+  width:96px!important;
+  min-width:96px!important;
+  height:38px!important;
+  min-height:38px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+.kepala .pb_akun_utama > .avatar{flex:0 0 34px!important}
+@media(max-width:820px){
+  .kepala .pb_akun_utama{grid-column:1/-1!important;justify-content:flex-start!important}
+}
+@media(max-width:380px){
+  .kepala .pb_akun_utama{gap:6px!important}
+  .kepala .pb_akun_utama > #buka_masuk,
+  .kepala .pb_akun_utama > #buka_daftar{flex-basis:92px!important;width:92px!important;min-width:92px!important}
+}
