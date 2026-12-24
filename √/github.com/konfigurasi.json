@@ -1,0 +1,10 @@
+{
+  "nama": "github.com",
+  "jalur": "√:/github.com/",
+  "jenis": "gerbang_layanan_eksternal",
+  "alamat_resmi": "https://github.com/",
+  "repositori_utama": "https://github.com/planetbintang/planetbintang.putihbiru",
+  "cabang": "io",
+  "api_konten": "https://api.github.com/repos/planetbintang/planetbintang.putihbiru/contents?ref=io",
+  "keterangan": "Direktori lokal √:/github.com menyimpan pemetaan dan pintasan ke layanan GitHub. Domain dan infrastruktur GitHub tidak dipindahkan atau dimiliki oleh repositori ini."
+}
