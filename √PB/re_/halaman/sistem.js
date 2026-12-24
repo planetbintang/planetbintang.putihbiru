@@ -1,5 +1,6 @@
 (()=>{"use strict";
 const daftar=[
+["acct_sys","ACCT+SYS","Pengelolaan akun, valuasi ekosistem, penyimpanan aset, dan infrastruktur sistem.",["Manajemen Akun","Perusahaan dan Pengguna","Inventaris Aset","Valuasi Ekosistem","ACCT Storage Center","Arsip dan Pemulihan","Direktori Sistem","Manajemen Layanan","Runtime dan Protokol","Keamanan Sistem","Pemantauan dan Log","Konfigurasi Infrastruktur"]],
 ["beranda","Beranda","Dasbor dan aktivitas utama.",["Ringkasan aktivitas","Umpan aktivitas","Pemberitahuan terbaru","Repositori terbaru","Rekomendasi repositori","Pintasan sistem"]],
 ["repositori","Repositori","Pengelolaan repositori dan sumber kode.",["Semua repositori","Repositori publik","Repositori privat","Repositori internal","Repositori fork","Repositori berbintang","Repositori yang diarsipkan","Kontribusi saya","Impor repositori","Buat repositori baru"]],
 ["kode","Kode","Isi dan riwayat sumber kode.",["Daftar berkas","Daftar folder","Cabang","Tag","Riwayat commit","Riwayat perubahan","README","Lisensi","Buat berkas","Unggah berkas","Unduh repositori","Pencarian kode","Riwayat direktori"]],
@@ -27,8 +28,8 @@ const $=id=>document.getElementById(id);
 const isi=$("konten_sistem");
 const aman=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const urlFitur=(m,f)=>"sistem.html?menu="+encodeURIComponent(m)+"&fitur="+encodeURIComponent(f);
-const kategori=({"Repositori":"repositori","Kode":"kode","Masalah":"masalah","Permintaan Tarik":"tarik","Tindakan":"tindakan","Proyek":"proyek","Diskusi":"diskusi","Wiki dan Dokumentasi":"wiki","Keamanan":"keamanan","Wawasan":"wawasan","Organisasi dan Tim":"organisasi","Integrasi dan Aplikasi":"integrasi","Pengaturan":"pengaturan","Beranda":"beranda"})[nama]||"umum";
-const panelNama=({repositori:"Repositori",kode:"Sumber kode",masalah:"Pelacakan masalah",tarik:"Permintaan tarik",tindakan:"Otomatisasi",proyek:"Pengelolaan proyek",diskusi:"Diskusi",wiki:"Dokumentasi",keamanan:"Keamanan sistem",wawasan:"Analisis aktivitas",organisasi:"Organisasi dan tim",integrasi:"Integrasi sistem",pengaturan:"Konfigurasi sistem",beranda:"Aktivitas PlanetBintang"})[kategori];
+const kategori=({"Repositori":"repositori","Kode":"kode","Masalah":"masalah","Permintaan Tarik":"tarik","Tindakan":"tindakan","Proyek":"proyek","Diskusi":"diskusi","Wiki dan Dokumentasi":"wiki","Keamanan":"keamanan","Wawasan":"wawasan","Organisasi dan Tim":"organisasi","Integrasi dan Aplikasi":"integrasi","Pengaturan":"pengaturan","ACCT+SYS":"acct_sys","Beranda":"beranda"})[nama]||"umum";
+const panelNama=({repositori:"Repositori",kode:"Sumber kode",masalah:"Pelacakan masalah",tarik:"Permintaan tarik",tindakan:"Otomatisasi",proyek:"Pengelolaan proyek",diskusi:"Diskusi",wiki:"Dokumentasi",keamanan:"Keamanan sistem",wawasan:"Analisis aktivitas",organisasi:"Organisasi dan tim",integrasi:"Integrasi sistem",pengaturan:"Konfigurasi sistem",acct_sys:"Akun, valuasi, penyimpanan, dan infrastruktur",beranda:"Aktivitas PlanetBintang"})[kategori];
 const endpoint=({repositori:"",kode:"",masalah:"issues",tarik:"pulls",tindakan:"actions/workflows",proyek:"projects",diskusi:"discussions",wiki:"",keamanan:"",wawasan:"commits",organisasi:"",integrasi:"",pengaturan:""})[kategori];
 let dataAktual=[];
 $("judul").textContent=fitur;
