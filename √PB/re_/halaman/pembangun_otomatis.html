@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8ff">
+<meta name="description" content="Pembangun otomatis, inventaris sistem, pemeriksaan integritas, dan pengelolaan hasil pembangunan PlanetBintang.">
+<title>Pembangun Otomatis · PlanetBintang</title>
+<link rel="stylesheet" href="pembangun_otomatis.css">
+<script src="pembangun_otomatis.js" defer></script>
+</head>
+<body>
+<header class="kepala">
+<a class="merek" href="./index.html"><span>√</span> PLANETBINTANG</a>
+<nav><a href="./index.html">Beranda</a><a href="./akun_pengguna.html">Akun</a><a href="../DOKUMENTASI_PEMBANGUN_OTOMATIS.md">Dokumentasi</a></nav>
+</header>
+<main class="wadah">
+<section class="pengantar">
+<div><p class="alis">√PB / REIC / PEMBANGUNAN</p><h1>Pembangun Otomatis dan Inventaris Sistem</h1><p class="ringkas">Pindai struktur repositori, temukan komponen yang tersedia, periksa kelengkapan berkas, susun daftar hasil pembangunan, dan kelola status berdasarkan bukti pemeriksaan.</p></div>
+<div class="status" id="status_koneksi"><span class="titik"></span><span>Menyiapkan pemeriksaan</span></div>
+</section>
+<section class="kendali">
+<button id="jalankan_pemindaian" class="utama" type="button">Jalankan pembangunan dan pemindaian</button>
+<button id="unduh_inventaris" type="button" disabled>Unduh daftar data</button>
+<button id="periksa_layanan" type="button">Periksa layanan backend</button>
+<span id="waktu_pemeriksaan">Belum ada pemeriksaan</span>
+</section>
+<section class="angka" aria-label="Ringkasan inventaris">
+<article><span>Berkas ditemukan</span><strong id="jumlah_berkas">—</strong></article>
+<article><span>Kelompok sistem</span><strong id="jumlah_sistem">—</strong></article>
+<article><span>Berkas lengkap</span><strong id="jumlah_lengkap">—</strong></article>
+<article><span>Masalah pemeriksaan</span><strong id="jumlah_masalah">—</strong></article>
+</section>
+<section class="panel">
+<div class="panel_kepala"><div><p class="alis">HASIL PEMBANGUNAN</p><h2>Daftar sistem terdeteksi</h2><p>Daftar dibuat dari pohon berkas cabang <b>io</b>. Status tidak dinaikkan menjadi aktif tanpa pemeriksaan layanan yang berhasil.</p></div><input id="cari_sistem" type="search" placeholder="Cari sistem atau berkas…" aria-label="Cari sistem atau berkas"></div>
+<div class="filter"><select id="filter_status" aria-label="Saring status"><option value="">Semua status</option><option value="terdeteksi">Terdeteksi</option><option value="lengkap">Berkas lengkap</option><option value="aktif">Aktif teruji</option><option value="perlu_perbaikan">Perlu perbaikan</option></select><select id="filter_kategori" aria-label="Saring kategori"><option value="">Semua kategori</option><option value="halaman">Halaman</option><option value="mesin">Mesin</option><option value="aset">Aset</option><option value="data">Data</option><option value="dokumentasi">Dokumentasi</option><option value="lainnya">Lainnya</option></select></div>
+<div id="daftar_sistem" class="daftar"><div class="kosong">Menunggu pemindaian repositori…</div></div>
+</section>
+<section class="panel">
+<div class="panel_kepala"><div><p class="alis">PEMERIKSAAN INTEGRITAS</p><h2>Hasil validasi pembangunan</h2><p>Validasi mencakup keberadaan berkas inti, konsistensi ekstensi, dan respons layanan jika tersedia.</p></div></div>
+<div id="hasil_validasi" class="validasi"><p>Belum diperiksa.</p></div>
+</section>
+<section class="panel">
+<div class="panel_kepala"><div><p class="alis">PENGELOLAAN</p><h2>Daftar data pembangunan</h2><p>Inventaris yang diunduh berisi waktu pemindaian, cabang sumber, kelompok sistem, jalur berkas, SHA berkas, dan hasil validasi.</p></div></div>
+<div class="catatan"><b>Ketentuan status:</b> Terdeteksi berarti berkas ditemukan; Berkas lengkap berarti pasangan berkas inti tersedia; Aktif teruji hanya diberikan untuk layanan yang merespons pemeriksaan kesehatan; Perlu perbaikan berarti pemeriksaan menemukan kekurangan. Status ini tidak menggantikan pengujian fungsional menyeluruh.</div>
+</section>
+</main>
+<footer>√ PlanetBintang · Pusat pembangunan dan manajemen sistem · Cabang io</footer>
+</body>
+</html>
