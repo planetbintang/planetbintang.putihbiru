@@ -106,3 +106,4 @@ document.querySelectorAll("button:not([type])").forEach(b=>b.type="button");
 window.PBPlatform=Object.assign(window.PBPlatform||{},{versi:"Penyempurnaan antarmuka",beriPesan,
  periksaKoneksi:async(url)=>{try{const r=await fetch(url,{method:"HEAD",mode:"cors",cache:"no-store"});return{tersambung:r.ok,status:r.status}}catch(_){return{tersambung:false,status:0}}}});
 })();
+(()=>{if(document.querySelector("script[data-pb-akun]"))return;const s=document.createElement("script");s.src="../integrasi_akun_reic.js";s.defer=true;s.dataset.pbAkun="aktif";document.head.append(s)})();
