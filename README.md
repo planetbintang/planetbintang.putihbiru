@@ -1,52 +1,49 @@
 # Dokumentasi Sistem PlanetBintang PutihBiru
 
-Pusat dokumentasi memuat dokumentasi sistem berbahasa Indonesia, indeks pencarian, ilustrasi vektor, serta 224 dokumen lintas 56 repositori yang masing-masing membahas jenis isi, jenis sistem, kegunaan, dan integrasi kode. Dokumentasi terbaru menambahkan sepuluh pembahasan fitur lintas repositori untuk planetbintang.io, planetbintang.com, publikasi GitHub Pages, lingkungan .L, PBKI, antarmuka, penyimpanan, keamanan, API, monitoring, dan peta ketergantungan.
+Repositori ini memuat sistem utama PlanetBintang PutihBiru, antarmuka, dokumentasi teknis, aset visual, pemetaan repositori, dan komponen pengembangan. Situs sumber diterbitkan dari cabang `io`.
 
-Sumber gambar katalog diperiksa pada repositori `planetbintang/PB_INTI_CIPTAAN` cabang `io`. Seluruh 19 jalur gambar sumber yang tercatat pada `planetbintang/data_vektor.json` berhasil ditemukan. Sepuluh ilustrasi vektor dokumentasi baru disimpan pada `gambar_vektor_dokumentasi/`.
+## Berkas dan pusat konfigurasi
 
-Situs ini diterbitkan dari cabang `io`. Perubahan dilakukan langsung pada berkas repositori; tidak ada GitHub Actions workflow yang dibuat.
+- `index.html` — halaman utama sistem.
+- `aset/` — gaya tampilan, aset, dan logika antarmuka.
+- `√PB/` — ruang sistem PB yang dipertahankan sesuai struktur repositori.
+- `pebe` — berkas pusat pemetaan host dengan format baris seperti berkas hosts.
+- `dokumentasi/` — dokumentasi protokol, domain, DNS, penyimpanan, keamanan, dan sistem.
+- `tests/` — pemeriksaan struktur halaman dan aset lokal.
 
-Buka `index.html` untuk memulai.
+PEBE menyimpan pemetaan host yang telah diverifikasi. Baris domain publik tetap berupa komentar sampai alamat IP server dikonfirmasi. Berkas ini tidak mengaktifkan DNS, tidak mengubah resolver sistem operasi, dan tidak membuktikan bahwa server atau domain telah terhubung.
 
+## Pemeriksaan lokal
 
-## Dokumentasi lintas repositori
+Jalankan pemeriksaan dari direktori akar repositori:
 
-Indeks dokumentasi lintas repositori ditampilkan pada halaman utama. Setiap repositori yang termasuk cakupan memiliki empat berkas di `dokumentasi_planetbintang/`: `jenis_isi.md`, `jenis_sistem.md`, `kegunaan.md`, dan `integrasi_kode.md`. Repositori yang namanya tepat satu huruf A–Z atau satu angka 0–9 dikecualikan. Kode dalam blok dokumentasi merupakan potongan JavaScript yang dapat dijalankan di peramban; kode tersebut bukan bukti bahwa koneksi backend telah aktif.
+```sh
+python tests/validate_site.py
+```
 
+Jika Node.js tersedia, periksa sintaks berkas JavaScript yang berubah:
 
-# Panduan pengujian dan publikasi PlanetBintang PutihBiru
+```sh
+node --check jalur/berkas.js
+```
 
-## Alur perubahan yang disarankan
+Lakukan pemeriksaan tautan, tampilan desktop dan ponsel, konsol peramban, serta perilaku utama sebelum publikasi.
 
-1. Kerjakan perubahan pada cabang pengembangan atau cabang kerja.
-2. Jalankan pemeriksaan lokal: python tests/validate_site.py.
-3. Periksa sintaks berkas JavaScript dengan Node.js: node --check nama-berkas.js.
-4. Tinjau perubahan dan pastikan berkas lama yang tidak terkait tidak ikut berubah.
-5. Gabungkan perubahan ke cabang io setelah pemeriksaan lulus.
-6. Periksa hasil situs pada desktop dan ponsel setelah publikasi.
+## Publikasi
 
-## Pemeriksaan otomatis
+Cabang sumber yang digunakan adalah `io`. Perubahan dapat dipublikasikan melalui mekanisme hosting yang telah dikonfigurasi untuk repositori ini. Pastikan direktori publikasi benar, domain mengarah ke penyedia yang tepat, sertifikat TLS valid, dan berkas lama tidak tertimpa.
 
-GitHub Actions menjalankan pemeriksaan struktur HTML, referensi aset lokal, jangkar halaman, dan sintaks seluruh berkas JavaScript setiap ada push atau pull request ke io. Pemeriksaan ini adalah gerbang kualitas statis; bukan pengganti uji browser, uji keamanan, atau uji beban.
+Pekerjaan ini tidak membuat atau menjalankan GitHub Actions. Status hosting, DNS, sertifikat TLS, dan penerbitan harus diperiksa pada penyedia masing-masing; keberadaan kode di repositori bukan bukti bahwa layanan tersebut aktif.
 
-## Publikasi melalui Plesk
+## Batas integrasi
 
-1. Pastikan domain dan direktori dokumen web yang benar sudah tersedia di Plesk.
-2. Buka Websites & Domains → Git lalu hubungkan repositori planetbintang/planetbintang.putihbiru.
-3. Pilih cabang io dan direktori publikasi yang sesuai dengan konfigurasi domain (umumnya httpdocs, tetapi verifikasi sebelum memilih).
-4. Atur deployment setelah memastikan pemetaan direktori tidak menimpa berkas situs lain.
-5. Lakukan deployment, lalu buka domain melalui HTTPS dan uji halaman utama, tautan, gambar, editor, serta dokumentasi.
-6. Periksa log deployment dan log server jika ada berkas yang tidak termuat.
-
-Konfigurasi Plesk, domain, sertifikat TLS, kredensial, dan status deployment tidak dapat disimpulkan dari isi repositori. Panduan ini tidak mengklaim bahwa hosting sudah terhubung.
-
-## Batas fitur Studio Kode saat ini
-
-Studio Kode PB saat ini adalah editor sisi peramban. Draf disimpan pada localStorage perangkat pengguna; ekspor proyek menghasilkan berkas JSON. Pratinjau berjalan di iframe bersandbox. Editor ini belum menulis langsung ke GitHub, belum menjalankan kode server-side, belum menyediakan kolaborasi multi-pengguna, dan belum menerbitkan perubahan ke Plesk. Fitur tersebut memerlukan backend terautentikasi, kontrol akses, validasi input, pencatatan audit, serta konfigurasi deployment yang aman.
+Studio Kode PB berjalan di peramban. Draf lokal disimpan pada `localStorage`, ekspor proyek menghasilkan berkas, dan pratinjau berjalan dalam iframe bersandbox. Editor belum menulis langsung ke GitHub, belum menjalankan kode server-side, dan belum menerbitkan perubahan ke server produksi. Operasi tersebut memerlukan backend terautentikasi, pengendalian izin, validasi jalur, audit, dan pengelolaan rahasia yang aman.
 
 ## Keamanan operasional
 
-- Jangan menaruh token GitHub, kata sandi Plesk, atau rahasia server di HTML/JavaScript yang dikirim ke browser.
-- Operasi tulis repositori harus dilakukan melalui backend dengan token berhak minimum dan pemeriksaan izin per pengguna.
-- Batasi jenis berkas dan ukuran unggahan, validasi jalur, dan cegah path traversal.
-- Uji pemulihan cadangan dan siapkan cara rollback sebelum perubahan produksi.
+- Jangan menyimpan token, kata sandi, kunci privat, atau rahasia server di berkas antarmuka.
+- Gunakan hak akses minimum untuk setiap integrasi.
+- Validasi nama berkas, jalur, ukuran unggahan, dan jenis konten.
+- Cegah path traversal dan injeksi masukan.
+- Pisahkan konfigurasi infrastruktur, data pengguna, dan data publik.
+- Siapkan cadangan serta prosedur pemulihan sebelum perubahan produksi.
