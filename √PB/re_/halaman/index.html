@@ -38,9 +38,38 @@
 <a class="logo" href="./sistem.html?menu=Organisasi%20dan%20Tim&fitur=Profil%20PlanetBintang" aria-label="PlanetBintang"><span>√</span></a>
 <button class="tombol_menu" id="buka_menu" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navigasi_repo">☰</button>
 <div class="global_kiri"><a class="jalur_planetbintang" href="./sistem.html?menu=Beranda&fitur=Ringkasan%20aktivitas">/planetbintang/</a><span>/</span><strong>planetbintang.putihbiru</strong><span>/</span><a class="jalur_protokol" href="./index.html">√ / pb://</a></div>
-<div class="global_kanan"><a href="./sistem.html?menu=Beranda&fitur=Pemberitahuan%20terbaru">Notifikasi</a><a href="./sistem.html?menu=Repositori&fitur=Buat%20repositori%20baru">+</a><span class="avatar">√</span></div>
+<div class="global_kanan"><a href="./sistem.html?menu=Beranda&fitur=Pemberitahuan%20terbaru">Notifikasi</a><a href="./sistem.html?menu=Repositori&fitur=Buat%20repositori%20baru">+</a><button class="tombol_akun" id="buka_masuk" type="button">Masuk</button><button class="tombol_akun utama" id="buka_daftar" type="button">Registrasi</button><span class="avatar" id="avatar_pengguna" aria-label="Akun pengguna">√</span></div>
 </header>
-<div class="bungkus">
+
+<section class="lapisan_akun" id="lapisan_akun" hidden aria-hidden="true">
+ <div class="panel_akun" role="dialog" aria-modal="true" aria-labelledby="judul_akun">
+  <button class="tutup_akun" id="tutup_akun" type="button" aria-label="Tutup">×</button>
+  <p class="label_akun">PLANETBINTANG · REIC</p>
+  <h2 id="judul_akun">Masuk ke akun</h2>
+  <p class="keterangan_akun">Gunakan alamat email untuk mengakses ruang kerja dan menyimpan aktivitas akun.</p>
+  <div class="pilihan_akun" role="tablist" aria-label="Jenis akses">
+   <button type="button" class="aktif" data-mode="masuk" role="tab" aria-selected="true">Masuk</button>
+   <button type="button" data-mode="daftar" role="tab" aria-selected="false">Registrasi</button>
+  </div>
+  <form id="form_akun" novalidate>
+   <label for="nama_akun" id="label_nama_akun" hidden>Nama pengguna</label>
+   <input id="nama_akun" name="nama" autocomplete="name" placeholder="Nama lengkap" hidden>
+   <label for="email_akun">Alamat email</label>
+   <input id="email_akun" name="email" type="email" autocomplete="email" placeholder="nama@contoh.com" required>
+   <label for="sandi_akun">Kata sandi</label>
+   <input id="sandi_akun" name="kata_sandi" type="password" autocomplete="current-password" minlength="10" placeholder="Minimal 10 karakter" required>
+   <button class="kirim_akun" id="kirim_akun" type="submit">Masuk</button>
+  </form>
+  <button class="lupa_sandi" id="lupa_sandi" type="button">Lupa kata sandi?</button>
+  <p class="status_akun" id="status_akun" role="status" aria-live="polite">Menghubungkan layanan autentikasi…</p>
+  <div class="catatan_keamanan">Kata sandi tidak disimpan di peramban. Autentikasi dan data akun memerlukan layanan backend REIC.</div>
+ </div>
+</section>
+<section class="ringkasan_akun" id="ringkasan_akun" hidden>
+ <div><strong id="nama_pengguna_aktif">Pengguna</strong><span id="email_pengguna_aktif"></span></div>
+ <button id="keluar_akun" type="button">Keluar</button>
+</section>
+\n<div class="bungkus">
 <section class="kepala_repo">
 <div class="judul_repo"><span class="ikon_repo">▤</span><div><div class="pemilik_repo"><a href="./sistem.html?menu=Organisasi%20dan%20Tim&fitur=Profil%20PlanetBintang">planetbintang</a><span>/</span><strong>planetbintang.putihbiru</strong><span class="publik">Publik</span></div><p id="deskripsi_repo">Repositori sistem PlanetBintang · pusat tampilan dan publikasi.</p></div></div>
 <div class="aksi_repo"><a class="tombol_ringan" href="./sistem.html?menu=Repositori&fitur=Ringkasan%20repositori">Lihat di PlanetBintang ↗</a><a class="tombol_ringan" href="./sistem.html?menu=Repositori&fitur=Repositori%20fork">Fork</a><a class="tombol_ringan" href="./sistem.html?menu=Wawasan&fitur=Repositori%20berbintang">☆ Star</a></div>
@@ -95,6 +124,6 @@
 </div>
 <footer class="kaki_global"><span>√ PlanetBintang</span><span>Antarmuka repositori · Cabang io</span><a href="./sistem.html?menu=Beranda&fitur=Ringkasan%20aktivitas">Beranda Sistem</a></footer>
 </div>
-<script src="../../../aset/pusat_repositori_terintegrasi.js" defer></script>
+<script src="../autentikasi_reic.js" defer></script>\n<script src="../../../aset/pusat_repositori_terintegrasi.js" defer></script>
 </body>
 </html>
