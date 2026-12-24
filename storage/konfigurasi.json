@@ -13,5 +13,7 @@
     "Pisahkan data publik dan terbatas",
     "Jangan menyimpan rahasia autentikasi di repositori publik",
     "Verifikasi cadangan sebelum pemulihan"
-  ]
+  ],
+  "indeks_utama": "storage/indeks_halaman.json",
+  "direktori_data_lama_dihapus": true
 }
