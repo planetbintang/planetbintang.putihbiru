@@ -6,3 +6,5 @@ CREATE TABLE IF NOT EXISTS dokumentasi_sesi(id INTEGER PRIMARY KEY AUTOINCREMENT
 CREATE INDEX IF NOT EXISTS indeks_dokumentasi_pengguna ON dokumentasi_sesi(pengguna_id,waktu);
 CREATE TABLE IF NOT EXISTS pekerjaan(id TEXT PRIMARY KEY,pengguna_id INTEGER NOT NULL REFERENCES pengguna(id),jenis TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('menunggu','berjalan','selesai','gagal','dihentikan')),hasil TEXT,dibuat_pada TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,mulai_pada TEXT,selesai_pada TEXT);
 CREATE INDEX IF NOT EXISTS indeks_pekerjaan_status ON pekerjaan(status,dibuat_pada);
+CREATE TABLE IF NOT EXISTS sesi(id TEXT PRIMARY KEY,pengguna_id INTEGER NOT NULL REFERENCES pengguna(id),kadaluarsa INTEGER NOT NULL,dicabut INTEGER NOT NULL DEFAULT 0,dibuat_pada TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS indeks_sesi_pengguna ON sesi(pengguna_id,kadaluarsa);
