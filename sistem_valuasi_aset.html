@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="Sistem register aset dan valuasi keseluruhan PlanetBintang PutihBiru dalam rupiah.">
+<title>Sistem Valuasi Aset | PlanetBintang PutihBiru</title>
+<style>
+:root{color-scheme:light;--biru:#075fc4;--biru2:#eaf4ff;--tinta:#173a61;--garis:#d5e4f2;--latar:#f4f9ff;--merah:#a92d38;--hijau:#176b4a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7fcff,#eaf4ff);color:var(--tinta);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--garis)}.lebar{width:min(1240px,calc(100% - 32px));margin:auto}.kepala{padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}.merek{font-weight:850;letter-spacing:.04em;color:var(--biru)}a{color:var(--biru)}main{padding:24px 0 56px}h1{font-size:clamp(26px,4vw,42px);line-height:1.12;margin:7px 0;color:#0a4f9b}h2{font-size:19px;margin:0 0 12px;color:#0a4f9b}h3{font-size:15px;margin:0 0 8px}.pengantar{max-width:850px;color:#48617b}.status{display:inline-block;padding:4px 9px;border:1px solid #b9d5f0;background:#f0f7ff;border-radius:5px;color:#14599e;font-size:12px;font-weight:750}
+.panel{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:clamp(14px,2vw,22px);margin:14px 0;box-shadow:0 5px 18px #164b7b0a}.ringkasan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.angka{padding:15px;border:1px solid var(--garis);border-radius:8px;background:#fff;min-width:0}.angka small{display:block;color:#58718a;font-size:11px;font-weight:750;text-transform:uppercase}.angka strong{display:block;font-size:clamp(16px,2vw,23px);margin-top:7px;overflow-wrap:anywhere;color:#0b4f95}.angka span{font-size:11px;color:#617991}
+.kendali{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.tombol,button{border:1px solid #a9cbe9;border-radius:7px;background:#f4f9ff;color:#14599e;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}.utama{background:#0969c7;border-color:#0969c7;color:white}.bahaya{color:var(--merah);border-color:#e7c2c6;background:#fff8f8}.tabel_bungkus{overflow:auto;width:100%}table{border-collapse:collapse;width:100%;min-width:780px}th,td{padding:9px 10px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:top}th{background:#f0f7ff;color:#245b91;font-size:12px}td small{color:#60788f}.nilai{white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid_form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bidang{display:flex;flex-direction:column;gap:5px;min-width:0}.bidang label{font-size:12px;font-weight:700;color:#3b5b7a}.bidang input,.bidang select,.bidang textarea{width:100%;min-width:0;padding:10px;border:1px solid #c9d9e8;border-radius:7px;background:#fff;color:#173a61;font:inherit}.bidang textarea{min-height:72px;resize:vertical}.lebar2{grid-column:span 2}.catatan{padding:12px 14px;border-left:3px solid #2586d7;background:#f0f7ff;color:#355878;margin:12px 0}.peringatan{border-left-color:#d18a25;background:#fff9ec}.muted{color:#627a91}.status_teks{font-size:12px;color:#4f6982}.kosong{text-align:center;padding:22px;color:#6a8197}.bawah{font-size:12px;color:#617991;padding:20px 0}.aksi_baris{display:flex;gap:5px;flex-wrap:wrap}.aksi_baris button{padding:5px 8px;font-size:11px}.sembunyi{display:none!important}
+@media(max-width:850px){.ringkasan{grid-template-columns:repeat(2,minmax(0,1fr))}.grid_form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lebar{width:calc(100% - 20px)}.kepala{align-items:flex-start;flex-direction:column}.ringkasan{gap:7px}.angka{padding:11px}.grid_form{grid-template-columns:1fr}.lebar2{grid-column:auto}.panel{padding:13px}main{padding-top:16px}}
+@media print{body{background:white}.kendali,form,.aksi_baris,.bawah a{display:none!important}.panel{box-shadow:none;break-inside:avoid}.lebar{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="lebar kepala"><div><div class="merek">√PB · PLANETBINTANG PUTIHBIRU</div><small class="muted">SISTEM REGISTER ASET DAN VALUASI</small></div><a href="./index.html">Kembali ke sistem utama</a></div></header>
+<main class="lebar">
+<div class="status">SISTEM AKTIF DI PERAMBAN INI · PENYIMPANAN LOKAL</div>
+<h1>Valuasi Keseluruhan Aset</h1>
+<p class="pengantar">Pusat pencatatan aset, kewajiban, bukti kepemilikan, estimasi biaya penggantian, pendekatan pasar, dan pendekatan pendapatan untuk PlanetBintang dan PutihBiru. Seluruh perhitungan dinyatakan dalam rupiah dan dapat diperbarui melalui register.</p>
+<div class="catatan peringatan"><b>Batas status nilai:</b> Sistem ini merupakan perangkat kerja operasional, bukan penilai publik, audit keuangan, atau pengesahan legal. Nilai awal perangkat lunak merupakan rentang estimasi biaya penggantian dari dokumentasi yang telah dibuat. Angka tersebut bukan nilai pasar, nilai ekuitas, harga jual, atau kekayaan bersih. Nilai aset lain yang belum didukung bukti tetap kosong dan tidak dianggap nol.</div>
+<section class="ringkasan" aria-label="Ringkasan valuasi">
+<div class="angka"><small>Biaya penggantian minimum</small><strong id="totalMin">—</strong><span>Jumlah nilai minimum yang tercatat</span></div>
+<div class="angka"><small>Biaya penggantian maksimum</small><strong id="totalMaks">—</strong><span>Jumlah nilai maksimum yang tercatat</span></div>
+<div class="angka"><small>Aset terdaftar</small><strong id="jumlahAset">0</strong><span id="jumlahAsetKeterangan">Termasuk estimasi awal</span></div>
+<div class="angka"><small>Kewajiban terdaftar</small><strong id="jumlahUtang">0</strong><span>Jumlah catatan kewajiban</span></div>
+</section>
+<section class="panel"><h2>Ringkasan per entitas</h2><div class="tabel_bungkus"><table><thead><tr><th>Entitas</th><th>Aset minimum</th><th>Aset maksimum</th><th>Kewajiban minimum</th><th>Kewajiban maksimum</th><th>Rentang bersih indikatif</th></tr></thead><tbody id="ringkasanEntitas"></tbody></table></div><p class="status_teks">Rentang bersih hanya ditampilkan jika seluruh catatan yang relevan memiliki rentang nilai. Jangan menafsirkan nilai kosong sebagai nol.</p></section>
+<section class="panel"><h2>Register aset dan kewajiban</h2><div class="kendali"><input id="cari" type="search" placeholder="Cari nama aset, entitas, atau kategori" aria-label="Cari register" style="flex:1;min-width:210px;padding:10px;border:1px solid #c9d9e8;border-radius:7px"><select id="filterEntitas" aria-label="Saring entitas"><option value="">Semua entitas</option><option>PlanetBintang</option><option>PutihBiru</option><option>Gabungan</option></select><select id="filterJenis" aria-label="Saring jenis"><option value="">Aset dan kewajiban</option><option value="aset">Aset</option><option value="kewajiban">Kewajiban</option></select><button type="button" id="tambahBaru" class="utama">Tambah catatan</button><button type="button" id="cetak">Cetak laporan</button></div>
+<div class="tabel_bungkus"><table><thead><tr><th>Nama dan kategori</th><th>Entitas</th><th>Jenis</th><th>Metode/basis</th><th>Nilai minimum</th><th>Nilai maksimum</th><th>Status bukti</th><th>Tindakan</th></tr></thead><tbody id="daftarRegister"></tbody></table></div><p class="status_teks" id="statusData" aria-live="polite"></p></section>
+<section class="panel" id="formPanel"><h2 id="judulForm">Tambah aset atau kewajiban</h2><form id="formCatatan"><input type="hidden" id="catatanId"><div class="grid_form">
+<div class="bidang"><label for="nama">Nama catatan</label><input id="nama" required maxlength="120" placeholder="Contoh: Sistem inti PlanetBintang"></div>
+<div class="bidang"><label for="entitas">Entitas</label><select id="entitas"><option>PlanetBintang</option><option>PutihBiru</option><option>Gabungan</option></select></div>
+<div class="bidang"><label for="jenis">Jenis</label><select id="jenis"><option value="aset">Aset</option><option value="kewajiban">Kewajiban</option></select></div>
+<div class="bidang"><label for="kategori">Kategori</label><select id="kategori"><option>Perangkat lunak</option><option>Protokol dan runtime</option><option>Merek dan kekayaan intelektual</option><option>Domain dan akun digital</option><option>Perangkat keras</option><option>Kas dan setara kas</option><option>Piutang dan kontrak</option><option>Properti</option><option>Utang dan kewajiban</option><option>Lainnya</option></select></div>
+<div class="bidang"><label for="metode">Metode atau dasar nilai</label><select id="metode"><option>Biaya penggantian</option><option>Pendekatan pasar</option><option>Pendekatan pendapatan</option><option>Nilai tercatat</option><option>Nilai nominal</option><option>Belum ditentukan</option></select></div>
+<div class="bidang"><label for="nilaiMin">Nilai minimum (Rp)</label><input id="nilaiMin" type="number" min="0" step="1" placeholder="Kosong = belum dinilai"></div>
+<div class="bidang"><label for="nilaiMaks">Nilai maksimum (Rp)</label><input id="nilaiMaks" type="number" min="0" step="1" placeholder="Kosong = belum dinilai"></div>
+<div class="bidang"><label for="statusBukti">Status bukti</label><select id="statusBukti"><option>Estimasi awal</option><option>Menunggu bukti</option><option>Bukti sebagian</option><option>Terverifikasi internal</option><option>Diperiksa penilai independen</option></select></div>
+<div class="bidang"><label for="tanggal">Tanggal penilaian</label><input id="tanggal" type="date"></div>
+<div class="bidang"><label for="sumber">Sumber atau nomor bukti</label><input id="sumber" maxlength="180" placeholder="Tautan, faktur, kontrak, atau dokumen"></div>
+<div class="bidang lebar2"><label for="catatan">Catatan, asumsi, dan batasan</label><textarea id="catatan" maxlength="1200" placeholder="Dasar perhitungan, jam kerja, tarif, masa manfaat, hak, dan risiko penghitungan ganda"></textarea></div>
+</div><div class="kendali"><button class="utama" type="submit">Simpan catatan</button><button type="button" id="batalEdit">Batal</button></div></form></section>
+<section class="panel"><h2>Pengelolaan data dan jejak kerja</h2><p class="muted">Data register disimpan pada penyimpanan lokal peramban/perangkat ini. Data tidak otomatis tersinkron ke server atau perangkat lain. Ekspor cadangan secara berkala dan simpan di tempat yang dikendalikan pemilik.</p><div class="kendali"><button type="button" id="eksporJson">Ekspor cadangan JSON</button><button type="button" id="eksporCsv">Ekspor register CSV</button><label class="tombol" for="imporJson">Impor cadangan JSON</label><input class="sembunyi" type="file" id="imporJson" accept="application/json,.json"><button type="button" id="pulihkanAwal" class="bahaya">Pulihkan data awal</button></div><p id="pesanSistem" class="status_teks" aria-live="polite">Sistem siap. Catatan awal dapat diubah atau dihapus sesuai bukti terbaru.</p></section>
+<section class="panel"><h2>Prosedur pengesahan nilai keseluruhan</h2><ol><li>Tetapkan entitas pemilik dan tanggal penilaian untuk setiap aset.</li><li>Lengkapi register dengan bukti penciptaan, kepemilikan, pembelian, kontrak, lisensi, dan kewajiban.</li><li>Ukur biaya penggantian berdasarkan jam kerja aktual, tarif yang dapat dipertanggungjawabkan, biaya pihak ketiga, dan keusangan yang diuji.</li><li>Gunakan pembanding pasar atau proyeksi arus kas hanya jika data transaksi, pendapatan, margin, risiko, dan tingkat diskonto tersedia.</li><li>Hapus penghitungan ganda antarprotokol, runtime, aplikasi, merek, dan hak penggunaan.</li><li>Rekonsiliasi nilai aset dan kewajiban. Bedakan nilai aset, nilai perusahaan, Enterprise Value, dan nilai ekuitas.</li><li>Mintakan pemeriksaan penilai independen sesuai tujuan penggunaan laporan dan standar yang berlaku.</li></ol><div class="catatan">Nilai resmi untuk transaksi, laporan keuangan, perpajakan, pembiayaan, atau sengketa harus ditetapkan melalui penugasan profesional dengan bukti primer yang memadai.</div></section>
+<footer class="bawah">PLANETBINTANG × PUTIHBIRU · REGISTER VALUASI DALAM RUPIAH · <a href="./dokumentasi/planetbintang_io/penilaian_aset_dan_valuasi_legal_planetbintang_putihbiru.html">Buka dokumentasi metode dan dasar legal</a></footer>
+</main>
+<script>
+(function(){
+'use strict';
+const KUNCI='pb_sistem_valuasi_aset_v1';
+const awal=[
+{id:'pb01',nama:'Arsitektur, repositori, dan integrasi inti',entitas:'PlanetBintang',jenis:'aset',kategori:'Perangkat lunak',metode:'Biaya penggantian',min:24000000,maks:96000000,status:'Estimasi awal',tanggal:'2026-12-25',sumber:'Dokumentasi valuasi PlanetBintang PutihBiru',catatan:'Asumsi 160–320 jam × Rp150.000–Rp300.000 per jam. Jam belum diverifikasi dengan catatan kerja.'},
+{id:'pb02',nama:'PB Protocol dan ekstensi internal',entitas:'PlanetBintang',jenis:'aset',kategori:'Protokol dan runtime',metode:'Biaya penggantian',min:18000000,maks:72000000,status:'Estimasi awal',tanggal:'2026-12-25',sumber:'Dokumentasi valuasi PlanetBintang PutihBiru',catatan:'Asumsi 120–240 jam × Rp150.000–Rp300.000 per jam. Hak dan biaya aktual belum diverifikasi.'},
+{id:'pb03',nama:'√ OS, runtime, dan antarmuka',entitas:'PlanetBintang',jenis:'aset',kategori:'Perangkat lunak',metode:'Biaya penggantian',min:36000000,maks:144000000,status:'Estimasi awal',tanggal:'2026-12-25',sumber:'Dokumentasi valuasi PlanetBintang PutihBiru',catatan:'Asumsi 240–480 jam × Rp150.000–Rp300.000 per jam. Jam belum diverifikasi.'},
+{id:'pb04',nama:'Layanan, keamanan, integrasi, dan pengujian',entitas:'PlanetBintang',jenis:'aset',kategori:'Perangkat lunak',metode:'Biaya penggantian',min:24000000,maks:96000000,status:'Estimasi awal',tanggal:'2026-12-25',sumber:'Dokumentasi valuasi PlanetBintang PutihBiru',catatan:'Asumsi 160–320 jam × Rp150.000–Rp300.000 per jam. Belum termasuk faktor keusangan.'},
+{id:'pu01',nama:'Aplikasi, halaman, dan antarmuka PutihBiru',entitas:'PutihBiru',jenis:'aset',kategori:'Perangkat lunak',metode:'Biaya penggantian',min:30000000,maks:132000000,status:'Estimasi awal',tanggal:'2026-12-25',sumber:'Dokumentasi valuasi PlanetBintang PutihBiru',catatan:'Asumsi 200–440 jam × Rp150.000–Rp300.000 per jam. Jam belum diverifikasi.'},
+{id:'pu02',nama:'Dokumentasi, rancangan merek, dan integrasi',entitas:'PutihBiru',jenis:'aset',kategori:'Merek dan kekayaan intelektual',metode:'Biaya penggantian',min:18000000,maks:72000000,status:'Estimasi awal',tanggal:'2026-12-25',sumber:'Dokumentasi valuasi PlanetBintang PutihBiru',catatan:'Asumsi 120–240 jam × Rp150.000–Rp300.000 per jam. Bukan valuasi moneter merek.'},
+{id:'pu03',nama:'Pengujian, perbaikan, dan penerapan',entitas:'PutihBiru',jenis:'aset',kategori:'Perangkat lunak',metode:'Biaya penggantian',min:12000000,maks:48000000,status:'Estimasi awal',tanggal:'2026-12-25',sumber:'Dokumentasi valuasi PlanetBintang PutihBiru',catatan:'Asumsi 80–160 jam × Rp150.000–Rp300.000 per jam.'}
+];
+let data=muat();
+const el=id=>document.getElementById(id);
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const angka=n=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(n);
+function muat(){try{const x=JSON.parse(localStorage.getItem(KUNCI));return Array.isArray(x)?x:salinAwal()}catch(e){return salinAwal()}}
+function salinAwal(){return awal.map(x=>({...x}))}
+function simpan(){try{localStorage.setItem(KUNCI,JSON.stringify(data));el('pesanSistem').textContent='Data tersimpan pada penyimpanan lokal peramban ini.'}catch(e){el('pesanSistem').textContent='Penyimpanan lokal tidak tersedia atau penuh. Segera ekspor cadangan.'}}
+function jumlah(filter){return data.filter(x=>x.jenis===filter)}
+function total(list,k){return list.reduce((s,x)=>s+(Number.isFinite(Number(x[k]))?Number(x[k]):0),0)}
+function ringkas(){
+const aset=jumlah('aset'),utang=jumlah('kewajiban');
+el('totalMin').textContent=rupiah(total(aset,'min'));el('totalMaks').textContent=rupiah(total(aset,'maks'));
+el('jumlahAset').textContent=aset.length;el('jumlahUtang').textContent=utang.length;
+el('jumlahAsetKeterangan').textContent=aset.filter(x=>x.status==='Estimasi awal').length+' catatan masih berupa estimasi awal';
+const badan=['PlanetBintang','PutihBiru','Gabungan'].map(n=>{
+const a=aset.filter(x=>x.entitas===n),u=utang.filter(x=>x.entitas===n);
+const amin=total(a,'min'),amaks=total(a,'maks'),umin=total(u,'min'),umaks=total(u,'maks');
+const lengkap=[...a,...u].every(x=>x.min!==null&&x.min!==''&&x.maks!==null&&x.maks!=='');
+const bersih=lengkap?rupiah(amin-umaks)+' s.d. '+rupiah(amaks-umin):'Belum lengkap';
+return '<tr><td><b>'+aman(n)+'</b></td><td class="nilai">'+rupiah(amin)+'</td><td class="nilai">'+rupiah(amaks)+'</td><td class="nilai">'+rupiah(umin)+'</td><td class="nilai">'+rupiah(umaks)+'</td><td>'+bersih+'</td></tr>'
+}).join('');
+el('ringkasanEntitas').innerHTML=badan;
+}
+function aman(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gambar(){
+const q=el('cari').value.toLowerCase(),ent=el('filterEntitas').value,jenis=el('filterJenis').value;
+const hasil=data.filter(x=>(!ent||x.entitas===ent)&&(!jenis||x.jenis===jenis)&&[x.nama,x.kategori,x.entitas,x.sumber].join(' ').toLowerCase().includes(q));
+el('daftarRegister').innerHTML=hasil.length?hasil.map(x=>'<tr><td><b>'+aman(x.nama)+'</b><br><small>'+aman(x.kategori)+'</small></td><td>'+aman(x.entitas)+'</td><td>'+ (x.jenis==='aset'?'Aset':'Kewajiban')+'</td><td>'+aman(x.metode)+'</td><td class="nilai">'+(x.min===''||x.min==null?'Belum dinilai':rupiah(Number(x.min)))+'</td><td class="nilai">'+(x.maks===''||x.maks==null?'Belum dinilai':rupiah(Number(x.maks)))+'</td><td>'+aman(x.status)+'</td><td><div class="aksi_baris"><button data-ubah="'+aman(x.id)+'">Ubah</button><button class="bahaya" data-hapus="'+aman(x.id)+'">Hapus</button></div></td></tr>').join(''):'<tr><td colspan="8" class="kosong">Tidak ada catatan yang cocok.</td></tr>';
+el('statusData').textContent='Menampilkan '+hasil.length+' dari '+data.length+' catatan.';
+}
+function render(){ringkas();gambar()}
+function kosongkan(){el('formCatatan').reset();el('catatanId').value='';el('tanggal').value='2026-12-25';el('judulForm').textContent='Tambah aset atau kewajiban'}
+function isiForm(x){el('catatanId').value=x.id;['nama','entitas','jenis','kategori','metode','statusBukti','tanggal','sumber','catatan'].forEach(k=>{const id=k==='statusBukti'?'statusBukti':k;el(id).value=x[k]??''});el('nilaiMin').value=x.min??'';el('nilaiMaks').value=x.maks??'';el('judulForm').textContent='Ubah catatan aset atau kewajiban';el('formPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+el('formCatatan').addEventListener('submit',e=>{e.preventDefault();const id=el('catatanId').value;const min=el('nilaiMin').value,maks=el('nilaiMaks').value;if(min!==''&&maks!==''&&Number(min)>Number(maks)){el('pesanSistem').textContent='Nilai minimum tidak boleh melebihi nilai maksimum.';return}
+const x={id:id||'catatan_'+Date.now().toString(36),nama:el('nama').value.trim(),entitas:el('entitas').value,jenis:el('jenis').value,kategori:el('kategori').value,metode:el('metode').value,min:min===''?'':Number(min),maks:maks===''?'':Number(maks),status:el('statusBukti').value,tanggal:el('tanggal').value,sumber:el('sumber').value.trim(),catatan:el('catatan').value.trim()};
+if(id){const i=data.findIndex(a=>a.id===id);if(i>=0)data[i]=x}else data.push(x);simpan();kosongkan();render()});
+el('daftarRegister').addEventListener('click',e=>{const u=e.target.closest('[data-ubah]'),h=e.target.closest('[data-hapus]');if(u){const x=data.find(a=>a.id===u.dataset.ubah);if(x)isiForm(x)}if(h){const x=data.find(a=>a.id===h.dataset.hapus);if(x&&confirm('Hapus catatan '+x.nama+'?')){data=data.filter(a=>a.id!==x.id);simpan();render()}}});
+['cari','filterEntitas','filterJenis'].forEach(id=>el(id).addEventListener(id==='cari'?'input':'change',gambar));
+el('tambahBaru').addEventListener('click',()=>{kosongkan();el('formPanel').scrollIntoView({behavior:'smooth'})});el('batalEdit').addEventListener('click',kosongkan);el('cetak').addEventListener('click',()=>window.print());
+function unduh(nama,isi,jenis){const b=new Blob([isi],{type:jenis}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nama;a.click();URL.revokeObjectURL(u)}
+el('eksporJson').addEventListener('click',()=>unduh('cadangan_valuasi_planetbintang_putihbiru.json',JSON.stringify({versi:1,dibuat:new Date().toISOString(),mata_uang:'IDR',catatan:data},null,2),'application/json'));
+el('eksporCsv').addEventListener('click',()=>{const kolom=['id','nama','entitas','jenis','kategori','metode','min','maks','status','tanggal','sumber','catatan'];const kutip=v=>'"'+String(v??'').replace(/"/g,'""')+'"';unduh('register_valuasi_planetbintang_putihbiru.csv',[kolom.join(','),...data.map(x=>kolom.map(k=>kutip(x[k])).join(','))].join('\r\n'),'text/csv;charset=utf-8')});
+el('imporJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),arr=Array.isArray(obj)?obj:obj.catatan;if(!Array.isArray(arr)||!arr.every(x=>x&&typeof x.nama==='string'&&['aset','kewajiban'].includes(x.jenis)))throw Error('Struktur cadangan tidak sesuai');if(confirm('Ganti seluruh register saat ini dengan '+arr.length+' catatan dari berkas?')){data=arr;simpan();render();el('pesanSistem').textContent='Cadangan berhasil dimuat ke penyimpanan lokal.'}}catch(err){el('pesanSistem').textContent='Impor gagal: '+err.message}e.target.value=''});
+el('pulihkanAwal').addEventListener('click',()=>{if(confirm('Pulihkan tujuh catatan estimasi awal? Catatan yang ada akan diganti. Ekspor cadangan sebelum melanjutkan.')){data=salinAwal();simpan();kosongkan();render()}});
+if(!localStorage.getItem(KUNCI))simpan();el('tanggal').value='2026-12-25';render();
+})();
+</script>
+</body></html>
