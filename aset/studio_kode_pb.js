@@ -25,8 +25,8 @@ const inlineCss="<style>"+css.replace(/<\/style/gi,"<\\/style")+"</style>";
 const inlineJs="<script>"+js.replace(/<\/script/gi,"<\\/script")+"<\/script>";
 const cssLink=/<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["'](?:\.\/)?style\.css["'])[^>]*>/gi;
 const jsTag=/<script\b(?=[^>]*\bsrc=["'](?:\.\/)?script\.js["'])[^>]*>\s*<\/script>/gi;
-if(css){if(cssLink.test(html)){cssLink.lastIndex=0;html=html.replace(cssLink,inlineCss)}else if(!/<style\b/i.test(html))html=html.replace(/<\/head>/i,inlineCss+"</head>")}
-if(js){if(jsTag.test(html)){jsTag.lastIndex=0;html=html.replace(jsTag,inlineJs)}else if(!/<script\b/i.test(html))html=html.replace(/<\/body>/i,inlineJs+"</body>")}
+if(css){if(cssLink.test(html)){cssLink.lastIndex=0;html=html.replace(cssLink,inlineCss)}else html=html.replace(/<\/head>/i,inlineCss+"</head>")}
+if(js){if(jsTag.test(html)){jsTag.lastIndex=0;html=html.replace(jsTag,inlineJs)}else html=html.replace(/<\/body>/i,inlineJs+"</body>")}
 const frame=$("#skFrame");frame.srcdoc=html;note("Pratinjau diperbarui menggunakan berkas lokal. Kode berjalan di bingkai terisolasi.");}
 function safeName(v){return /^[\p{L}\p{N}._-]+$/u.test(v)&&v!=="."&&v!==".."&&v.length<=100}
 function exportProject(){files[active]=$("#skCode").value;const payload={format:"planetbintang-studio-v1",exportedAt:new Date().toISOString(),files};download("planetbintang-proyek.json",JSON.stringify(payload,null,2));note("Paket proyek JSON berhasil diunduh.")}
