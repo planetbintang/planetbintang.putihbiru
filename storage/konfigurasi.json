@@ -1,0 +1,17 @@
+{
+  "nama": "storage",
+  "tingkat": "akar_repositori",
+  "sejajar_dengan": "√PB/",
+  "pusat_kebijakan": "√PB/storage/kebijakan_penyimpanan.json",
+  "fungsi": [
+    "data_terkelola",
+    "arsip_dokumentasi",
+    "metadata_sistem",
+    "cadangan_terverifikasi"
+  ],
+  "aturan": [
+    "Pisahkan data publik dan terbatas",
+    "Jangan menyimpan rahasia autentikasi di repositori publik",
+    "Verifikasi cadangan sebelum pemulihan"
+  ]
+}
