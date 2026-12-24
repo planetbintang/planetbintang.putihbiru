@@ -1,0 +1,17 @@
+{
+  "nama": "storage",
+  "peran": "Pengaturan penyimpanan berkas, data, arsip, metadata, dan cadangan",
+  "struktur": [
+    "data_terkelola",
+    "arsip_dokumentasi",
+    "metadata_sistem",
+    "cadangan_terverifikasi"
+  ],
+  "aturan": [
+    "Jangan menyimpan kata sandi atau token rahasia di repositori",
+    "Pisahkan data publik dan data terbatas",
+    "Pertahankan berkas lama saat migrasi",
+    "Catat sumber, versi, dan waktu perubahan",
+    "Cadangan harus dapat diverifikasi sebelum penggantian"
+  ]
+}
