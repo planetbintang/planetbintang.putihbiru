@@ -12,8 +12,8 @@ Layanan ini hanya melayani planetbintang/planetbintang.putihbiru pada cabang io.
 
 ## Menjalankan
 1. Salin .env.example ke lingkungan server, jangan ke repositori.
-2. Isi REIC_KUNCI_TANDA_TANGAN dengan rahasia acak minimal 40 karakter.
-3. Isi REIC_SALT dengan nilai acak khusus penerapan.
+2. Isi REIC_KUNCI_TANDA_TANGAN dengan rahasia acak minimal 40 karakter; nilai contoh tidak boleh digunakan.
+3. Isi REIC_SALT dengan nilai acak khusus penerapan minimal 32 karakter; jangan gunakan nilai contoh atau garam yang sama pada lingkungan berbeda.
 4. Atur REIC_PEMILIK_EMAIL, REIC_PEMILIK_KATA_SANDI, dan REIC_PEMILIK_NAMA untuk membuat akun pemilik awal. Kata sandi hanya dibaca dari lingkungan server.
 5. Jalankan npm install, npm run check, npm test, lalu npm start. Perintah npm test menjalankan pengujian integrasi HTTP dengan basis data sementara dan tidak menyentuh basis data produksi.
 6. Arahkan /api/reic/v1 dari domain situs ke layanan ini melalui HTTPS.
@@ -54,11 +54,13 @@ Kode backend telah disediakan sebagai sumber penerapan. GitHub Pages tidak menja
 - Rute /api/reic/v1/organisasi/* dibatasi untuk pemilik dan administrator. Pengelolaan tidak dapat memberikan peran pemilik melalui panel.
 - Akun pemilik awal dibentuk dari variabel lingkungan server; tidak ada kata sandi pemilik yang ditanam di kode sumber.
 
-\n## Penguatan keamanan dan pengujian otomatis
+
+
+## Penguatan keamanan dan pengujian otomatis
 - Proses berhenti saat kunci tanda tangan kurang dari 40 karakter atau masih memakai nilai contoh.
 - Proses berhenti saat garam kata sandi kurang dari 32 karakter atau masih memakai nilai contoh.
 - Pembatasan permintaan diterapkan per alamat dan rute, dengan batas 30 permintaan per menit.
-- Penyimpanan penghitung pembatasan dibersihkan secara berkala agar ukuran memori tidak terus bertambah.
+- Penyimpanan penghitung pembatasan dibatasi dan entri tertua dibuang saat ambang memori tercapai.
 - Respons rute yang tidak tersedia dan kesalahan permintaan menggunakan format JSON.
 - Header keamanan disediakan oleh Helmet dan informasi versi Express disembunyikan.
 - Proses menutup sambungan basis data saat menerima SIGINT atau SIGTERM.
