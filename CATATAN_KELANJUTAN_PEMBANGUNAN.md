@@ -1,45 +1,52 @@
 # Catatan Kelanjutan Pembangunan PlanetBintang PutihBiru
 
 ## Sasaran sesi
-Melanjutkan penguatan pusat konfigurasi PEBE pada repositori PlanetBintang PutihBiru serta menyelaraskan petunjuk proyek dengan kebijakan perubahan langsung tanpa membuat atau menjalankan GitHub Actions.
+Meningkatkan kelengkapan kode pada repositori yang sudah ada, dengan fokus pada PEBE sebagai pusat pemetaan host. Target 320 berkas diperlakukan sebagai sasaran bertahap, bukan alasan untuk membuat berkas duplikat, kosong, atau tidak fungsional.
 
 ## Repositori dan cabang
 - Repositori: `planetbintang/planetbintang.putihbiru`
 - Cabang: `io`
-- Cabang sumber terverifikasi: `io`
 - Ruang lingkup: repositori ini saja.
+- Inventaris sebelum perubahan sesi: 2.050 berkas terdeteksi pada pohon Git.
+- Struktur PEBE yang telah ada: 201 berkas di bawah `√PB/re_/pebe/`, termasuk kumpulan halaman repositori yang berulang; struktur lama dipertahankan.
 
-## Perubahan file
-- `pebe`: dibuat sebagai berkas pusat pemetaan host berformat seperti hosts. Memuat host loopback standar, komentar pemetaan domain yang menunggu IP terverifikasi, serta kebijakan penerapan.
-- `README.md`: diperbarui untuk menjelaskan susunan sistem, PEBE, pemeriksaan manual, publikasi, batas integrasi Studio Kode, dan keamanan.
-- `PANDUAN_PENGUJIAN_DAN_PUBLIKASI.md`: diperbarui agar prosedur pemeriksaan dan publikasi tidak menginstruksikan pembuatan atau pelaksanaan workflow.
-- `CATATAN_KELANJUTAN_PEMBANGUNAN.md`: catatan sesi ini.
+## Perubahan file pada sesi ini
+- `√PB/re_/pebe/pemetaan_host.js`: mesin pemrosesan format hosts; validasi IPv4/IPv6, nama host, alias, komentar, dan duplikasi.
+- `√PB/re_/pebe/index.html`: menambahkan panel pemetaan host, pemilihan berkas, validasi, dan ekspor.
+- `√PB/re_/pebe/mesin.js`: menghubungkan antarmuka ke mesin pemetaan host; mempertahankan fungsi inventaris domain, pemeriksaan DNS publik, impor, ekspor, dan riwayat.
+- `tests/uji_pebe.mjs`: pengujian unit untuk alamat, nama host, komentar, alias, duplikasi, dan ekspor.
+- `README.md`: menambahkan petunjuk antarmuka dan pengujian PEBE.
+- `PANDUAN_PENGUJIAN_DAN_PUBLIKASI.md`: menambahkan perintah pengujian unit PEBE.
+- `CATATAN_KELANJUTAN_PEMBANGUNAN.md`: catatan ini.
 
 ## Keputusan teknis
+- Kode dan struktur lama dipertahankan.
+- Tidak membuat atau menjalankan GitHub Actions.
+- PEBE tetap membedakan inventaris lokal, pemetaan host yang dapat diekspor, dan DNS publik.
+- Validasi pemetaan tidak menerapkan perubahan ke sistem operasi, server, atau DNS otoritatif.
 - Tidak mengisi alamat IP publik yang belum diverifikasi.
-- Pemetaan domain publik tetap berupa komentar dan tidak diklaim aktif.
-- PEBE adalah berkas konfigurasi repositori; bukan resolver DNS aktif dan belum diterapkan ke sistem operasi atau server.
-- Kode dan fitur aplikasi yang sudah ada tidak dihapus.
-- Tidak membuat, mengubah, atau menjalankan GitHub Actions.
+- Tidak menambahkan token atau rahasia ke kode peramban.
 
 ## Pengujian dan hasil
-- Berkas `pebe`, `README.md`, dan panduan publikasi berhasil dibaca ulang dari cabang `io` setelah perubahan.
-- Identitas berkas dan isi hasil baca ulang sesuai dengan perubahan yang dikirim.
-- Pemeriksaan lokal `python tests/validate_site.py` belum dijalankan karena lingkungan sesi ini tidak memiliki checkout repositori lokal.
-- Uji peramban, pemeriksaan DNS, TLS, dan status hosting belum dilakukan.
+- Perubahan file berhasil dikirim ke cabang `io`.
+- Berkas uji unit telah ditambahkan.
+- Pengujian Node.js belum dijalankan pada lingkungan checkout lokal sesi ini.
+- Uji peramban, uji DNS otoritatif, uji server, dan verifikasi TLS belum dilakukan.
+- Pemeriksaan ulang konten GitHub perlu dilakukan setelah pembaruan dokumentasi.
 
 ## Kendala dan risiko
-- Alamat IP server dan konfigurasi DNS otoritatif belum tersedia sebagai data terverifikasi.
-- PEBE belum dipasang ke host sistem atau dihubungkan ke runtime backend.
-- Status publikasi domain harus diverifikasi langsung pada penyedia hosting dan DNS.
+- Berkas konfigurasi yang diunduh dari antarmuka tidak otomatis mengubah berkas hosts sistem operasi.
+- DNS publik dikelola melalui penyedia DNS otoritatif.
+- PEBE saat ini belum menjadi layanan backend terautentikasi.
+- Inventaris historis mengandung banyak halaman repositori berulang; jangan memperluas duplikasi tersebut untuk mengejar kuota berkas.
 
 ## Langkah berikutnya
-1. Periksa isi dan struktur direktori `√PB/` serta hubungan PEBE dengan sistem utama.
-2. Tetapkan parser PEBE dengan validasi IP, nama host, komentar, duplikasi, dan penolakan baris tidak sah.
-3. Hubungkan parser ke layanan backend hanya setelah runtime dan kontrol akses tersedia.
-4. Tambahkan pengujian untuk format PEBE dan validasi jalur.
-5. Jalankan pemeriksaan lokal dan uji peramban pada checkout repositori.
-6. Verifikasi DNS, TLS, serta penerbitan secara terpisah; jangan menyatakan aktif tanpa bukti.
+1. Jalankan `node --test tests/uji_pebe.mjs` dan perbaiki kegagalan bila ada.
+2. Jalankan `python tests/validate_site.py` dari checkout lokal dan selesaikan kesalahan yang terdeteksi tanpa menghapus fitur lama.
+3. Uji PEBE pada peramban desktop dan ponsel.
+4. Rancang penerapan backend PEBE yang terautentikasi jika dibutuhkan untuk mengubah konfigurasi server.
+5. Audit duplikasi berkas secara terukur sebelum menambah kelompok berkas berikutnya.
+6. Lanjutkan kelompok pengembangan berikutnya sampai target 320 berkas fungsional tercapai melalui kebutuhan nyata.
 
 ## Status
-Berjalan — perubahan dokumentasi dan berkas konfigurasi dasar sudah diterapkan; integrasi runtime dan pengujian lokal masih tertunda.
+Berjalan — mesin validasi PEBE dan antarmukanya telah ditambahkan; pengujian lokal dan integrasi backend masih tertunda.
