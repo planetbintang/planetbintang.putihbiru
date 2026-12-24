@@ -87,3 +87,17 @@ Setiap permintaan perubahan repositori harus memakai autentikasi sisi server, iz
 - Uji endpoint backend secara terpisah dari uji antarmuka.
 - Tinjau izin pengelola sebelum mengaktifkan penulisan otomatis.
 - Jangan menghapus atau mengganti komponen lama sebagai bagian dari pemindaian.
+
+
+## Sesi dokumentasi berkala
+- Halaman Pembangun Otomatis menyediakan kendali **Mulai sesi 30 menit** dan **Hentikan sesi**.
+- Setelah sesi dimulai, halaman menjadwalkan pemindaian ulang setiap 30 menit.
+- Setiap siklus menyimpan waktu, repositori, cabang, jumlah berkas, jumlah kelompok, dan ringkasan validasi ke penyimpanan lokal peramban.
+- Riwayat dibatasi hingga 50 catatan terbaru agar penyimpanan peramban tidak tumbuh tanpa batas.
+- Catatan dapat diambil melalui fasilitas ekspor inventaris setelah pemindaian.
+- Jadwal berjalan hanya selama halaman tetap terbuka dan peramban mengizinkan eksekusi JavaScript; penangguhan tab, perangkat tidur, penutupan tab, penghapusan data situs, atau pembatasan peramban dapat menunda atau menghentikannya.
+- Status sesi dipulihkan ketika halaman dibuka kembali, tetapi pemindaian yang terlewat ketika halaman tertutup tidak dapat dijalankan mundur.
+- Fitur ini merupakan penjadwal sisi peramban, bukan pekerja server, bukan layanan latar belakang 24 jam, dan tidak menulis perubahan ke GitHub.
+- Kendali pemilik yang aman memerlukan autentikasi peran pada backend REIC; kata sandi maupun token tidak boleh disimpan di JavaScript publik atau repositori.
+- Penyimpanan catatan saat ini bersifat lokal pada peramban/perangkat yang menjalankan halaman. Sinkronisasi pusat memerlukan endpoint backend terautentikasi dan basis data.
+- GitHub Pages tidak menyediakan proses server terjadwal. Untuk dokumentasi yang tetap berjalan saat halaman ditutup, pasang layanan penjadwal pada backend PlanetBintang dan hubungkan endpoint pekerjaan sesuai kontrak API di atas.
