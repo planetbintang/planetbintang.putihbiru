@@ -1,6 +1,8 @@
 const $ = id => document.getElementById(id);
+function bacaSesi(kunci) { try { return sessionStorage.getItem(kunci); } catch { return null; } }
+function simpanSesi(kunci, nilai) { try { sessionStorage.setItem(kunci, String(nilai)); } catch { /* Penyimpanan sesi dapat dibatasi browser. */ } }
 const state = {
-  views: Number(sessionStorage.getItem('all_views') || 0),
+  views: Math.max(0, Number(bacaSesi('all_views')) || 0),
   readerDocument: null,
   readerOffset: 0,
   actualNzFiles: 0,
@@ -261,7 +263,7 @@ function openDocument(documentData) {
   state.readerDocument = documentData;
   state.readerOffset = 0;
   state.views += 1;
-  sessionStorage.setItem('all_views', String(state.views));
+  simpanSesi('all_views', state.views);
   updateMetrics();
   $('readerCategory').textContent = documentData.category || documentData.type;
   $('readerTitle').textContent = documentData.title || documentData.path;
