@@ -1,0 +1,23 @@
+
+/* Akses akun REIC */
+.global_kanan{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tombol_akun{min-height:34px;padding:6px 12px;border:1px solid #c8d7e8;border-radius:7px;background:#fff;color:#17436b;font:600 12px/1.3 system-ui;cursor:pointer}
+.tombol_akun.utama{border-color:#1769aa;background:#1769aa;color:#fff}
+.lapisan_akun{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:rgba(13,34,58,.48)}
+.lapisan_akun[hidden],.ringkasan_akun[hidden]{display:none}
+.panel_akun{position:relative;width:min(100%,430px);padding:28px;border:1px solid #d5e1ed;border-radius:13px;background:#fff;box-shadow:0 24px 80px rgba(15,39,67,.22)}
+.tutup_akun{position:absolute;top:12px;right:14px;border:0;background:transparent;color:#53677d;font-size:25px;cursor:pointer}
+.label_akun{margin:0;color:#1769aa;font-size:10px;font-weight:800;letter-spacing:.14em}
+.panel_akun h2{margin:7px 0;color:#17365d;font-size:25px}.keterangan_akun{color:#62748a;font-size:13px;line-height:1.6}
+.pilihan_akun{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:20px 0;padding:4px;border-radius:8px;background:#f0f5fa}
+.pilihan_akun button{padding:9px;border:0;border-radius:6px;background:transparent;color:#52677e;font-weight:700;cursor:pointer}
+.pilihan_akun button.aktif{background:#fff;color:#14558d;box-shadow:0 1px 4px #cbd8e5}
+#form_akun{display:grid;gap:8px}#form_akun label{margin-top:5px;color:#304a65;font-size:12px;font-weight:700}
+#form_akun input{min-height:43px;padding:10px 12px;border:1px solid #cbd8e8;border-radius:7px;font:14px system-ui}
+.kirim_akun{margin-top:10px;min-height:43px;border:1px solid #1769aa;border-radius:7px;background:#1769aa;color:#fff;font-weight:750;cursor:pointer}
+.kirim_akun:disabled{opacity:.6;cursor:wait}.lupa_sandi{margin-top:12px;padding:0;border:0;background:none;color:#1769aa;font-size:12px;cursor:pointer}
+.status_akun{min-height:22px;margin:12px 0 0;color:#52677e;font-size:12px;line-height:1.5}.status_akun[data-jenis="galat"]{color:#a12d35}.status_akun[data-jenis="sukses"]{color:#18734b}
+.catatan_keamanan{margin-top:14px;padding-top:12px;border-top:1px solid #e5edf5;color:#748397;font-size:10px;line-height:1.55}
+.ringkasan_akun{position:fixed;z-index:9000;top:62px;right:16px;display:flex;align-items:center;gap:18px;min-width:260px;padding:14px;border:1px solid #d4e0ec;border-radius:9px;background:#fff;box-shadow:0 10px 30px #193c5d20}
+.ringkasan_akun div{display:grid;gap:3px;min-width:0}.ringkasan_akun span{overflow-wrap:anywhere;color:#64748b;font-size:11px}.ringkasan_akun button{padding:7px 11px;border:1px solid #cbd8e8;border-radius:6px;background:#fff;color:#244766;cursor:pointer}
+@media(max-width:620px){.global_kanan{gap:5px}.global_kanan>a:first-child{display:none}.tombol_akun{padding:6px 8px;font-size:11px}.panel_akun{padding:23px 19px}}
