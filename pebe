@@ -1,0 +1,35 @@
+# PEBE — Pusat Pemetaan Host dan Konfigurasi PlanetBintang
+# Format baris aktif mengikuti format hosts: ALAMAT_IP NAMA_HOST [ALIAS...]
+# Hanya alamat yang telah diverifikasi boleh diaktifkan.
+# Jangan mengisi alamat IP publik berdasarkan perkiraan.
+#
+# Identitas sistem
+# ORGANISASI: PLANETBINTANG PUTIHBIRU
+# CABANG SUMBER: io
+# BERKAS PUSAT: /pebe
+# PROTOKOL INTERNAL: PB://
+#
+# Host lokal standar
+127.0.0.1 localhost
+::1 localhost
+#
+# Pemetaan domain publik — belum diaktifkan.
+# Isi ALAMAT_IP hanya setelah alamat server dikonfirmasi oleh pengelola hosting.
+# ALAMAT_IP planetbintang.putihbiru
+# ALAMAT_IP planetbintang.com
+# ALAMAT_IP www.planetbintang.com
+# ALAMAT_IP planetbintang.io
+# ALAMAT_IP www.planetbintang.io
+#
+# Pemetaan layanan internal — gunakan alamat yang benar-benar tersedia.
+# ALAMAT_IP pebe.planetbintang
+# ALAMAT_IP api.planetbintang
+# ALAMAT_IP penyimpanan.planetbintang
+#
+# Kebijakan pemuatan
+# 1. Baris komentar tidak diproses sebagai pemetaan.
+# 2. Setiap baris aktif wajib memiliki alamat IP dan nama host yang sah.
+# 3. Nama host tidak boleh menunjuk ke alamat yang belum diverifikasi.
+# 4. DNS publik tetap dikelola pada penyedia DNS otoritatif.
+# 5. Berkas ini adalah sumber konfigurasi repositori, bukan resolver DNS aktif.
+# 6. Perubahan wajib ditinjau, dicatat, dan diuji sebelum diterapkan pada server.
