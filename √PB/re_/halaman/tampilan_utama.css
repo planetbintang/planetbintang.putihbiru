@@ -199,3 +199,31 @@ body :where(h3){font-size:16px;line-height:1.35}
  .peta_submenu{padding-inline:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Standar ukuran halaman pusat sistem √PB */
+:root{--pb_lebar:1500px;--pb_ruang:clamp(12px,2vw,30px);--pb_jarak:clamp(10px,1.2vw,16px);--pb_tinta:#18324d;--pb_garis:#d8e3ee}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden;font-size:14px;line-height:1.6}
+img,svg,video,iframe{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+.bungkus{width:min(100%,var(--pb_lebar));padding-inline:var(--pb_ruang)}
+.bilah_global{min-height:62px;height:auto;padding:10px var(--pb_ruang);gap:clamp(8px,1.2vw,17px)}
+.global_kiri,.global_kanan{min-width:0;flex-wrap:wrap}
+.kepala_repo{min-width:0;gap:clamp(10px,1.5vw,20px)}
+.judul_repo,.pemilik_repo{min-width:0;flex-wrap:wrap}
+.tab_repo,.navigasi_utama{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.tab_repo a{min-height:40px;padding:9px 12px}
+.konten_utama,.kolom_utama,.wadah_utama{min-width:0;max-width:100%}
+.kartu,.panel,.kartu_repositori_pb,.kartu_menu{min-width:0;overflow-wrap:anywhere}
+.grid,.daftar_direktori,.daftar_menu,.kumpulan_kartu{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--pb_jarak)}
+h1{font-size:clamp(24px,3vw,36px);line-height:1.2}
+h2{font-size:clamp(18px,2vw,24px);line-height:1.3}
+p,small,label{line-height:1.6}
+input,select,textarea{min-width:0;min-height:40px}
+button,a{touch-action:manipulation}
+@media(max-width:900px){.bilah_global{flex-wrap:wrap}.global_kanan{margin-left:0}.bungkus{padding-inline:16px}.kepala_repo{flex-wrap:wrap}}
+@media(max-width:620px){.bilah_global{padding:10px 12px}.global_kiri{font-size:13px}.global_kanan{gap:8px}.bungkus{padding-inline:12px}.kepala_repo{align-items:flex-start}.judul_repo{align-items:flex-start}.grid,.daftar_direktori,.daftar_menu,.kumpulan_kartu{grid-template-columns:repeat(2,minmax(0,1fr))}.tab_repo a{font-size:12px;padding:8px 10px}}
+@media(max-width:380px){.bungkus{padding-inline:9px}.grid,.daftar_direktori,.daftar_menu,.kumpulan_kartu{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
