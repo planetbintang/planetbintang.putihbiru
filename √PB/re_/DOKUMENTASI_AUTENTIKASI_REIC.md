@@ -36,3 +36,13 @@ Server wajib memeriksa peran dan kepemilikan setiap permintaan. Menyembunyikan t
 Berkas antarmuka dan kontrak integrasi ini tidak membuat server API aktif dengan sendirinya. Sampai backend dipasang dan diarahkan ke `/api/reic/v1`, registrasi, masuk, perubahan profil, daftar sesi, dan audit lintas pengguna belum menjadi layanan produksi. Jangan menyimpan data pribadi di repositori.
 
 - `PATCH /organisasi/pengguna/{id}` untuk mengubah status akun atau peran; hanya pemilik/administrator yang berwenang dan setiap perubahan wajib dicatat ke audit.
+
+
+## Status integrasi backend REIC
+- Sumber layanan backend berada pada direktori layanan, berkas server.js.
+- Token sesi memiliki masa berlaku delapan jam dan dicatat pada tabel sesi server.
+- Permintaan keluar mencabut sesi pada server; klien juga menghapus token dari sessionStorage.
+- Registrasi membutuhkan kata sandi minimal 12 karakter sesuai validasi server.
+- Akun pemilik awal dibuat melalui variabel lingkungan server, bukan melalui formulir publik.
+- Backend belum aktif produksi sampai layanan Node.js dipasang, HTTPS diarahkan, dan pemeriksaan kesehatan berhasil.
+- Pemulihan kata sandi belum mengirim surat atau menerbitkan token pemulihan; endpoint saat ini hanya memberi jawaban generik.
