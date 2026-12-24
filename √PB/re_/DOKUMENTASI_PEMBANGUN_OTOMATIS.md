@@ -1,0 +1,84 @@
+# Pembangun Otomatis dan Manajemen Sistem PlanetBintang
+
+## Identitas dan ruang lingkup
+- Nama sistem: Pembangun Otomatis PlanetBintang.
+- Repositori: `planetbintang/planetbintang.putihbiru`.
+- Cabang sumber: `io`.
+- Direktori kerja: `√PB/re_/`.
+- Halaman pengelolaan: `halaman/pembangun_otomatis.html`.
+- Mesin pemindaian: `halaman/pembangun_otomatis.js`.
+- Data daftar sistem: `data/daftar_sistem_dibangun.json`.
+- Sistem ini hanya membaca dan menginventarisasi repositori yang ditetapkan; tidak mengubah repositori lain.
+
+## Komponen yang telah dibuat
+1. Antarmuka Pembangun Otomatis — halaman kendali pemindaian dan inventaris.
+2. Gaya Pembangun Otomatis — tata letak adaptif dengan standar visual putih dan biru.
+3. Mesin Pemindaian dan Validasi — membaca pohon GitHub, mengelompokkan berkas, memeriksa berkas inti, ukuran, dan SHA.
+4. Daftar Sistem Dibangun — daftar komponen dan status implementasi yang dapat ditinjau.
+5. Dokumentasi Pembangunan dan Manajemen — catatan ruang lingkup, status, aturan, dan kontrak backend.
+
+## Fungsi yang aktif pada antarmuka
+- Pemindaian otomatis dimulai ketika halaman dibuka.
+- Pemindaian dapat dijalankan ulang melalui tombol kendali.
+- Pohon repositori dibaca dari GitHub API pada cabang `io`.
+- Daftar berkas dikelompokkan menurut halaman, mesin, aset, data, dokumentasi, dan komponen pendukung.
+- Setiap kelompok menampilkan jumlah berkas, ekstensi, dan jalur berkas.
+- Pemeriksaan inti memvalidasi keberadaan halaman utama, mesin, autentikasi, integrasi akun, dan indeks repositori.
+- Pemeriksaan identitas versi menggunakan SHA yang diberikan Git.
+- Daftar dapat disaring berdasarkan nama, status, dan kategori.
+- Hasil inventaris dapat diunduh sebagai JSON.
+- Pemeriksaan kesehatan backend tersedia secara terpisah.
+
+## Arti status
+- **TERDETEKSI**: berkas ditemukan pada pohon repositori.
+- **BERKAS LENGKAP**: kelompok memiliki halaman HTML dan skrip JavaScript atau gaya CSS.
+- **AKTIF TERUJI**: hanya digunakan untuk layanan yang benar-benar merespons pemeriksaan kesehatan.
+- **PERLU PERBAIKAN**: pemeriksaan menemukan berkas inti hilang atau masalah integritas.
+- Status kelompok berkas bukan bukti bahwa seluruh fungsi aplikasi telah lulus pengujian fungsional.
+- Antarmuka statis yang berhasil dibuka tidak membuktikan API, basis data, autentikasi, atau layanan server aktif.
+
+## Data yang dicatat
+- Nama repositori dan cabang sumber.
+- Waktu pemindaian.
+- Jalur setiap berkas yang ditemukan.
+- SHA Git dan ukuran berkas.
+- Kategori dan kelompok sistem.
+- Jumlah berkas dan ekstensi.
+- Status kelengkapan.
+- Hasil pemeriksaan integritas.
+- Status koneksi backend.
+
+## Cara menjalankan
+1. Buka `halaman/pembangun_otomatis.html` melalui situs PlanetBintang.
+2. Tunggu pemindaian otomatis selesai.
+3. Gunakan pencarian dan penyaring untuk meninjau kelompok sistem.
+4. Tekan **Jalankan pembangunan dan pemindaian** untuk memperbarui inventaris.
+5. Tekan **Unduh daftar data** untuk menyimpan hasil pemeriksaan dalam JSON.
+6. Tekan **Periksa layanan backend** untuk menguji endpoint kesehatan REIC.
+
+## Batas operasional saat ini
+- Sistem antarmuka, pemindaian pohon repositori publik, pengelompokan, validasi metadata, penyaringan, dan ekspor JSON tersedia pada sisi peramban.
+- Sistem ini belum menulis berkas baru ke cabang Git secara otomatis.
+- Sistem ini belum menjalankan kompilasi, uji integrasi server, atau penerapan ke VPS.
+- GitHub Pages merupakan penyaji berkas statis; ia tidak menyediakan proses server untuk menyimpan token rahasia atau menjalankan perintah pembangunan.
+- Endpoint kesehatan backend menggunakan `/api/reic/v1/kesehatan`. Jika endpoint tidak merespons, backend harus dicatat sebagai belum tersambung.
+- Jangan menandai registrasi, autentikasi, basis data, pengelolaan akun, atau manajemen organisasi sebagai aktif produksi sebelum server dan pengujian layanan berhasil.
+
+## Kontrak integrasi backend untuk pembangunan otomatis
+Backend REIC dapat mengaktifkan pengelolaan pekerjaan pembangunan melalui kontrak berikut:
+- `GET /api/reic/v1/kesehatan` — pemeriksaan kesiapan layanan.
+- `POST /api/reic/v1/pembangunan/pemindaian` — membuat pekerjaan pemindaian.
+- `POST /api/reic/v1/pembangunan` — mengirim rencana pembangunan tervalidasi.
+- `GET /api/reic/v1/pembangunan` — daftar pekerjaan pembangunan.
+- `GET /api/reic/v1/pembangunan/{id}` — rincian pekerjaan, keluaran, dan log.
+- `POST /api/reic/v1/pembangunan/{id}/hentikan` — menghentikan pekerjaan yang berjalan.
+
+Setiap permintaan perubahan repositori harus memakai autentikasi sisi server, izin berbasis peran, validasi jalur, pencatatan audit, batas ukuran, dan pemeriksaan perubahan sebelum penulisan. Token GitHub tidak boleh ditanam di JavaScript publik, HTML, JSON, atau dokumentasi. Perubahan ke repositori harus dibatasi pada repositori dan cabang yang disetujui.
+
+## Pemeliharaan dan penerimaan
+- Jalankan pemindaian setelah perubahan struktur berkas.
+- Periksa hasil validasi sebelum menyatakan kelompok lengkap.
+- Simpan hasil JSON sebagai bukti inventaris untuk setiap pemeriksaan.
+- Uji endpoint backend secara terpisah dari uji antarmuka.
+- Tinjau izin pengelola sebelum mengaktifkan penulisan otomatis.
+- Jangan menghapus atau mengganti komponen lama sebagai bagian dari pemindaian.
