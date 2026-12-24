@@ -24,3 +24,27 @@ pre,code{overflow-wrap:anywhere}[hidden]{display:none!important}
 .pb_pesan_global.tampil{opacity:1;transform:translateY(0)}
 @media(max-width:720px){body{overflow-wrap:anywhere}main,.wadah{max-width:100%;padding-left:16px;padding-right:16px}.tab,.tab_repo{overflow-x:auto;white-space:nowrap;scrollbar-width:thin}table{display:block;overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Penyeragaman antarmuka layanan REIC dan GitHub Mandiri */
+:root{--pb_ruang:clamp(12px,2.2vw,28px);--pb_jarak:clamp(10px,1.2vw,16px);--pb_teks:#18324d;--pb_garis:#d8e3ee;--pb_biru:#145da8}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden;font-size:14px;line-height:1.6;color:var(--pb_teks)}
+img,svg,video,iframe{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+.kepala{min-height:62px;height:auto;padding:10px var(--pb_ruang);gap:clamp(8px,1.2vw,16px)}
+.wadah{width:min(100%,1480px);padding:clamp(15px,2vw,26px) var(--pb_ruang) 52px}
+.kepala_repo{min-width:0;gap:10px}.kepala_repo h1{font-size:clamp(18px,2vw,22px);line-height:1.35;overflow-wrap:anywhere}
+.aksi_atas,.alat_baris,.kanan{min-width:0;flex-wrap:wrap}
+.kolom_utama{grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:var(--pb_ruang)}
+.panel,.readme,.area_fungsi,.panel_pratinjau{min-width:0;border-radius:8px;margin-bottom:var(--pb_jarak)}
+.readme_isi{padding:clamp(14px,2vw,24px);overflow-wrap:anywhere}
+.kartu_fungsi{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:var(--pb_jarak)}
+.kartu_fungsi button{min-width:0;min-height:54px}
+.isi_pratinjau,.isi_pratinjau pre,.editor_markdown_pb textarea,.berkas_diff_pb pre{max-width:100%;overflow:auto}
+.filter_rinci_komit{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.kolom_utama{grid-template-columns:minmax(0,1fr)}.sisi_kanan{grid-template-columns:repeat(2,minmax(0,1fr))}.wadah{padding:16px}.kepala{padding-inline:14px}}
+@media(max-width:620px){.kepala{display:flex;flex-wrap:wrap;min-height:0;padding:10px 12px;gap:9px}.merek{flex:1 1 100%;font-size:14px}.cari_global{order:3;flex:1 1 100%;width:100%;max-width:none}.kanan{margin-left:0;flex:1 1 100%;justify-content:flex-start;gap:10px}.wadah{padding:13px 12px 36px}.kepala_repo{align-items:flex-start}.kepala_repo h1{font-size:19px}.aksi_atas{margin:0}.kolom_utama{grid-template-columns:minmax(0,1fr);gap:12px}.sisi_kanan{grid-template-columns:minmax(0,1fr)}.filter_rinci_komit{grid-template-columns:repeat(2,minmax(0,1fr))}.langkah_klon_pb{grid-template-columns:minmax(0,1fr)}.editor_markdown_pb textarea{min-height:260px}}
+@media(max-width:380px){.wadah{padding-inline:9px}.filter_rinci_komit{grid-template-columns:minmax(0,1fr)}.kartu_fungsi{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
