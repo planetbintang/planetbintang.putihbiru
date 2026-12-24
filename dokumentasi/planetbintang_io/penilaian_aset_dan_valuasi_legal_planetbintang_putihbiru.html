@@ -70,6 +70,42 @@
 <li>Kontrak pelanggan, faktur, pendapatan berulang, tingkat pembatalan, biaya akuisisi pelanggan, dan proyeksi yang disetujui.</li>
 <li>Daftar pinjaman, utang usaha, kewajiban pajak, gugatan, jaminan, dan komitmen kontraktual.</li>
 </ol><p><b>Kesimpulan sementara:</b> aset digital dan dokumentasi PlanetBintang/PutihBiru memang dapat diinventarisasi dari repositori, tetapi nilai rupiah legal belum dapat ditentukan dari keberadaan kode saja. Setelah dokumen primer tersedia, register ini dapat diisi, diuji, dan direkonsiliasi oleh penilai independen.</p></section>
+
+<section class="panel" id="kalkulator"><h2>7. Estimasi aset dan pembaruan nilai waktu nyata</h2>
+<p>Kalkulator ini memperbarui hasil secara langsung ketika angka masukan diubah. Ini adalah <b>estimasi indikatif berbasis data yang dimasukkan pengguna</b>, bukan feed harga pasar otomatis, audit, appraisal resmi, atau bukti kepemilikan. Kolom dibiarkan kosong agar sistem tidak mengarang nilai.</p>
+<div class="catatan"><b>Status awal: MENUNGGU DATA.</b> Nilai hanya dihitung setelah masukan yang relevan tersedia. Gunakan angka rupiah dan bukti bertanggal. Masukkan biaya yang benar-benar dapat ditelusuri, bukan angka target atau klaim.</div>
+<style>
+.kalkulator{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kalkulator label{display:block;font-weight:650;font-size:13px}.kalkulator input{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--garis);border-radius:3px;background:#fff;color:var(--tinta);font:inherit}.hasilnilai{padding:14px;border:1px solid var(--garis);background:#f5faff;margin-top:14px}.hasilnilai strong{font-size:20px;color:var(--biru)}.statusnilai{font-size:12px;color:#416487}@media(max-width:650px){.kalkulator{grid-template-columns:1fr}}
+</style>
+<h3>Masukan penilaian</h3>
+<div class="kalkulator">
+<label>Jam kerja pengembangan perangkat lunak<input id="jamAset" type="number" min="0" step="1" placeholder="Masukkan jam terverifikasi"></label>
+<label>Biaya tenaga ahli per jam (Rp)<input id="tarifAset" type="number" min="0" step="1000" placeholder="Masukkan tarif berdasar bukti"></label>
+<label>Biaya vendor dan lisensi yang dapat dibuktikan (Rp)<input id="vendorAset" type="number" min="0" step="1000" placeholder="Masukkan biaya"></label>
+<label>Persentase keusangan perangkat lunak (%)<input id="usangAset" type="number" min="0" max="100" step="1" placeholder="Contoh: hasil evaluasi teknis"></label>
+<label>Nilai pembanding domain yang dapat dibuktikan (Rp)<input id="domainAset" type="number" min="0" step="1000" placeholder="Masukkan pembanding transaksi"></label>
+<label>Nilai pengganti perangkat keras (Rp)<input id="perangkatAset" type="number" min="0" step="1000" placeholder="Masukkan hasil inventarisasi"></label>
+<label>Akumulasi penyusutan/keusangan perangkat keras (%)<input id="susutAset" type="number" min="0" max="100" step="1" placeholder="Masukkan hasil pemeriksaan"></label>
+<label>Kas dan setara kas terkonfirmasi (Rp)<input id="kasAset" type="number" min="0" step="1000" placeholder="Saldo rekening terkonfirmasi"></label>
+<label>Pendapatan tahunan yang benar-benar berasal dari merek (Rp)<input id="pendapatanMerek" type="number" min="0" step="1000" placeholder="Data laporan keuangan"></label>
+<label>Tarif royalti pembanding (%)<input id="royaltiMerek" type="number" min="0" max="100" step="0.1" placeholder="Bukti lisensi sebanding"></label>
+<label>Tarif pajak efektif (%)<input id="pajakMerek" type="number" min="0" max="100" step="0.1" placeholder="Berdasar data pajak"></label>
+<label>Tingkat diskonto (%)<input id="diskontoMerek" type="number" min="0.1" max="100" step="0.1" placeholder="Dasar risiko dan pasar"></label>
+<label>Masa manfaat ekonomis merek (tahun)<input id="umurMerek" type="number" min="1" max="100" step="1" placeholder="Dukung dengan analisis"></label>
+<label>Total kewajiban terkonfirmasi (Rp)<input id="utangAset" type="number" min="0" step="1000" placeholder="Utang, pajak, dan kewajiban"></label>
+</div>
+<div class="hasilnilai" aria-live="polite">
+<p><b>Estimasi biaya pengganti perangkat lunak</b><br><strong id="hasilPerangkatLunak">Belum dapat dihitung</strong></p>
+<p><b>Estimasi indikatif domain</b><br><strong id="hasilDomain">Belum dapat dihitung</strong></p>
+<p><b>Estimasi perangkat keras setelah keusangan</b><br><strong id="hasilPerangkatKeras">Belum dapat dihitung</strong></p>
+<p><b>Estimasi merek dengan metode penghematan royalti</b><br><strong id="hasilMerek">Belum dapat dihitung</strong></p>
+<p><b>Kas terkonfirmasi</b><br><strong id="hasilKas">Belum dapat dihitung</strong></p>
+<p><b>Jumlah indikatif aset bersih dari masukan</b><br><strong id="hasilBersih">Belum dapat dihitung</strong></p>
+<div class="statusnilai" id="statusKalkulasi">Belum ada data masukan yang cukup. Hasil akan diperbarui otomatis saat data diisi.</div>
+</div>
+<p class="statusnilai">Rumus perangkat lunak: (jam × tarif per jam + biaya vendor/lisensi) × (1 − keusangan). Rumus merek: pendapatan tahunan × tarif royalti × (1 − pajak) × faktor anuitas selama masa manfaat pada tingkat diskonto. Rumus perangkat keras: nilai pengganti × (1 − penyusutan). Jumlah aset bersih hanya ditampilkan jika seluruh kategori telah diisi dan perlu diperiksa agar tidak terjadi penghitungan ganda.</p>
+<p class="catatan"><b>Batas penting:</b> angka hasil kalkulator bukan nilai pasar yang disahkan. Biaya pengembangan historis tidak otomatis menjadi nilai aset yang dapat diakui menurut standar akuntansi. Nilai merek membutuhkan bukti hak, pendapatan yang dapat diatribusikan, tarif royalti pembanding, masa manfaat, dan tingkat diskonto. Jangan menjumlahkan nilai merek dan perangkat lunak jika arus kas atau manfaat ekonominya saling tumpang tindih.</p>
+</section>
 <section class="panel"><h2>7. Sumber acuan utama</h2><ul>
 <li><a href="https://ivsc.org/standards/" target="_blank" rel="noopener">IVSC — International Valuation Standards</a></li>
 <li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/" target="_blank" rel="noopener">IFRS Foundation — IFRS 13</a></li>
@@ -83,4 +119,40 @@
 <li><a href="https://www.rics.org/" target="_blank" rel="noopener">RICS — Valuation standards</a></li>
 <li><a href="https://www.appraisalfoundation.org/" target="_blank" rel="noopener">The Appraisal Foundation — USPAP</a></li>
 </ul><p>Versi standar, tanggal berlaku, dan ketentuan lokal harus diperiksa kembali pada tanggal penilaian. Standar yang sedang disusun tidak boleh diperlakukan sebagai standar final.</p></section>
-<footer class="kaki"><div class="bungkus">PLANETBINTANG × PUTIHBIRU · REGISTER LEGAL DAN VALUASI · STATUS BERDASARKAN BUKTI</div></footer></main></body></html>
+<footer class="kaki"><div class="bungkus">PLANETBINTANG × PUTIHBIRU · REGISTER LEGAL DAN VALUASI · STATUS BERDASARKAN BUKTI</div></footer></main>
+<script>
+(function(){
+const ids=['jamAset','tarifAset','vendorAset','usangAset','domainAset','perangkatAset','susutAset','kasAset','pendapatanMerek','royaltiMerek','pajakMerek','diskontoMerek','umurMerek','utangAset'];
+const el=id=>document.getElementById(id);
+const num=id=>{const v=el(id).value;return v===''?null:Number(v)};
+const rupiah=v=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(v);
+function hitung(){
+const v=Object.fromEntries(ids.map(id=>[id,num(id)]));
+const software=v.jamAset!==null&&v.tarifAset!==null&&v.vendorAset!==null&&v.usangAset!==null?(v.jamAset*v.tarifAset+v.vendorAset)*(1-v.usangAset/100):null;
+const domain=v.domainAset;
+const hardware=v.perangkatAset!==null&&v.susutAset!==null?v.perangkatAset*(1-v.susutAset/100):null;
+let brand=null;
+if(v.pendapatanMerek!==null&&v.royaltiMerek!==null&&v.pajakMerek!==null&&v.diskontoMerek!==null&&v.umurMerek!==null&&v.diskontoMerek>0){
+const r=v.diskontoMerek/100,n=v.umurMerek;
+const factor=(1-Math.pow(1+r,-n))/r;
+brand=v.pendapatanMerek*(v.royaltiMerek/100)*(1-v.pajakMerek/100)*factor;
+}
+const cash=v.kasAset;
+const debt=v.utangAset;
+const out=[['hasilPerangkatLunak',software],['hasilDomain',domain],['hasilPerangkatKeras',hardware],['hasilMerek',brand],['hasilKas',cash]];
+out.forEach(([id,val])=>el(id).textContent=val===null?'Belum dapat dihitung':rupiah(val));
+const all=[software,domain,hardware,brand,cash,debt];
+if(all.every(x=>x!==null)){
+const total=software+domain+hardware+brand+cash-debt;
+el('hasilBersih').textContent=rupiah(total);
+el('statusKalkulasi').textContent='Semua kolom terisi. Hasil adalah indikasi matematis dari masukan, belum diverifikasi dan belum layak diperlakukan sebagai valuasi resmi. Periksa hak, tanggal, bukti, pajak, serta risiko penghitungan ganda.';
+}else{
+el('hasilBersih').textContent='Belum dapat dihitung';
+el('statusKalkulasi').textContent='Lengkapi seluruh kolom dengan data dan bukti terverifikasi untuk menghitung jumlah indikatif. Nilai yang kosong tidak dianggap nol.';
+}
+}
+ids.forEach(id=>el(id).addEventListener('input',hitung));
+hitung();
+})();
+</script>
+</body></html>
