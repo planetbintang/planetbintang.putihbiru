@@ -1,10 +1,109 @@
 {
   "nama": "github.com",
   "jalur": "√:/github.com/",
-  "jenis": "gerbang_layanan_eksternal",
+  "jenis": "gerbang_layanan_eksternal_dan_indeks_direktori",
   "alamat_resmi": "https://github.com/",
   "repositori_utama": "https://github.com/planetbintang/planetbintang.putihbiru",
   "cabang": "io",
   "api_konten": "https://api.github.com/repos/planetbintang/planetbintang.putihbiru/contents?ref=io",
-  "keterangan": "Direktori lokal √:/github.com menyimpan pemetaan dan pintasan ke layanan GitHub. Domain dan infrastruktur GitHub tidak dipindahkan atau dimiliki oleh repositori ini."
+  "jumlah_direktori_terindeks": 16,
+  "direktori": [
+    {
+      "nama": "√PB",
+      "jalur": "√PB/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/%E2%88%9APB",
+      "fungsi": "Pusat sistem inti"
+    },
+    {
+      "nama": "acct",
+      "jalur": "acct/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/acct",
+      "fungsi": "Identitas dan akun"
+    },
+    {
+      "nama": "sys",
+      "jalur": "sys/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/sys",
+      "fungsi": "Sistem inti"
+    },
+    {
+      "nama": "storage",
+      "jalur": "storage/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/storage",
+      "fungsi": "Penyimpanan data"
+    },
+    {
+      "nama": "arsip_dokumentasi",
+      "jalur": "arsip_dokumentasi/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/arsip_dokumentasi",
+      "fungsi": "Arsip dokumentasi"
+    },
+    {
+      "nama": "aset",
+      "jalur": "aset/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/aset",
+      "fungsi": "Aset antarmuka dan sistem"
+    },
+    {
+      "nama": "data",
+      "jalur": "data/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/data",
+      "fungsi": "Data dan indeks sistem"
+    },
+    {
+      "nama": "dokumentasi",
+      "jalur": "dokumentasi/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/dokumentasi",
+      "fungsi": "Dokumentasi sistem"
+    },
+    {
+      "nama": "dokumentasi_planetbintang",
+      "jalur": "dokumentasi_planetbintang/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/dokumentasi_planetbintang",
+      "fungsi": "Dokumentasi PlanetBintang"
+    },
+    {
+      "nama": "gambar",
+      "jalur": "gambar/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/gambar",
+      "fungsi": "Berkas gambar"
+    },
+    {
+      "nama": "gambar_vektor_dokumentasi",
+      "jalur": "gambar_vektor_dokumentasi/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/gambar_vektor_dokumentasi",
+      "fungsi": "Gambar vektor dokumentasi"
+    },
+    {
+      "nama": "planetbintang",
+      "jalur": "planetbintang/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/planetbintang",
+      "fungsi": "Direktori PlanetBintang"
+    },
+    {
+      "nama": "re_",
+      "jalur": "re_/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/re_",
+      "fungsi": "Direktori REIC"
+    },
+    {
+      "nama": "tests",
+      "jalur": "tests/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/tests",
+      "fungsi": "Pengujian sistem"
+    },
+    {
+      "nama": "√",
+      "jalur": "√/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/%E2%88%9A",
+      "fungsi": "Ruang direktori √"
+    },
+    {
+      "nama": "putihbiru",
+      "jalur": "√/putihbiru/",
+      "url": "https://github.com/planetbintang/planetbintang.putihbiru/tree/io/%E2%88%9A/putihbiru",
+      "fungsi": "Direktori PutihBiru di dalam √/"
+    }
+  ],
+  "catatan": "Indeks menghubungkan direktori yang sudah ada pada repositori. Sumber asli tidak dipindahkan atau digandakan. GitHub tetap layanan eksternal."
 }
