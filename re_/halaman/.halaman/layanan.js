@@ -5,7 +5,8 @@
     const kepala = new Headers(opsi.headers || {});
     kepala.set('accept','application/json');
     if (opsi.body && !kepala.has('content-type')) kepala.set('content-type','application/json');
-    const token = sessionStorage.getItem('pb_re_token');
+    let token = null;
+    try { token = sessionStorage.getItem('pb_re_token'); } catch { /* Sesi tidak tersedia pada mode privasi tertentu. */ }
     if (token) kepala.set('authorization', 'Bearer ' + token);
     const jawab = await fetch(dasar + jalur, { ...opsi, headers:kepala });
     const hasil = await jawab.json().catch(() => ({}));
