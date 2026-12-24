@@ -101,3 +101,14 @@ Setiap permintaan perubahan repositori harus memakai autentikasi sisi server, iz
 - Kendali pemilik yang aman memerlukan autentikasi peran pada backend REIC; kata sandi maupun token tidak boleh disimpan di JavaScript publik atau repositori.
 - Penyimpanan catatan saat ini bersifat lokal pada peramban/perangkat yang menjalankan halaman. Sinkronisasi pusat memerlukan endpoint backend terautentikasi dan basis data.
 - GitHub Pages tidak menyediakan proses server terjadwal. Untuk dokumentasi yang tetap berjalan saat halaman ditutup, pasang layanan penjadwal pada backend PlanetBintang dan hubungkan endpoint pekerjaan sesuai kontrak API di atas.
+
+
+## Integrasi backend yang telah ditambahkan
+- Sumber backend Node.js berada di direktori layanan dengan skema SQLite dan panduan penerapan.
+- Registrasi, masuk, profil, keluar, token bertanda tangan, dan pencabutan sesi dikelola di sisi server.
+- Sesi REIC disimpan pada tabel sesi dan dicabut ketika pengguna keluar.
+- Arsip dokumentasi menerima catatan sesi terautentikasi dan menyimpannya pada basis data server.
+- Pekerjaan pemindaian server dapat dibuat, dibaca, dan dihentikan melalui antarmuka pembangun; hak pemilik atau administrator diperiksa di backend.
+- Catatan audit menyimpan tindakan akun, dokumentasi, dan pengendalian pekerjaan.
+- Antarmuka mempertahankan riwayat lokal dan mencoba menyinkronkan catatan ke backend ketika sesi REIC tersedia.
+- Sumber backend telah tersimpan di GitHub, tetapi belum berjalan hanya karena berkas disimpan. Infrastruktur Node.js, HTTPS, variabel lingkungan, dan penyimpanan SQLite harus diterapkan terpisah.
