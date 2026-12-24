@@ -85,14 +85,24 @@ async function muatData(){
    else if(namaFitur.includes("folder")||namaFitur.includes("berkas")||namaFitur.includes("direktori"))url=api+"/contents?ref=io";
   }
   else if(kategori==="tindakan")url=api+"/actions/workflows?per_page=50";
+  else if(kategori==="proyek")url=api+"/projects?state=open&per_page=50";
+  else if(kategori==="diskusi")url=api+"/discussions?per_page=50";
+  else if(kategori==="wiki")url=api+"/git/trees/io?recursive=1";
+  else if(kategori==="keamanan")url=api+"/git/trees/io?recursive=1";
+  else if(kategori==="organisasi")url=api+"/contributors?per_page=100";
+  else if(kategori==="integrasi")url=api+"/hooks?per_page=100";
+  else if(kategori==="beranda")url=api+"/events?per_page=30";
   else if(kategori==="wawasan")url=api+"/commits?per_page=30";
   else if(kategori==="pengaturan")url=api;
   if(!url){const privat=kategori==="repositori"&&(namaFitur.includes("privat")||namaFitur.includes("internal"));const penjelasan=privat?"Daftar repositori privat dan internal memerlukan autentikasi akun serta izin baca yang sah. Sistem tidak menampilkan data privat melalui akses publik.":"Fitur ini memerlukan konektor khusus atau izin server. Ruang kerja dan navigasi tetap tersedia tanpa menampilkan data yang tidak dapat diverifikasi.";isi.innerHTML=tabel(panelNama,baris(privat?"Autentikasi diperlukan":"Konektor khusus diperlukan",penjelasan,privat?"MEMERLUKAN AKSES":"MENUNGGU KONEKTOR"))+'<p class="hasil">Tidak ada perubahan yang dikirim ke repositori.</p>';status(privat?"AUTENTIKASI DIPERLUKAN":"MENUNGGU KONEKTOR");return}
   const hasil=await ambil(url);
-  dataAktual=Array.isArray(hasil)?hasil:(hasil.workflows||[hasil]);
+  dataAktual=Array.isArray(hasil)?hasil:(hasil.workflows||hasil.tree||[hasil]);
+  if(kategori==="repositori"&&namaFitur.includes("publik"))dataAktual=dataAktual.filter(x=>!x.private);
   if(kategori==="repositori"&&namaFitur.includes("fork"))dataAktual=dataAktual.filter(x=>x.fork);
   if(kategori==="repositori"&&namaFitur.includes("diarsipkan"))dataAktual=dataAktual.filter(x=>x.archived);
   if(kategori==="tarik"&&namaFitur.includes("draf"))dataAktual=dataAktual.filter(x=>x.draft);
+  if(kategori==="wiki")dataAktual=dataAktual.filter(x=>/\.md$/i.test(x.path||"")||/(^|\/)(dokumentasi|docs)(\/|$)/i.test(x.path||""));
+  if(kategori==="keamanan")dataAktual=dataAktual.filter(x=>/(^|\/)(security\.md|codeowners|dependabot\.yml|\.github\/workflows\/)/i.test(x.path||""));
   isi.innerHTML=metrik(["Jumlah hasil",dataAktual.length,"Data yang diterima"],["Sumber","Layanan GitHub","Pembacaan langsung"],["Tampilan","PlanetBintang","Tetap internal"])+tabel(panelNama,susunBaris(dataAktual))+'<div class="aksi"><button class="tombol" id="muat_ulang" type="button">Muat ulang</button><button class="tombol" id="unduh_data" type="button">Unduh data JSON</button></div>';
   $("muat_ulang").addEventListener("click",muatData);
   $("unduh_data").addEventListener("click",()=>unduh("data_"+grup[0]+".json",JSON.stringify(dataAktual,null,2)));
