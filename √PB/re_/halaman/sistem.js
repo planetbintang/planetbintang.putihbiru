@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const daftar=[
-["acct_sys","ACCT+SYS","Pengelolaan akun, valuasi ekosistem, penyimpanan aset, dan infrastruktur sistem.",["Manajemen Akun","Perusahaan dan Pengguna","Inventaris Aset","Valuasi Ekosistem","ACCT Storage Center","Arsip dan Pemulihan","Direktori Sistem","Manajemen Layanan","Runtime dan Protokol","Keamanan Sistem","Pemantauan dan Log","Konfigurasi Infrastruktur"]],
+["acct_sys","ACCT+SYS","Pusat penyimpanan aset dan valuasi ekosistem PlanetBintang.",["ACCT Storage Center","Valuasi Ekosistem"]],
 ["beranda","Beranda","Dasbor dan aktivitas utama.",["Ringkasan aktivitas","Umpan aktivitas","Pemberitahuan terbaru","Repositori terbaru","Rekomendasi repositori","Pintasan sistem"]],
 ["repositori","Repositori","Pengelolaan repositori dan sumber kode.",["Semua repositori","Repositori publik","Repositori privat","Repositori internal","Repositori fork","Repositori berbintang","Repositori yang diarsipkan","Kontribusi saya","Impor repositori","Buat repositori baru"]],
 ["kode","Kode","Isi dan riwayat sumber kode.",["Daftar berkas","Daftar folder","Cabang","Tag","Riwayat commit","Riwayat perubahan","README","Lisensi","Buat berkas","Unggah berkas","Unduh repositori","Pencarian kode","Riwayat direktori"]],
