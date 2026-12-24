@@ -1,0 +1,15 @@
+{
+  "nama": "acct",
+  "tingkat": "akar_repositori",
+  "sejajar_dengan": "√PB/",
+  "pusat_definisi": "√PB/acct/identitas_inti.json",
+  "fungsi": [
+    "identitas_organisasi",
+    "akun_pengguna",
+    "peran_dan_hak_akses",
+    "autentikasi",
+    "otorisasi",
+    "jejak_perubahan"
+  ],
+  "prinsip": "Hak akses minimum dan pencatatan perubahan."
+}
