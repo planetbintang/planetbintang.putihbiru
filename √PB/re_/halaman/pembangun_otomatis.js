@@ -132,7 +132,59 @@ async function periksaBackend() {
     tombol.disabled=false;
   }
 }
-elemen("jalankan_pemindaian").addEventListener("click",bangunInventaris);
+
+const KUNCI_SESI="planetbintang_pembangun_sesi_v1";
+const KUNCI_CATATAN="planetbintang_pembangun_catatan_v1";
+const JEDA_SESI=30*60*1000;
+let pengaturSesi=null, pengaturHitung=null, sedangMemindai=false;
+function bacaSesi(){try{return JSON.parse(localStorage.getItem(KUNCI_SESI)||"null")}catch{return null}}
+function bacaCatatan(){try{return JSON.parse(localStorage.getItem(KUNCI_CATATAN)||"[]")}catch{return []}}
+function simpanCatatan(catatan){const semua=bacaCatatan();semua.unshift(catatan);localStorage.setItem(KUNCI_CATATAN,JSON.stringify(semua.slice(0,50)));gambarSesi()}
+function gambarSesi(){
+ const sesi=bacaSesi(), catatan=bacaCatatan(), aktif=!!(sesi&&sesi.aktif);
+ elemen("keadaan_sesi").textContent=aktif?"Berjalan":"Tidak aktif";
+ elemen("status_sesi").textContent=aktif?"Pemeriksaan berkala dijadwalkan":"Sesi dihentikan";
+ elemen("mulai_sesi").disabled=aktif;elemen("hentikan_sesi").disabled=!aktif;
+ elemen("jumlah_catatan").textContent=catatan.length.toLocaleString("id-ID");
+ elemen("riwayat_sesi").innerHTML=catatan.length?catatan.slice(0,8).map(x=>'<article class="catatan_sesi"><b>'+aman(new Date(x.waktu).toLocaleString("id-ID"))+'</b><span>'+aman(x.status)+'</span><small>'+aman(x.ringkasan)+'</small></article>').join(""):'<p>Belum ada catatan sesi.</p>';
+}
+function hitungMundur(){
+ const sesi=bacaSesi();if(!sesi?.aktif){elemen("hitung_mundur").textContent="—";return}
+ const sisa=Math.max(0,sesi.berikutnya-Date.now()), menit=Math.floor(sisa/60000), detik=Math.floor((sisa%60000)/1000);
+ elemen("hitung_mundur").textContent=menit+" menit "+String(detik).padStart(2,"0")+" detik";
+}
+async function jalankanSiklusSesi(){
+ if(sedangMemindai)return;
+ sedangMemindai=true;
+ try{
+  await bangunInventaris();
+  const sukses=keadaan.berkas.length>0;
+  simpanCatatan({waktu:new Date().toISOString(),status:sukses?"Inventaris berhasil dicatat":"Pemindaian belum menghasilkan data",ringkasan:keadaan.berkas.length+" berkas · "+keadaan.sistem.length+" kelompok · "+keadaan.validasi.filter(x=>!x.ok).length+" temuan",cabang:KONFIGURASI.cabang,repo:KONFIGURASI.repositori,berkas:keadaan.berkas.length,sistem:keadaan.sistem.length,validasi:keadaan.validasi});
+ }catch(galat){simpanCatatan({waktu:new Date().toISOString(),status:"Pemindaian gagal",ringkasan:galat.message})}
+ finally{sedangMemindai=false}
+}
+function jadwalkanSesi(){
+ clearTimeout(pengaturSesi);clearInterval(pengaturHitung);
+ const sesi=bacaSesi();if(!sesi?.aktif)return;
+ const jeda=Math.max(0,sesi.berikutnya-Date.now());
+ pengaturSesi=setTimeout(async()=>{
+  await jalankanSiklusSesi();
+  const terbaru=bacaSesi();
+  if(terbaru?.aktif){terbaru.berikutnya=Date.now()+JEDA_SESI;localStorage.setItem(KUNCI_SESI,JSON.stringify(terbaru));jadwalkanSesi()}
+ },jeda);
+ pengaturHitung=setInterval(hitungMundur,1000);hitungMundur();gambarSesi();
+}
+function mulaiSesi(){
+ const sesi={aktif:true,dimulai:new Date().toISOString(),berikutnya:Date.now()+JEDA_SESI};
+ localStorage.setItem(KUNCI_SESI,JSON.stringify(sesi));gambarSesi();jadwalkanSesi();
+ simpanCatatan({waktu:new Date().toISOString(),status:"Sesi dimulai",ringkasan:"Pemindaian otomatis pertama dijadwalkan dalam 30 menit."});
+}
+function hentikanSesi(){
+ const sesi=bacaSesi()||{};sesi.aktif=false;sesi.dihentikan=new Date().toISOString();localStorage.setItem(KUNCI_SESI,JSON.stringify(sesi));
+ clearTimeout(pengaturSesi);clearInterval(pengaturHitung);gambarSesi();hitungMundur();
+ simpanCatatan({waktu:new Date().toISOString(),status:"Sesi dihentikan",ringkasan:"Tidak ada pemindaian berkala berikutnya sampai sesi dimulai kembali."});
+}
+\nelemen("mulai_sesi").addEventListener("click",mulaiSesi);\nelemen("hentikan_sesi").addEventListener("click",hentikanSesi);\nelemen("jalankan_pemindaian").addEventListener("click",bangunInventaris);
 elemen("unduh_inventaris").addEventListener("click",unduhData);
 elemen("periksa_layanan").addEventListener("click",periksaBackend);
 ["cari_sistem","filter_status","filter_kategori"].forEach(id=>elemen(id).addEventListener(id==="cari_sistem"?"input":"change",gambar));
