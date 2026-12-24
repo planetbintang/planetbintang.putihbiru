@@ -47,3 +47,11 @@ Studio Kode PB berjalan di peramban. Draf lokal disimpan pada `localStorage`, ek
 - Cegah path traversal dan injeksi masukan.
 - Pisahkan konfigurasi infrastruktur, data pengguna, dan data publik.
 - Siapkan cadangan serta prosedur pemulihan sebelum perubahan produksi.
+
+## Antarmuka dan mesin pemetaan PEBE
+
+- Antarmuka PEBE tersedia pada `√PB/re_/pebe/index.html`.
+- Mesin validasi format hosts tersedia pada `√PB/re_/pebe/pemetaan_host.js`.
+- Pengguna dapat membaca berkas teks, memvalidasi alamat IPv4/IPv6 dan nama host, mendeteksi nama ganda, serta mengunduh hasil yang sah.
+- Pengujian mesin tersedia pada `tests/uji_pebe.mjs` dan dapat dijalankan dengan `node --test tests/uji_pebe.mjs`.
+- Pengelolaan antarmuka PEBE tetap berjalan di peramban dan tidak menerapkan perubahan ke resolver sistem operasi atau DNS otoritatif.
