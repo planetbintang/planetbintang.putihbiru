@@ -111,3 +111,34 @@ a{color:#075fc4}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(9,105,218,.2);outline-offset:2px}
 @media(max-width:620px){.judul{border-radius:12px}.pusat_pb{border-radius:11px}.navigasi_pb{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Standar ukuran dan tata letak bersama sistem PlanetBintang */
+:root{--pb_ruang_layar:clamp(12px,2.2vw,28px);--pb_jarak_panel:clamp(10px,1.2vw,16px);--pb_ukuran_dasar:14px;--pb_biru:#145da8;--pb_tinta:#18324d;--pb_garis:#d8e3ee}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden;font-size:var(--pb_ukuran_dasar);line-height:1.6;color:var(--pb_tinta)}
+img,svg,video,canvas,iframe{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+.kepala{min-height:62px;height:auto;gap:clamp(8px,1.2vw,16px);padding:10px var(--pb_ruang_layar)}
+.merek{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.cari_global{min-width:0;width:min(440px,42vw)}.cari_global input{width:100%;min-width:0;min-height:40px;padding:9px 12px}
+.kanan{min-width:0;gap:clamp(8px,1.1vw,15px);flex-wrap:wrap}
+.wadah{width:min(100%,1480px);padding:clamp(16px,2.2vw,28px) var(--pb_ruang_layar) clamp(36px,4vw,60px)}
+.kepala_repo{min-width:0;gap:10px}.kepala_repo h1{font-size:clamp(18px,2vw,22px);line-height:1.3;overflow-wrap:anywhere}
+.aksi_atas{min-width:0;flex-wrap:wrap}.tab_repo{min-width:0;scrollbar-width:thin}.tab_repo a{min-height:40px;padding:10px 12px}
+.kolom_utama{grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:var(--pb_ruang_layar)}
+.panel,.readme,.area_fungsi{min-width:0;border-radius:8px;margin-bottom:var(--pb_jarak_panel)}
+.tabel_berkas{min-width:560px}.panel:has(.tabel_berkas){overflow:auto}.tabel_berkas td{padding:10px 12px;line-height:1.45}
+.readme_isi{padding:clamp(14px,2vw,24px);overflow-wrap:anywhere}.readme_isi h2{font-size:clamp(19px,2.2vw,25px);line-height:1.3}
+.area_fungsi{padding:clamp(12px,1.4vw,17px)}.kartu_fungsi{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:var(--pb_jarak_panel)}
+.kartu_fungsi button{min-width:0;min-height:54px;padding:9px 10px}.sisi_panel{min-width:0;overflow-wrap:anywhere}
+.notifikasi{max-width:calc(100vw - 28px);right:14px;bottom:14px}
+.panel_pratinjau,.editor_markdown_pb,.panel_banding_pb{min-width:0;max-width:100%}
+.isi_pratinjau,.isi_pratinjau pre,.editor_markdown_pb textarea,.berkas_diff_pb pre{max-width:100%;overflow:auto}
+.filter_rinci_komit{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.filter_rinci_komit input,.filter_rinci_komit select{width:100%;min-width:0;min-height:38px}
+@media(max-width:900px){.kolom_utama{grid-template-columns:minmax(0,1fr)}.sisi_kanan{grid-template-columns:repeat(2,minmax(0,1fr))}.wadah{padding:16px}.kepala{padding-inline:14px}.cari_global{width:min(420px,48vw)}}
+@media(max-width:620px){.kepala{display:flex;flex-wrap:wrap;min-height:0;padding:10px 12px;gap:9px}.merek{flex:1 1 100%;font-size:14px}.cari_global{order:3;flex:1 1 100%;width:100%;max-width:none}.kanan{margin-left:0;flex:1 1 100%;justify-content:flex-start;gap:10px}.wadah{padding:13px 12px 36px}.kepala_repo{align-items:flex-start}.kepala_repo h1{font-size:19px}.aksi_atas{margin:0 0 0 auto}.tab_repo{margin:14px 0;gap:3px}.tab_repo a{padding:9px 10px;font-size:12px}.kolom_utama{grid-template-columns:minmax(0,1fr);gap:12px}.sisi_kanan{grid-template-columns:minmax(0,1fr)}.tabel_berkas{min-width:520px}.readme_isi{padding:14px}.filter_rinci_komit{grid-template-columns:repeat(2,minmax(0,1fr))}.pilihan_banding_pb{align-items:stretch}.pilihan_banding_pb label{min-width:100%}.alamat_sumber_git_pb{grid-template-columns:minmax(0,1fr)}.langkah_klon_pb{grid-template-columns:minmax(0,1fr)}.kepala_riwayat{align-items:flex-start;flex-direction:column}.kepala_sumber_git_pb{flex-direction:column}.editor_markdown_pb textarea{min-height:260px}.isi_pratinjau{padding:12px}}
+@media(max-width:380px){.wadah{padding-inline:9px}.aksi_atas{flex-basis:100%;margin:0}.tombol{padding:7px 9px}.filter_rinci_komit{grid-template-columns:minmax(0,1fr)}.kartu_fungsi{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
