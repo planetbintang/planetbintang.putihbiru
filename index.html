@@ -346,6 +346,34 @@
 <iframe class="pb_bingkai_repositori" src="./%E2%88%9APB/re_/github_mandiri/index.html" title="Penjelajah sistem dan kode repositori PlanetBintang" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <p class="pb_catatan">Catatan penerapan: bagian ini mengintegrasikan akses dan penjelajahan sistem publik ke dalam situs utama. Ini bukan penyalinan otomatis seluruh sumber kode ke satu direktori. Sistem privat memerlukan izin akses dan backend yang terlindungi. Aplikasi yang memerlukan runtime atau layanan backend tersendiri tetap perlu dipasang dan dikonfigurasi sesuai kebutuhan masing-masing.</p>
 </section>
+<style id="gaya_hubungan_logika_sistem_pb">
+#hubungan_logika_sistem_pb{margin:18px 0 22px;padding:20px;border:1px solid #d3e2f1;border-radius:10px;background:#fff;color:#17365d}
+#hubungan_logika_sistem_pb .hl_kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+#hubungan_logika_sistem_pb h2{margin:4px 0 6px;font-size:19px}
+#hubungan_logika_sistem_pb p{margin:4px 0;color:#61738a;line-height:1.55}
+#hubungan_logika_sistem_pb .hl_alur{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:14px}
+#hubungan_logika_sistem_pb .hl_tahap{min-width:0;padding:13px;border:1px solid #d9e5f1;border-radius:8px;background:#fbfdff}
+#hubungan_logika_sistem_pb .hl_kode{display:block;margin-bottom:7px;color:#075fc4;font-size:12px;font-weight:800;letter-spacing:.035em;overflow-wrap:anywhere}
+#hubungan_logika_sistem_pb .hl_arti{display:block;color:#17365d;font-size:14px;font-weight:750}
+#hubungan_logika_sistem_pb .hl_keterangan{display:block;margin-top:5px;color:#61738a;font-size:11px;line-height:1.5}
+#hubungan_logika_sistem_pb .hl_rangkaian{margin-top:13px;padding:12px;border:1px solid #d9e5f1;border-radius:8px;background:#f5f9ff;color:#244566;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+#hubungan_logika_sistem_pb .hl_rangkaian strong{color:#0759b5}
+@media(max-width:850px){#hubungan_logika_sistem_pb .hl_alur{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){#hubungan_logika_sistem_pb{padding:14px}#hubungan_logika_sistem_pb .hl_kepala{flex-direction:column}#hubungan_logika_sistem_pb .hl_alur{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){#hubungan_logika_sistem_pb .hl_alur{grid-template-columns:1fr}}
+</style>
+<section class="pusat_pb" id="hubungan_logika_sistem_pb" aria-labelledby="judul_hubungan_logika_sistem_pb">
+<div class="hl_kepala"><div><p class="label">√PB · HUBUNGAN LOGIKA SISTEM</p><h2 id="judul_hubungan_logika_sistem_pb">Hubungan Kondisi, Tindakan, dan Urutan Sistem</h2><p>Kerangka istilah untuk menjelaskan bagaimana sistem memeriksa kondisi, memilih cabang tindakan, menjalankan perintah, lalu meneruskan proses.</p></div><span class="pb_tag">IF · ELSE · THEN · NEXT</span></div>
+<div class="hl_alur" aria-label="Tahapan hubungan logika sistem">
+<div class="hl_tahap"><span class="hl_kode">I EF IF IE</span><span class="hl_arti">IF · JIKA</span><span class="hl_keterangan">Memeriksa kondisi atau syarat sebelum tindakan dijalankan.</span></div>
+<div class="hl_tahap"><span class="hl_kode">ELSE ELESSE EEE</span><span class="hl_arti">ELSE · JIKA TIDAK</span><span class="hl_keterangan">Menentukan cabang alternatif ketika kondisi IF tidak terpenuhi.</span></div>
+<div class="hl_tahap"><span class="hl_kode">THEN TEHEEN EEE</span><span class="hl_arti">THEN · MAKA</span><span class="hl_keterangan">Menjalankan tindakan atau hasil yang mengikuti kondisi.</span></div>
+<div class="hl_tahap"><span class="hl_kode">NEXT · KEMUDIAN</span><span class="hl_arti">KEMUDIAN · LANJUT</span><span class="hl_keterangan">Meneruskan alur ke proses atau tahapan berikutnya.</span></div>
+<div class="hl_tahap"><span class="hl_kode">LAST ELAESTE EEE</span><span class="hl_arti">LAST · SETERUSNYA</span><span class="hl_keterangan">Menandai tahap akhir atau kelanjutan terakhir sesuai urutan proses.</span></div>
+</div>
+<div class="hl_rangkaian"><strong>Rangkaian:</strong> JIKA kondisi terpenuhi → MAKA jalankan tindakan → KEMUDIAN lanjutkan proses → SETERUSNYA evaluasi tahap berikutnya. Jika kondisi tidak terpenuhi → JIKA TIDAK jalankan cabang alternatif.</div>
+<p class="pb_catatan">Notasi tambahan pengguna: <strong>I E EEE EEE</strong>. Notasi ini ditampilkan sebagai penanda konseptual; belum ditetapkan sebagai sintaks bahasa pemrograman yang dapat dieksekusi.</p>
+</section>
 <section class="judul"><div><p class="label">EKOSISTEM DIGITAL MANDIRI · PB://</p><h1>PLANETBINTANG</h1><p>Pusat sistem untuk repositori, pengembangan kode, kolaborasi, publikasi, keamanan, administrasi, dan pemantauan layanan.</p></div><span class="tag">PUTIH BIRU</span></section>
 <section id="studioKodePB" aria-labelledby="skTitle"><div class="sk-head"><div><span class="sk-label">PB:// WORKSPACE · PENGEMBANGAN KODE</span><h2 id="skTitle">Studio Kode PlanetBintang</h2><p>Editor kode, ruang kerja berkas, penyimpanan draf lokal, impor/ekspor proyek, dan pratinjau website.</p></div><div class="sk-actions"><button type="button" id="skSave" class="primary">Simpan draf</button><button type="button" id="skPreview">Jalankan pratinjau</button><button type="button" id="skExport">Ekspor proyek</button></div></div><div class="sk-toolbar"><input id="skName" aria-label="Nama berkas aktif" value="index.html"><button type="button" id="skNew">+ Berkas</button><button type="button" id="skDelete" class="danger">Hapus berkas</button><button type="button" id="skDownload">Unduh berkas</button><label for="skImport"><button type="button">Impor berkas/proyek</button></label><input id="skImport" class="sk-hidden" type="file" accept=".json,.html,.htm,.css,.js,.txt,.md,.svg,.xml,.php,.py,.java,.ts,.jsx,.tsx,.yml,.yaml,.sql,.sh"></div><div class="sk-workspace"><aside class="sk-files"><div class="sk-panel-title">BERKAS PROYEK <span>LOKAL</span></div><div id="skFiles" class="sk-file-list"></div><div class="sk-status">Berkas di sini tersimpan di browser, bukan otomatis ke GitHub.</div></aside><section class="sk-editor-panel"><div class="sk-panel-title"><span>EDITOR SUMBER KODE</span><span>UTF-8 · TAB 2</span></div><textarea id="skCode" class="sk-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor kode" wrap="off"></textarea><div id="skStatus" class="sk-status" role="status" aria-live="polite">Memuat ruang kerja…</div></section>
 
