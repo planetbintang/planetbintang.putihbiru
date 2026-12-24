@@ -18,5 +18,4 @@ form?.addEventListener('submit',async e=>{
   form.reset();openAccount();
  } catch(err){status.textContent=err.message}
 });
-document.addEventListener('click',e=>{if(e.target.closest('.read')){}});
 window.addEventListener('pb:layanan',e=>{const note=document.querySelector('.account-note');if(note)note.textContent=e.detail.aktif?'Akun tersambung ke layanan peladen.':'Layanan akun memerlukan peladen Node.js aktif; mode GitHub Pages hanya baca.'});
