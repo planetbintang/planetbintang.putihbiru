@@ -68,3 +68,41 @@ function panelReadme(){if(halaman!=="jelajah_kode"||$("#panduanReadmePB"))return
 document.addEventListener("click",e=>{let b=e.target.closest("[data-salin-sumber]");if(!b)return;let v=b.dataset.salinSumber==="ssh"?"git@github.com:"+repo+".git":asal+".git";if(navigator.clipboard?.writeText){navigator.clipboard.writeText(v).then(()=>{b.textContent="Tersalin"}).catch(()=>{b.textContent="Salin manual"})}else{let t=document.createElement("textarea");t.value=v;document.body.append(t);t.select();try{document.execCommand("copy");b.textContent="Tersalin"}catch(_){b.textContent="Salin manual"}t.remove()}});
 navigasiRepositori();panelRemote();panelKlon();panelReadme();
 })();
+
+
+/* Penyempurnaan interaksi umum PlanetBintang */
+(function(){
+"use strict";
+if(window.__pbPenyempurnaanAktif)return;
+window.__pbPenyempurnaanAktif=true;
+document.documentElement.classList.add("pb_js_aktif");
+const beriPesan=(pesan)=>{
+ let n=document.getElementById("pb_pesan_global");
+ if(!n){n=document.createElement("div");n.id="pb_pesan_global";n.className="pb_pesan_global";n.setAttribute("role","status");n.setAttribute("aria-live","polite");document.body.append(n)}
+ n.textContent=pesan;n.classList.add("tampil");
+ clearTimeout(beriPesan.waktu);beriPesan.waktu=setTimeout(()=>n.classList.remove("tampil"),2600);
+};
+document.addEventListener("click",async(e)=>{
+ const salin=e.target.closest("[data-salin]");
+ if(salin){try{await navigator.clipboard.writeText(salin.dataset.salin||location.href);beriPesan("Teks berhasil disalin")}catch(_){beriPesan("Penyalinan tidak tersedia pada peramban ini")}return}
+ const muat=e.target.closest("[data-muat-ulang]");
+ if(muat){muat.disabled=true;location.reload();return}
+ const tutup=e.target.closest("[data-tutup-panel]");
+ if(tutup){const p=document.querySelector(tutup.dataset.tutupPanel);if(p){p.hidden=true;p.setAttribute("aria-hidden","true")}return}
+ const buka=e.target.closest("[data-buka-panel]");
+ if(buka){const p=document.querySelector(buka.dataset.bukaPanel);if(p){p.hidden=false;p.removeAttribute("aria-hidden");p.scrollIntoView({behavior:"smooth",block:"start"})}return}
+});
+document.addEventListener("submit",e=>{
+ const f=e.target;if(!(f instanceof HTMLFormElement))return;
+ const salah=[...f.querySelectorAll("[required]")].find(x=>!x.checkValidity());
+ if(salah){e.preventDefault();salah.reportValidity();salah.focus()}
+});
+document.querySelectorAll("a[href^='#']").forEach(a=>a.addEventListener("click",()=>{
+ const id=a.getAttribute("href").slice(1);let t;try{t=document.getElementById(decodeURIComponent(id))}catch(_){}
+ if(t){t.setAttribute("tabindex","-1");setTimeout(()=>t.focus({preventScroll:true}),250)}
+}));
+document.querySelectorAll("img:not([alt])").forEach(i=>i.setAttribute("alt",""));
+document.querySelectorAll("button:not([type])").forEach(b=>b.type="button");
+window.PBPlatform=Object.assign(window.PBPlatform||{},{versi:"Penyempurnaan antarmuka",beriPesan,
+ periksaKoneksi:async(url)=>{try{const r=await fetch(url,{method:"HEAD",mode:"cors",cache:"no-store"});return{tersambung:r.ok,status:r.status}}catch(_){return{tersambung:false,status:0}}}});
+})();
