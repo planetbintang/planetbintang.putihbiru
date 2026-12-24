@@ -23,3 +23,14 @@ Antarmuka memanggil API relatif pada `/api/reic/v1`.
 GitHub Pages hanya menyajikan berkas statis. Ia tidak menjalankan endpoint backend tersebut. Untuk autentikasi produksi, arahkan `/api/reic/v1` ke layanan backend HTTPS milik PlanetBintang dan gunakan basis data server. Implementasikan hash kata sandi Argon2id atau bcrypt, verifikasi email, pembatasan percobaan masuk, token sesi berumur pendek, rotasi token, perlindungan CSRF bila memakai kuki, validasi masukan, dan kebijakan retensi log.
 
 Jangan menyimpan kata sandi, token, alamat email pengguna, atau riwayat aktivitas privat ke repositori Git, berkas publik, atau localStorage. Jangan menganggap mode antarmuka sebagai autentikasi yang telah aktif apabila backend belum merespons.
+
+
+## Profil dan pengelolaan organisasi
+
+Antarmuka tambahan disediakan melalui `halaman/akun_pengguna.html` untuk profil, perubahan kata sandi, sesi, aktivitas, dan preferensi; serta `halaman/pengelolaan_akun_organisasi.html` untuk ringkasan pengguna, daftar akun, aktivitas sistem, dan peran organisasi. Skrip `integrasi_akun_reic.js` memeriksa sesi dan mencatat navigasi pada halaman sistem yang memuat mesin platform.
+
+Kontrak API tambahan yang wajib disediakan server: `GET/PATCH /profil`, `POST /kata_sandi`, `GET/PATCH /preferensi`, `GET /sesi`, `DELETE /sesi/{id}`, `DELETE /sesi/lain`, `GET /aktivitas`, `GET /organisasi/pengelolaan`, `GET /organisasi/pengguna`, `GET /organisasi/aktivitas`, dan `GET /organisasi/peran`.
+
+Server wajib memeriksa peran dan kepemilikan setiap permintaan. Menyembunyikan tautan atau tombol bukan pengamanan. Pengurus organisasi hanya dapat membaca atau mengelola data sesuai izin backend, dengan audit setiap tindakan. Semua endpoint wajib memakai HTTPS, validasi masukan, pembatasan laju, perlindungan sesi, dan kebijakan retensi data.
+
+Berkas antarmuka dan kontrak integrasi ini tidak membuat server API aktif dengan sendirinya. Sampai backend dipasang dan diarahkan ke `/api/reic/v1`, registrasi, masuk, perubahan profil, daftar sesi, dan audit lintas pengguna belum menjadi layanan produksi. Jangan menyimpan data pribadi di repositori.
