@@ -15,7 +15,7 @@ Layanan ini hanya melayani planetbintang/planetbintang.putihbiru pada cabang io.
 2. Isi REIC_KUNCI_TANDA_TANGAN dengan rahasia acak minimal 40 karakter.
 3. Isi REIC_SALT dengan nilai acak khusus penerapan.
 4. Atur REIC_PEMILIK_EMAIL, REIC_PEMILIK_KATA_SANDI, dan REIC_PEMILIK_NAMA untuk membuat akun pemilik awal. Kata sandi hanya dibaca dari lingkungan server.
-5. Jalankan npm install, npm run check, lalu npm start.
+5. Jalankan npm install, npm run check, npm test, lalu npm start. Perintah npm test menjalankan pengujian integrasi HTTP dengan basis data sementara dan tidak menyentuh basis data produksi.
 6. Arahkan /api/reic/v1 dari domain situs ke layanan ini melalui HTTPS.
 7. Simpan basis data di direktori persisten yang tidak dapat diakses publik.
 
@@ -53,3 +53,15 @@ Kode backend telah disediakan sebagai sumber penerapan. GitHub Pages tidak menja
 - GET dan PATCH /api/reic/v1/preferensi menyimpan bahasa, zona waktu, dan pilihan notifikasi.
 - Rute /api/reic/v1/organisasi/* dibatasi untuk pemilik dan administrator. Pengelolaan tidak dapat memberikan peran pemilik melalui panel.
 - Akun pemilik awal dibentuk dari variabel lingkungan server; tidak ada kata sandi pemilik yang ditanam di kode sumber.
+
+\n## Penguatan keamanan dan pengujian otomatis
+- Proses berhenti saat kunci tanda tangan kurang dari 40 karakter atau masih memakai nilai contoh.
+- Proses berhenti saat garam kata sandi kurang dari 32 karakter atau masih memakai nilai contoh.
+- Pembatasan permintaan diterapkan per alamat dan rute, dengan batas 30 permintaan per menit.
+- Penyimpanan penghitung pembatasan dibersihkan secara berkala agar ukuran memori tidak terus bertambah.
+- Respons rute yang tidak tersedia dan kesalahan permintaan menggunakan format JSON.
+- Header keamanan disediakan oleh Helmet dan informasi versi Express disembunyikan.
+- Proses menutup sambungan basis data saat menerima SIGINT atau SIGTERM.
+- Pengujian otomatis tersedia pada pengujian/uji_integrasi_reic.test.js dan dijalankan dengan npm test.
+- Pengujian memeriksa registrasi, penolakan akun ganda, masuk, hak akses, perubahan profil, pencabutan sesi, akun pemilik, rute tidak dikenal, dan pembatasan permintaan.
+- Jalankan pengujian hanya setelah dependensi terpasang pada Node.js 20 atau lebih baru.
