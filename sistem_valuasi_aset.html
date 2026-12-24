@@ -65,7 +65,25 @@ header{background:#fff;border-bottom:1px solid var(--garis)}.lebar{width:min(124
 <div class="tabel_bungkus"><table><thead><tr><th>Target EV</th><th>Pendapatan tahunan yang diperlukan</th><th>Setara rupiah EV</th><th>Kesenjangan terhadap EV indikatif</th><th>Status skenario</th></tr></thead><tbody id="tabelTargetMiliar"></tbody></table></div>
 <p class="status_teks" id="statusTargetMiliar" aria-live="polite">Belum ada pendapatan aktual yang dimasukkan. Target belum dapat dibandingkan dengan kondisi usaha.</p>
 <div class="catatan">Kalkulasi waktu nyata hanya memperbarui hasil berdasarkan angka yang dimasukkan pengguna. Kurs harus diperbarui dengan sumber resmi pada tanggal penilaian. Tidak ada sinkronisasi server, pembacaan rekening, pengambilan data pelanggan, atau verifikasi otomatis dalam versi ini.</div>
-</section><section class="panel"><h2>Ringkasan per entitas</h2><div class="tabel_bungkus"><table><thead><tr><th>Entitas</th><th>Aset minimum</th><th>Aset maksimum</th><th>Kewajiban minimum</th><th>Kewajiban maksimum</th><th>Selisih aset dan kewajiban (indikatif)</th></tr></thead><tbody id="ringkasanEntitas"></tbody></table></div><p class="status_teks">Selisih ini bukan nilai ekuitas atau nilai perusahaan. Catatan yang belum dinilai tidak masuk penjumlahan; ketiadaan catatan utang tidak membuktikan bahwa kewajiban bernilai nol. Nilai aset dari metode berbeda juga tidak boleh dijumlahkan tanpa rekonsiliasi.</p></section>
+</section><section class="panel"><section class="panel" id="penilaianAIWaktuNyata">
+<h2>Penilaian otomatis sistem dan nilai aset saat ini</h2>
+<p class="muted">Mesin ini memindai inventaris publik cabang io, membaca register aset lokal, lalu menghitung kisaran biaya penggantian indikatif. Pembaruan inventaris dilakukan saat halaman dibuka dan saat tombol pemindaian ditekan.</p>
+<div class="catatan peringatan"><b>Transparansi metode:</b> fitur ini menggunakan aturan penilaian dan perhitungan deterministik yang disusun dari register serta inventaris GitHub. Ini bukan model AI eksternal yang membaca dan mengaudit seluruh kode secara semantik. Tidak ada data pendapatan, pelanggan, rekening, kontrak, atau bukti kepemilikan yang terhubung otomatis. Karena itu hasilnya bukan valuasi pasar atau nilai resmi perusahaan.</div>
+<div class="target_grid">
+<div class="target_kartu"><small>Kisaran biaya penggantian</small><strong id="aiNilaiRentang">Menghitung…</strong><span class="target_hasil">Berdasarkan jumlah aset yang memiliki nilai pada register.</span></div>
+<div class="target_kartu"><small>Titik tengah kisaran</small><strong id="aiNilaiTengah">Menghitung…</strong><span class="target_hasil">Rata-rata batas bawah dan batas atas register.</span></div>
+<div class="target_kartu"><small>Konversi USD indikatif</small><strong id="aiNilaiUsd">Menghitung…</strong><span class="target_hasil">JISDOR Rp18.442/USD, 23 Desember 2026.</span></div>
+</div>
+<div class="target_grid">
+<div class="target_kartu"><small>Berkas terlacak di cabang io</small><strong id="aiJumlahBerkas">Menunggu pemindaian</strong><span class="target_hasil">Termasuk seluruh jenis berkas Git.</span></div>
+<div class="target_kartu"><small>Ukuran inventaris</small><strong id="aiUkuranBerkas">—</strong><span class="target_hasil">Jumlah ukuran berkas menurut Git tree.</span></div>
+<div class="target_kartu"><small>Status pemeriksaan sumber</small><strong id="aiStatusPindai">Belum diperiksa</strong><span class="target_hasil" id="aiWaktuPindai">Belum ada waktu pemindaian.</span></div>
+</div>
+<div class="tabel_bungkus"><table><thead><tr><th>Kelompok berkas</th><th>Jumlah</th></tr></thead><tbody id="aiKomposisiBerkas"><tr><td colspan="2">Menunggu pemindaian.</td></tr></tbody></table></div>
+<p class="status_teks" id="aiKesimpulan" aria-live="polite">Pemindaian inventaris akan dimulai saat halaman dimuat.</p>
+<div class="kendali"><button type="button" id="aiPindaiUlang" class="utama">Pindai ulang repositori</button></div>
+<p class="catatan">Nilai tengah otomatis tidak sama dengan nilai pasar. Nilai dasar historis Rp369.000.000 yang menggunakan asumsi 1.640 jam × Rp225.000/jam tetap ditampilkan sebagai skenario dasar terdahulu, bukan hasil audit. Titik tengah matematis rentang register dapat berbeda.</p>
+</section><h2>Ringkasan per entitas</h2><div class="tabel_bungkus"><table><thead><tr><th>Entitas</th><th>Aset minimum</th><th>Aset maksimum</th><th>Kewajiban minimum</th><th>Kewajiban maksimum</th><th>Selisih aset dan kewajiban (indikatif)</th></tr></thead><tbody id="ringkasanEntitas"></tbody></table></div><p class="status_teks">Selisih ini bukan nilai ekuitas atau nilai perusahaan. Catatan yang belum dinilai tidak masuk penjumlahan; ketiadaan catatan utang tidak membuktikan bahwa kewajiban bernilai nol. Nilai aset dari metode berbeda juga tidak boleh dijumlahkan tanpa rekonsiliasi.</p></section>
 <section class="panel"><h2>Register aset dan kewajiban</h2><div class="kendali"><input id="cari" type="search" placeholder="Cari nama aset, entitas, atau kategori" aria-label="Cari register" style="flex:1;min-width:210px;padding:10px;border:1px solid #c9d9e8;border-radius:7px"><select id="filterEntitas" aria-label="Saring entitas"><option value="">Semua entitas</option><option>PlanetBintang</option><option>PutihBiru</option><option>Gabungan</option></select><select id="filterJenis" aria-label="Saring jenis"><option value="">Aset dan kewajiban</option><option value="aset">Aset</option><option value="kewajiban">Kewajiban</option></select><button type="button" id="tambahBaru" class="utama">Tambah catatan</button><button type="button" id="cetak">Cetak laporan</button></div>
 <div class="tabel_bungkus"><table><thead><tr><th>Nama dan kategori</th><th>Entitas</th><th>Jenis</th><th>Metode/basis</th><th>Nilai minimum</th><th>Nilai maksimum</th><th>Status bukti</th><th>Tindakan</th></tr></thead><tbody id="daftarRegister"></tbody></table></div><p class="status_teks" id="statusData" aria-live="polite"></p></section>
 <section class="panel" id="formPanel"><h2 id="judulForm">Tambah aset atau kewajiban</h2><form id="formCatatan"><input type="hidden" id="catatanId"><div class="grid_form">
@@ -147,6 +165,29 @@ const status=ev===null?'Menunggu data':ev>=t?'Mencapai ambang skenario':'Di bawa
 return '<tr><td><b>'+formatUsd(t)+'</b></td><td>'+formatUsd(perlu)+'</td><td>'+rupiah(t*kurs)+'</td><td>'+(selisih===null?'Belum dapat dihitung':(selisih>0?formatUsd(selisih)+' lagi':formatUsd(Math.abs(selisih))+' di atas target'))+'</td><td>'+status+'</td></tr>';
 }).join('');
 el('statusTargetMiliar').textContent=ev===null?'Masukkan pendapatan tahunan aktual yang telah diverifikasi dan pastikan kelipatan serta kurs sesuai tanggal penilaian.': 'Skenario terhitung dari pendapatan '+formatUsd(pendapatan)+' × '+kelipatan.toLocaleString('id-ID')+' kali = '+formatUsd(ev)+'. Hasil ini bukan penilaian independen dan belum memperhitungkan kas, utang, risiko, kualitas pendapatan, pertumbuhan, margin, atau struktur modal.';
+}
+async function pindaiPenilaianOtomatis(){
+const status=el('aiStatusPindai'),jumlah=el('aiJumlahBerkas'),ukuran=el('aiUkuranBerkas'),waktu=el('aiWaktuPindai');
+status.textContent='Memindai';jumlah.textContent='…';ukuran.textContent='…';
+try{
+const r=await fetch('https://api.github.com/repos/planetbintang/planetbintang.putihbiru/git/trees/io?recursive=1',{headers:{Accept:'application/vnd.github+json'}});
+if(!r.ok)throw Error('GitHub API mengembalikan status '+r.status);
+const j=await r.json();if(!Array.isArray(j.tree))throw Error('Struktur pohon repositori tidak dikenali');
+const berkas=j.tree.filter(x=>x.type==='blob'),jumlahByte=berkas.reduce((s,x)=>s+(Number(x.size)||0),0),jenis={};
+for(const f of berkas){const n=f.path.split('/').pop(),m=n.match(/\.[^.]+$/),e=m?m[0].toLowerCase():'Tanpa ekstensi';jenis[e]=(jenis[e]||0)+1}
+jumlah.textContent=angka(berkas.length);ukuran.textContent=(jumlahByte/1048576).toFixed(2)+' MB';
+const urut=Object.entries(jenis).sort((a,b)=>b[1]-a[1]).slice(0,12);
+el('aiKomposisiBerkas').innerHTML=urut.map(([e,n])=>'<tr><td>'+esc(e)+'</td><td>'+angka(n)+'</td></tr>').join('');
+const aset=data.filter(x=>x.jenis==='aset'&&Number.isFinite(Number(x.min))&&Number.isFinite(Number(x.maks)));
+const min=aset.reduce((s,x)=>s+Number(x.min),0),maks=aset.reduce((s,x)=>s+Number(x.maks),0),tengah=(min+maks)/2;
+el('aiNilaiRentang').textContent=rupiah(min)+' – '+rupiah(maks);
+el('aiNilaiTengah').textContent=rupiah(tengah);
+const fx=18442,usdMin=min/fx,usdMax=maks/fx;
+el('aiNilaiUsd').textContent='USD '+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(usdMin)+' – '+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(usdMax);
+status.textContent='Inventaris berhasil dibaca';
+waktu.textContent='Diperiksa '+new Date().toLocaleString('id-ID')+' · cabang io · '+(j.sha||'SHA tidak tersedia').slice(0,12);
+el('aiKesimpulan').textContent='Terbaca '+angka(berkas.length)+' berkas dengan ukuran '+(jumlahByte/1048576).toFixed(2)+' MB. Register memuat '+aset.length+' catatan aset bernilai. Kisaran biaya penggantian berdasarkan register adalah '+rupiah(min)+' sampai '+rupiah(maks)+'; titik tengah matematis '+rupiah(tengah)+'. Ini bukan nilai pasar, nilai ekuitas, atau Enterprise Value. Kualitas kode, kepemilikan hukum, penggunaan produksi, pendapatan, pelanggan, dan kewajiban belum diverifikasi oleh pemindaian pohon Git.';
+}catch(e){status.textContent='Pemindaian gagal';jumlah.textContent='Tidak tersedia';ukuran.textContent='—';waktu.textContent=e.message;el('aiKesimpulan').textContent='Tidak dapat mengambil inventaris repositori. Nilai register lokal tetap dapat dilihat pada bagian lain halaman; tidak ada data yang direka.'}
 }
 function ringkas(){
 const aset=jumlah('aset'),utang=jumlah('kewajiban');
