@@ -175,6 +175,15 @@
 .identitas_acct_pb .acct_catatan{padding-top:9px;border-top:1px solid #dce8f4;font-size:11px;color:#718399}
 @media(max-width:560px){.identitas_acct_pb{margin-bottom:14px;padding:15px}.identitas_acct_pb p{font-size:12px}}
 </style>
+<style id="gaya_direktori_inti_acct">
+.acct_direktori_inti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:9px 0}
+.acct_direktori_inti>div{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #cbdced;border-radius:7px;background:#fff}
+.acct_direktori_inti strong{color:#0759a5;font:750 14px/1.5 ui-monospace,monospace}
+.acct_direktori_inti span,.acct_penanda_eee span{color:#526a82;font-size:12px;line-height:1.6}
+.acct_penanda_eee{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 16px;padding:11px 13px;border:1px solid #d4e2f1;border-radius:7px;background:#fff}
+.acct_penanda_eee strong{color:#0759a5;font-size:13px}
+@media(max-width:560px){.acct_direktori_inti{grid-template-columns:minmax(0,1fr)}}
+</style>
 <style id="gaya_referensi_inti_acct">
 .acct_referensi_inti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:9px 0 14px}
 .acct_referensi_inti>div{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #d4e2f1;border-radius:7px;background:#fff}
@@ -271,6 +280,13 @@
 <p class="acct_kode_alfabet">EYySs · AI · EI · CE · TE · ES · YE</p>
 <p class="acct_alfabet">A · BE · CE · DE · E · EF · GE · HA · I · JE · KA · EL · EM · EN · O · PE · QI · ER · ES · TE · U · VI · WE · EX · YE · ZET</p>
 <p>Rangkaian tersebut diperlakukan sebagai penamaan dan penanda internal ekosistem. Makna operasional setiap kode harus ditetapkan dalam spesifikasi layanan sebelum digunakan sebagai protokol interoperabilitas.</p>
+<h4>DIREKTORI INTI DAN KELOMPOK EKOSISTEM</h4>
+<div class="acct_direktori_inti" id="direktori_inti_acct_sys_storage">
+<div><strong>acct/</strong><span>Pengelolaan akun, aksi, aktivitas, dan aktivasi.</span></div>
+<div><strong>sys/</strong><span>Pengelolaan layanan, proses, kendali, dan integrasi sistem.</span></div>
+<div><strong>storage/</strong><span>Pengelolaan penyimpanan, pemanggilan, dan perlindungan data.</span></div>
+</div>
+<p class="acct_penanda_eee"><strong>E · EEE · EEE</strong><span>Kelompok penanda ekosistem untuk pengelompokan layanan dan aliran informasi internal.</span></p>
 <h4>REFERENSI PENTING DAN INTI ACCT</h4>
 <div class="acct_referensi_inti" id="referensi_inti_acct_ion">
 <div><strong>ACCT : ACTION</strong><span>ACTION berarti aksi atau tindakan. ACCT mengelola aksi, aktivitas, aktivasi, dan akun dalam sistem.</span></div>
