@@ -27,3 +27,45 @@ body{background:var(--pb_latar)!important;color:var(--pb_teks)!important;font-si
 @media(max-width:600px){html{scroll-padding-top:180px}.kepala{position:relative;grid-template-columns:1fr;gap:9px;padding:12px 14px}.merek{font-size:13px}.cari{grid-row:2}.akun{grid-column:auto;justify-content:flex-start;gap:16px}.navigasi_pb{position:sticky;top:0;grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:0 8px!important}.navigasi_pb a{min-height:43px;padding:8px 6px!important;font-size:10px!important}.utama{width:calc(100% - 24px)!important;padding:16px 0 40px!important}.judul{min-height:0;align-items:flex-start;flex-direction:column;gap:15px;padding:22px 18px!important}.judul h1{font-size:31px!important}.judul p:not(.label){font-size:13px}.integritas_pb{padding:13px!important;gap:10px}.pusat_pb{padding:16px 13px!important;margin-bottom:14px!important}.pusat_pb_kepala{flex-direction:column;gap:10px;padding-bottom:13px;margin-bottom:14px!important}.kelompok_grid_pb{grid-template-columns:1fr!important;gap:9px!important}.kelompok_kartu_pb{padding:14px!important}.kelompok_kartu_pb p{min-height:0}.pb_dok_grid{grid-template-columns:1fr!important}.kendali_dokumen_pb{grid-template-columns:1fr!important}#daftar_dokumen_repositori{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}#daftar_dokumen_repositori>a{min-height:0;padding:10px!important}#daftar_dokumen_repositori>a b{font-size:11px!important}#daftar_dokumen_repositori>a span{font-size:9px!important}.pb_status_grid{grid-template-columns:1fr!important}.pb_url_daftar{grid-template-columns:1fr!important}.susunan .konten .grid{grid-template-columns:1fr}}
 @media(max-width:360px){#daftar_dokumen_repositori{grid-template-columns:1fr!important}.navigasi_pb a{font-size:9px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* Penyelarasan akhir tata letak dan ukuran antarmuka utama */
+:root{--pb_lebar_konten:1480px;--pb_jarak_bagian:clamp(14px,1.8vw,24px);--pb_jarak_kartu:clamp(10px,1.2vw,16px);--pb_ukuran_teks:14px;--pb_biru_utama:#145da8;--pb_teks_utama:#18324d;--pb_garis_utama:#d8e3ee}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:clamp(104px,12vh,148px);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{min-width:320px;font-size:var(--pb_ukuran_teks);line-height:1.6;overflow-x:hidden}
+img,svg,video,canvas,iframe{max-width:100%}
+input,select,textarea,button{max-width:100%;font:inherit}
+.utama{width:min(calc(100% - 48px),var(--pb_lebar_konten))!important;padding:clamp(18px,2.3vw,32px) 0 clamp(36px,4vw,64px)!important}
+.kepala{min-height:68px;height:auto;grid-template-columns:minmax(190px,1fr) minmax(220px,min(38vw,520px)) minmax(190px,1fr);gap:clamp(10px,1.5vw,22px);padding:10px clamp(14px,2.4vw,36px)}
+.merek,.pusat_pb p,.kelompok_kartu_pb p{min-width:0;overflow-wrap:anywhere}
+.cari,.cari input{min-width:0;width:100%}.cari input{min-height:42px;font-size:14px}
+.akun{min-width:0;gap:clamp(8px,1.1vw,16px);flex-wrap:wrap}
+.navigasi_pb{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;padding-inline:clamp(10px,2.2vw,32px)!important}
+.navigasi_pb a{min-width:0;min-height:46px;padding:9px clamp(5px,.8vw,12px)!important;font-size:clamp(10px,.82vw,12px)!important;overflow-wrap:anywhere}
+.judul{min-height:clamp(160px,19vw,220px);gap:clamp(16px,2vw,28px);padding:clamp(22px,3.4vw,46px)!important}
+.judul h1{font-size:clamp(27px,3.2vw,44px)!important;line-height:1.14}
+.judul p:not(.label){font-size:clamp(13px,.98vw,15px);line-height:1.7}
+.pusat_pb{min-width:0;margin:0 0 var(--pb_jarak_bagian)!important;padding:clamp(15px,1.9vw,26px)!important}
+.pusat_pb_kepala{gap:clamp(10px,1.5vw,20px);margin-bottom:clamp(12px,1.4vw,20px)!important}
+.pusat_pb h2{font-size:clamp(18px,1.5vw,22px)!important}
+.kelompok_grid_pb{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:var(--pb_jarak_kartu)!important}
+.kelompok_kartu_pb{min-width:0;padding:clamp(12px,1.2vw,17px)!important}
+.kelompok_kartu_pb p{min-height:0;line-height:1.6}
+.kelompok_tautan_pb a{min-height:34px;overflow-wrap:anywhere}
+#daftar_dokumen_repositori{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:var(--pb_jarak_kartu)!important}
+#daftar_dokumen_repositori>a{min-width:0;min-height:94px;padding:clamp(10px,1vw,13px)!important}
+#daftar_dokumen_repositori>a b{font-size:clamp(11px,.85vw,12px)!important;line-height:1.45}
+#daftar_dokumen_repositori>a span{font-size:11px!important;line-height:1.5}
+.pb_dok_grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--pb_jarak_kartu)!important}
+.pb_dok_grid>a{min-width:0;min-height:90px;padding:clamp(11px,1.1vw,15px)!important}
+.pb_status_grid{gap:var(--pb_jarak_kartu)!important}
+.pb_status_grid>div{min-width:0;padding:clamp(11px,1.1vw,15px)!important}
+.kendali_dokumen_pb{grid-template-columns:minmax(0,1fr) minmax(180px,260px)!important;gap:10px!important}
+.kendali_dokumen_pb input,.kendali_dokumen_pb select{min-width:0;min-height:42px}
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid #80b7ee!important;outline-offset:2px!important}
+@media(max-width:1180px){.kelompok_grid_pb{grid-template-columns:repeat(3,minmax(0,1fr))!important}#daftar_dokumen_repositori{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:900px){.kepala{grid-template-columns:minmax(0,1fr) minmax(200px,1.2fr);gap:10px}.akun{grid-column:1/-1;justify-content:flex-start}.navigasi_pb{top:104px;grid-template-columns:repeat(3,minmax(0,1fr))!important}.utama{width:min(calc(100% - 32px),var(--pb_lebar_konten))!important}.kelompok_grid_pb{grid-template-columns:repeat(2,minmax(0,1fr))!important}#daftar_dokumen_repositori{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pb_status_grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){html{scroll-padding-top:16px}.kepala{position:relative;grid-template-columns:minmax(0,1fr);gap:9px;padding:12px 14px}.merek{font-size:13px}.cari{grid-row:auto}.akun{grid-column:auto;gap:8px}.navigasi_pb{position:sticky;top:0;grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:5px 8px!important}.navigasi_pb a{min-height:40px;padding:7px 5px!important;font-size:10px!important}.utama{width:calc(100% - 24px)!important;padding:14px 0 36px!important}.judul{min-height:0;align-items:flex-start;flex-direction:column;gap:12px;padding:21px 17px!important}.judul h1{font-size:clamp(25px,7vw,32px)!important}.judul p:not(.label){font-size:13px}.pusat_pb{padding:15px 12px!important}.pusat_pb_kepala{flex-direction:column;align-items:stretch;gap:9px;padding-bottom:12px}.kelompok_grid_pb{grid-template-columns:minmax(0,1fr)!important}.kelompok_kartu_pb p{min-height:0}#daftar_dokumen_repositori{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pb_dok_grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kendali_dokumen_pb{grid-template-columns:minmax(0,1fr)!important}.pb_status_grid,.pb_url_daftar{grid-template-columns:minmax(0,1fr)!important}.pb_url_daftar>b{grid-column:auto}}
+@media(max-width:380px){.utama{width:calc(100% - 18px)!important}#daftar_dokumen_repositori,.pb_dok_grid{grid-template-columns:minmax(0,1fr)!important}.navigasi_pb a{font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
