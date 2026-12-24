@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kerangka target valuasi strategis PlanetBintang di atas satu miliar dolar dan kalkulasi skenario waktu nyata.">
+<meta name="theme-color" content="#ffffff">
+<title>Valuasi Strategis Miliar Dolar PlanetBintang</title>
+<style>
+:root{color-scheme:light;--biru:#075fc4;--garis:#c5dfef;--tinta:#123d70}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f4fdff,#e4f3ff);color:var(--tinta);font:14px/1.65 Inter,system-ui,sans-serif}.bungkus{width:min(1080px,calc(100% - 32px));margin:auto}header,footer{padding:18px 0;background:#ffffffed;border-bottom:1px solid var(--garis)}.merek{font-weight:800;color:var(--biru)}a{color:var(--biru)}main{padding:28px 0 56px}h1,h2{color:var(--biru);letter-spacing:-.025em}h1{font-size:clamp(30px,5vw,48px);line-height:1.12}h2{font-size:21px}.panel{margin:16px 0;padding:clamp(16px,3vw,26px);background:#fff;border:1px solid var(--garis)}.catatan{padding:13px 16px;border-left:3px solid #178ff1;background:#f1f7ff;margin:14px 0}.peringatan{border-left-color:#d18a25;background:#fff9ec}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.angka{padding:14px;border:1px solid var(--garis);min-width:0}.angka small{display:block;color:#416487}.angka strong{display:block;color:#075fc4;font-size:clamp(17px,2vw,24px);overflow-wrap:anywhere}.bidang{display:flex;flex-direction:column;gap:5px}.bidang label{font-weight:700;font-size:12px}.bidang input{padding:10px;border:1px solid var(--garis);font:inherit;min-width:0}.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tabel{width:100%;border-collapse:collapse;margin:12px 0}.tabel th,.tabel td{border:1px solid var(--garis);padding:9px;text-align:left;vertical-align:top}.tabel th{background:#edf6ff;color:#155b9e}.waktu{font-variant-numeric:tabular-nums}.muted{color:#416487}@media(max-width:650px){.bungkus{width:calc(100% - 24px)}.grid,.form{grid-template-columns:1fr}.panel{padding:14px}.tabel{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="bungkus"><div class="merek">√PB · PLANETBINTANG PUTIHBIRU</div><a href="../../index.html">Kembali ke dokumentasi induk</a></div></header>
+<main class="bungkus">
+<p><b>DOKUMENTASI STRATEGIS · MODEL KEUANGAN · PEMANTAUAN SKENARIO</b></p>
+<h1>Valuasi Strategis di Atas USD 1 Miliar</h1>
+<p>Dokumen ini menetapkan sasaran pertumbuhan nilai perusahaan dan portofolio sistem PlanetBintang. Nilai sasaran tidak disamakan dengan nilai aset aktual, nilai buku, harga jual sistem, atau nilai ekuitas.</p>
+<div class="catatan peringatan"><b>Pernyataan status:</b> USD 1 miliar, USD 10 miliar, dan USD 100 miliar adalah target strategis bersyarat. Tidak ada dasar untuk menyatakan PlanetBintang telah mencapai valuasi tersebut hanya dari jumlah repositori, berkas, fitur, atau dokumentasi. Nilai aktual memerlukan data keuangan dan operasional yang dapat diverifikasi serta penilaian independen.</div>
+<section class="panel">
+<h2>1. Kalkulator skenario waktu nyata</h2>
+<p class="muted">Ubah pendapatan, kelipatan, dan kurs. Hasil diperbarui langsung pada peramban ini. Masukkan hanya pendapatan aktual yang dapat dibuktikan; pendapatan proyeksi harus disimpan terpisah.</p>
+<div class="form">
+<div class="bidang"><label for="pendapatan">Pendapatan tahunan aktual (USD)</label><input id="pendapatan" type="number" min="0" step="1000" placeholder="Masukkan data terverifikasi"></div>
+<div class="bidang"><label for="kelipatan">Kelipatan EV/Pendapatan</label><input id="kelipatan" type="number" min="0.1" max="50" step="0.1" value="4"></div>
+<div class="bidang"><label for="kurs">Kurs rupiah per USD</label><input id="kurs" type="number" min="1" step="1" value="18442"></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="angka"><small>EV indikatif</small><strong id="ev">Belum dihitung</strong></div>
+<div class="angka"><small>EV dalam miliar USD</small><strong id="miliar">Belum dihitung</strong></div>
+<div class="angka"><small>Waktu kalkulasi</small><strong class="waktu" id="waktu">—</strong></div>
+</div>
+<table class="tabel"><thead><tr><th>Target EV</th><th>Pendapatan tahunan pada kelipatan terpilih</th><th>Setara rupiah EV</th><th>Selisih EV</th><th>Status</th></tr></thead><tbody id="hasil"></tbody></table>
+<p id="status" class="muted" aria-live="polite">Belum ada pendapatan yang dimasukkan.</p>
+<div class="catatan">Ini kalkulator lokal waktu nyata. Versi ini belum menerima umpan data pasar, bank, sistem penjualan, pelanggan, atau server PlanetBintang. Pembaruan otomatis hanya terjadi ketika nilai masukan diubah. Kurs harus diperbarui dari sumber resmi pada tanggal penilaian.</div>
+</section>
+<section class="panel">
+<h2>2. Ambang target dan kebutuhan pendapatan</h2>
+<p>Rumus dasar: <b>Enterprise Value = pendapatan tahunan × kelipatan EV/Pendapatan</b>. Kebutuhan pendapatan = target EV ÷ kelipatan.</p>
+<table class="tabel"><thead><tr><th>Target EV</th><th>Pada 3,4 kali</th><th>Pada 4,0 kali</th><th>Pada 7,0 kali</th></tr></thead><tbody>
+<tr><td>USD 1 miliar</td><td>USD 294,12 juta</td><td>USD 250 juta</td><td>USD 142,86 juta</td></tr>
+<tr><td>USD 5 miliar</td><td>USD 1,471 miliar</td><td>USD 1,25 miliar</td><td>USD 714,29 juta</td></tr>
+<tr><td>USD 10 miliar</td><td>USD 2,941 miliar</td><td>USD 2,5 miliar</td><td>USD 1,429 miliar</td></tr>
+<tr><td>USD 50 miliar</td><td>USD 14,706 miliar</td><td>USD 12,5 miliar</td><td>USD 7,143 miliar</td></tr>
+<tr><td>USD 100 miliar</td><td>USD 29,412 miliar</td><td>USD 25 miliar</td><td>USD 14,286 miliar</td></tr>
+</tbody></table>
+<p>Kelipatan 3,4 kali, 4 kali, dan 7 kali hanya contoh sensitivitas. Kelipatan yang layak harus berasal dari perusahaan dan transaksi pembanding yang relevan, dengan penyesuaian pertumbuhan, margin, pendapatan berulang, retensi pelanggan, konsentrasi, risiko, likuiditas, dan tanggal data.</p>
+</section>
+<section class="panel">
+<h2>3. Tingkatan sasaran strategis</h2>
+<ol>
+<li><b>USD 1 miliar:</b> sasaran skala perusahaan teknologi besar. Pada kelipatan 4 kali, diperlukan pendapatan tahunan sekitar USD 250 juta.</li>
+<li><b>USD 5 miliar:</b> sasaran ekspansi lintas pasar dan produk dengan pendapatan tahunan sekitar USD 1,25 miliar pada kelipatan 4 kali.</li>
+<li><b>USD 10 miliar:</b> sasaran skala internasional dengan pendapatan tahunan sekitar USD 2,5 miliar pada kelipatan 4 kali.</li>
+<li><b>USD 50 miliar:</b> sasaran perusahaan global dengan skala pendapatan dan operasi lintas wilayah yang sangat besar.</li>
+<li><b>USD 100 miliar:</b> sasaran jangka panjang luar biasa, bukan asumsi dasar dan bukan proyeksi yang dapat dijanjikan.</li>
+</ol>
+</section>
+<section class="panel">
+<h2>4. Indikator operasional yang harus dipantau</h2>
+<table class="tabel"><thead><tr><th>Kelompok indikator</th><th>Data yang dibutuhkan</th><th>Frekuensi pembaruan</th></tr></thead><tbody>
+<tr><td>Pendapatan</td><td>Pendapatan diakui, faktur, penerimaan kas, pendapatan berulang, pembatalan dan pengembalian.</td><td>Bulanan; rekonsiliasi penutupan periode.</td></tr>
+<tr><td>Pelanggan</td><td>Pelanggan berbayar aktif, retensi, churn, konsentrasi, nilai kontrak dan perpanjangan.</td><td>Harian atau bulanan sesuai sumber.</td></tr>
+<tr><td>Profitabilitas</td><td>Margin kotor, EBITDA, EBIT, laba bersih dan biaya akuisisi.</td><td>Bulanan dan kuartalan.</td></tr>
+<tr><td>Arus kas</td><td>Arus kas operasi, belanja modal, modal kerja, kas, utang dan kebutuhan pendanaan.</td><td>Bulanan; saldo kas dapat dipantau harian.</td></tr>
+<tr><td>Teknologi</td><td>Ketersediaan layanan, latensi, insiden, kerentanan, pemulihan, kapasitas dan biaya infrastruktur.</td><td>Waktu nyata untuk telemetri yang terhubung.</td></tr>
+<tr><td>Hak dan kepatuhan</td><td>Kepemilikan kode, lisensi, merek, domain, kontrak, izin, privasi dan kewajiban.</td><td>Setiap perubahan dan tinjauan berkala.</td></tr>
+</tbody></table>
+<p>Setiap indikator harus mempunyai sumber data, pemilik, waktu pencatatan, aturan validasi, jejak perubahan, dan status verifikasi. Angka yang belum terhubung atau belum diverifikasi harus ditampilkan sebagai belum tersedia, bukan nol.</p>
+</section>
+<section class="panel">
+<h2>5. Arsitektur integrasi untuk sistem waktu nyata</h2>
+<ol>
+<li>Lapisan sumber data: pembukuan, penjualan, penagihan, kontrak, pelanggan, infrastruktur, dan register aset.</li>
+<li>Lapisan konektor: autentikasi terbatas, validasi skema, pembatasan akses, dan pencatatan asal data.</li>
+<li>Lapisan pengolahan: normalisasi mata uang, rekonsiliasi periode, penghapusan duplikasi, serta pemisahan aktual dan proyeksi.</li>
+<li>Lapisan penyimpanan: basis data terpusat dengan riwayat versi, pencadangan, kontrol akses, dan audit.</li>
+<li>Lapisan perhitungan: EV/Pendapatan, EV/EBITDA, DCF, nilai ekuitas, sensitivitas, dan skenario.</li>
+<li>Lapisan antarmuka: indikator waktu pembaruan, sumber, status verifikasi, dan peringatan data kedaluwarsa.</li>
+<li>Lapisan tata kelola: persetujuan pemilik data, pemisahan tugas, enkripsi, kebijakan retensi, dan peninjauan independen.</li>
+</ol>
+<div class="catatan peringatan">Integrasi waktu nyata lintas perangkat belum aktif hanya dengan adanya kalkulator ini. Hal tersebut memerlukan layanan backend, basis data, autentikasi, konektor sumber data, dan infrastruktur pemantauan yang benar-benar terpasang. Jangan menampilkan label tersinkron atau data langsung sebelum pengujian koneksi berhasil.</div>
+</section>
+<section class="panel">
+<h2>6. Perbedaan ukuran nilai</h2>
+<ul>
+<li><b>Biaya penggantian:</b> biaya untuk membangun kembali aset dengan fungsi setara, setelah penyesuaian keusangan.</li>
+<li><b>Nilai aset:</b> nilai aset individual atau kelompok sesuai dasar penilaian dan bukti.</li>
+<li><b>Enterprise Value:</b> nilai operasi bagi seluruh penyandang modal; bukan sama dengan total aset atau ekuitas.</li>
+<li><b>Nilai ekuitas:</b> nilai bagi pemegang saham setelah penyesuaian kas, utang, dan pos relevan lainnya.</li>
+<li><b>Harga transaksi:</b> harga yang benar-benar disepakati pihak transaksi; tidak otomatis sama dengan nilai indikatif.</li>
+</ul>
+</section>
+<section class="panel">
+<h2>7. Gerbang bukti sebelum target diklaim</h2>
+<ol>
+<li>Laporan keuangan historis dan laporan keuangan yang diaudit.</li>
+<li>Rekonsiliasi pendapatan dengan faktur, kontrak, dan penerimaan kas.</li>
+<li>Daftar pelanggan aktif, retensi, pembaruan kontrak, dan konsentrasi pendapatan.</li>
+<li>Margin kotor, EBITDA, arus kas bebas, belanja modal, kas, dan utang.</li>
+<li>Bukti kepemilikan badan usaha, kode, protokol, merek, domain, dan hak cipta.</li>
+<li>Perjanjian pengembang, lisensi pihak ketiga, serta pembatasan pengalihan.</li>
+<li>Audit keamanan, ketersediaan, kapasitas, kepatuhan, dan risiko operasional.</li>
+<li>Pembanding perusahaan dan transaksi dengan sumber serta tanggal yang jelas.</li>
+<li>Model DCF dan analisis sensitivitas yang dapat ditelusuri.</li>
+<li>Penilaian independen sesuai tujuan penggunaan laporan.</li>
+</ol>
+</section>
+<footer><div class="bungkus">PLANETBINTANG × PUTIHBIRU · TARGET STRATEGIS BERSYARAT · BUKAN KLAIM NILAI AKTUAL</div></footer>
+</main>
+<script>
+(function(){
+const el=id=>document.getElementById(id);
+const usd=n=>'USD '+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
+const idr=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+function hitung(){
+const p=el('pendapatan').value===''?null:Number(el('pendapatan').value),k=Number(el('kelipatan').value),fx=Number(el('kurs').value);
+const sah=k>0&&fx>0&&Number.isFinite(k)&&Number.isFinite(fx),ev=p!==null&&p>=0&&sah?p*k:null;
+el('ev').textContent=ev===null?'Belum dihitung':usd(ev);
+el('miliar').textContent=ev===null?'Belum dihitung':(ev/1e9).toFixed(6)+' miliar USD';
+el('waktu').textContent=new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'medium'}).format(new Date());
+el('hasil').innerHTML=[1e9,5e9,1e10,5e10,1e11].map(t=>'<tr><td>'+usd(t)+'</td><td>'+usd(t/k)+'</td><td>'+idr(t*fx)+'</td><td>'+(ev===null?'Belum tersedia':ev>=t?usd(ev-t)+' di atas target':usd(t-ev)+' menuju target')+'</td><td>'+(ev===null?'Menunggu data':ev>=t?'Mencapai ambang skenario':'Di bawah target')+'</td></tr>').join('');
+el('status').textContent=ev===null?'Masukkan pendapatan aktual terverifikasi dan periksa kelipatan serta kurs.': 'EV indikatif dihitung dari '+usd(p)+' × '+k.toLocaleString('id-ID')+' kali. Hasil ini belum memperhitungkan kas, utang, risiko, kualitas pendapatan, margin, atau struktur modal.';
+}
+['pendapatan','kelipatan','kurs'].forEach(id=>el(id).addEventListener('input',hitung));
+hitung();
+})();
+</script>
+</body>
+</html>
