@@ -46,3 +46,5 @@ Berkas antarmuka dan kontrak integrasi ini tidak membuat server API aktif dengan
 - Akun pemilik awal dibuat melalui variabel lingkungan server, bukan melalui formulir publik.
 - Backend belum aktif produksi sampai layanan Node.js dipasang, HTTPS diarahkan, dan pemeriksaan kesehatan berhasil.
 - Pemulihan kata sandi belum mengirim surat atau menerbitkan token pemulihan; endpoint saat ini hanya memberi jawaban generik.
+
+- Profil, kata sandi, sesi aktif, preferensi, daftar aktivitas, dan administrasi organisasi memiliki rute backend yang terpisah dan diperiksa berdasarkan identitas serta peran sesi.
