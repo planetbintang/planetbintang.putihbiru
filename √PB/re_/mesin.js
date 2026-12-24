@@ -586,3 +586,4 @@ if(!document.getElementById("pb_ke_atas")){
 };
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mulai,{once:true});else mulai();
 })();
+(()=>{if(document.querySelector("script[data-pb-akun]"))return;const s=document.createElement("script");s.src="../integrasi_akun_reic.js";s.defer=true;s.dataset.pbAkun="aktif";document.head.append(s)})();
