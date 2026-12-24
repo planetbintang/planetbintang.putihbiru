@@ -1,0 +1,16 @@
+{
+  "nama": "sys",
+  "tingkat": "akar_repositori",
+  "sejajar_dengan": "√PB/",
+  "pusat_definisi": "√PB/sys/daftar_sistem_inti.json",
+  "fungsi": [
+    "layanan_inti",
+    "integrasi",
+    "konfigurasi",
+    "pemantauan",
+    "audit",
+    "publikasi"
+  ],
+  "repositori": "planetbintang/planetbintang.putihbiru",
+  "cabang": "io"
+}
