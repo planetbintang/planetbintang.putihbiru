@@ -9,36 +9,28 @@
     {
       "nama": "Antarmuka Pembangun Otomatis",
       "berkas": "√PB/re_/halaman/pembangun_otomatis.html",
-      "status": "terpasang"
+      "status": "tersimpan_di_cabang_io"
     },
     {
       "nama": "Gaya Pembangun Otomatis",
       "berkas": "√PB/re_/halaman/pembangun_otomatis.css",
-      "status": "terpasang"
+      "status": "tersimpan_di_cabang_io"
     },
     {
       "nama": "Mesin Pemindaian dan Validasi",
       "berkas": "√PB/re_/halaman/pembangun_otomatis.js",
-      "status": "terpasang"
+      "status": "tersimpan_di_cabang_io"
     },
     {
       "nama": "Daftar Sistem Dibangun",
       "berkas": "√PB/re_/data/daftar_sistem_dibangun.json",
-      "status": "terpasang"
+      "status": "tersimpan_di_cabang_io"
     },
     {
       "nama": "Dokumentasi Pembangunan dan Manajemen",
       "berkas": "√PB/re_/DOKUMENTASI_PEMBANGUN_OTOMATIS.md",
-      "status": "terpasang"
+      "status": "tersimpan_di_cabang_io"
     }
-  ],
-  "kemampuan_aktif": [
-    "Pemindaian pohon berkas repositori publik",
-    "Pengelompokan sistem berdasarkan jalur dan jenis berkas",
-    "Pemeriksaan keberadaan berkas inti",
-    "Pemeriksaan ukuran dan identitas SHA",
-    "Penyusunan inventaris JSON yang dapat diunduh",
-    "Penyaringan daftar sistem berdasarkan kategori dan status"
   ],
   "kemampuan_belum_aktif": [
     "Penulisan otomatis ke repositori melalui backend",
@@ -63,5 +55,16 @@
     "lengkap": "Berkas halaman dan skrip atau gaya ditemukan.",
     "aktif": "Layanan merespons pemeriksaan kesehatan yang berhasil.",
     "perlu_perbaikan": "Pemeriksaan menemukan berkas inti hilang atau masalah integritas."
-  }
-}\n
+  },
+  "status_implementasi": "kode_dipasang_di_cabang_io",
+  "status_runtime": "belum_diverifikasi_di_github_pages",
+  "status_backend": "belum_tersambung",
+  "kemampuan_terpasang": [
+    "Pemindaian pohon berkas repositori publik",
+    "Pengelompokan sistem berdasarkan jalur dan jenis berkas",
+    "Pemeriksaan keberadaan berkas inti",
+    "Pemeriksaan ukuran dan identitas SHA",
+    "Penyusunan inventaris JSON yang dapat diunduh",
+    "Penyaringan daftar sistem berdasarkan kategori dan status"
+  ]
+}
