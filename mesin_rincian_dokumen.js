@@ -238,7 +238,8 @@
     jenis.rincian.forEach((butir, indeks) => {
       const item = document.createElement("li");
       const tebal = buat("strong", butir[0] + ". ");
-      const sumberKhusus = rapikan(konteks).slice(0, 190);\n      const uraian = butir[1] + " Penerapan khusus untuk \"" + judul + "\". Konteks sumber poin: " + (sumberKhusus || "lihat uraian pokok pada dokumen") + ". Verifikasi rincian ini terhadap isi dan bukti yang tersedia.";
+      const sumberKhusus = rapikan(konteks).slice(0, 190);
+      const uraian = butir[1] + " Penerapan khusus untuk \"" + judul + "\". Konteks sumber poin: " + (sumberKhusus || "lihat uraian pokok pada dokumen") + ". Verifikasi rincian ini terhadap isi dan bukti yang tersedia.";
       item.append(tebal, document.createTextNode(uraian));
       daftar.append(item);
     });
