@@ -177,7 +177,7 @@ const berkas=j.tree.filter(x=>x.type==='blob'),jumlahByte=berkas.reduce((s,x)=>s
 for(const f of berkas){const n=f.path.split('/').pop(),m=n.match(/\.[^.]+$/),e=m?m[0].toLowerCase():'Tanpa ekstensi';jenis[e]=(jenis[e]||0)+1}
 jumlah.textContent=angka(berkas.length);ukuran.textContent=(jumlahByte/1048576).toFixed(2)+' MB';
 const urut=Object.entries(jenis).sort((a,b)=>b[1]-a[1]).slice(0,12);
-el('aiKomposisiBerkas').innerHTML=urut.map(([e,n])=>'<tr><td>'+esc(e)+'</td><td>'+angka(n)+'</td></tr>').join('');
+const badan=el('aiKomposisiBerkas');badan.replaceChildren();for(const [e,n] of urut){const tr=document.createElement('tr'),td1=document.createElement('td'),td2=document.createElement('td');td1.textContent=e;td2.textContent=angka(n);tr.append(td1,td2);badan.append(tr)}
 const aset=data.filter(x=>x.jenis==='aset'&&Number.isFinite(Number(x.min))&&Number.isFinite(Number(x.maks)));
 const min=aset.reduce((s,x)=>s+Number(x.min),0),maks=aset.reduce((s,x)=>s+Number(x.maks),0),tengah=(min+maks)/2;
 el('aiNilaiRentang').textContent=rupiah(min)+' – '+rupiah(maks);
@@ -224,7 +224,7 @@ el('eksporJson').addEventListener('click',()=>unduh('cadangan_valuasi_planetbint
 el('eksporCsv').addEventListener('click',()=>{const kolom=['id','nama','entitas','jenis','kategori','metode','min','maks','status','tanggal','sumber','catatan'];const kutip=v=>'"'+String(v??'').replace(/"/g,'""')+'"';unduh('register_valuasi_planetbintang_putihbiru.csv',[kolom.join(','),...data.map(x=>kolom.map(k=>kutip(x[k])).join(','))].join('\r\n'),'text/csv;charset=utf-8')});
 el('imporJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),arr=Array.isArray(obj)?obj:obj.catatan;if(!Array.isArray(arr)||!arr.every(x=>x&&typeof x.nama==='string'&&['aset','kewajiban'].includes(x.jenis)))throw Error('Struktur cadangan tidak sesuai');if(confirm('Ganti seluruh register saat ini dengan '+arr.length+' catatan dari berkas?')){data=arr;simpan();render();['pendapatanTahunanUsd','kelipatanEv','kursUsd'].forEach(id=>el(id).addEventListener('input',hitungTargetMiliar));hitungTargetMiliar();el('pesanSistem').textContent='Cadangan berhasil dimuat ke penyimpanan lokal.'}}catch(err){el('pesanSistem').textContent='Impor gagal: '+err.message}e.target.value=''});
 el('pulihkanAwal').addEventListener('click',()=>{if(confirm('Pulihkan tujuh catatan estimasi awal? Catatan yang ada akan diganti. Ekspor cadangan sebelum melanjutkan.')){data=salinAwal();simpan();kosongkan();render()}});
-if(!localStorage.getItem(KUNCI))simpan();el('tanggal').value='2026-12-25';el('faktorBawah').value=harga.bawah;el('faktorAtas').value=harga.atas;el('nilaiKasTambahan').value=harga.asetLain??'';el('nilaiKewajiban').value=harga.kewajiban??'';['faktorBawah','faktorAtas','nilaiKasTambahan','nilaiKewajiban'].forEach(id=>el(id).addEventListener('input',hitungValuasiPerusahaan));render();
+if(!localStorage.getItem(KUNCI))simpan();el('tanggal').value='2026-12-25';el('faktorBawah').value=harga.bawah;el('faktorAtas').value=harga.atas;el('nilaiKasTambahan').value=harga.asetLain??'';el('nilaiKewajiban').value=harga.kewajiban??'';['faktorBawah','faktorAtas','nilaiKasTambahan','nilaiKewajiban'].forEach(id=>el(id).addEventListener('input',hitungValuasiPerusahaan));render();['pendapatanTahunanUsd','kelipatanEv','kursUsd'].forEach(id=>el(id).addEventListener('input',hitungTargetMiliar));hitungTargetMiliar();el('aiPindaiUlang').addEventListener('click',pindaiPenilaianOtomatis);pindaiPenilaianOtomatis();
 })();
 </script>
 </body></html>
