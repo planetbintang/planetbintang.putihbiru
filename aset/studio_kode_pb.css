@@ -36,3 +36,140 @@
 #studioKodePB button:focus-visible,#studioKodePB input:focus-visible,#studioKodePB select:focus-visible,#studioKodePB textarea:focus-visible{outline:3px solid #78b4e8;outline-offset:2px}
 @media(max-width:760px){#studioKodePB .sk-workspace{grid-template-columns:1fr;min-height:0}#studioKodePB .sk-file-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:170px}#studioKodePB .sk-editor{min-height:330px}#studioKodePB .sk-bottom{grid-template-columns:1fr}}
 @media(max-width:430px){#studioKodePB{padding:13px}#studioKodePB .sk-file-list{grid-template-columns:1fr}#studioKodePB .sk-actions button{flex:1 1 auto}}
+
+
+/* =========================================================
+   PENYEMPURNAAN VISUAL STUDIO KODE PLANETBINTANG
+   Lapisan tambahan: mempertahankan struktur dan fungsi lama.
+   ========================================================= */
+#studioKodePB{
+  width:100%;max-width:100%;min-width:0;
+  padding:clamp(14px,2.1vw,26px);
+  border:1px solid #d5e3f1;border-radius:14px;
+  background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);
+  box-shadow:0 12px 34px rgba(22,68,112,.075);
+  overflow:hidden;
+}
+#studioKodePB .sk-head{
+  align-items:center;padding:2px 0 18px;margin-bottom:14px;
+  border-bottom:1px solid #e2ebf4;
+}
+#studioKodePB .sk-head>div:first-child{flex:1 1 360px;min-width:0}
+#studioKodePB .sk-label{display:inline-flex;align-items:center;gap:7px;color:#1766ad;letter-spacing:.11em}
+#studioKodePB .sk-label:before{content:"";width:7px;height:7px;border-radius:50%;background:#2384d4;box-shadow:0 0 0 4px #e8f3ff}
+#studioKodePB h2{font-size:clamp(21px,2.2vw,27px);line-height:1.25;letter-spacing:-.025em;color:#143f68}
+#studioKodePB .sk-head p{max-width:720px;font-size:13px;line-height:1.7}
+#studioKodePB .sk-actions{gap:8px;align-items:center}
+#studioKodePB .sk-actions button,#studioKodePB .sk-toolbar button{
+  min-height:39px;padding:9px 13px;border-radius:8px;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+#studioKodePB .sk-actions button:hover,#studioKodePB .sk-toolbar button:hover{transform:translateY(-1px)}
+#studioKodePB button.primary{background:linear-gradient(135deg,#176eb8,#10558f);border-color:#145e9f;box-shadow:0 3px 8px rgba(21,94,159,.16)}
+#studioKodePB button.primary:hover{background:#0e4f87}
+#studioKodePB button.danger{background:#fff8f8;border-color:#edd4d4;color:#a33b3b}
+#studioKodePB .sk-toolbar{
+  display:flex;align-items:center;gap:8px;padding:12px;
+  margin:14px 0;border:1px solid #e0eaf4;border-radius:10px;
+  background:#f7faff;
+}
+#studioKodePB .sk-toolbar input:not([type=file]){
+  flex:1 1 190px;min-height:39px;border-radius:7px;background:#fff;
+}
+#studioKodePB .sk-toolbar label{display:inline-flex;align-items:center}
+#studioKodePB .sk-toolbar label button{white-space:nowrap}
+#studioKodePB .sk-workspace{
+  grid-template-columns:minmax(205px,255px) minmax(0,1fr);
+  gap:13px;min-height:500px;align-items:stretch;
+}
+#studioKodePB .sk-files,#studioKodePB .sk-editor-panel,#studioKodePB .sk-preview-panel{
+  border:1px solid #dce7f1;border-radius:11px;background:#fff;
+  box-shadow:0 3px 12px rgba(28,65,100,.035);overflow:hidden;
+}
+#studioKodePB .sk-panel-title{
+  min-height:43px;padding:11px 13px;background:#f4f8fd;
+  color:#244c70;font-size:11px;letter-spacing:.045em;
+}
+#studioKodePB .sk-panel-title span:last-child{
+  color:#66809a;font-size:10px;font-weight:750;
+}
+#studioKodePB .sk-file-list{
+  gap:5px;padding:10px;max-height:440px;background:#fff;
+}
+#studioKodePB .sk-file{
+  min-height:39px;padding:9px 10px;border:1px solid transparent;
+  border-radius:7px;font-size:12px;
+}
+#studioKodePB .sk-file:hover{background:#f4f8fd;border-color:#e1ebf5}
+#studioKodePB .sk-file[aria-current="true"]{
+  background:#eaf4ff;border-color:#b9d6f1;color:#10558f;
+  box-shadow:inset 3px 0 #1976c9;
+}
+#studioKodePB .sk-file small{font-size:9px;font-weight:800;letter-spacing:.04em}
+#studioKodePB .sk-editor{
+  min-height:450px;padding:19px 18px;
+  background:#10263d;color:#e7f2ff;
+  font:13px/1.75 "SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  caret-color:#82c5ff;tab-size:2;
+}
+#studioKodePB .sk-editor::selection{background:#245987;color:#fff}
+#studioKodePB .sk-status{
+  min-height:36px;padding:10px 13px;background:#f8fbff;
+  color:#607991;font-size:11px;line-height:1.5;
+}
+#studioKodePB .sk-bottom{
+  grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);
+  gap:13px;margin-top:14px;align-items:stretch;
+}
+#studioKodePB .sk-preview-panel{min-height:0}
+#studioKodePB .sk-preview{height:390px;min-height:260px}
+#studioKodePB .sk-info{
+  padding:16px;border-radius:10px;border-color:#dce8f3;
+  background:linear-gradient(145deg,#f5f9ff,#fff);
+}
+#studioKodePB .sk-info strong{font-size:13px;color:#194e7d}
+#studioKodePB .sk-info p{font-size:12px;line-height:1.7}
+#studioKodePB .sk-info code{padding:2px 5px;border-radius:4px;background:#eaf3fc;color:#145da8}
+#studioKodePB button:focus-visible,#studioKodePB input:focus-visible,
+#studioKodePB select:focus-visible,#studioKodePB textarea:focus-visible{
+  outline:3px solid rgba(47,137,211,.35);outline-offset:2px;
+}
+@media(min-width:1100px){
+  #studioKodePB .sk-workspace{grid-template-columns:minmax(220px,265px) minmax(0,1fr)}
+  #studioKodePB .sk-editor{min-height:540px}
+  #studioKodePB .sk-preview{height:440px}
+}
+@media(max-width:900px){
+  #studioKodePB .sk-workspace{grid-template-columns:minmax(180px,220px) minmax(0,1fr)}
+  #studioKodePB .sk-bottom{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  #studioKodePB{margin:16px 0;padding:15px;border-radius:11px}
+  #studioKodePB .sk-head{align-items:flex-start;flex-direction:column}
+  #studioKodePB .sk-actions{width:100%}
+  #studioKodePB .sk-actions button{flex:1 1 135px}
+  #studioKodePB .sk-toolbar{padding:10px}
+  #studioKodePB .sk-workspace{grid-template-columns:minmax(0,1fr);gap:10px}
+  #studioKodePB .sk-files{order:0}
+  #studioKodePB .sk-editor-panel{order:1}
+  #studioKodePB .sk-file-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:190px}
+  #studioKodePB .sk-editor{min-height:360px;font-size:12px}
+  #studioKodePB .sk-bottom{grid-template-columns:1fr}
+  #studioKodePB .sk-preview{height:340px}
+}
+@media(max-width:460px){
+  #studioKodePB{padding:12px}
+  #studioKodePB .sk-head p{font-size:12px}
+  #studioKodePB .sk-actions{display:grid;grid-template-columns:1fr 1fr}
+  #studioKodePB .sk-actions button{width:100%;padding:8px 7px;font-size:11px}
+  #studioKodePB .sk-toolbar{display:grid;grid-template-columns:1fr 1fr}
+  #studioKodePB .sk-toolbar input:not([type=file]){grid-column:1/-1;width:100%}
+  #studioKodePB .sk-toolbar button,#studioKodePB .sk-toolbar label{width:100%}
+  #studioKodePB .sk-toolbar label button{width:100%;white-space:normal}
+  #studioKodePB .sk-file-list{grid-template-columns:1fr;max-height:175px}
+  #studioKodePB .sk-editor{min-height:320px;padding:13px;font-size:11px}
+  #studioKodePB .sk-preview{height:300px}
+}
+@media(prefers-reduced-motion:reduce){
+  #studioKodePB *{scroll-behavior:auto!important;transition:none!important}
+}
