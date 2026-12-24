@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Pusat sistem, pengelolaan sumber kode, dan distribusi sistem √PB PlanetBintang PutihBiru.">
+<title>√PB · Pusat Sistem PlanetBintang</title>
+<style>
+:root{color-scheme:light;--biru:#176fba;--biru_tua:#123e68;--tinta:#18324d;--garis:#d4e3f0;--latar:#f3f8fd;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#fff 0%,#f4f9ff 65%,#eaf3fc 100%);color:var(--tinta);min-height:100vh}
+header{min-height:68px;padding:16px clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-bottom:1px solid var(--garis)}
+.merek{font-size:15px;font-weight:800;letter-spacing:.04em;color:var(--biru_tua);text-decoration:none}
+header a:last-child,.tautan{color:var(--biru);text-decoration:none;font-size:13px;font-weight:700}
+main{width:min(1080px,calc(100% - 36px));margin:48px auto 72px}
+.label{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--biru)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.035em;margin:12px 0;color:var(--biru_tua)}
+.pengantar{max-width:760px;color:#526b83;font-size:16px;line-height:1.75}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 11px;border:1px solid var(--garis);border-radius:6px;background:#fff;font-size:12px;color:#365c7e}
+.titik{width:7px;height:7px;border-radius:50%;background:#27845c}
+.kisi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.kartu{padding:22px;border:1px solid var(--garis);border-radius:10px;background:#fff;min-height:150px}
+.kartu h2{font-size:17px;margin:0 0 8px;color:var(--biru_tua)}
+.kartu p{font-size:13px;line-height:1.65;color:#5b7187;margin:0 0 16px}
+.tautan{display:inline-flex;align-items:center;min-height:34px;padding:7px 11px;border:1px solid #c5dced;border-radius:6px;background:#f8fbff}
+.catatan{margin-top:24px;padding:17px 19px;border-left:3px solid var(--biru);background:#eef6fd;color:#45617a;font-size:13px;line-height:1.7}
+footer{border-top:1px solid var(--garis);padding:22px;text-align:center;color:#6b8094;font-size:11px}
+@media(max-width:620px){.kisi{grid-template-columns:1fr}main{margin-top:32px}.kartu{min-height:0}}
+</style>
+</head>
+<body>
+<header><a class="merek" href="../index.html">√PB · PLANETBINTANG PUTIHBIRU</a><a href="../index.html">Beranda utama</a></header>
+<main>
+<p class="label">PUSAT SISTEM · SUMBER KODE · DISTRIBUSI</p>
+<h1>Pusat Sistem √PB</h1>
+<p class="pengantar">Ruang terpusat untuk mengakses sistem utama, sumber kode, dan pengelolaan sistem PlanetBintang PutihBiru pada repositori planetbintang/planetbintang.putihbiru cabang io.</p>
+<div class="status"><span class="titik"></span>Direktori pusat tersedia di cabang io</div>
+<section class="kisi" aria-label="Akses sistem">
+<article class="kartu"><h2>Beranda utama</h2><p>Masuk ke tampilan utama situs yang menjadi titik awal publikasi GitHub Pages.</p><a class="tautan" href="../index.html">Buka beranda</a></article>
+<article class="kartu"><h2>Pusat sistem √PB</h2><p>Buka ruang kerja, navigasi, dan pengelolaan sistem yang berada di direktori sumber √PB.</p><a class="tautan" href="re_/halaman/index.html">Buka pusat sistem</a></article>
+<article class="kartu"><h2>Penjelajah repositori</h2><p>Telusuri berkas dan struktur kode pada repositori sumber tanpa memindahkan kepemilikan kode.</p><a class="tautan" href="re_/penjelajah_repositori_lama.html">Buka penjelajah kode</a></article>
+<article class="kartu"><h2>Dokumentasi publikasi</h2><p>Lihat ketentuan jalur publikasi, sumber kode, dan batas konfigurasi GitHub Pages.</p><a class="tautan" href="re_/halaman/dokumentasi.html">Buka dokumentasi</a></article>
+</section>
+<aside class="catatan"><strong>Catatan penerbitan:</strong> GitHub Pages berbasis cabang hanya menyediakan folder sumber /(root) atau /docs. Direktori √PB ini menjadi pusat sistem dan distribusi berkas di dalam situs, tetapi tidak dapat ditetapkan sebagai sumber Pages khusus melalui pengaturan standar. Tidak ada GitHub Actions yang dibuat atau dijalankan.</aside>
+</main>
+<footer>√PB · PLANETBINTANG PUTIHBIRU · SUMBER REPOSITORI CABANG io</footer>
+</body>
+</html>
