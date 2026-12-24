@@ -97,3 +97,35 @@ footer a{margin-left:auto}
 
 /* Ruang kerja 320 tampilan sistem */
 .pb320_daftar{margin:0;padding:13px 30px;color:var(--pb-teks);font-size:12px;line-height:1.9}.pb320_daftar li{padding:2px 0}.hasil{line-height:1.7}.panel_data .daftar{min-width:0}.panel_data .baris_data{min-width:0;overflow-wrap:anywhere}.panel_data .baris_data b{color:var(--pb-teks)}
+
+
+/* Standar keterbacaan untuk seluruh ruang kerja menu PB */
+body{font-size:14px;line-height:1.65;background:#f5f8fd;color:#17365d}
+.wadah{max-width:1280px}
+.kepala_sistem h1{font-size:clamp(25px,3vw,34px);line-height:1.25}
+.kepala_sistem p{font-size:14px;line-height:1.7}
+.bilah nav,.jalur,.jejak{font-size:13px}
+.tab_sistem button{font-size:13px;min-height:44px}
+.kartu small,.kartu p,.baris_data small,.catatan_sistem p{font-size:12px;line-height:1.55}
+.kartu strong{font-size:20px}
+.baris_data{font-size:13px;min-height:52px}
+.tombol{font-size:13px;min-height:40px;padding:9px 14px}
+.kisi_submenu{gap:9px}
+.kisi_submenu .baris_data{font-size:13px;padding:12px 14px}
+.kisi_submenu .baris_data small{font-size:12px}
+.pencarian_submenu input,.formulir input,.formulir select,.formulir textarea{font-size:14px;min-height:42px}
+.panel_data h2,.bagian h2{font-size:16px}
+.hasil,.tag{font-size:12px}
+.pratinjau_kode{font-size:13px;line-height:1.65}
+@media(max-width:760px){
+ .bilah{padding:9px 14px;flex-wrap:wrap;gap:10px}
+ .bilah nav{width:100%;margin:0;justify-content:flex-start;flex-wrap:wrap}
+ .wadah{padding:18px 14px}
+ .kepala_sistem{align-items:flex-start;flex-direction:column;padding:22px 0 18px}
+ .grid_ringkas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tab_sistem{top:0}
+}
+@media(max-width:420px){
+ .grid_ringkas{grid-template-columns:1fr}
+ .tab_sistem button{padding:10px 11px;font-size:12px}
+}
