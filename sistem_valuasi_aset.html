@@ -14,7 +14,7 @@ header{background:#fff;border-bottom:1px solid var(--garis)}.lebar{width:min(124
 @media(max-width:850px){.ringkasan{grid-template-columns:repeat(2,minmax(0,1fr))}.grid_form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.lebar{width:calc(100% - 20px)}.kepala{align-items:flex-start;flex-direction:column}.ringkasan{gap:7px}.angka{padding:11px}.grid_form{grid-template-columns:1fr}.lebar2{grid-column:auto}.panel{padding:13px}main{padding-top:16px}}
 @media print{body{background:white}.kendali,form,.aksi_baris,.bawah a{display:none!important}.panel{box-shadow:none;break-inside:avoid}.lebar{width:100%}}
-</style>
+.target_grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.target_kartu{border:1px solid var(--garis);background:#fff;padding:14px;min-width:0}.target_kartu strong{display:block;color:#0a4f9b;font-size:clamp(17px,2vw,24px);overflow-wrap:anywhere}.target_kartu small{display:block;color:#58718a}.target_hasil{font-size:13px;color:#355878;margin-top:8px}.waktu_sistem{font-variant-numeric:tabular-nums;color:#14599e;font-weight:700}@media(max-width:850px){.target_grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header><div class="lebar kepala"><div><div class="merek">√PB · PLANETBINTANG PUTIHBIRU</div><small class="muted">SISTEM REGISTER ASET DAN VALUASI</small></div><a href="./index.html">Kembali ke sistem utama</a></div></header>
@@ -48,6 +48,23 @@ header{background:#fff;border-bottom:1px solid var(--garis)}.lebar{width:min(124
 <div class="catatan peringatan">Harga sistem dihitung satu kali sebagai produk/portofolio sistem. Jangan menjumlahkan lagi biaya penggantian sistem yang sama dari register aset. Aset lain hanya ditambahkan bila bukan komponen sistem yang telah dihargai di atas. Hasil di atas adalah indikasi nilai berbasis aset dan harga penawaran internal, bukan Enterprise Value atau nilai ekuitas. Valuasi perusahaan secara pasar memerlukan data pendapatan, arus kas, pelanggan, biaya operasi, risiko, transaksi pembanding, serta rekonsiliasi utang dan kas.</div>
 <h3>Rincian harga sistem yang telah diciptakan</h3>
 <div class="tabel_bungkus"><table><thead><tr><th>Sistem/produk</th><th>Entitas</th><th>Biaya penggantian minimum</th><th>Biaya penggantian maksimum</th><th>Harga indikatif minimum</th><th>Harga indikatif maksimum</th></tr></thead><tbody id="rincianHargaSistem"></tbody></table></div>
+</section><section class="panel" id="valuasiMiliar">
+<h2>Proyeksi valuasi strategis di atas USD 1 miliar</h2>
+<p class="muted">Panel menghitung skenario Enterprise Value (EV) secara langsung ketika pendapatan, kelipatan, atau kurs diubah. Ini adalah kalkulator skenario waktu nyata di peramban, bukan umpan data pasar langsung dan bukan bukti bahwa PlanetBintang saat ini telah bernilai miliaran dolar.</p>
+<div class="catatan peringatan"><b>Pemisahan nilai:</b> target USD 1 miliar, USD 10 miliar, dan USD 100 miliar adalah sasaran strategis bersyarat. Nilai aktual hanya dapat ditetapkan dari data keuangan dan operasional yang dapat diaudit serta penilaian independen. Jangan masukkan pendapatan proyeksi sebagai pendapatan aktual.</div>
+<div class="grid_form">
+<div class="bidang"><label for="pendapatanTahunanUsd">Pendapatan tahunan aktual (USD)</label><input id="pendapatanTahunanUsd" type="number" min="0" step="1000" placeholder="Masukkan pendapatan terverifikasi"></div>
+<div class="bidang"><label for="kelipatanEv">Kelipatan EV terhadap pendapatan</label><input id="kelipatanEv" type="number" min="0.1" max="50" step="0.1" value="4"></div>
+<div class="bidang"><label for="kursUsd">Kurs rupiah per USD</label><input id="kursUsd" type="number" min="1" step="1" value="18442"></div>
+</div>
+<div class="target_grid">
+<div class="target_kartu"><small>Enterprise Value indikatif (USD)</small><strong id="evAktualUsd">Belum ada data</strong><span class="target_hasil" id="evAktualIdr">Masukkan pendapatan aktual terverifikasi.</span></div>
+<div class="target_kartu"><small>Nilai indikatif dalam miliar USD</small><strong id="evMiliarUsd">Belum dihitung</strong><span class="target_hasil">Pendapatan × kelipatan EV/Pendapatan.</span></div>
+<div class="target_kartu"><small>Waktu pembaruan kalkulasi</small><strong class="waktu_sistem" id="waktuKalkulasi">—</strong><span class="target_hasil">Diperbarui saat masukan berubah.</span></div>
+</div>
+<div class="tabel_bungkus"><table><thead><tr><th>Target EV</th><th>Pendapatan tahunan yang diperlukan</th><th>Setara rupiah EV</th><th>Kesenjangan terhadap EV indikatif</th><th>Status skenario</th></tr></thead><tbody id="tabelTargetMiliar"></tbody></table></div>
+<p class="status_teks" id="statusTargetMiliar" aria-live="polite">Belum ada pendapatan aktual yang dimasukkan. Target belum dapat dibandingkan dengan kondisi usaha.</p>
+<div class="catatan">Kalkulasi waktu nyata hanya memperbarui hasil berdasarkan angka yang dimasukkan pengguna. Kurs harus diperbarui dengan sumber resmi pada tanggal penilaian. Tidak ada sinkronisasi server, pembacaan rekening, pengambilan data pelanggan, atau verifikasi otomatis dalam versi ini.</div>
 </section><section class="panel"><h2>Ringkasan per entitas</h2><div class="tabel_bungkus"><table><thead><tr><th>Entitas</th><th>Aset minimum</th><th>Aset maksimum</th><th>Kewajiban minimum</th><th>Kewajiban maksimum</th><th>Selisih aset dan kewajiban (indikatif)</th></tr></thead><tbody id="ringkasanEntitas"></tbody></table></div><p class="status_teks">Selisih ini bukan nilai ekuitas atau nilai perusahaan. Catatan yang belum dinilai tidak masuk penjumlahan; ketiadaan catatan utang tidak membuktikan bahwa kewajiban bernilai nol. Nilai aset dari metode berbeda juga tidak boleh dijumlahkan tanpa rekonsiliasi.</p></section>
 <section class="panel"><h2>Register aset dan kewajiban</h2><div class="kendali"><input id="cari" type="search" placeholder="Cari nama aset, entitas, atau kategori" aria-label="Cari register" style="flex:1;min-width:210px;padding:10px;border:1px solid #c9d9e8;border-radius:7px"><select id="filterEntitas" aria-label="Saring entitas"><option value="">Semua entitas</option><option>PlanetBintang</option><option>PutihBiru</option><option>Gabungan</option></select><select id="filterJenis" aria-label="Saring jenis"><option value="">Aset dan kewajiban</option><option value="aset">Aset</option><option value="kewajiban">Kewajiban</option></select><button type="button" id="tambahBaru" class="utama">Tambah catatan</button><button type="button" id="cetak">Cetak laporan</button></div>
 <div class="tabel_bungkus"><table><thead><tr><th>Nama dan kategori</th><th>Entitas</th><th>Jenis</th><th>Metode/basis</th><th>Nilai minimum</th><th>Nilai maksimum</th><th>Status bukti</th><th>Tindakan</th></tr></thead><tbody id="daftarRegister"></tbody></table></div><p class="status_teks" id="statusData" aria-live="polite"></p></section>
@@ -111,6 +128,26 @@ el('rincianHargaSistem').innerHTML=sistem.map(x=>'<tr><td><b>'+aman(x.nama)+'</b
 harga={bawah:fb,atas:fa,asetLain:el('nilaiKasTambahan').value,kewajiban:el('nilaiKewajiban').value};
 try{localStorage.setItem(KUNCI_HARGA,JSON.stringify(harga))}catch(e){}
 }
+function hitungTargetMiliar(){
+const pendapatan=el('pendapatanTahunanUsd').value===''?null:Number(el('pendapatanTahunanUsd').value);
+const kelipatan=Number(el('kelipatanEv').value);
+const kurs=Number(el('kursUsd').value);
+const valid=kelipatan>0&&kurs>0&&Number.isFinite(kelipatan)&&Number.isFinite(kurs);
+const ev=pendapatan!==null&&pendapatan>=0&&valid?pendapatan*kelipatan:null;
+const formatUsd=n=>'USD '+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
+const formatMiliar=n=>new Intl.NumberFormat('en-US',{minimumFractionDigits:3,maximumFractionDigits:6}).format(n/1000000000)+' miliar';
+el('evAktualUsd').textContent=ev===null?'Belum ada data':formatUsd(ev);
+el('evAktualIdr').textContent=ev===null?'Masukkan pendapatan aktual terverifikasi.':rupiah(ev*kurs);
+el('evMiliarUsd').textContent=ev===null?'Belum dihitung':formatMiliar(ev);
+el('waktuKalkulasi').textContent=new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'medium'}).format(new Date());
+const sasaran=[1000000000,10000000000,100000000000];
+el('tabelTargetMiliar').innerHTML=sasaran.map(t=>{
+const perlu=t/kelipatan,selisih=ev===null?null:t-ev;
+const status=ev===null?'Menunggu data':ev>=t?'Mencapai ambang skenario':'Di bawah target';
+return '<tr><td><b>'+formatUsd(t)+'</b></td><td>'+formatUsd(perlu)+'</td><td>'+rupiah(t*kurs)+'</td><td>'+(selisih===null?'Belum dapat dihitung':(selisih>0?formatUsd(selisih)+' lagi':formatUsd(Math.abs(selisih))+' di atas target'))+'</td><td>'+status+'</td></tr>';
+}).join('');
+el('statusTargetMiliar').textContent=ev===null?'Masukkan pendapatan tahunan aktual yang telah diverifikasi dan pastikan kelipatan serta kurs sesuai tanggal penilaian.': 'Skenario terhitung dari pendapatan '+formatUsd(pendapatan)+' × '+kelipatan.toLocaleString('id-ID')+' kali = '+formatUsd(ev)+'. Hasil ini bukan penilaian independen dan belum memperhitungkan kas, utang, risiko, kualitas pendapatan, pertumbuhan, margin, atau struktur modal.';
+}
 function ringkas(){
 const aset=jumlah('aset'),utang=jumlah('kewajiban');
 el('totalMin').textContent=rupiah(total(aset,'min'));el('totalMaks').textContent=rupiah(total(aset,'maks'));
@@ -144,7 +181,7 @@ el('tambahBaru').addEventListener('click',()=>{kosongkan();el('formPanel').scrol
 function unduh(nama,isi,jenis){const b=new Blob([isi],{type:jenis}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nama;a.click();URL.revokeObjectURL(u)}
 el('eksporJson').addEventListener('click',()=>unduh('cadangan_valuasi_planetbintang_putihbiru.json',JSON.stringify({versi:1,dibuat:new Date().toISOString(),mata_uang:'IDR',catatan:data},null,2),'application/json'));
 el('eksporCsv').addEventListener('click',()=>{const kolom=['id','nama','entitas','jenis','kategori','metode','min','maks','status','tanggal','sumber','catatan'];const kutip=v=>'"'+String(v??'').replace(/"/g,'""')+'"';unduh('register_valuasi_planetbintang_putihbiru.csv',[kolom.join(','),...data.map(x=>kolom.map(k=>kutip(x[k])).join(','))].join('\r\n'),'text/csv;charset=utf-8')});
-el('imporJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),arr=Array.isArray(obj)?obj:obj.catatan;if(!Array.isArray(arr)||!arr.every(x=>x&&typeof x.nama==='string'&&['aset','kewajiban'].includes(x.jenis)))throw Error('Struktur cadangan tidak sesuai');if(confirm('Ganti seluruh register saat ini dengan '+arr.length+' catatan dari berkas?')){data=arr;simpan();render();el('pesanSistem').textContent='Cadangan berhasil dimuat ke penyimpanan lokal.'}}catch(err){el('pesanSistem').textContent='Impor gagal: '+err.message}e.target.value=''});
+el('imporJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),arr=Array.isArray(obj)?obj:obj.catatan;if(!Array.isArray(arr)||!arr.every(x=>x&&typeof x.nama==='string'&&['aset','kewajiban'].includes(x.jenis)))throw Error('Struktur cadangan tidak sesuai');if(confirm('Ganti seluruh register saat ini dengan '+arr.length+' catatan dari berkas?')){data=arr;simpan();render();['pendapatanTahunanUsd','kelipatanEv','kursUsd'].forEach(id=>el(id).addEventListener('input',hitungTargetMiliar));hitungTargetMiliar();el('pesanSistem').textContent='Cadangan berhasil dimuat ke penyimpanan lokal.'}}catch(err){el('pesanSistem').textContent='Impor gagal: '+err.message}e.target.value=''});
 el('pulihkanAwal').addEventListener('click',()=>{if(confirm('Pulihkan tujuh catatan estimasi awal? Catatan yang ada akan diganti. Ekspor cadangan sebelum melanjutkan.')){data=salinAwal();simpan();kosongkan();render()}});
 if(!localStorage.getItem(KUNCI))simpan();el('tanggal').value='2026-12-25';el('faktorBawah').value=harga.bawah;el('faktorAtas').value=harga.atas;el('nilaiKasTambahan').value=harga.asetLain??'';el('nilaiKewajiban').value=harga.kewajiban??'';['faktorBawah','faktorAtas','nilaiKasTambahan','nilaiKewajiban'].forEach(id=>el(id).addEventListener('input',hitungValuasiPerusahaan));render();
 })();
