@@ -46,3 +46,49 @@ input::placeholder,textarea::placeholder{font-size:13px!important}
   small,.keterangan,.metadata,.meta,.waktu,.waktu_komit,.pesan_komit,.pb_catatan,.catatan,.caption,.bantuan,.status,.tag,.badge,.lencana{font-size:12px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Penyelarasan akhir skala teks seluruh tampilan PlanetBintang */
+:root{
+  --pb-font-body:14px;
+  --pb-font-small:12px;
+  --pb-font-label:13px;
+  --pb-font-nav:13px;
+  --pb-font-code:13px;
+  --pb-line-body:1.65;
+  --pb-line-heading:1.3;
+}
+html{font-size:16px!important}
+body{font-size:14px!important;line-height:1.65!important}
+:where(main,section,article,aside,header,footer,nav,form,fieldset,dialog){
+  font-size:inherit;
+}
+:where(h1){font-size:clamp(26px,2.25vw,32px)!important;line-height:1.2!important}
+:where(h2){font-size:clamp(20px,1.75vw,24px)!important;line-height:1.3!important}
+:where(h3){font-size:18px!important;line-height:1.4!important}
+:where(h4){font-size:16px!important;line-height:1.45!important}
+:where(h5){font-size:15px!important;line-height:1.5!important}
+:where(h6){font-size:14px!important;line-height:1.5!important}
+:where(p,li,dd,dt,blockquote,figcaption,summary,legend){font-size:14px!important;line-height:1.65!important}
+:where(label){font-size:13px!important;line-height:1.5!important}
+:where(button,input,select,textarea){font-size:14px!important;line-height:1.45!important}
+:where(nav a,[role="navigation"] a){font-size:13px!important;line-height:1.45!important}
+:where(small,.keterangan,.metadata,.meta,.waktu,.waktu_komit,.pesan_komit,.pb_catatan,.catatan,.caption,.bantuan,.status,.tag,.badge,.lencana){font-size:12px!important;line-height:1.5!important}
+:where(table){font-size:13px!important;line-height:1.55!important}
+:where(th){font-size:12px!important;line-height:1.45!important}
+:where(td){font-size:13px!important;line-height:1.55!important}
+:where(input,textarea)::placeholder{font-size:13px!important}
+:where(code,kbd,samp){font-size:.92em}
+:where(pre,.editor_kode,.editor-kode,.code-editor,.sk-editor,#studioKodePB .sk-editor){
+  font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace!important;
+}
+@media(max-width:700px){
+  :where(h1){font-size:26px!important}
+  :where(h2){font-size:20px!important}
+  :where(h3){font-size:17px!important}
+  :where(h4){font-size:15px!important}
+  :where(p,li,dd,dt,blockquote,figcaption,summary,legend){font-size:14px!important}
+  :where(button,input,select,textarea){font-size:14px!important}
+  :where(nav a,[role="navigation"] a){font-size:12px!important}
+  :where(small,.keterangan,.metadata,.meta,.waktu,.waktu_komit,.pesan_komit,.pb_catatan,.catatan,.caption,.bantuan,.status,.tag,.badge,.lencana){font-size:12px!important}
+}
