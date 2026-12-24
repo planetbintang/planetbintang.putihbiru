@@ -7,7 +7,7 @@
 <meta name="description" content="PEBE, pusat pemetaan host, domain, alamat IP, DNS, nameserver, sertifikat, dan infrastruktur PlanetBintang.">
 <title>PEBE · Pusat Pemetaan Infrastruktur PlanetBintang</title>
 <link rel="stylesheet" href="tampilan.css">
-<script src="mesin.js" defer></script>
+<script type="module" src="mesin.js"></script>
 </head>
 <body>
 <header class="kepala">
@@ -58,7 +58,15 @@
   <div class="judul_panel"><div><p class="alis">JEJAK OPERASIONAL</p><h2>Riwayat Pemeriksaan</h2></div><button id="hapus_riwayat" class="tombol sekunder">Bersihkan riwayat</button></div>
   <div id="daftar_riwayat" class="riwayat"><p>Belum ada pemeriksaan.</p></div>
  </section>
- <footer>√ OS INDONESIA · PEBE · Pusat Pemetaan Infrastruktur PlanetBintang <span>Data lokal perangkat · Pemeriksaan DNS publik</span></footer>
+
+ <section class="panel" id="pemetaan_host">
+  <div class="judul_panel"><div><p class="alis">KONFIGURASI PUSAT PEBE</p><h2>Pemetaan Host Berformat Hosts</h2><p>Baca, validasi, dan ekspor pemetaan alamat IP ke nama host. Perubahan hanya berlaku pada berkas yang diunduh; tidak mengubah DNS atau berkas hosts perangkat.</p></div></div>
+  <label class="tombol sekunder unggah">Pilih berkas PEBE<input id="berkas_pebe" type="file" accept=".txt,.conf,.hosts,text/plain"></label>
+  <textarea id="isi_pebe" rows="9" spellcheck="false" aria-label="Isi pemetaan host" style="display:block;width:100%;margin:12px 0;padding:12px;border:1px solid #d4dfeb;border-radius:7px;font:12px/1.6 ui-monospace,monospace" placeholder="# Format: alamat_ip nama_host alias_opsional&#10;127.0.0.1 localhost&#10;::1 localhost"></textarea>
+  <div class="aksi_form"><button class="tombol utama" id="validasi_pebe" type="button">Validasi pemetaan</button><button class="tombol sekunder" id="ekspor_pebe" type="button">Unduh pemetaan</button></div>
+  <div id="hasil_pebe" class="hasil_dns" aria-live="polite"><p>Masukkan atau pilih berkas pemetaan untuk memulai validasi.</p></div>
+ </section>
+\n <footer>√ OS INDONESIA · PEBE · Pusat Pemetaan Infrastruktur PlanetBintang <span>Data lokal perangkat · Pemeriksaan DNS publik</span></footer>
 </main>
 </body>
 </html>
