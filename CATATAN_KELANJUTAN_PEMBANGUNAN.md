@@ -7,8 +7,8 @@ Meningkatkan kelengkapan kode pada repositori yang sudah ada, dengan fokus pada 
 - Repositori: `planetbintang/planetbintang.putihbiru`
 - Cabang: `io`
 - Ruang lingkup: repositori ini saja.
-- Inventaris sebelum perubahan sesi: 2.050 berkas terdeteksi pada pohon Git.
-- Struktur PEBE yang telah ada: 201 berkas di bawah `√PB/re_/pebe/`, termasuk kumpulan halaman repositori yang berulang; struktur lama dipertahankan.
+- Inventaris awal sesi: 2.050 berkas. Setelah penambahan dua berkas baru, pohon Git berisi 2.052 berkas.
+- Struktur PEBE setelah perubahan: 202 berkas di bawah `√PB/re_/pebe/`, termasuk kumpulan halaman repositori yang berulang; struktur lama dipertahankan.
 
 ## Perubahan file pada sesi ini
 - `√PB/re_/pebe/pemetaan_host.js`: mesin pemrosesan format hosts; validasi IPv4/IPv6, nama host, alias, komentar, dan duplikasi.
@@ -30,9 +30,9 @@ Meningkatkan kelengkapan kode pada repositori yang sudah ada, dengan fokus pada 
 ## Pengujian dan hasil
 - Perubahan file berhasil dikirim ke cabang `io`.
 - Berkas uji unit telah ditambahkan.
-- Pengujian Node.js belum dijalankan pada lingkungan checkout lokal sesi ini.
+- Lima pengujian unit PEBE lulus (5/5) pada ruang uji Node.js terisolasi menggunakan isi mesin dan berkas uji dari perubahan sesi ini. Ini bukan pengujian checkout penuh.
 - Uji peramban, uji DNS otoritatif, uji server, dan verifikasi TLS belum dilakukan.
-- Pemeriksaan ulang konten GitHub perlu dilakukan setelah pembaruan dokumentasi.
+- Pohon Git cabang `io` diperiksa ulang: 2.052 berkas, tanpa pemotongan hasil; dua berkas baru PEBE dan uji terdeteksi.
 
 ## Kendala dan risiko
 - Berkas konfigurasi yang diunduh dari antarmuka tidak otomatis mengubah berkas hosts sistem operasi.
@@ -41,7 +41,7 @@ Meningkatkan kelengkapan kode pada repositori yang sudah ada, dengan fokus pada 
 - Inventaris historis mengandung banyak halaman repositori berulang; jangan memperluas duplikasi tersebut untuk mengejar kuota berkas.
 
 ## Langkah berikutnya
-1. Jalankan `node --test tests/uji_pebe.mjs` dan perbaiki kegagalan bila ada.
+1. Jalankan kembali `node --test tests/uji_pebe.mjs` pada checkout penuh dan periksa sintaks `√PB/re_/pebe/mesin.js`.
 2. Jalankan `python tests/validate_site.py` dari checkout lokal dan selesaikan kesalahan yang terdeteksi tanpa menghapus fitur lama.
 3. Uji PEBE pada peramban desktop dan ponsel.
 4. Rancang penerapan backend PEBE yang terautentikasi jika dibutuhkan untuk mengubah konfigurasi server.
