@@ -140,6 +140,36 @@ let pengaturSesi=null, pengaturHitung=null, sedangMemindai=false;
 function bacaSesi(){try{return JSON.parse(localStorage.getItem(KUNCI_SESI)||"null")}catch{return null}}
 function bacaCatatan(){try{return JSON.parse(localStorage.getItem(KUNCI_CATATAN)||"[]")}catch{return []}}
 function simpanCatatan(catatan){const semua=bacaCatatan();semua.unshift(catatan);localStorage.setItem(KUNCI_CATATAN,JSON.stringify(semua.slice(0,50)));gambarSesi()}
+
+let pekerjaanServerTerakhir=null;
+function tokenREIC(){try{return JSON.parse(sessionStorage.getItem("reic_sesi_pengguna")||"null")?.token||""}catch{return ""}}
+async function apiREIC(jalur,metode="GET",isi){
+ const token=tokenREIC();if(!token)throw new Error("Masuk ke akun REIC terlebih dahulu.");
+ const jawaban=await fetch(KONFIGURASI.api+jalur,{method:metode,headers:{"Accept":"application/json","Content-Type":"application/json","Authorization":"Bearer "+token},credentials:"same-origin",...(isi?{body:JSON.stringify(isi)}:{})});
+ const data=await jawaban.json().catch(()=>({}));
+ if(!jawaban.ok)throw new Error(data.pesan||"Layanan REIC mengembalikan status "+jawaban.status);
+ return data;
+}
+async function simpanDokumentasiPusat(catatan){
+ try{return await apiREIC("/dokumentasi/sesi","POST",{repo:"planetbintang/planetbintang.putihbiru",cabang:"io",status:catatan.status,ringkasan:catatan.ringkasan,validasi:catatan.validasi||[]})}
+ catch(galat){elemen("status_sesi").textContent="Catatan lokal tersimpan; pusat: "+galat.message;return null}
+}
+async function buatPekerjaanServer(){
+ const tombol=elemen("buat_pekerjaan_server");tombol.disabled=true;
+ try{const data=await apiREIC("/pembangunan/pemindaian","POST",{});pekerjaanServerTerakhir=data.id;elemen("status_pekerjaan_server").textContent="Pekerjaan dibuat: "+data.id;elemen("hentikan_pekerjaan_server").disabled=false;await muatPekerjaanServer()}
+ catch(e){elemen("status_pekerjaan_server").textContent=e.message}
+ finally{tombol.disabled=false}
+}
+async function muatPekerjaanServer(){
+ try{const data=await apiREIC("/pembangunan");elemen("daftar_pekerjaan_server").innerHTML=(data.pekerjaan||[]).map(p=>'<article class="catatan_sesi"><b>'+aman(p.jenis)+'</b><span>'+aman(p.status)+'</span><small>'+aman(p.id)+' · '+aman(p.dibuat_pada||"")+'</small></article>').join("")||"<p>Belum ada pekerjaan pada server.</p>";if(pekerjaanServerTerakhir){const p=(data.pekerjaan||[]).find(x=>x.id===pekerjaanServerTerakhir);if(p){elemen("status_pekerjaan_server").textContent="Pekerjaan terakhir: "+p.status;elemen("hentikan_pekerjaan_server").disabled=["selesai","gagal","dihentikan"].includes(p.status)}}}
+ catch(e){elemen("status_pekerjaan_server").textContent=e.message}
+}
+async function hentikanPekerjaanServer(){
+ if(!pekerjaanServerTerakhir)return;
+ try{const data=await apiREIC("/pembangunan/"+encodeURIComponent(pekerjaanServerTerakhir)+"/hentikan","POST",{});elemen("status_pekerjaan_server").textContent="Status pekerjaan: "+data.status;await muatPekerjaanServer()}
+ catch(e){elemen("status_pekerjaan_server").textContent=e.message}
+}
+
 function gambarSesi(){
  const sesi=bacaSesi(), catatan=bacaCatatan(), aktif=!!(sesi&&sesi.aktif);
  elemen("keadaan_sesi").textContent=aktif?"Berjalan":"Tidak aktif";
@@ -159,7 +189,7 @@ async function jalankanSiklusSesi(){
  try{
   await bangunInventaris();
   const sukses=keadaan.berkas.length>0;
-  simpanCatatan({waktu:new Date().toISOString(),status:sukses?"Inventaris berhasil dicatat":"Pemindaian belum menghasilkan data",ringkasan:keadaan.berkas.length+" berkas · "+keadaan.sistem.length+" kelompok · "+keadaan.validasi.filter(x=>!x.ok).length+" temuan",cabang:KONFIGURASI.cabang,repo:KONFIGURASI.repositori,berkas:keadaan.berkas.length,sistem:keadaan.sistem.length,validasi:keadaan.validasi});
+  const catatan={waktu:new Date().toISOString(),status:sukses?"Inventaris berhasil dicatat":"Pemindaian belum menghasilkan data",ringkasan:keadaan.berkas.length+" berkas · "+keadaan.sistem.length+" kelompok · "+keadaan.validasi.filter(x=>!x.ok).length+" temuan",cabang:KONFIGURASI.cabang,repo:KONFIGURASI.repositori,berkas:keadaan.berkas.length,sistem:keadaan.sistem.length,validasi:keadaan.validasi};simpanCatatan(catatan);await simpanDokumentasiPusat(catatan);
  }catch(galat){simpanCatatan({waktu:new Date().toISOString(),status:"Pemindaian gagal",ringkasan:galat.message})}
  finally{sedangMemindai=false}
 }
@@ -185,6 +215,9 @@ function hentikanSesi(){
  simpanCatatan({waktu:new Date().toISOString(),status:"Sesi dihentikan",ringkasan:"Tidak ada pemindaian berkala berikutnya sampai sesi dimulai kembali."});
 }
 
+elemen("buat_pekerjaan_server").addEventListener("click",buatPekerjaanServer);
+elemen("muat_pekerjaan_server").addEventListener("click",muatPekerjaanServer);
+elemen("hentikan_pekerjaan_server").addEventListener("click",hentikanPekerjaanServer);
 elemen("mulai_sesi").addEventListener("click",mulaiSesi);
 elemen("hentikan_sesi").addEventListener("click",hentikanSesi);
 elemen("jalankan_pemindaian").addEventListener("click",bangunInventaris);
