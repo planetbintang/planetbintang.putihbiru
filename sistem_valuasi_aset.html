@@ -41,11 +41,11 @@ header{background:#fff;border-bottom:1px solid var(--garis)}.lebar{width:min(124
 <div class="ringkasan" style="margin-top:14px">
 <div class="angka"><small>Harga portofolio sistem minimum</small><strong id="hargaSistemMin">—</strong><span>Harga indikatif internal</span></div>
 <div class="angka"><small>Harga portofolio sistem maksimum</small><strong id="hargaSistemMaks">—</strong><span>Harga indikatif internal</span></div>
-<div class="angka"><small>Indikasi nilai perusahaan minimum</small><strong id="nilaiPerusahaanMin">—</strong><span>Sistem + aset lain − kewajiban</span></div>
-<div class="angka"><small>Indikasi nilai perusahaan maksimum</small><strong id="nilaiPerusahaanMaks">—</strong><span>Sistem + aset lain − kewajiban</span></div>
+<div class="angka"><small>Indikasi nilai aset perusahaan minimum</small><strong id="nilaiPerusahaanMin">—</strong><span>Sistem + aset lain − kewajiban</span></div>
+<div class="angka"><small>Indikasi nilai aset perusahaan maksimum</small><strong id="nilaiPerusahaanMaks">—</strong><span>Sistem + aset lain − kewajiban</span></div>
 </div>
 <p class="status_teks" id="statusValuasiPerusahaan">Nilai tambahan dan kewajiban belum dimasukkan. Nilai ini belum dapat disebut nilai pasar atau nilai ekuitas.</p>
-<div class="catatan peringatan">Harga sistem dihitung satu kali sebagai produk/portofolio sistem. Jangan menjumlahkan lagi biaya penggantian sistem yang sama dari register aset. Aset lain hanya ditambahkan bila bukan komponen sistem yang telah dihargai di atas. Nilai perusahaan dalam pengertian Enterprise Value memerlukan pendekatan pendapatan atau pasar, sedangkan nilai ekuitas memerlukan rekonsiliasi kas, utang, dan hak pemilik.</div>
+<div class="catatan peringatan">Harga sistem dihitung satu kali sebagai produk/portofolio sistem. Jangan menjumlahkan lagi biaya penggantian sistem yang sama dari register aset. Aset lain hanya ditambahkan bila bukan komponen sistem yang telah dihargai di atas. Hasil di atas adalah indikasi nilai berbasis aset dan harga penawaran internal, bukan Enterprise Value atau nilai ekuitas. Valuasi perusahaan secara pasar memerlukan data pendapatan, arus kas, pelanggan, biaya operasi, risiko, transaksi pembanding, serta rekonsiliasi utang dan kas.</div>
 <h3>Rincian harga sistem yang telah diciptakan</h3>
 <div class="tabel_bungkus"><table><thead><tr><th>Sistem/produk</th><th>Entitas</th><th>Biaya penggantian minimum</th><th>Biaya penggantian maksimum</th><th>Harga indikatif minimum</th><th>Harga indikatif maksimum</th></tr></thead><tbody id="rincianHargaSistem"></tbody></table></div>
 </section><section class="panel"><h2>Ringkasan per entitas</h2><div class="tabel_bungkus"><table><thead><tr><th>Entitas</th><th>Aset minimum</th><th>Aset maksimum</th><th>Kewajiban minimum</th><th>Kewajiban maksimum</th><th>Selisih aset dan kewajiban (indikatif)</th></tr></thead><tbody id="ringkasanEntitas"></tbody></table></div><p class="status_teks">Selisih ini bukan nilai ekuitas atau nilai perusahaan. Catatan yang belum dinilai tidak masuk penjumlahan; ketiadaan catatan utang tidak membuktikan bahwa kewajiban bernilai nol. Nilai aset dari metode berbeda juga tidak boleh dijumlahkan tanpa rekonsiliasi.</p></section>
@@ -55,7 +55,7 @@ header{background:#fff;border-bottom:1px solid var(--garis)}.lebar{width:min(124
 <div class="bidang"><label for="nama">Nama catatan</label><input id="nama" required maxlength="120" placeholder="Contoh: Sistem inti PlanetBintang"></div>
 <div class="bidang"><label for="entitas">Entitas</label><select id="entitas"><option>PlanetBintang</option><option>PutihBiru</option><option>Gabungan</option></select></div>
 <div class="bidang"><label for="jenis">Jenis</label><select id="jenis"><option value="aset">Aset</option><option value="kewajiban">Kewajiban</option></select></div>
-<div class="bidang"><label for="kategori">Kategori</label><select id="kategori"><option>Perangkat lunak</option><option>Protokol dan runtime</option><option>Merek dan kekayaan intelektual</option><option>Domain dan akun digital</option><option>Perangkat keras</option><option>Kas dan setara kas</option><option>Piutang dan kontrak</option><option>Properti</option><option>Utang dan kewajiban</option><option>Lainnya</option></select></div>
+<div class="bidang"><label for="kategori">Kategori</label><select id="kategori"><option>Perangkat lunak</option><option>Protokol dan runtime</option><option>Dokumentasi dan integrasi sistem</option><option>Merek dan kekayaan intelektual</option><option>Domain dan akun digital</option><option>Perangkat keras</option><option>Kas dan setara kas</option><option>Piutang dan kontrak</option><option>Properti</option><option>Utang dan kewajiban</option><option>Lainnya</option></select></div>
 <div class="bidang"><label for="metode">Metode atau dasar nilai</label><select id="metode"><option>Biaya penggantian</option><option>Pendekatan pasar</option><option>Pendekatan pendapatan</option><option>Nilai tercatat</option><option>Nilai nominal</option><option>Belum ditentukan</option></select></div>
 <div class="bidang"><label for="nilaiMin">Nilai minimum (Rp)</label><input id="nilaiMin" type="number" min="0" step="1" placeholder="Kosong = belum dinilai"></div>
 <div class="bidang"><label for="nilaiMaks">Nilai maksimum (Rp)</label><input id="nilaiMaks" type="number" min="0" step="1" placeholder="Kosong = belum dinilai"></div>
@@ -98,13 +98,15 @@ const fb=Number(el('faktorBawah').value),fa=Number(el('faktorAtas').value);
 const asetLain=el('nilaiKasTambahan').value===''?null:Number(el('nilaiKasTambahan').value);
 const kewajiban=el('nilaiKewajiban').value===''?null:Number(el('nilaiKewajiban').value);
 if(!Number.isFinite(fb)||!Number.isFinite(fa)||fb<=0||fa<fb){el('statusValuasiPerusahaan').textContent='Faktor harga tidak valid. Faktor maksimum harus sama dengan atau lebih besar dari faktor minimum.';return}
-const sistem=jumlah('aset').filter(x=>x.kategori==='Perangkat lunak'||x.kategori==='Protokol dan runtime');
+const semuaSistem=jumlah('aset').filter(x=>['Perangkat lunak','Protokol dan runtime','Dokumentasi dan integrasi sistem'].includes(x.kategori)||x.id==='pu02');
+const sistem=semuaSistem.filter(x=>x.min!==''&&x.min!==null&&x.maks!==''&&x.maks!==null&&Number.isFinite(Number(x.min))&&Number.isFinite(Number(x.maks)));
+const belumDinilai=semuaSistem.length-sistem.length;
 const biayaMin=total(sistem,'min'),biayaMaks=total(sistem,'maks');
 const hargaMin=biayaMin*fb,hargaMaks=biayaMaks*fa;
 el('hargaSistemMin').textContent=rupiah(hargaMin);el('hargaSistemMaks').textContent=rupiah(hargaMaks);
 el('nilaiPerusahaanMin').textContent=asetLain===null||kewajiban===null?'Belum lengkap':rupiah(hargaMin+asetLain-kewajiban);
 el('nilaiPerusahaanMaks').textContent=asetLain===null||kewajiban===null?'Belum lengkap':rupiah(hargaMaks+asetLain-kewajiban);
-el('statusValuasiPerusahaan').textContent='Portofolio sistem dihitung dari '+sistem.length+' catatan sistem. Faktor harga '+fb.toLocaleString('id-ID')+'× sampai '+fa.toLocaleString('id-ID')+'×. '+(asetLain===null||kewajiban===null?'Lengkapi aset lain dan kewajiban terverifikasi untuk memperoleh indikasi nilai bersih.':'Hasil telah memasukkan aset lain dan kewajiban yang Anda masukkan; verifikasi bukti dan hindari penghitungan ganda.');
+el('statusValuasiPerusahaan').textContent='Portofolio sistem dihitung dari '+sistem.length+' catatan sistem bernilai. '+belumDinilai+' catatan sistem belum memiliki nilai dan tidak dihitung. Faktor harga '+fb.toLocaleString('id-ID')+'× sampai '+fa.toLocaleString('id-ID')+'×. '+(asetLain===null||kewajiban===null?'Lengkapi aset lain dan kewajiban terverifikasi untuk memperoleh indikasi nilai bersih.':'Hasil telah memasukkan aset lain dan kewajiban yang Anda masukkan; verifikasi bukti dan hindari penghitungan ganda.');
 el('rincianHargaSistem').innerHTML=sistem.map(x=>'<tr><td><b>'+aman(x.nama)+'</b><br><small>'+aman(x.catatan||'')+'</small></td><td>'+aman(x.entitas)+'</td><td class="nilai">'+rupiah(Number(x.min)||0)+'</td><td class="nilai">'+rupiah(Number(x.maks)||0)+'</td><td class="nilai">'+rupiah((Number(x.min)||0)*fb)+'</td><td class="nilai">'+rupiah((Number(x.maks)||0)*fa)+'</td></tr>').join('');
 harga={bawah:fb,atas:fa,asetLain:el('nilaiKasTambahan').value,kewajiban:el('nilaiKewajiban').value};
 try{localStorage.setItem(KUNCI_HARGA,JSON.stringify(harga))}catch(e){}
