@@ -173,6 +173,54 @@
 <p><b>Larangan penghitungan ganda:</b> satu fungsi yang sama tidak boleh dihitung pada arsitektur inti, aplikasi, runtime, dan integrasi sekaligus. Sebelum laporan final, lakukan pemetaan komponen, ukur jam aktual, hapus tumpang tindih, verifikasi lisensi dan kepemilikan, lalu lakukan penelaahan independen.</p>
 </section>
 
+
+<section class="panel" id="penilaian-keseluruhan-sistem">
+<h2>7A. Penilaian keseluruhan dan sistem inti yang telah tercatat</h2>
+<p>Bagian ini merekonsiliasi inventaris sistem pada register valuasi dengan struktur repositori cabang <b>io</b>. Penilaian dibatasi pada tujuh kelompok aset yang sudah memiliki asumsi jam dan biaya penggantian di register. Nama sistem atau berkas yang tercantum dalam dokumentasi tidak otomatis dianggap sebagai produk mandiri yang selesai, aktif, telah diuji, atau menghasilkan pendapatan.</p>
+<div class="catatan"><b>Dasar inventaris repositori:</b> pemeriksaan pohon berkas repositori <code>planetbintang/planetbintang.putihbiru</code> cabang <code>io</code> menemukan 2.025 berkas terlacak. README repositori menyatakan indeks dokumentasi mencakup 224 dokumen lintas 56 repositori. Angka berkas dan dokumen tersebut menunjukkan keluasan materi rekayasa dan dokumentasi, bukan 2.025 produk, 224 sistem aktif, atau bukti nilai pasar. Berkas dapat mencakup kode, dokumentasi, gambar, data, arsip, konfigurasi, dan pengujian.</div>
+<h3>Rincian biaya penggantian dan harga indikatif per kelompok</h3>
+<p>Harga indikatif dihitung memakai faktor internal yang sudah tersedia pada Sistem Valuasi Aset: 1,5 kali biaya penggantian untuk batas bawah dan 2,0 kali untuk batas atas. Faktor tersebut adalah kebijakan simulasi harga penawaran internal, bukan kelipatan pasar yang telah dibuktikan.</p>
+<table class="tabel"><thead><tr><th>Kelompok sistem tercatat</th><th>Biaya penggantian bawah</th><th>Biaya penggantian atas</th><th>Harga indikatif bawah (1,5×)</th><th>Harga indikatif atas (2×)</th></tr></thead><tbody>
+<tr><td>PlanetBintang — arsitektur inti, struktur repositori, dan integrasi</td><td>Rp24.000.000</td><td>Rp96.000.000</td><td>Rp36.000.000</td><td>Rp192.000.000</td></tr>
+<tr><td>PlanetBintang — PB Protocol dan ekstensi internal</td><td>Rp18.000.000</td><td>Rp72.000.000</td><td>Rp27.000.000</td><td>Rp144.000.000</td></tr>
+<tr><td>PlanetBintang — √ OS, runtime, dan antarmuka</td><td>Rp36.000.000</td><td>Rp144.000.000</td><td>Rp54.000.000</td><td>Rp288.000.000</td></tr>
+<tr><td>PlanetBintang — layanan, keamanan, integrasi, dan pengujian</td><td>Rp24.000.000</td><td>Rp96.000.000</td><td>Rp36.000.000</td><td>Rp192.000.000</td></tr>
+<tr><td>PutihBiru — aplikasi, halaman, dan antarmuka produk</td><td>Rp30.000.000</td><td>Rp132.000.000</td><td>Rp45.000.000</td><td>Rp264.000.000</td></tr>
+<tr><td>PutihBiru — dokumentasi, rancangan identitas, dan integrasi</td><td>Rp18.000.000</td><td>Rp72.000.000</td><td>Rp27.000.000</td><td>Rp144.000.000</td></tr>
+<tr><td>PutihBiru — pengujian, perbaikan, dan penerapan</td><td>Rp12.000.000</td><td>Rp48.000.000</td><td>Rp18.000.000</td><td>Rp96.000.000</td></tr>
+<tr><td><b>Jumlah keseluruhan</b></td><td><b>Rp162.000.000</b></td><td><b>Rp660.000.000</b></td><td><b>Rp243.000.000</b></td><td><b>Rp1.320.000.000</b></td></tr>
+</tbody></table>
+<h3>Rekapitulasi menurut kelompok pemilik sistem</h3>
+<table class="tabel"><thead><tr><th>Kelompok</th><th>Biaya penggantian</th><th>Harga indikatif internal</th><th>Nilai tengah biaya penggantian</th></tr></thead><tbody>
+<tr><td>PlanetBintang (4 kelompok)</td><td>Rp102.000.000–Rp408.000.000</td><td>Rp153.000.000–Rp816.000.000</td><td>Rp255.000.000</td></tr>
+<tr><td>PutihBiru (3 kelompok)</td><td>Rp60.000.000–Rp252.000.000</td><td>Rp90.000.000–Rp504.000.000</td><td>Rp156.000.000</td></tr>
+<tr><td><b>Gabungan (7 kelompok)</b></td><td><b>Rp162.000.000–Rp660.000.000</b></td><td><b>Rp243.000.000–Rp1.320.000.000</b></td><td><b>Rp411.000.000</b></td></tr>
+</tbody></table>
+<h3>Nilai tengah dan rekonsiliasi metode</h3>
+<table class="tabel"><thead><tr><th>Ukuran</th><th>Rumus</th><th>Hasil</th><th>Makna</th></tr></thead><tbody>
+<tr><td>Nilai tengah register per kelompok</td><td>Jumlah titik tengah setiap rentang aset</td><td><b>Rp411.000.000</b></td><td>Titik tengah aritmetis dari tujuh catatan individual.</td></tr>
+<tr><td>Skenario dasar biaya kerja</td><td>1.640 jam × Rp225.000/jam</td><td><b>Rp369.000.000</b></td><td>Metode jam tengah dikalikan tarif tengah; dipakai pada skenario dasar sebelumnya.</td></tr>
+<tr><td>Harga indikatif tengah dari register</td><td>Rp411.000.000 × 1,75</td><td><b>Rp719.250.000</b></td><td>Ilustrasi faktor harga tengah; bukan nilai pasar atau transaksi.</td></tr>
+<tr><td>Harga portofolio dengan faktor minimum</td><td>Rp162.000.000 × 1,5</td><td><b>Rp243.000.000</b></td><td>Batas bawah harga internal.</td></tr>
+<tr><td>Harga portofolio dengan faktor maksimum</td><td>Rp660.000.000 × 2,0</td><td><b>Rp1.320.000.000</b></td><td>Batas atas harga internal.</td></tr>
+</tbody></table>
+<p>Perbedaan Rp411 juta dan Rp369 juta bukan kesalahan penjumlahan. Nilai Rp411 juta adalah penjumlahan titik tengah dari setiap rentang biaya aset. Nilai Rp369 juta menggunakan titik tengah total jam (1.640 jam) dikalikan titik tengah tarif (Rp225.000). Karena rentang jam dan tarif dikalikan sebagai dua variabel, kedua metode tidak menghasilkan titik tengah yang sama. Untuk konsistensi register harga sistem, Rp411 juta menjadi nilai tengah aritmetis register; Rp369 juta tetap ditampilkan sebagai skenario dasar metode jam kerja yang telah dipakai sebelumnya.</p>
+<h3>Penilaian inti sistem</h3>
+<ol>
+<li><b>Arsitektur inti dan integrasi:</b> menjadi fondasi struktur repositori, hubungan antarsistem, dan tata letak layanan. Nilai teknis bergantung pada bukti bahwa komponen dapat dipasang, dipelihara, dan berkomunikasi secara konsisten.</li>
+<li><b>PB Protocol dan ekstensi:</b> berpotensi menjadi kekayaan intelektual inti apabila spesifikasi, parser, aturan alamat, kompatibilitas, dan implementasi dapat dibuktikan serta hak penciptaannya jelas.</li>
+<li><b>√ OS, runtime, dan antarmuka:</b> merupakan kelompok rekayasa terbesar dalam register berdasarkan asumsi jam. Penilaian final memerlukan demonstrasi fungsi, pengujian lintas peramban/perangkat, stabilitas, dan dokumentasi antarmuka pemrograman.</li>
+<li><b>Layanan, keamanan, integrasi, dan pengujian:</b> meningkatkan kesiapan operasional, tetapi nilai ekonominya harus disesuaikan dengan hasil uji keamanan, pemulihan, ketersediaan, dan pengujian beban yang benar-benar dilaksanakan.</li>
+<li><b>Aplikasi dan antarmuka PutihBiru:</b> dinilai sebagai produk digital yang tercatat pada repositori. Fitur yang hanya berupa rancangan, tautan, atau kode antarmuka belum boleh disamakan dengan layanan produksi yang memiliki pengguna dan pendapatan.</li>
+<li><b>Dokumentasi, identitas, dan integrasi:</b> mendukung pemeliharaan, konsistensi, dan pengalihan pengetahuan. Biaya dokumentasi tidak otomatis merupakan nilai merek; hak merek perlu pemeriksaan terpisah.</li>
+<li><b>Pengujian, perbaikan, dan penerapan:</b> mendukung mutu rilis, namun status penerapan produksi, domain, server, sertifikat, dan operasi harus diverifikasi secara terpisah.</li>
+</ol>
+<div class="catatan"><b>Kesimpulan penilaian saat ini:</b> biaya penggantian indikatif portofolio tujuh kelompok adalah Rp162 juta–Rp660 juta; titik tengah register Rp411 juta; harga indikatif internal berdasarkan faktor 1,5×–2× adalah Rp243 juta–Rp1,32 miliar. Angka Rp719,25 juta merupakan titik tengah ilustratif harga internal. Nilai tersebut tidak boleh disebut nilai pasar, nilai perusahaan, nilai ekuitas, atau nilai aset yang telah diaudit.</div>
+<h3>Aset dan nilai yang belum boleh digabungkan</h3>
+<p>Merek, domain, perangkat keras, kas, piutang, kontrak, pendapatan, goodwill, lisensi, dan kewajiban tetap dicatat terpisah sampai bukti kepemilikan dan nilai tersedia. Jumlah 2.025 berkas, 224 dokumen, atau 56 repositori tidak boleh dikalikan dengan tarif per berkas atau diperlakukan sebagai jumlah produk. Aplikasi yang berbagi kode, runtime, antarmuka, atau manfaat ekonomi harus diuji tumpang tindih sebelum dihitung sebagai aset terpisah.</p>
+<p><b>Status nilai perusahaan keseluruhan:</b> belum dapat ditentukan secara sahih karena belum tersedia laporan keuangan, pendapatan, arus kas, saldo kas dan utang, kontrak pelanggan, bukti hak atas seluruh aset, serta rekonsiliasi badan hukum dan kepemilikan. Nilai portofolio sistem di atas adalah satu komponen penilaian, bukan nilai akhir perusahaan.</p>
+</section>
+
 <section class="panel" id="proyeksi-lima-tahun">
 <h2>8. Perbandingan valuasi dan skenario lima tahun (2027–2031)</h2>
 <p><b>Tujuan:</b> membandingkan skala nilai perusahaan teknologi global dan menghitung kebutuhan ekonomi untuk mencapai target nilai perusahaan sebesar USD 1 miliar, USD 10 miliar, atau USD 100 miliar dalam lima tahun. Angka target adalah <b>skenario aspiratif, bukan valuasi PlanetBintang saat ini, bukan proyeksi yang telah disetujui manajemen, dan bukan jaminan pencapaian</b>.</p>
