@@ -22,7 +22,7 @@ async function muatRepositori(){
  try{
   let hasil=[],halaman=1;
   while(halaman<=10){const bagian=await ambil("https://api.github.com/users/"+pemilik+"/repos?type=public&per_page=100&sort=updated&page="+halaman);hasil.push(...bagian);if(bagian.length<100)break;halaman++;}
-  repositori=hasil.map(r=>({name:r.name,description:r.description,branch:r.default_branch,html_url:r.html_url,updated_at:r.updated_at,private:r.private,archived:r.archived})).sort((a,b)=>a.name.localeCompare(b.name,"id"));
+  repositori=hasil.filter(r=>r.private===false).map(r=>({name:r.name,description:r.description,branch:r.default_branch,html_url:r.html_url,updated_at:r.updated_at,private:false,archived:r.archived})).sort((a,b)=>a.name.localeCompare(b.name,"id"));
   el("pb_ringkasan_repositori").textContent=repositori.length+" repositori publik aktif · isi dibaca langsung dari GitHub";
   gambarRepositori();
   const pilihan=repositori.find(r=>r.name===repoAwal)||repositori[0];if(pilihan)await pilihRepositori(pilihan.name);
