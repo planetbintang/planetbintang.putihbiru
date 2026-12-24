@@ -5,7 +5,7 @@ const slug=s=>String(s||"menu").toLocaleLowerCase("id").replace(/[^a-z0-9]+/g," 
 const titleOf=p=>$("h2,h3,h4",p)?.textContent.trim()||p.id.replace(/^panel_/,"").replace(/_/g," ");
 const description=p=>$("p",p)?.textContent.trim()||"Panel ini mengelola bagian "+titleOf(p)+".";
 const inputNames=p=>$$("input:not([type=hidden]),select,textarea",p).map(x=>x.closest("label")?.childNodes[0]?.textContent.trim()||x.getAttribute("aria-label")||x.name||x.id||"Masukan");
-const functionPanels=$$("section.pb_panel[id^=panel_],section[data-fungsi],article[data-fungsi]");
+const functionPanels=[...new Set([...$("section.pb_panel[id^=panel_],section[data-fungsi],article[data-fungsi]"),...$("[data-fungsi],[data-rincian],[data-aksi]").map(el=>el.closest("section.pb_panel,article")||el.parentElement)].filter(Boolean))];
 function enrich(p,i){
  if(p.dataset.pbDetailReady)return;p.dataset.pbDetailReady="1";
  const name=titleOf(p),desc=description(p),fields=inputNames(p),slugName=slug(name);
