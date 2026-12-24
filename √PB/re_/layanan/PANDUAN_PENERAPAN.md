@@ -7,7 +7,7 @@ Layanan ini hanya melayani planetbintang/planetbintang.putihbiru pada cabang io.
 - Node.js 20 atau lebih baru.
 - Server yang menjalankan proses Node.js secara terus-menerus.
 - Penyimpanan persisten untuk basis data SQLite.
-- HTTPS melalui proksi terbalik atau gerbang TLS.
+- HTTPS melalui proksi terbalik atau gerbang TLS.\n- Konfigurasi REIC_PROXY_TRUST hanya untuk alamat atau rentang jaringan proksi tepercaya; nilai awal loopback cocok bila proksi berada pada mesin yang sama.
 - Variabel lingkungan rahasia yang dikelola penyedia server.
 
 ## Menjalankan
@@ -34,7 +34,7 @@ Layanan ini hanya melayani planetbintang/planetbintang.putihbiru pada cabang io.
 - Kata sandi diproses menggunakan scrypt dari pustaka kriptografi Node.js.
 - Token sesi ditandatangani HMAC SHA-256 dan berlaku delapan jam.
 - Hak pemilik dan administrator diperiksa di sisi server.
-- Pendaftaran publik selalu memperoleh peran pengguna; formulir tidak dapat meminta peran pemilik.
+- Pendaftaran publik selalu memperoleh peran pengguna; formulir tidak dapat meminta peran pemilik.\n- Kata sandi dibatasi 12 sampai 256 karakter untuk mengendalikan beban komputasi hash.\n- Konfigurasi email dan kata sandi pemilik harus disediakan bersama dan divalidasi saat server mulai.
 - Catatan audit dan dokumentasi disimpan pada SQLite server.
 - Pemindaian hanya membaca pohon repositori sasaran dan tidak menulis ke GitHub.
 - Pemulihan kata sandi masih berupa jawaban generik. Pengiriman surat dan verifikasi token belum aktif.
@@ -59,11 +59,11 @@ Kode backend telah disediakan sebagai sumber penerapan. GitHub Pages tidak menja
 ## Penguatan keamanan dan pengujian otomatis
 - Proses berhenti saat kunci tanda tangan kurang dari 40 karakter atau masih memakai nilai contoh.
 - Proses berhenti saat garam kata sandi kurang dari 32 karakter atau masih memakai nilai contoh.
-- Pembatasan permintaan diterapkan per alamat dan rute, dengan batas 30 permintaan per menit.
+- Pembatasan permintaan diterapkan per alamat dan rute, dengan batas 30 permintaan per menit.\n- Alamat klien ditentukan melalui pengaturan proksi tepercaya; jangan mengatur kepercayaan proksi ke semua alamat tanpa pembatasan.
 - Penyimpanan penghitung pembatasan dibatasi dan entri tertua dibuang saat ambang memori tercapai.
 - Respons rute yang tidak tersedia dan kesalahan permintaan menggunakan format JSON.
 - Header keamanan disediakan oleh Helmet dan informasi versi Express disembunyikan.
 - Proses menutup sambungan basis data saat menerima SIGINT atau SIGTERM.
 - Pengujian otomatis tersedia pada pengujian/uji_integrasi_reic.test.js dan dijalankan dengan npm test.
-- Pengujian memeriksa registrasi, penolakan akun ganda, masuk, hak akses, perubahan profil, pencabutan sesi, akun pemilik, rute tidak dikenal, dan pembatasan permintaan.
+- Pengujian memeriksa registrasi, penolakan akun ganda, batas panjang kata sandi, masuk, hak akses, perubahan profil, pencabutan sesi, akun pemilik, rute tidak dikenal, dan pembatasan permintaan.
 - Jalankan pengujian hanya setelah dependensi terpasang pada Node.js 20 atau lebih baru.
