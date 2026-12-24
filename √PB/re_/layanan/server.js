@@ -10,7 +10,7 @@ fs.mkdirSync(path.dirname(dbPath),{recursive:true});const db=new Database(dbPath
 for (const kolom of ["nama_tampilan TEXT","biografi TEXT NOT NULL DEFAULT ''","situs TEXT NOT NULL DEFAULT ''","preferensi TEXT NOT NULL DEFAULT '{}'"]) {
   try { db.exec("ALTER TABLE pengguna ADD COLUMN " + kolom); } catch (galat) { if (!String(galat.message).includes("duplicate column")) throw galat; }
 }
-const app=express();app.disable("x-powered-by");app.use(helmet());app.use(express.json({limit:"256kb",strict:true}));app.use((req,res,next)=>{res.setHeader("Cache-Control","no-store");next()});
+const app=express();app.disable("x-powered-by");app.set("trust proxy",env("REIC_PROXY_TRUST","loopback"));app.use(helmet());app.use(express.json({limit:"256kb",strict:true}));app.use((req,res,next)=>{res.setHeader("Cache-Control","no-store");next()});
 const limit=new Map();app.use(API,(req,res,next)=>{const k=req.ip+":"+req.path,n=Date.now(),v=limit.get(k)||{n:0,t:n};if(n-v.t>60000){v.n=0;v.t=n}if(++v.n>30)return res.status(429).json({pesan:"Terlalu banyak permintaan."});limit.set(k,v);if(limit.size>5000){for(const key of limit.keys()){limit.delete(key);if(limit.size<=4000)break}}next()});
 const hash=s=>crypto.scryptSync(s,salt,64).toString("hex"),safe=(a,b)=>{const x=Buffer.from(hash(a),"hex"),y=Buffer.from(b,"hex");return x.length===y.length&&crypto.timingSafeEqual(x,y)};
 const sign=u=>{const p=Buffer.from(JSON.stringify({sub:u.id,jti:crypto.randomUUID(),exp:Math.floor(Date.now()/1000)+28800})).toString("base64url");return p+"."+crypto.createHmac("sha256",secret).update(p).digest("base64url")};
