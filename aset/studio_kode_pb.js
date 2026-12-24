@@ -21,9 +21,13 @@ function update(){files[active]=$("#skCode").value;dirty=true;note("Ada perubaha
 function download(name,content){const blob=new Blob([content],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function preview(){files[active]=$("#skCode").value;let html=files["index.html"]||"";const css=files["style.css"]||"",js=files["script.js"]||"";
 if(!html.trim()){note("Tambahkan index.html untuk menjalankan pratinjau.");return}
-if(!/href=["']style\.css["']/.test(html)&&css)html=html.replace("</head>","<style>"+css.replace(/<\/style/gi,"<\\/style")+"</style></head>");
-if(!/src=["']script\.js["']/.test(html)&&js)html=html.replace("</body>","<script>"+js.replace(/<\/script/gi,"<\\/script")+"<\/script></body>");
-const frame=$("#skFrame");frame.srcdoc=html;note("Pratinjau diperbarui. Kode dijalankan di bingkai terisolasi.");}
+const inlineCss="<style>"+css.replace(/<\/style/gi,"<\\/style")+"</style>";
+const inlineJs="<script>"+js.replace(/<\/script/gi,"<\\/script")+"<\/script>";
+const cssLink=/<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["'](?:\.\/)?style\.css["'])[^>]*>/gi;
+const jsTag=/<script\b(?=[^>]*\bsrc=["'](?:\.\/)?script\.js["'])[^>]*>\s*<\/script>/gi;
+if(css){if(cssLink.test(html)){cssLink.lastIndex=0;html=html.replace(cssLink,inlineCss)}else if(!/<style\b/i.test(html))html=html.replace(/<\/head>/i,inlineCss+"</head>")}
+if(js){if(jsTag.test(html)){jsTag.lastIndex=0;html=html.replace(jsTag,inlineJs)}else if(!/<script\b/i.test(html))html=html.replace(/<\/body>/i,inlineJs+"</body>")}
+const frame=$("#skFrame");frame.srcdoc=html;note("Pratinjau diperbarui menggunakan berkas lokal. Kode berjalan di bingkai terisolasi.");}
 function safeName(v){return /^[\p{L}\p{N}._-]+$/u.test(v)&&v!=="."&&v!==".."&&v.length<=100}
 function exportProject(){files[active]=$("#skCode").value;const payload={format:"planetbintang-studio-v1",exportedAt:new Date().toISOString(),files};download("planetbintang-proyek.json",JSON.stringify(payload,null,2));note("Paket proyek JSON berhasil diunduh.")}
 function importProject(file){const reader=new FileReader();reader.onload=()=>{try{let next;const text=String(reader.result||"");if(/\\.json$/i.test(file.name)){const d=JSON.parse(text);next=d.files||d}else{next={[file.name]:text}}if(!next||typeof next!=="object"||Array.isArray(next))throw Error("Format tidak sesuai");const valid={};for(const [n,c] of Object.entries(next)){if(!safeName(n)||typeof c!=="string")continue;valid[n]=c}if(!Object.keys(valid).length)throw Error("Tidak ada berkas teks yang valid");files={...files,...valid};active=Object.keys(valid)[0];$("#skName").value=active;$("#skCode").value=files[active];renderFiles();save();note("Impor berhasil: "+Object.keys(valid).length+" berkas.")}catch(e){note("Impor gagal: "+e.message)}};reader.readAsText(file)}
