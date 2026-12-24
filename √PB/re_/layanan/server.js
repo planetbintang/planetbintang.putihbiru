@@ -2,8 +2,8 @@
 const express=require("express"),helmet=require("helmet"),Database=require("better-sqlite3"),crypto=require("node:crypto"),fs=require("node:fs"),path=require("node:path");
 const env=(n,d="")=>process.env[n]||d,PORT=Number(env("PORT","8787")),API="/api/reic/v1",dbPath=path.resolve(env("REIC_DATABASE","./data/reic.sqlite"));
 const secret=env("REIC_KUNCI_TANDA_TANGAN"),salt=env("REIC_SALT");
-if(secret.length<40||secret.startsWith("ganti_")){console.error("REIC_KUNCI_TANDA_TANGAN wajib berupa rahasia acak minimal 40 karakter.");process.exit(1)}
-if(salt.length<32||salt.startsWith("ganti_")){console.error("REIC_SALT wajib berupa nilai acak minimal 32 karakter.");process.exit(1)}
+if(secret.length<40||secret.toLowerCase().startsWith("ganti_")){console.error("REIC_KUNCI_TANDA_TANGAN wajib berupa rahasia acak minimal 40 karakter.");process.exit(1)}
+if(salt.length<32||salt.toLowerCase().startsWith("ganti_")){console.error("REIC_SALT wajib berupa nilai acak minimal 32 karakter.");process.exit(1)}
 if(!Number.isInteger(PORT)||PORT<0||PORT>65535){console.error("PORT tidak sah.");process.exit(1)}
 fs.mkdirSync(path.dirname(dbPath),{recursive:true});const db=new Database(dbPath);db.pragma("journal_mode = WAL");db.pragma("foreign_keys = ON");db.exec(fs.readFileSync(path.join(__dirname,"skema_basis_data.sql"),"utf8"));
 
@@ -11,7 +11,7 @@ for (const kolom of ["nama_tampilan TEXT","biografi TEXT NOT NULL DEFAULT ''","s
   try { db.exec("ALTER TABLE pengguna ADD COLUMN " + kolom); } catch (galat) { if (!String(galat.message).includes("duplicate column")) throw galat; }
 }
 const app=express();app.disable("x-powered-by");app.use(helmet());app.use(express.json({limit:"256kb",strict:true}));app.use((req,res,next)=>{res.setHeader("Cache-Control","no-store");next()});
-const limit=new Map();app.use(API,(req,res,next)=>{const k=req.ip+":"+req.path,n=Date.now(),v=limit.get(k)||{n:0,t:n};if(n-v.t>60000){v.n=0;v.t=n}if(++v.n>30)return res.status(429).json({pesan:"Terlalu banyak permintaan."});limit.set(k,v);if(limit.size>5000){for(const [key,val] of limit){if(n-val.t>60000)limit.delete(key);if(limit.size<=4000)break}}next()});
+const limit=new Map();app.use(API,(req,res,next)=>{const k=req.ip+":"+req.path,n=Date.now(),v=limit.get(k)||{n:0,t:n};if(n-v.t>60000){v.n=0;v.t=n}if(++v.n>30)return res.status(429).json({pesan:"Terlalu banyak permintaan."});limit.set(k,v);if(limit.size>5000){for(const key of limit.keys()){limit.delete(key);if(limit.size<=4000)break}}next()});
 const hash=s=>crypto.scryptSync(s,salt,64).toString("hex"),safe=(a,b)=>{const x=Buffer.from(hash(a),"hex"),y=Buffer.from(b,"hex");return x.length===y.length&&crypto.timingSafeEqual(x,y)};
 const sign=u=>{const p=Buffer.from(JSON.stringify({sub:u.id,jti:crypto.randomUUID(),exp:Math.floor(Date.now()/1000)+28800})).toString("base64url");return p+"."+crypto.createHmac("sha256",secret).update(p).digest("base64url")};
 function auth(req,res,next){const [p,s]=(req.headers.authorization||"").replace(/^Bearer\s+/i,"").split(".");try{const expected=crypto.createHmac("sha256",secret).update(p).digest(),actual=Buffer.from(s,"base64url");if(!p||actual.length!==expected.length||!crypto.timingSafeEqual(actual,expected))throw Error();const d=JSON.parse(Buffer.from(p,"base64url"));if(d.exp<Date.now()/1000)throw Error();req.user=db.prepare("SELECT id,nama,email,peran,status FROM pengguna WHERE id=?").get(d.sub);const sesi=db.prepare("SELECT id FROM sesi WHERE id=? AND pengguna_id=? AND dicabut=0 AND kadaluarsa>?").get(d.jti,d.sub,Math.floor(Date.now()/1000));if(!req.user||req.user.status!=="aktif"||!sesi)throw Error();next()}catch{return res.status(401).json({pesan:"Sesi tidak sah atau berakhir."})}}
