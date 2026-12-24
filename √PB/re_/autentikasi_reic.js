@@ -20,4 +20,5 @@ elemen.lupa.addEventListener("click",async()=>{const email=elemen.email.value.tr
 $("keluar_akun").addEventListener("click",async()=>{try{await permintaan("/keluar",{},true)}catch{}await catatAktivitas("keluar");hapusSesi();status("Sesi akun telah diakhiri.");});
 async function pulihkan(){const s=sesi();if(!s?.token)return;try{const d=await fetch(KONFIG.dasar_api+"/profil",{headers:{Authorization:"Bearer "+s.token,Accept:"application/json"},credentials:"same-origin"});if(!d.ok)throw Error();const p=await d.json();tampilkanPengguna(p.pengguna||p.user||p);await catatAktivitas("kunjungan_halaman")}catch{hapusSesi()}}
 pulihkan();
+if(new URLSearchParams(location.search).get("akses")==="masuk")setTimeout(()=>buka("masuk"),120);
 })();
