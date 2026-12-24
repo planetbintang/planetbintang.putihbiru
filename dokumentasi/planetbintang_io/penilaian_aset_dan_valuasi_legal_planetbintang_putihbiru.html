@@ -5,7 +5,7 @@
 <main class="bungkus"><p><b>DOKUMENTASI LEGAL · REGISTER ASET · VALUASI</b></p><h1>Penilaian Aset dan Valuasi Legal PlanetBintang × PutihBiru</h1>
 <p>Dokumen ini menetapkan tata cara inventarisasi, verifikasi kepemilikan, penilaian ekonomi, dan pelaporan aset PlanetBintang serta PutihBiru. Cakupan meliputi aset berwujud, aset tak berwujud, perangkat lunak, hak kekayaan intelektual, domain, kontrak, kewajiban, dan kepentingan usaha.</p>
 <div class="catatan"><b>Status penilaian pada tanggal penyusunan: BELUM ADA NILAI MONETER YANG DAPAT DISAHKAN.</b> Pemeriksaan berkas repositori membuktikan keberadaan sejumlah berkas dan dokumentasi digital, tetapi tidak membuktikan kepemilikan hukum, biaya pengembangan, pendapatan, arus kas, nilai pasar, atau hak yang dapat dialihkan. Karena bukti primer keuangan dan kepemilikan belum tersedia dalam bahan yang diperiksa, angka valuasi rupiah tidak boleh direka. Kolom “belum ditentukan” bukan berarti nilai nol.</div>
-<nav class="tautan"><a href="#ringkasan">Ringkasan nilai</a><a href="#register">Register aset</a><a href="#legal">Pemeriksaan legal</a><a href="#seratus">100 acuan penilaian</a><a href="#metode">Metode rekonsiliasi</a></nav>
+<nav class="tautan"><a href="#ringkasan">Ringkasan nilai</a><a href="#register">Register aset</a><a href="#legal">Pemeriksaan legal</a><a href="#seratus">100 acuan penilaian</a><a href="#metode">Metode rekonsiliasi</a><a href="#estimasi-rupiah">Estimasi rupiah</a></nav>
 <section class="panel" id="ringkasan"><h2>1. Ringkasan nilai aset terverifikasi</h2><table class="tabel"><thead><tr><th>Entitas/kelompok</th><th>Keberadaan yang teramati</th><th>Nilai moneter</th><th>Status</th></tr></thead><tbody>
 <tr><td>PlanetBintang — dokumentasi dan kode</td><td>Dokumen teknis, struktur situs, berkas sistem dan kode yang tersedia di repositori.</td><td>Belum ditentukan</td><td>Bukti keberadaan berkas; hak dan biaya belum diverifikasi.</td></tr>
 <tr><td>PlanetBintang — merek dan nama</td><td>Nama dan identitas digunakan dalam dokumentasi.</td><td>Belum ditentukan</td><td>Pendaftaran, pemilik, kelas, dan status merek belum diverifikasi.</td></tr>
@@ -106,8 +106,39 @@
 <p class="statusnilai">Rumus perangkat lunak: (jam × tarif per jam + biaya vendor/lisensi) × (1 − keusangan). Rumus merek: pendapatan tahunan × tarif royalti × (1 − pajak) × faktor anuitas selama masa manfaat pada tingkat diskonto. Rumus perangkat keras: nilai pengganti × (1 − penyusutan). Jumlah aset bersih hanya ditampilkan jika seluruh kategori telah diisi dan perlu diperiksa agar tidak terjadi penghitungan ganda.</p>
 <p class="catatan"><b>Batas penting:</b> angka hasil kalkulator bukan nilai pasar yang disahkan. Biaya pengembangan historis tidak otomatis menjadi nilai aset yang dapat diakui menurut standar akuntansi. Nilai merek membutuhkan bukti hak, pendapatan yang dapat diatribusikan, tarif royalti pembanding, masa manfaat, dan tingkat diskonto. Jangan menjumlahkan nilai merek dan perangkat lunak jika arus kas atau manfaat ekonominya saling tumpang tindih.</p>
 </section>
-<section class="panel"><h2>7. Sumber acuan utama</h2><ul>
-<li><a href="https://ivsc.org/standards/" target="_blank" rel="noopener">IVSC — International Valuation Standards</a></li>
+
+<section class="panel" id="estimasi-rupiah"><h2>7. Estimasi indikatif aset dalam rupiah</h2>
+<div class="catatan"><b>Basis estimasi: biaya penggantian indikatif, bukan nilai pasar atau valuasi resmi.</b> Perhitungan berikut merupakan skenario awal berdasarkan kelompok sistem yang tercantum dalam inventaris dokumentasi. Jam kerja belum diukur dari audit seluruh kode, riwayat kontribusi, dan pengujian fungsi; karena itu jam merupakan asumsi perencanaan yang harus diganti dengan timesheet atau pengukuran teknis.</div>
+<p>Rentang tarif kerja pengembangan perangkat lunak yang dipakai sebagai acuan perencanaan adalah Rp150.000–Rp300.000 per jam. Publikasi pasar Indonesia yang ditelusuri memuat kisaran tarif mid-level sekitar Rp150.000–Rp300.000 per jam, sementara kisaran vendor dapat lebih tinggi sesuai kompleksitas. Rentang ini bukan tarif resmi pemerintah dan bukan penawaran vendor.</p>
+<table class="tabel"><thead><tr><th>Aset/sistem</th><th>Asumsi jam kerja</th><th>Estimasi biaya penggantian</th><th>Dasar dan batasan</th></tr></thead><tbody>
+<tr><td>PlanetBintang — arsitektur inti, struktur repositori, integrasi</td><td>160–320 jam</td><td>Rp24.000.000–Rp96.000.000</td><td>Perkiraan rekayasa arsitektur dan integrasi; belum audit kode.</td></tr>
+<tr><td>PlanetBintang — Protokol PB dan ekstensi internal</td><td>120–240 jam</td><td>Rp18.000.000–Rp72.000.000</td><td>Spesifikasi, parser/rute, dokumentasi teknis; implementasi aktual perlu diuji.</td></tr>
+<tr><td>PlanetBintang — √ OS, runtime, dan antarmuka sistem</td><td>240–480 jam</td><td>Rp36.000.000–Rp144.000.000</td><td>Estimasi rekonstruksi antarmuka dan fungsi runtime yang terbukti berjalan.</td></tr>
+<tr><td>PlanetBintang — layanan, keamanan, integrasi dan pengujian</td><td>160–320 jam</td><td>Rp24.000.000–Rp96.000.000</td><td>Belum termasuk biaya cloud, lisensi, sertifikasi, atau audit keamanan eksternal.</td></tr>
+<tr><td>PutihBiru — aplikasi, halaman, dan antarmuka produk</td><td>200–440 jam</td><td>Rp30.000.000–Rp132.000.000</td><td>Estimasi pengembangan ulang aplikasi yang benar-benar berfungsi.</td></tr>
+<tr><td>PutihBiru — dokumentasi, desain identitas dan integrasi</td><td>120–240 jam</td><td>Rp18.000.000–Rp72.000.000</td><td>Biaya pembuatan ulang materi; bukan nilai merek atau hak hukum.</td></tr>
+<tr><td>PutihBiru — pengujian, perbaikan, dan penerapan</td><td>80–160 jam</td><td>Rp12.000.000–Rp48.000.000</td><td>Asumsi QA dan penerapan; perlu bukti pengujian aktual.</td></tr>
+</tbody></table>
+<table class="tabel"><thead><tr><th>Ringkasan</th><th>Jam asumsi</th><th>Rentang estimasi rupiah</th></tr></thead><tbody>
+<tr><td>PlanetBintang</td><td>680–1.360 jam</td><td><b>Rp102.000.000–Rp408.000.000</b></td></tr>
+<tr><td>PutihBiru</td><td>400–840 jam</td><td><b>Rp60.000.000–Rp252.000.000</b></td></tr>
+<tr><td>Gabungan indikatif sebelum penyesuaian</td><td>1.080–2.200 jam</td><td><b>Rp162.000.000–Rp660.000.000</b></td></tr>
+</tbody></table>
+<p><b>Interpretasi:</b> rentang gabungan Rp162 juta–Rp660 juta adalah estimasi biaya tenaga kerja untuk membangun ulang kelompok sistem menurut asumsi jam dan tarif di atas. Ini bukan kekayaan bersih, nilai ekuitas, Enterprise Value, harga jual, nilai pasar, atau angka yang dapat langsung dicatat sebagai aset dalam laporan keuangan.</p>
+<h3>Nilai rupiah kelompok aset lain</h3>
+<table class="tabel"><thead><tr><th>Kelompok aset</th><th>Nilai rupiah saat ini</th><th>Alasan</th></tr></thead><tbody>
+<tr><td>Merek PlanetBintang dan PutihBiru</td><td>Belum dapat dinilai</td><td>Memerlukan verifikasi hak merek, data pendapatan yang dapat diatribusikan, tarif royalti pembanding, masa manfaat, dan tingkat diskonto.</td></tr>
+<tr><td>Domain</td><td>Belum dapat dinilai</td><td>Memerlukan nama domain yang dimiliki, bukti pemegang registrar, masa aktif, transferabilitas, dan transaksi pembanding yang relevan.</td></tr>
+<tr><td>Perangkat keras dan peralatan</td><td>Belum dapat dinilai</td><td>Belum ada daftar unit, bukti pembelian, kondisi, dan inspeksi.</td></tr>
+<tr><td>Kas, piutang, kontrak, utang dan kewajiban</td><td>Belum dapat dinilai</td><td>Memerlukan rekening koran, kontrak, faktur, konfirmasi saldo, dan dokumen kewajiban.</td></tr>
+<tr><td>Hak cipta dan lisensi perangkat lunak</td><td>Belum dapat dinilai terpisah</td><td>Harus dibuktikan pencipta, pengalihan hak, lisensi pihak ketiga, dan batasan penggunaan; manfaatnya dapat sudah tercakup pada biaya sistem.</td></tr>
+</tbody></table>
+<h3>Rentang skenario biaya penggantian</h3>
+<p>Untuk transparansi, rentang bawah menggunakan 1.080 jam × Rp150.000 = Rp162.000.000. Rentang atas menggunakan 2.200 jam × Rp300.000 = Rp660.000. Tidak diterapkan faktor keusangan karena belum ada hasil pengujian teknis; penerapan faktor keusangan tanpa pemeriksaan akan menghasilkan presisi palsu. Tidak ada nilai merek, domain, goodwill, atau pendapatan yang ditambahkan ke jumlah tersebut.</p>
+<p><b>Larangan penghitungan ganda:</b> satu fungsi yang sama tidak boleh dihitung pada arsitektur inti, aplikasi, runtime, dan integrasi sekaligus. Sebelum laporan final, lakukan pemetaan komponen, ukur jam aktual, hapus tumpang tindih, verifikasi lisensi dan kepemilikan, lalu lakukan penelaahan independen.</p>
+</section>
+<section class="panel"><h2>8. Sumber acuan utama</h2><ul>
+<li><a href="https://ivsc.org/standards/" target="_blank" rel="noopener">IVSC — International Valuation Standards</a></li><li><a href="https://kecerdasanbuatan.consulting/blog/biaya-bikin-mvp-startup-indonesia" target="_blank" rel="noopener">KB Consulting — Kisaran tarif pengembang Indonesia 2026</a></li><li><a href="https://www.binar.co.id/blog/biaya-hire-developer-vs-outsourcing-indonesia" target="_blank" rel="noopener">Binar — Kisaran tarif outsourcing teknologi Indonesia</a></li>
 <li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/" target="_blank" rel="noopener">IFRS Foundation — IFRS 13</a></li>
 <li><a href="https://www.iso.org/standard/46032.html" target="_blank" rel="noopener">ISO — ISO 10668 Brand Valuation</a></li>
 <li><a href="https://www.iso.org/standard/94083.html" target="_blank" rel="noopener">ISO — ISO/AWI 10668, proyek revisi</a></li>
