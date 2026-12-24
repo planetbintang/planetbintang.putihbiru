@@ -34,7 +34,7 @@ Buka `http://127.0.0.1:8787`. Peladen menyajikan antarmuka dan API pada asal yan
 Antarmuka menggunakan API jika layanan aktif dan tetap dapat membaca berkas statis ketika API tidak tersedia. Pengelolaan data dan akun memerlukan layanan aktif.
 
 ## Penyimpanan dan keamanan
-Kata sandi disimpan sebagai hash scrypt dengan garam acak. Token sesi disimpan sementara di memori peladen dan berlaku delapan jam. Rekaman disimpan pada berkas JSON dengan penggantian atomik. Berkas penyimpanan tidak boleh dipublikasikan atau disajikan sebagai aset situs.
+Kata sandi disimpan sebagai hash scrypt dengan garam acak. Token sesi disimpan sementara di memori peladen dan berlaku delapan jam. Rekaman disimpan pada berkas JSON dengan penggantian atomik. Permintaan dibatasi secara bawaan hingga 180 permintaan umum dan 10 permintaan rute akun per alamat IP setiap menit; batas ini bersifat per proses dan perlu dilengkapi pembatasan pada proksi produksi. Berkas penyimpanan tidak boleh dipublikasikan atau disajikan sebagai aset situs.
 
 Secara bawaan layanan hanya mendengarkan `127.0.0.1`. Permintaan dari asal yang sama diizinkan; asal lain ditolak kecuali dicantumkan pada `ASAL_DIIZINKAN`. Di belakang proksi HTTPS, teruskan tajuk `X-Forwarded-Proto` yang benar.
 
