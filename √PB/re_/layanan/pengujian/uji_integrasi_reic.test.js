@@ -20,7 +20,7 @@ test("uji integrasi layanan REIC",async t=>{
   const sementara=fs.mkdtempSync(path.join(os.tmpdir(),"uji-reic-"));
   const alamat="http://127.0.0.1:"+port;
   const proses=spawn(process.execPath,["server.js"],{
-    cwd:__dirname,
+    cwd:path.resolve(__dirname,".."),
     env:{...process.env,PORT:String(port),NODE_ENV:"test",REIC_DATABASE:path.join(sementara,"reic.sqlite"),REIC_KUNCI_TANDA_TANGAN:"kunci_uji_acak_yang_cukup_panjang_untuk_penandatanganan_token",REIC_SALT:"garam_uji_acak_khusus_yang_cukup_panjang_untuk_hash",REIC_PEMILIK_EMAIL:"pemilik@planetbintang.test",REIC_PEMILIK_KATA_SANDI:"KataSandiPemilikUji2026"}
   });
   let keluaran="";
@@ -40,8 +40,14 @@ test("uji integrasi layanan REIC",async t=>{
   const kirim=async(rute,opsi={})=>fetch(alamat+"/api/reic/v1"+rute,{...opsi,headers:{"Content-Type":"application/json",...(opsi.headers||{})}});
   let r=await kirim("/registrasi",{method:"POST",body:JSON.stringify({nama:"Pengguna Uji",email:"uji@planetbintang.test",kata_sandi:"KataSandiUji2026"})});
   assert.equal(r.status,201);
+  r=await kirim("/registrasi",{method:"POST",body:JSON.stringify({nama:"Pengguna Panjang",email:"panjang@planetbintang.test",kata_sandi:"A".repeat(257)})});
+  assert.equal(r.status,400,"Kata sandi registrasi terlalu panjang harus ditolak");
   r=await kirim("/registrasi",{method:"POST",body:JSON.stringify({nama:"Pengguna Uji",email:"uji@planetbintang.test",kata_sandi:"KataSandiUji2026"})});
   assert.equal(r.status,409);
+  r=await kirim("/masuk",{method:"POST",body:JSON.stringify({email:"uji@planetbintang.test",kata_sandi:"KataSandiUji2026"})});
+  assert.equal(r.status,200);
+  r=await kirim("/masuk",{method:"POST",body:JSON.stringify({email:"uji@planetbintang.test",kata_sandi:"A".repeat(257)})});
+  assert.equal(r.status,401,"Kata sandi masuk terlalu panjang harus ditolak");
   r=await kirim("/masuk",{method:"POST",body:JSON.stringify({email:"uji@planetbintang.test",kata_sandi:"KataSandiUji2026"})});
   assert.equal(r.status,200);
   const masuk=await r.json(),otorisasi={Authorization:"Bearer "+masuk.token};
