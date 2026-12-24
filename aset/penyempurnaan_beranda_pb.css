@@ -155,3 +155,144 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Penyelarasan ukuran komponen dan susunan ruang kerja */
+*{box-sizing:border-box}
+.utama{width:100%;min-width:0}
+.utama>section,.utama>.susunan{width:100%;min-width:0}
+.utama>.judul{min-height:clamp(190px,22vw,250px)}
+.pusat_pb,.kelompok_pemetaan_dokumen,.kelompok_dokumentasi_inti,.kelompok_dokumentasi_vektor{min-width:0}
+.pusat_pb_kepala{align-items:flex-start}
+.pusat_pb_kepala>div{max-width:900px}
+.pusat_pb_kepala h2{max-width:760px}
+.pusat_pb_kepala p{max-width:850px}
+.pb_dok_grid,.pb_status_grid,.kelompok_grid_pb,.pb_daftar_sistem_lintas{width:100%;min-width:0}
+.pb_dok_grid>a,.pb_status_grid>div,.kelompok_kartu_pb,.pb_daftar_sistem_lintas>a{min-width:0;overflow-wrap:anywhere}
+.pb_dok_grid>a{min-height:104px;justify-content:flex-start}
+.pb_dok_grid>a b{font-size:12px;line-height:1.45}
+.pb_dok_grid>a span{font-size:11px;line-height:1.55}
+.pb_status_grid>div{min-height:112px;justify-content:flex-start}
+.kelompok_grid_pb{align-items:stretch}
+.kelompok_kartu_pb{display:flex;flex-direction:column;align-items:stretch;height:100%}
+.kelompok_kartu_pb p{flex:1 1 auto;min-height:0;margin:0 0 12px}
+.kelompok_tautan_pb{margin-top:auto}
+.kelompok_tautan_pb a{min-height:34px;display:flex;align-items:center}
+.pb_daftar_sistem_lintas>a{min-height:76px}
+.pb_bingkai_repositori{height:clamp(420px,58vw,680px);max-width:100%}
+.pb_peluncur_repositori{min-width:0}
+.pb_peluncur_repositori>div{min-width:0}
+.pb_tombol{min-height:40px;white-space:normal;text-align:center}
+
+/* Ruang kerja repositori: panel navigasi dan isi tidak saling menekan */
+.susunan{
+  display:grid!important;
+  grid-template-columns:minmax(205px,240px) minmax(0,1fr)!important;
+  align-items:start;gap:18px!important;width:100%;min-width:0;
+}
+.susunan>.sisi{
+  display:flex!important;position:sticky;top:132px;flex-direction:column;
+  gap:5px;max-height:calc(100vh - 150px);overflow:auto;
+  min-width:0;padding:13px;border:1px solid var(--pb_garis_utama);
+  border-radius:10px;background:#fff;box-shadow:var(--pb_bayangan_utama);
+}
+.susunan>.sisi>strong{padding:4px 8px 9px;color:#17365d;font-size:12px}
+.susunan>.sisi>a{
+  display:flex;align-items:center;gap:9px;min-height:38px;padding:8px 9px;
+  border:1px solid transparent;border-radius:7px;color:#405a78;
+  font-size:11px;line-height:1.35;text-decoration:none;
+}
+.susunan>.sisi>a svg{flex:0 0 17px;width:17px;height:17px}
+.susunan>.sisi>a:hover,.susunan>.sisi>a.aktif{border-color:#c9def5;background:#edf5ff;color:#0759b5}
+.susunan>.konten{display:flex;flex-direction:column;gap:15px;width:100%;min-width:0}
+.susunan>.konten>*{width:100%;min-width:0}
+.konten>.ringkasan,.konten>div{padding:clamp(14px,2vw,22px)}
+.konten .baris{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.konten .masukan{width:100%;min-width:0;min-height:42px;padding:10px 12px;font-size:13px}
+.konten .tombol{min-height:40px;padding:9px 13px;border-radius:7px;font-size:12px}
+.konten .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;min-width:0}
+.konten .grid>*{min-width:0;overflow-wrap:anywhere}
+
+/* Studio kode: ukuran panel, editor, dan pratinjau */
+#studioKodePB{width:100%;min-width:0}
+.sk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sk-head>div:first-child{flex:1 1 360px;min-width:0}
+.sk-head h2{margin:5px 0 7px;font-size:clamp(19px,2vw,24px);line-height:1.3}
+.sk-head p{max-width:760px;font-size:13px;line-height:1.6}
+.sk-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sk-actions button,.sk-toolbar button{min-height:38px;padding:8px 12px;border-radius:7px;font-size:11px;line-height:1.35}
+.sk-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:14px 0}
+.sk-toolbar>input:not([type=file]){flex:1 1 180px;min-width:0;min-height:38px;padding:8px 10px}
+.sk-workspace{display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr);gap:12px;min-width:0}
+.sk-files,.sk-editor-panel,.sk-preview-panel,.sk-info{min-width:0;max-width:100%;border:1px solid var(--pb_garis_utama);border-radius:9px;background:#fff;overflow:hidden}
+.sk-files{display:flex;flex-direction:column;min-height:390px}
+.sk-file-list{min-width:0;max-height:440px;overflow:auto}
+.sk-editor-panel{display:flex;flex-direction:column;min-height:390px}
+.sk-editor{display:block;width:100%;min-width:0;min-height:340px;flex:1 1 auto;resize:vertical;padding:14px;border:0;border-radius:0;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.sk-panel-title{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;padding:10px 13px;border-bottom:1px solid var(--pb_garis_utama);font-size:10px;letter-spacing:.045em}
+.sk-status{padding:9px 12px;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.sk-bottom{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:13px;align-items:stretch}
+.sk-preview{display:block;width:100%;height:clamp(300px,42vw,500px);border:0;background:#fff}
+.sk-info{padding:15px;font-size:12px;line-height:1.65}
+.sk-info p{overflow-wrap:anywhere}
+.sk-info a{overflow-wrap:anywhere}
+
+/* Kerapian halaman dokumentasi dan panel pemantauan */
+#dokumentasi,#daftar_dokumen,#dokumentasi_lintas_repositori,#pages_pb,#pantauan_pb{min-width:0}
+#daftar_dokumen_repositori,#daftar_dokumen_inti,#daftar_dokumen_vektor{align-items:stretch}
+#daftar_dokumen_repositori>a,#daftar_dokumen_inti>a,#daftar_dokumen_vektor>a{height:100%;min-width:0}
+#daftar_dokumen_repositori>a b,#daftar_dokumen_inti>a b,#daftar_dokumen_vektor>a b{overflow-wrap:anywhere}
+.pb_domain{min-width:0;flex-wrap:wrap}
+.pb_domain code{max-width:100%;overflow-wrap:anywhere}
+.kendali_dokumen_pb>*{min-width:0;max-width:100%}
+.kendali_repositori_pb>*{min-width:0;max-width:100%}
+
+/* Penyesuaian layar menengah */
+@media(max-width:1050px){
+  .utama{padding-inline:18px}
+  .susunan{grid-template-columns:minmax(175px,205px) minmax(0,1fr)!important;gap:12px!important}
+  .kelompok_grid_pb{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sk-bottom{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .susunan{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .susunan>.sisi{position:static;max-height:none;display:flex!important;flex-direction:row;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:8px}
+  .susunan>.sisi>strong{flex:0 0 auto;padding:7px 8px}
+  .susunan>.sisi>a{flex:0 0 auto;min-height:36px;padding:7px 9px}
+  .susunan>.sisi>a svg{width:15px;height:15px;flex-basis:15px}
+  .sk-workspace{grid-template-columns:minmax(0,1fr)}
+  .sk-files{min-height:0}
+  .sk-file-list{display:flex;gap:6px;max-height:110px;overflow:auto;padding:7px}
+  .sk-editor-panel{min-height:360px}
+  .sk-editor{min-height:300px}
+  .sk-bottom{grid-template-columns:minmax(0,1fr)}
+  .sk-preview{height:360px}
+}
+@media(max-width:560px){
+  .utama{padding:12px 10px 28px}
+  .utama>.judul{padding:20px 16px}
+  .pusat_pb{padding:14px;margin-bottom:13px}
+  .pusat_pb h2{font-size:18px}
+  .pusat_pb p{font-size:12px}
+  .kelompok_grid_pb{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kelompok_kartu_pb{padding:12px}
+  .pb_status_grid{grid-template-columns:1fr}
+  .pb_dok_grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pb_dok_grid>a{min-height:90px;padding:11px}
+  .pb_daftar_sistem_lintas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sk-head{gap:12px}
+  .sk-actions{width:100%}
+  .sk-actions button{flex:1 1 auto}
+  .sk-toolbar>*{max-width:100%}
+  .sk-toolbar button{flex:1 1 auto}
+  .sk-editor{font-size:11px}
+  .sk-preview{height:300px}
+  .pb_bingkai_repositori{height:420px}
+}
+@media(max-width:390px){
+  .kelompok_grid_pb,.pb_dok_grid,.pb_daftar_sistem_lintas{grid-template-columns:minmax(0,1fr)}
+  .pb_status_grid>div{min-height:0}
+  .pb_peluncur_repositori .pb_tombol{width:100%}
+  .sk-actions button{flex-basis:100%}
+  .sk-preview{height:260px}
+}
