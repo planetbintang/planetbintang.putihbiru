@@ -77,7 +77,7 @@ el('totalMin').textContent=rupiah(total(aset,'min'));el('totalMaks').textContent
 el('jumlahAset').textContent=aset.length;el('jumlahUtang').textContent=utang.length;
 el('jumlahAsetKeterangan').textContent=aset.filter(x=>x.status==='Estimasi awal').length+' catatan masih berupa estimasi awal';
 const badan=['PlanetBintang','PutihBiru','Gabungan'].map(n=>{
-const a=aset.filter(x=>x.entitas===n),u=utang.filter(x=>x.entitas===n);
+const a=n==='Gabungan'?aset:aset.filter(x=>x.entitas===n),u=n==='Gabungan'?utang:utang.filter(x=>x.entitas===n);
 const amin=total(a,'min'),amaks=total(a,'maks'),umin=total(u,'min'),umaks=total(u,'maks');
 const lengkap=[...a,...u].every(x=>x.min!==null&&x.min!==''&&x.maks!==null&&x.maks!=='');
 const bersih=lengkap?rupiah(amin-umaks)+' s.d. '+rupiah(amaks-umin):'Belum lengkap';
@@ -94,7 +94,7 @@ el('statusData').textContent='Menampilkan '+hasil.length+' dari '+data.length+' 
 }
 function render(){ringkas();gambar()}
 function kosongkan(){el('formCatatan').reset();el('catatanId').value='';el('tanggal').value='2026-12-25';el('judulForm').textContent='Tambah aset atau kewajiban'}
-function isiForm(x){el('catatanId').value=x.id;['nama','entitas','jenis','kategori','metode','statusBukti','tanggal','sumber','catatan'].forEach(k=>{const id=k==='statusBukti'?'statusBukti':k;el(id).value=x[k]??''});el('nilaiMin').value=x.min??'';el('nilaiMaks').value=x.maks??'';el('judulForm').textContent='Ubah catatan aset atau kewajiban';el('formPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function isiForm(x){el('catatanId').value=x.id;['nama','entitas','jenis','kategori','metode','tanggal','sumber','catatan'].forEach(k=>{el(k).value=x[k]??''});el('statusBukti').value=x.status??'Menunggu bukti';el('nilaiMin').value=x.min??'';el('nilaiMaks').value=x.maks??'';el('judulForm').textContent='Ubah catatan aset atau kewajiban';el('formPanel').scrollIntoView({behavior:'smooth',block:'start'})}
 el('formCatatan').addEventListener('submit',e=>{e.preventDefault();const id=el('catatanId').value;const min=el('nilaiMin').value,maks=el('nilaiMaks').value;if(min!==''&&maks!==''&&Number(min)>Number(maks)){el('pesanSistem').textContent='Nilai minimum tidak boleh melebihi nilai maksimum.';return}
 const x={id:id||'catatan_'+Date.now().toString(36),nama:el('nama').value.trim(),entitas:el('entitas').value,jenis:el('jenis').value,kategori:el('kategori').value,metode:el('metode').value,min:min===''?'':Number(min),maks:maks===''?'':Number(maks),status:el('statusBukti').value,tanggal:el('tanggal').value,sumber:el('sumber').value.trim(),catatan:el('catatan').value.trim()};
 if(id){const i=data.findIndex(a=>a.id===id);if(i>=0)data[i]=x}else data.push(x);simpan();kosongkan();render()});
