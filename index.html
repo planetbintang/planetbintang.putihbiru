@@ -175,6 +175,26 @@
 .identitas_acct_pb .acct_catatan{padding-top:9px;border-top:1px solid #dce8f4;font-size:11px;color:#718399}
 @media(max-width:560px){.identitas_acct_pb{margin-bottom:14px;padding:15px}.identitas_acct_pb p{font-size:12px}}
 </style>
+<style id="gaya_aliran_ekosistem_acct">
+.acct_aliran{margin:18px 0;padding:clamp(14px,2vw,20px);border:1px solid #cbdced;border-radius:9px;background:#f8fbff;color:#294966}
+.acct_aliran h3{margin:0 0 9px;color:#173f68;font-size:17px}
+.acct_aliran h4{margin:17px 0 8px;color:#174c7c;font-size:14px}
+.acct_aliran p{font-size:13px;line-height:1.7}
+.acct_aliran_pengantar{margin:7px 0 14px}
+.acct_aliran_jalur{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-width:720px}
+.acct_aliran_jalur>div:not(.acct_aliran_panah){display:flex;flex-direction:column;gap:4px;padding:11px 13px;border:1px solid #cbdced;border-radius:7px;background:#fff}
+.acct_aliran_jalur strong,.acct_ion_grid strong{color:#0759a5;font-size:13px}
+.acct_aliran_jalur span,.acct_ion_grid span{color:#526a82;font-size:12px;line-height:1.6}
+.acct_aliran_panah{text-align:center;color:#347bb6;font-weight:800}
+.acct_ekosistem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:8px 0;padding-left:20px}
+.acct_ekosistem li{padding:3px 0;color:#526a82;font-size:12px;line-height:1.6}
+.acct_ekosistem strong{color:#244d73}
+.acct_kode_alfabet,.acct_alfabet{padding:10px 12px;border:1px solid #d4e2f1;border-radius:6px;background:#fff;color:#0759a5;font-size:12px;font-weight:700;line-height:1.8;overflow-wrap:anywhere}
+.acct_ion_grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acct_ion_grid>div{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #d4e2f1;border-radius:7px;background:#fff}
+.acct_aliran .acct_aliran_catatan{margin:14px 0 0;padding-top:10px;border-top:1px solid #d4e2f1;color:#718399;font-size:11px}
+@media(max-width:560px){.acct_aliran{padding:12px}.acct_ekosistem,.acct_ion_grid{grid-template-columns:minmax(0,1fr)}.acct_aliran h3{font-size:15px}.acct_aliran p{font-size:12px}}
+</style>
 <style id="gaya_definisi_acct_utama">.acct_definisi{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 16px;padding:13px 15px;border:1px solid #cbdced;border-radius:8px;background:#f4f8fe;color:#244566}.acct_definisi p{margin:0;color:#244566;font-size:13px;line-height:1.65}.acct_definisi strong{color:#17436b}.acct_kode{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #b8d2ec;border-radius:6px;background:#fff;color:#0759b5;font-size:12px;font-weight:750;letter-spacing:.04em}@media(max-width:560px){.acct_definisi{align-items:flex-start;flex-direction:column;gap:8px}.acct_definisi p{font-size:12px}}.acct_perangkat{margin:16px 0 4px;padding:16px;border:1px solid #d4e2f1;border-radius:8px;background:#fff;color:#294966}.acct_perangkat h3{margin:0 0 9px;color:#173f68;font-size:16px}.acct_perangkat p{margin:8px 0;font-size:13px;line-height:1.7}.acct_perangkat ul{margin:8px 0;padding-left:20px}.acct_perangkat li{margin:7px 0;font-size:13px;line-height:1.65}.acct_perangkat strong{color:#174c7c}@media(max-width:560px){.acct_perangkat{padding:12px}.acct_perangkat h3{font-size:15px}.acct_perangkat p,.acct_perangkat li{font-size:12px}}</style></head><body data-dasar="./"><header class="kepala"><a class="merek" href="./">√ <span>PLANETBINTANG PUTIHBIRU</span></a><div class="cari"><input id="cariHalaman" type="search" placeholder="Cari halaman, menu, dan fungsi..."></div><div class="akun pb_akun_utama"><button class="tombol_akun" id="buka_masuk" type="button">Masuk</button><button class="tombol_akun utama" id="buka_daftar" type="button">Registrasi</button><span class="avatar" id="avatar_pengguna" aria-label="Akun pengguna">√</span></div></header><section class="lapisan_akun" id="lapisan_akun" hidden aria-hidden="true">
  <div class="panel_akun" role="dialog" aria-modal="true" aria-labelledby="judul_akun">
   <button class="tutup_akun" id="tutup_akun" type="button" aria-label="Tutup">×</button>
@@ -220,6 +240,37 @@
 </ul>
 <p>Ketiganya bekerja sebagai lapisan yang saling terhubung: ACCT mengelola interaksi dan akun, SYS mengoordinasikan proses, sedangkan STORAGE menangani data. Ketersediaan fungsi pada setiap perangkat mengikuti dukungan peramban, konfigurasi, dan layanan yang telah diterapkan.</p>
 </div>
+<section class="acct_aliran" id="aliran_ekosistem_acct_sys_storage" aria-labelledby="judul_aliran_ekosistem">
+<h3 id="judul_aliran_ekosistem">Sistem Aliran Energi, Data, dan Ekosistem Digital</h3>
+<p class="acct_aliran_pengantar">ACCT, SYS, dan STORAGE membentuk jalur koordinasi utama. Istilah aliran listrik pada bagian ini menjelaskan alur energi operasional dan pertukaran data secara konseptual, bukan menyatakan bahwa perangkat lunak menyalurkan arus listrik fisik.</p>
+<div class="acct_aliran_jalur" aria-label="Jalur kolaborasi utama">
+<div><strong>ACCT / ACECETE</strong><span>acct/ · identitas, akun, aksi, aktivitas, dan aktivasi</span></div>
+<div class="acct_aliran_panah" aria-hidden="true">↓</div>
+<div><strong>SYS / ESYEES</strong><span>sys/ · kendali proses, layanan, keamanan, dan integrasi</span></div>
+<div class="acct_aliran_panah" aria-hidden="true">↓</div>
+<div><strong>STORAGE</strong><span>storage/ · penyimpanan, pemanggilan, dan perlindungan data</span></div>
+</div>
+<h4>Ekosistem layanan yang terhubung</h4>
+<ul class="acct_ekosistem">
+<li><strong>IE · EEE · EEE</strong> — penanda kelompok layanan dan aliran informasi ekosistem.</li>
+<li><strong>E-Government</strong> — layanan pemerintahan digital.</li>
+<li><strong>E-Bisnis</strong> — kegiatan usaha dan layanan perusahaan digital.</li>
+<li><strong>E-Money</strong> — layanan uang elektronik melalui penyedia dan sistem berizin.</li>
+<li><strong>E-Digital</strong> — layanan, konten, dan sumber daya digital.</li>
+<li><strong>E-Pay</strong> — pembayaran elektronik melalui penyelenggara pembayaran yang sesuai ketentuan.</li>
+<li><strong>Ekosistem lainnya</strong> — pendidikan, perdagangan, komunikasi, administrasi, dan layanan publik digital.</li>
+</ul>
+<h4>Penanda susunan sistem</h4>
+<p class="acct_kode_alfabet">EYySs · AI · EI · CE · TE · ES · YE</p>
+<p class="acct_alfabet">A · BE · CE · DE · E · EF · GE · HA · I · JE · KA · EL · EM · EN · O · PE · QI · ER · ES · TE · U · VI · WE · EX · YE · ZET</p>
+<p>Rangkaian tersebut diperlakukan sebagai penamaan dan penanda internal ekosistem. Makna operasional setiap kode harus ditetapkan dalam spesifikasi layanan sebelum digunakan sebagai protokol interoperabilitas.</p>
+<h4>Referensi partikel dan molekul</h4>
+<div class="acct_ion_grid">
+<div><strong>ION · NITROGEN</strong><span>Referensi ion unsur nitrogen; muatan dan spesies ion ditentukan oleh kondisi kimia serta spesifikasi proses.</span></div>
+<div><strong>ION · HIDROGEN</strong><span>Referensi ion hidrogen, termasuk H⁺ dalam konteks kimia yang sesuai.</span></div>
+</div>
+<p class="acct_aliran_catatan">Catatan teknis: ion nitrogen dan ion hidrogen merupakan istilah kimia, bukan sumber listrik yang dapat langsung dihasilkan oleh ACCT, SYS, atau STORAGE. Sistem digital ini mengelola data dan proses; aliran listrik fisik memerlukan perangkat catu daya, penghantar, pengendali, serta perlindungan listrik yang dirancang dan diuji secara terpisah.</p>
+</section>
 <p><strong>ACCT diciptakan pada 2025</strong> sebagai sistem ACCT Storage Center untuk mengatur tata kelola penyimpanan dan keterhubungan sumber daya data.</p>
 <p><strong>Pengembangan ACCT Storage Center berlangsung pada 2026–2027.</strong> ACCT berkolaborasi langsung dengan <strong>STORAGE</strong> sebagai lapisan penyimpanan dan mewajibkan <strong>SYS</strong> sebagai lapisan sistem pendukung, pengaturan, serta pengendalian operasional.</p>
 <p>ACCT dirancang sebagai sistem tata kelola penyimpanan dan koordinasi antarlapisan. Dengan demikian, ACCT bukan sekadar nama lain untuk fasilitas pusat data konvensional: ACCT menghubungkan aturan pengelolaan, layanan penyimpanan, dan sistem pendukung dalam satu kerangka.</p>
