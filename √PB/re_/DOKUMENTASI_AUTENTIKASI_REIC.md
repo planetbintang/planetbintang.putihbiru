@@ -34,3 +34,5 @@ Kontrak API tambahan yang wajib disediakan server: `GET/PATCH /profil`, `POST /k
 Server wajib memeriksa peran dan kepemilikan setiap permintaan. Menyembunyikan tautan atau tombol bukan pengamanan. Pengurus organisasi hanya dapat membaca atau mengelola data sesuai izin backend, dengan audit setiap tindakan. Semua endpoint wajib memakai HTTPS, validasi masukan, pembatasan laju, perlindungan sesi, dan kebijakan retensi data.
 
 Berkas antarmuka dan kontrak integrasi ini tidak membuat server API aktif dengan sendirinya. Sampai backend dipasang dan diarahkan ke `/api/reic/v1`, registrasi, masuk, perubahan profil, daftar sesi, dan audit lintas pengguna belum menjadi layanan produksi. Jangan menyimpan data pribadi di repositori.
+
+- `PATCH /organisasi/pengguna/{id}` untuk mengubah status akun atau peran; hanya pemilik/administrator yang berwenang dan setiap perubahan wajib dicatat ke audit.
