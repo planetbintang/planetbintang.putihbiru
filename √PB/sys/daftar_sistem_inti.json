@@ -1,0 +1,24 @@
+{
+  "nama": "sys",
+  "peran": "Pengendalian sistem inti, layanan, integrasi, konfigurasi, dan publikasi",
+  "identitas_sistem": "√(√PB) = √'(√PLANETBINTANG)(√PUTIHBIRU)'",
+  "komponen": [
+    "inti_planetbintang",
+    "inti_putihbiru",
+    "pengelola_layanan",
+    "penghubung_integrasi",
+    "pengaturan_publikasi",
+    "pemantauan_dan_audit"
+  ],
+  "sumber": {
+    "repositori": "planetbintang/planetbintang.putihbiru",
+    "cabang": "io",
+    "direktori": "√PB/"
+  },
+  "aturan": [
+    "Pertahankan sistem lama",
+    "Perubahan dilakukan bertahap dan dapat ditelusuri",
+    "Tidak membuat GitHub Actions",
+    "Konfigurasi Pages tetap mengikuti batas resmi GitHub"
+  ]
+}
