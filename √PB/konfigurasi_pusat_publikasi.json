@@ -1,0 +1,23 @@
+{
+  "nama_sistem": "Pusat Sistem dan Distribusi Kode √PB",
+  "pemilik_repositori": "planetbintang",
+  "repositori": "planetbintang/planetbintang.putihbiru",
+  "cabang_sumber": "io",
+  "direktori_pusat": "√PB/",
+  "direktori_sumber_sistem": "√PB/re_/",
+  "halaman_pusat": "√PB/index.html",
+  "halaman_utama_publikasi": "index.html",
+  "penyedia_publikasi": "GitHub Pages",
+  "metode_publikasi": "Penerbitan cabang tanpa GitHub Actions",
+  "folder_sumber_pages_didukung": ["/ (root)", "/docs"],
+  "folder_pusat_sistem": "/(√PB)",
+  "folder_pusat_sistem_dapat_dipilih_langsung_di_pages": false,
+  "status_pusat_sistem": "berkas_ditambahkan_ke_cabang_io",
+  "status_publikasi_pages": "mengikuti_pengaturan_pages_repositori",
+  "prinsip_pengelolaan": [
+    "Pertahankan seluruh berkas dan fitur lama",
+    "Gunakan direktori √PB sebagai pusat sistem dan indeks distribusi kode",
+    "Jangan membuat atau menjalankan GitHub Actions",
+    "Jangan mengubah repositori lain"
+  ]
+}
