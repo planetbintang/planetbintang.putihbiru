@@ -30,7 +30,7 @@ const aman=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 const urlFitur=(m,f)=>"sistem.html?menu="+encodeURIComponent(m)+"&fitur="+encodeURIComponent(f);
 const kategori=({"Repositori":"repositori","Kode":"kode","Masalah":"masalah","Permintaan Tarik":"tarik","Tindakan":"tindakan","Proyek":"proyek","Diskusi":"diskusi","Wiki dan Dokumentasi":"wiki","Keamanan":"keamanan","Wawasan":"wawasan","Organisasi dan Tim":"organisasi","Integrasi dan Aplikasi":"integrasi","Pengaturan":"pengaturan","ACCT+SYS":"acct_sys","Beranda":"beranda"})[nama]||"umum";
 const panelNama=({repositori:"Repositori",kode:"Sumber kode",masalah:"Pelacakan masalah",tarik:"Permintaan tarik",tindakan:"Otomatisasi",proyek:"Pengelolaan proyek",diskusi:"Diskusi",wiki:"Dokumentasi",keamanan:"Keamanan sistem",wawasan:"Analisis aktivitas",organisasi:"Organisasi dan tim",integrasi:"Integrasi sistem",pengaturan:"Konfigurasi sistem",acct_sys:"Akun, valuasi, penyimpanan, dan infrastruktur",beranda:"Aktivitas PlanetBintang"})[kategori];
-const endpoint=({repositori:"",kode:"",masalah:"issues",tarik:"pulls",tindakan:"actions/workflows",proyek:"projects",diskusi:"discussions",wiki:"",keamanan:"",wawasan:"commits",organisasi:"",integrasi:"",pengaturan:""})[kategori];
+const endpoint=({repositori:"",kode:"",masalah:"issues",tarik:"pulls",tindakan:"actions/workflows",proyek:"projects",diskusi:"discussions",wiki:"",keamanan:"",wawasan:"commits",organisasi:"",integrasi:"",pengaturan:"",acct_sys:""})[kategori];
 let dataAktual=[];
 $("judul").textContent=fitur;
 $("uraian").textContent=grup[2]+" Ruang kerja ini menampilkan fungsi dan data yang berkaitan dengan "+fitur.toLocaleLowerCase("id")+".";
