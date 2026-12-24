@@ -1,0 +1,38 @@
+/* Studio Kode PB — tambahan antarmuka responsif, tanpa mengganti komponen lama. */
+#studioKodePB{--sk-b:#145da8;--sk-ink:#18324d;--sk-line:#d7e3ef;margin:22px 0;padding:clamp(16px,2.4vw,28px);border:1px solid var(--sk-line);background:#fff;color:var(--sk-ink);box-shadow:0 5px 18px rgba(24,50,77,.05);scroll-margin-top:130px}
+#studioKodePB *{box-sizing:border-box}
+#studioKodePB .sk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--sk-line)}
+#studioKodePB h2{margin:3px 0 5px;color:#174d7d;font-size:clamp(20px,2vw,25px)}
+#studioKodePB p{margin:0;color:#61758a;font-size:13px;line-height:1.65}
+#studioKodePB .sk-label{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--sk-b)}
+#studioKodePB .sk-actions{display:flex;gap:7px;flex-wrap:wrap}
+#studioKodePB button,#studioKodePB select,#studioKodePB input{font:inherit}
+#studioKodePB button{min-height:36px;padding:8px 11px;border:1px solid #b9cde0;background:#f6faff;color:#17558e;cursor:pointer;font-size:12px;font-weight:700}
+#studioKodePB button:hover{background:#eaf4ff;border-color:#78a9d4}
+#studioKodePB button.primary{background:#155e9f;border-color:#155e9f;color:#fff}
+#studioKodePB button.danger{color:#a33b3b;border-color:#e6caca;background:#fffafa}
+#studioKodePB button:disabled{opacity:.5;cursor:not-allowed}
+#studioKodePB .sk-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+#studioKodePB .sk-toolbar input,#studioKodePB .sk-toolbar select{min-height:38px;min-width:0;padding:8px 10px;border:1px solid #cbd9e7;background:#fff;color:#18324d}
+#studioKodePB .sk-toolbar input{flex:1 1 190px}
+#studioKodePB .sk-workspace{display:grid;grid-template-columns:minmax(180px,245px) minmax(0,1fr);gap:12px;min-height:480px}
+#studioKodePB .sk-files,#studioKodePB .sk-editor-panel,#studioKodePB .sk-preview-panel{min-width:0;border:1px solid var(--sk-line);background:#fbfdff}
+#studioKodePB .sk-panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--sk-line);font-size:12px;font-weight:800;color:#31536f}
+#studioKodePB .sk-file-list{display:grid;gap:4px;padding:8px;max-height:430px;overflow:auto}
+#studioKodePB .sk-file{display:flex;justify-content:space-between;align-items:center;gap:5px;width:100%;min-height:34px;padding:7px 9px;text-align:left;background:transparent;border-color:transparent;color:#36546f;font-weight:600}
+#studioKodePB .sk-file[aria-current="true"]{background:#eaf3fc;border-color:#bfd4e8;color:#104f88}
+#studioKodePB .sk-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#studioKodePB .sk-file small{font-size:10px;color:#7a8da0}
+#studioKodePB .sk-editor{display:block;width:100%;min-height:400px;resize:vertical;padding:15px;border:0;outline:0;background:#0e2238;color:#e4f0fb;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}
+#studioKodePB .sk-editor:focus{box-shadow:inset 0 0 0 2px #4b94d1}
+#studioKodePB .sk-status{padding:9px 12px;border-top:1px solid var(--sk-line);font-size:11px;color:#64798e}
+#studioKodePB .sk-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+#studioKodePB .sk-preview{display:block;width:100%;height:320px;border:0;background:#fff}
+#studioKodePB .sk-info{padding:12px;border:1px solid var(--sk-line);background:#f7faff}
+#studioKodePB .sk-info strong{display:block;margin-bottom:5px;color:#244c70;font-size:12px}
+#studioKodePB .sk-info p{font-size:11px}
+#studioKodePB .sk-info code{overflow-wrap:anywhere}
+#studioKodePB .sk-hidden{display:none!important}
+#studioKodePB button:focus-visible,#studioKodePB input:focus-visible,#studioKodePB select:focus-visible,#studioKodePB textarea:focus-visible{outline:3px solid #78b4e8;outline-offset:2px}
+@media(max-width:760px){#studioKodePB .sk-workspace{grid-template-columns:1fr;min-height:0}#studioKodePB .sk-file-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:170px}#studioKodePB .sk-editor{min-height:330px}#studioKodePB .sk-bottom{grid-template-columns:1fr}}
+@media(max-width:430px){#studioKodePB{padding:13px}#studioKodePB .sk-file-list{grid-template-columns:1fr}#studioKodePB .sk-actions button{flex:1 1 auto}}
