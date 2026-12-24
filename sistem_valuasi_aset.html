@@ -20,16 +20,35 @@ header{background:#fff;border-bottom:1px solid var(--garis)}.lebar{width:min(124
 <header><div class="lebar kepala"><div><div class="merek">√PB · PLANETBINTANG PUTIHBIRU</div><small class="muted">SISTEM REGISTER ASET DAN VALUASI</small></div><a href="./index.html">Kembali ke sistem utama</a></div></header>
 <main class="lebar">
 <div class="status">SISTEM AKTIF DI PERAMBAN INI · PENYIMPANAN LOKAL</div>
-<h1>Valuasi Keseluruhan Aset</h1>
-<p class="pengantar">Pusat pencatatan aset, kewajiban, bukti kepemilikan, estimasi biaya penggantian, pendekatan pasar, dan pendekatan pendapatan untuk PlanetBintang dan PutihBiru. Seluruh perhitungan dinyatakan dalam rupiah dan dapat diperbarui melalui register.</p>
-<div class="catatan peringatan"><b>Batas status nilai:</b> Sistem ini merupakan perangkat kerja operasional, bukan penilai publik, audit keuangan, atau pengesahan legal. Nilai awal perangkat lunak merupakan rentang estimasi biaya penggantian dari dokumentasi yang telah dibuat. Angka tersebut bukan nilai pasar, nilai ekuitas, harga jual, atau kekayaan bersih. Nilai aset lain yang belum didukung bukti tetap kosong dan tidak dianggap nol.</div>
+<h1>Valuasi Perusahaan dan Harga Sistem</h1>
+<p class="pengantar">Pusat penilaian PlanetBintang sebagai perusahaan pemilik sistem yang telah diciptakan. Perhitungan memisahkan harga komersial sistem, aset lain yang dimiliki, dan kewajiban. Seluruh nilai dinyatakan dalam rupiah.</p>
+<div class="catatan peringatan"><b>Dasar valuasi perusahaan:</b> Sistem menghitung indikasi nilai portofolio sistem yang dimiliki perusahaan berdasarkan biaya penggantian dan faktor harga komersial internal yang dapat diatur. Hasilnya merupakan indikasi harga penawaran portofolio, bukan transaksi pasar yang telah terjadi atau penilaian resmi. Kepemilikan, hak cipta, lisensi, keteralihan hak, pendapatan, pelanggan, biaya operasi, pajak, dan kewajiban harus diverifikasi sebelum nilai perusahaan atau ekuitas dapat disahkan.</div>
 <section class="ringkasan" aria-label="Ringkasan valuasi">
 <div class="angka"><small>Total nilai aset minimum tercatat</small><strong id="totalMin">—</strong><span>Jumlah nilai minimum yang tercatat</span></div>
 <div class="angka"><small>Total nilai aset maksimum tercatat</small><strong id="totalMaks">—</strong><span>Jumlah nilai maksimum yang tercatat</span></div>
 <div class="angka"><small>Aset terdaftar</small><strong id="jumlahAset">0</strong><span id="jumlahAsetKeterangan">Termasuk estimasi awal</span></div>
 <div class="angka"><small>Kewajiban terdaftar</small><strong id="jumlahUtang">0</strong><span>Jumlah catatan kewajiban</span></div>
 </section>
-<section class="panel"><h2>Ringkasan per entitas</h2><div class="tabel_bungkus"><table><thead><tr><th>Entitas</th><th>Aset minimum</th><th>Aset maksimum</th><th>Kewajiban minimum</th><th>Kewajiban maksimum</th><th>Selisih aset dan kewajiban (indikatif)</th></tr></thead><tbody id="ringkasanEntitas"></tbody></table></div><p class="status_teks">Selisih ini bukan nilai ekuitas atau nilai perusahaan. Catatan yang belum dinilai tidak masuk penjumlahan; ketiadaan catatan utang tidak membuktikan bahwa kewajiban bernilai nol. Nilai aset dari metode berbeda juga tidak boleh dijumlahkan tanpa rekonsiliasi.</p></section>
+<section class="panel" id="valuasiPerusahaan">
+<h2>Valuasi perusahaan berdasarkan sistem yang diciptakan</h2>
+<p class="muted">Model awal: harga indikatif sistem = estimasi biaya penggantian × faktor harga. Faktor di bawah adalah asumsi kebijakan harga internal, bukan data transaksi pembanding. Ubah faktor agar sesuai strategi harga dan bukti pasar.</p>
+<div class="grid_form">
+<div class="bidang"><label for="faktorBawah">Faktor harga minimum (kali biaya)</label><input id="faktorBawah" type="number" min="0.1" max="20" step="0.1" value="1.5"></div>
+<div class="bidang"><label for="faktorAtas">Faktor harga maksimum (kali biaya)</label><input id="faktorAtas" type="number" min="0.1" max="20" step="0.1" value="2"></div>
+<div class="bidang"><label for="nilaiKasTambahan">Aset lain terverifikasi (Rp)</label><input id="nilaiKasTambahan" type="number" min="0" step="1" placeholder="Masukkan hanya nilai terverifikasi"></div>
+<div class="bidang"><label for="nilaiKewajiban">Total kewajiban terverifikasi (Rp)</label><input id="nilaiKewajiban" type="number" min="0" step="1" placeholder="Masukkan saldo terverifikasi"></div>
+</div>
+<div class="ringkasan" style="margin-top:14px">
+<div class="angka"><small>Harga portofolio sistem minimum</small><strong id="hargaSistemMin">—</strong><span>Harga indikatif internal</span></div>
+<div class="angka"><small>Harga portofolio sistem maksimum</small><strong id="hargaSistemMaks">—</strong><span>Harga indikatif internal</span></div>
+<div class="angka"><small>Indikasi nilai perusahaan minimum</small><strong id="nilaiPerusahaanMin">—</strong><span>Sistem + aset lain − kewajiban</span></div>
+<div class="angka"><small>Indikasi nilai perusahaan maksimum</small><strong id="nilaiPerusahaanMaks">—</strong><span>Sistem + aset lain − kewajiban</span></div>
+</div>
+<p class="status_teks" id="statusValuasiPerusahaan">Nilai tambahan dan kewajiban belum dimasukkan. Nilai ini belum dapat disebut nilai pasar atau nilai ekuitas.</p>
+<div class="catatan peringatan">Harga sistem dihitung satu kali sebagai produk/portofolio sistem. Jangan menjumlahkan lagi biaya penggantian sistem yang sama dari register aset. Aset lain hanya ditambahkan bila bukan komponen sistem yang telah dihargai di atas. Nilai perusahaan dalam pengertian Enterprise Value memerlukan pendekatan pendapatan atau pasar, sedangkan nilai ekuitas memerlukan rekonsiliasi kas, utang, dan hak pemilik.</div>
+<h3>Rincian harga sistem yang telah diciptakan</h3>
+<div class="tabel_bungkus"><table><thead><tr><th>Sistem/produk</th><th>Entitas</th><th>Biaya penggantian minimum</th><th>Biaya penggantian maksimum</th><th>Harga indikatif minimum</th><th>Harga indikatif maksimum</th></tr></thead><tbody id="rincianHargaSistem"></tbody></table></div>
+</section><section class="panel"><h2>Ringkasan per entitas</h2><div class="tabel_bungkus"><table><thead><tr><th>Entitas</th><th>Aset minimum</th><th>Aset maksimum</th><th>Kewajiban minimum</th><th>Kewajiban maksimum</th><th>Selisih aset dan kewajiban (indikatif)</th></tr></thead><tbody id="ringkasanEntitas"></tbody></table></div><p class="status_teks">Selisih ini bukan nilai ekuitas atau nilai perusahaan. Catatan yang belum dinilai tidak masuk penjumlahan; ketiadaan catatan utang tidak membuktikan bahwa kewajiban bernilai nol. Nilai aset dari metode berbeda juga tidak boleh dijumlahkan tanpa rekonsiliasi.</p></section>
 <section class="panel"><h2>Register aset dan kewajiban</h2><div class="kendali"><input id="cari" type="search" placeholder="Cari nama aset, entitas, atau kategori" aria-label="Cari register" style="flex:1;min-width:210px;padding:10px;border:1px solid #c9d9e8;border-radius:7px"><select id="filterEntitas" aria-label="Saring entitas"><option value="">Semua entitas</option><option>PlanetBintang</option><option>PutihBiru</option><option>Gabungan</option></select><select id="filterJenis" aria-label="Saring jenis"><option value="">Aset dan kewajiban</option><option value="aset">Aset</option><option value="kewajiban">Kewajiban</option></select><button type="button" id="tambahBaru" class="utama">Tambah catatan</button><button type="button" id="cetak">Cetak laporan</button></div>
 <div class="tabel_bungkus"><table><thead><tr><th>Nama dan kategori</th><th>Entitas</th><th>Jenis</th><th>Metode/basis</th><th>Nilai minimum</th><th>Nilai maksimum</th><th>Status bukti</th><th>Tindakan</th></tr></thead><tbody id="daftarRegister"></tbody></table></div><p class="status_teks" id="statusData" aria-live="polite"></p></section>
 <section class="panel" id="formPanel"><h2 id="judulForm">Tambah aset atau kewajiban</h2><form id="formCatatan"><input type="hidden" id="catatanId"><div class="grid_form">
@@ -71,6 +90,25 @@ function salinAwal(){return awal.map(x=>({...x}))}
 function simpan(){try{localStorage.setItem(KUNCI,JSON.stringify(data));el('pesanSistem').textContent='Data tersimpan pada penyimpanan lokal peramban ini.'}catch(e){el('pesanSistem').textContent='Penyimpanan lokal tidak tersedia atau penuh. Segera ekspor cadangan.'}}
 function jumlah(filter){return data.filter(x=>x.jenis===filter)}
 function total(list,k){return list.reduce((s,x)=>s+(Number.isFinite(Number(x[k]))?Number(x[k]):0),0)}
+const KUNCI_HARGA='pb_harga_portofolio_sistem_v1';
+function ambilHarga(){try{return JSON.parse(localStorage.getItem(KUNCI_HARGA))||{bawah:1.5,atas:2,asetLain:'',kewajiban:''}}catch(e){return {bawah:1.5,atas:2,asetLain:'',kewajiban:''}}}
+let harga=ambilHarga();
+function hitungValuasiPerusahaan(){
+const fb=Number(el('faktorBawah').value),fa=Number(el('faktorAtas').value);
+const asetLain=el('nilaiKasTambahan').value===''?null:Number(el('nilaiKasTambahan').value);
+const kewajiban=el('nilaiKewajiban').value===''?null:Number(el('nilaiKewajiban').value);
+if(!Number.isFinite(fb)||!Number.isFinite(fa)||fb<=0||fa<fb){el('statusValuasiPerusahaan').textContent='Faktor harga tidak valid. Faktor maksimum harus sama dengan atau lebih besar dari faktor minimum.';return}
+const sistem=jumlah('aset').filter(x=>x.kategori==='Perangkat lunak'||x.kategori==='Protokol dan runtime');
+const biayaMin=total(sistem,'min'),biayaMaks=total(sistem,'maks');
+const hargaMin=biayaMin*fb,hargaMaks=biayaMaks*fa;
+el('hargaSistemMin').textContent=rupiah(hargaMin);el('hargaSistemMaks').textContent=rupiah(hargaMaks);
+el('nilaiPerusahaanMin').textContent=asetLain===null||kewajiban===null?'Belum lengkap':rupiah(hargaMin+asetLain-kewajiban);
+el('nilaiPerusahaanMaks').textContent=asetLain===null||kewajiban===null?'Belum lengkap':rupiah(hargaMaks+asetLain-kewajiban);
+el('statusValuasiPerusahaan').textContent='Portofolio sistem dihitung dari '+sistem.length+' catatan sistem. Faktor harga '+fb.toLocaleString('id-ID')+'× sampai '+fa.toLocaleString('id-ID')+'×. '+(asetLain===null||kewajiban===null?'Lengkapi aset lain dan kewajiban terverifikasi untuk memperoleh indikasi nilai bersih.':'Hasil telah memasukkan aset lain dan kewajiban yang Anda masukkan; verifikasi bukti dan hindari penghitungan ganda.');
+el('rincianHargaSistem').innerHTML=sistem.map(x=>'<tr><td><b>'+aman(x.nama)+'</b><br><small>'+aman(x.catatan||'')+'</small></td><td>'+aman(x.entitas)+'</td><td class="nilai">'+rupiah(Number(x.min)||0)+'</td><td class="nilai">'+rupiah(Number(x.maks)||0)+'</td><td class="nilai">'+rupiah((Number(x.min)||0)*fb)+'</td><td class="nilai">'+rupiah((Number(x.maks)||0)*fa)+'</td></tr>').join('');
+harga={bawah:fb,atas:fa,asetLain:el('nilaiKasTambahan').value,kewajiban:el('nilaiKewajiban').value};
+try{localStorage.setItem(KUNCI_HARGA,JSON.stringify(harga))}catch(e){}
+}
 function ringkas(){
 const aset=jumlah('aset'),utang=jumlah('kewajiban');
 el('totalMin').textContent=rupiah(total(aset,'min'));el('totalMaks').textContent=rupiah(total(aset,'maks'));
@@ -92,7 +130,7 @@ const hasil=data.filter(x=>(!ent||x.entitas===ent)&&(!jenis||x.jenis===jenis)&&[
 el('daftarRegister').innerHTML=hasil.length?hasil.map(x=>'<tr><td><b>'+aman(x.nama)+'</b><br><small>'+aman(x.kategori)+'</small></td><td>'+aman(x.entitas)+'</td><td>'+ (x.jenis==='aset'?'Aset':'Kewajiban')+'</td><td>'+aman(x.metode)+'</td><td class="nilai">'+(x.min===''||x.min==null?'Belum dinilai':rupiah(Number(x.min)))+'</td><td class="nilai">'+(x.maks===''||x.maks==null?'Belum dinilai':rupiah(Number(x.maks)))+'</td><td>'+aman(x.status)+'</td><td><div class="aksi_baris"><button data-ubah="'+aman(x.id)+'">Ubah</button><button class="bahaya" data-hapus="'+aman(x.id)+'">Hapus</button></div></td></tr>').join(''):'<tr><td colspan="8" class="kosong">Tidak ada catatan yang cocok.</td></tr>';
 el('statusData').textContent='Menampilkan '+hasil.length+' dari '+data.length+' catatan.';
 }
-function render(){ringkas();gambar()}
+function render(){ringkas();gambar();hitungValuasiPerusahaan()}
 function kosongkan(){el('formCatatan').reset();el('catatanId').value='';el('tanggal').value='2026-12-25';el('judulForm').textContent='Tambah aset atau kewajiban'}
 function isiForm(x){el('catatanId').value=x.id;['nama','entitas','jenis','kategori','metode','tanggal','sumber','catatan'].forEach(k=>{el(k).value=x[k]??''});el('statusBukti').value=x.status??'Menunggu bukti';el('nilaiMin').value=x.min??'';el('nilaiMaks').value=x.maks??'';el('judulForm').textContent='Ubah catatan aset atau kewajiban';el('formPanel').scrollIntoView({behavior:'smooth',block:'start'})}
 el('formCatatan').addEventListener('submit',e=>{e.preventDefault();const id=el('catatanId').value;const min=el('nilaiMin').value,maks=el('nilaiMaks').value;if(min!==''&&maks!==''&&Number(min)>Number(maks)){el('pesanSistem').textContent='Nilai minimum tidak boleh melebihi nilai maksimum.';return}
@@ -106,7 +144,7 @@ el('eksporJson').addEventListener('click',()=>unduh('cadangan_valuasi_planetbint
 el('eksporCsv').addEventListener('click',()=>{const kolom=['id','nama','entitas','jenis','kategori','metode','min','maks','status','tanggal','sumber','catatan'];const kutip=v=>'"'+String(v??'').replace(/"/g,'""')+'"';unduh('register_valuasi_planetbintang_putihbiru.csv',[kolom.join(','),...data.map(x=>kolom.map(k=>kutip(x[k])).join(','))].join('\r\n'),'text/csv;charset=utf-8')});
 el('imporJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),arr=Array.isArray(obj)?obj:obj.catatan;if(!Array.isArray(arr)||!arr.every(x=>x&&typeof x.nama==='string'&&['aset','kewajiban'].includes(x.jenis)))throw Error('Struktur cadangan tidak sesuai');if(confirm('Ganti seluruh register saat ini dengan '+arr.length+' catatan dari berkas?')){data=arr;simpan();render();el('pesanSistem').textContent='Cadangan berhasil dimuat ke penyimpanan lokal.'}}catch(err){el('pesanSistem').textContent='Impor gagal: '+err.message}e.target.value=''});
 el('pulihkanAwal').addEventListener('click',()=>{if(confirm('Pulihkan tujuh catatan estimasi awal? Catatan yang ada akan diganti. Ekspor cadangan sebelum melanjutkan.')){data=salinAwal();simpan();kosongkan();render()}});
-if(!localStorage.getItem(KUNCI))simpan();el('tanggal').value='2026-12-25';render();
+if(!localStorage.getItem(KUNCI))simpan();el('tanggal').value='2026-12-25';el('faktorBawah').value=harga.bawah;el('faktorAtas').value=harga.atas;el('nilaiKasTambahan').value=harga.asetLain??'';el('nilaiKewajiban').value=harga.kewajiban??'';['faktorBawah','faktorAtas','nilaiKasTambahan','nilaiKewajiban'].forEach(id=>el(id).addEventListener('input',hitungValuasiPerusahaan));render();
 })();
 </script>
 </body></html>
