@@ -55,3 +55,53 @@ nav a:focus-visible,.menu:focus-visible,.account-button:focus-visible,button:foc
 #ruangData input{max-width:100%;margin:8px 0;padding:12px;border:1px solid #c8dced;border-radius:9px;color:#173c62;background:#fff}
 #ruangData .data-item{display:block;width:100%;margin:5px 0;padding:10px;text-align:left;border:1px solid #d7e6f4;border-radius:8px;background:#f7fbff;color:#17436e;overflow-wrap:anywhere}
 #ruangData .file-examples button{background:#1769b0;color:#fff;border:1px solid #1769b0}
+
+
+/* Penyempurnaan responsif dan aksesibilitas re_ */
+:root{color-scheme:light;--focus:#0755a3}
+html{scroll-padding-top:1rem}
+body{min-width:320px;overflow-x:hidden}
+button,input,textarea,select{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #42a8ef;outline-offset:3px}
+[hidden]{display:none!important}
+img,video,svg{max-width:100%}
+input,textarea{min-width:0}
+.reader-layout,.split{min-width:0}
+.reader-layout>*{min-width:0}
+.story,.index-item,.filesystem-browser{overflow-wrap:anywhere}
+#ruangData .file-examples{display:flex;flex-wrap:wrap;gap:8px}
+#ruangData .data-item:hover{border-color:#1769b0;background:#edf6ff}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(max-width:900px){
+ .hero{padding-top:48px;grid-template-columns:1fr;gap:18px}
+ .hero-art{height:260px}
+ .metrics{margin-left:5vw;margin-right:5vw}
+ .section,.split{padding-left:5vw;padding-right:5vw}
+ .split{grid-template-columns:1fr}
+ .media-grid{grid-template-columns:1fr 1fr}
+ .media-grid .visual-card:last-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .ticker{padding:0 4vw;gap:8px;font-size:9px}
+ .masthead{height:auto;min-height:68px;padding:12px 4vw;gap:10px;flex-wrap:wrap}
+ .wordmark{font-size:26px}
+ .wordmark small{font-size:8px}
+ .account-button{margin-left:auto;padding:8px 10px}
+ .menu{display:block;order:3}
+ .hero{padding:38px 5vw 34px}
+ .hero h1{font-size:clamp(39px,12vw,58px)}
+ .hero-art{height:220px;transform:scale(.86)}
+ .metrics{grid-template-columns:1fr 1fr;margin-bottom:38px}
+ .metrics div{padding:10px 12px}
+ .metrics b{font-size:23px}
+ .section-head{align-items:flex-start;gap:12px;flex-direction:column}
+ .section-head h2{font-size:27px}
+ .media-grid{grid-template-columns:1fr}
+ .media-grid .visual-card:last-child{grid-column:auto}
+ .reader{padding-left:5vw;padding-right:5vw}
+ .reader-layout{grid-template-columns:1fr}
+ footer{gap:8px;flex-direction:column;align-items:flex-start}
+}
