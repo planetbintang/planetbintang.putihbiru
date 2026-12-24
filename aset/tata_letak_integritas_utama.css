@@ -1,3 +1,4 @@
+@import url("./standar_tipografi_pb.css");
 /* Tata letak utama berintegritas: hierarki, keterbacaan, aksesibilitas, dan konsistensi. */
 :root{--pb_biru_utama:#145da8;--pb_biru_gelap:#104779;--pb_biru_lunak:#edf4fb;--pb_latar:#f4f7fb;--pb_teks:#18324d;--pb_teks_redup:#52677e;--pb_garis:#d7e1ec;--pb_bayang:0 5px 18px rgba(24,50,77,.045)}
 html{scroll-behavior:smooth;scroll-padding-top:132px}
