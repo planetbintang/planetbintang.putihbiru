@@ -296,3 +296,185 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .sk-actions button{flex-basis:100%}
   .sk-preview{height:260px}
 }
+
+
+/* =========================================================
+   PENATAAN TAMPILAN UTAMA PLANETBINTANG PUTIHBIRU
+   Lapisan akhir responsif; tidak mengubah fungsi navigasi.
+   ========================================================= */
+:root{
+  --pb-main-ink:#183653;
+  --pb-main-muted:#60758c;
+  --pb-main-blue:#1769b2;
+  --pb-main-line:#dbe6f0;
+  --pb-main-soft:#f5f9fe;
+}
+html{scroll-padding-top:118px}
+body{min-width:320px;background:#f3f7fc;color:var(--pb-main-ink)}
+.kepala{
+  display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,520px) auto;
+  align-items:center;gap:clamp(10px,1.8vw,24px);
+  min-height:70px;padding:10px clamp(14px,3vw,40px);
+}
+.kepala .merek{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:850}
+.kepala .merek>span{overflow:hidden;text-overflow:ellipsis}
+.kepala .cari{width:100%;max-width:none;min-width:0}
+.kepala .cari input{min-height:42px;border-radius:9px;background:#f8fbff}
+.kepala .pb_akun_utama{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
+.kepala .pb_akun_utama .tombol_akun{min-width:82px;height:38px;border-radius:8px;font-size:12px;font-weight:750}
+.kepala .pb_akun_utama .avatar{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:9px}
+.navigasi_pb{
+  display:flex!important;align-items:center;justify-content:flex-start;gap:6px!important;
+  min-height:54px;padding:7px clamp(12px,2.8vw,40px)!important;
+  overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap;
+  background:#fff;border-bottom:1px solid var(--pb-main-line);
+  scrollbar-width:thin;scrollbar-color:#b7cce2 transparent;
+}
+.navigasi_pb>a{
+  display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;
+  min-height:38px;padding:8px 12px!important;border:1px solid transparent!important;
+  border-radius:8px!important;background:transparent!important;color:#3d5874!important;
+  font-size:11px!important;font-weight:800!important;line-height:1.35;text-align:center;
+}
+.navigasi_pb>a:hover,.navigasi_pb>a:focus-visible{
+  border-color:#d1e2f4!important;background:#f0f6fd!important;color:#145d9d!important;
+}
+.navigasi_pb .navigasi_acct_sys{flex:0 0 auto;min-width:155px}
+.navigasi_pb .navigasi_acct_sys>summary{min-height:38px;padding:8px 12px;border-radius:8px;font-size:11px}
+.navigasi_pb .navigasi_acct_sys_panel{min-width:230px}
+main.utama{
+  display:flex;flex-direction:column;gap:0;
+  width:min(100% - 40px,1480px)!important;max-width:1480px!important;
+  min-width:0;margin:0 auto!important;padding:26px 0 52px!important;
+}
+main.utama>*{width:100%;min-width:0}
+main.utama>.judul{
+  order:1;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  min-height:210px;margin:0 0 18px!important;padding:clamp(24px,3.8vw,46px)!important;
+  border:1px solid #cbdced!important;border-radius:14px!important;
+  background:linear-gradient(115deg,#fff 0%,#f7faff 58%,#edf5ff 100%)!important;
+  box-shadow:0 8px 25px rgba(28,70,116,.055)!important;
+}
+main.utama>.judul>div{min-width:0;max-width:850px}
+main.utama>.judul .label{margin:0 0 9px;color:#1769b2;font-size:10px;font-weight:850;letter-spacing:.14em}
+main.utama>.judul h1{margin:0 0 11px;color:#173957;font-size:clamp(30px,4vw,46px);font-weight:850;line-height:1.12;letter-spacing:-.035em}
+main.utama>.judul p:not(.label){max-width:760px;margin:0;color:#526b84;font-size:14px;line-height:1.8}
+main.utama>.judul .tag{flex:0 0 auto;padding:8px 13px;border:1px solid #c9ddef;border-radius:999px;background:#f2f7ff;color:#145d9d;font-size:10px;font-weight:850}
+main.utama>.integritas_pb{order:2;margin:0 0 18px!important;border:1px solid #d7e4f1!important;border-left:4px solid #3b83c2!important;border-radius:9px!important;background:#fff!important;box-shadow:0 3px 12px rgba(28,70,116,.035)!important}
+main.utama>.pusat_pb,main.utama>section.pusat_pb{
+  margin:0 0 18px!important;padding:clamp(17px,2.2vw,27px)!important;
+  border:1px solid var(--pb-main-line)!important;border-radius:12px!important;
+  background:#fff!important;box-shadow:0 5px 18px rgba(28,70,116,.04)!important;
+}
+main.utama .pusat_pb_kepala{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
+  margin:0 0 17px!important;padding:0 0 14px;border-bottom:1px solid #e7edf4;
+}
+main.utama .pusat_pb_kepala>div{flex:1;min-width:0}
+main.utama .pusat_pb_kepala .label{margin:0 0 5px;color:#1769b2;font-size:10px;font-weight:850;letter-spacing:.11em}
+main.utama .pusat_pb h2{margin:3px 0 6px;color:#1d405f;font-size:clamp(18px,1.8vw,22px);font-weight:780;line-height:1.35}
+main.utama .pusat_pb_kepala p:not(.label){max-width:900px;margin:0;color:#60758c;font-size:12px;line-height:1.7}
+main.utama .pb_tag{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:6px 10px;border:1px solid #d0e1f2;border-radius:999px;background:#f3f8fe;color:#195f9d;font-size:10px;font-weight:800;white-space:nowrap}
+main.utama .pb_tombol{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 13px;border:1px solid #1769b2;border-radius:8px;background:#1769b2;color:#fff!important;font-size:11px;font-weight:750;text-decoration:none}
+main.utama .pb_tombol:hover{background:#10558f}
+main.utama .kelompok_grid_pb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+main.utama .kelompok_kartu_pb{
+  display:flex;flex-direction:column;min-width:0;padding:15px;
+  border:1px solid #dce6f0;border-radius:10px;background:#fff;
+  box-shadow:0 2px 7px rgba(28,70,116,.025);
+}
+main.utama .kelompok_tanda_pb{display:grid;place-items:center;width:31px;height:31px;border:1px solid #d2e2f2;border-radius:8px;background:#eff6fd;color:#1769b2;font-weight:850}
+main.utama .kelompok_kartu_pb h3{margin:11px 0 6px;color:#234765;font-size:12px;font-weight:850;line-height:1.45}
+main.utama .kelompok_kartu_pb p{min-height:94px;margin:0 0 12px;color:#60758c;font-size:11px;line-height:1.65}
+main.utama .kelompok_tautan_pb{display:grid;gap:6px;margin-top:auto}
+main.utama .kelompok_tautan_pb a{display:block;padding:8px 9px;border:1px solid #e3ebf3;border-radius:7px;background:#fbfdff;color:#24649e!important;font-size:10px;line-height:1.5;text-decoration:none}
+main.utama .kelompok_tautan_pb a:hover{border-color:#b9d2eb;background:#f1f7fd}
+main.utama .pb_dok_grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+main.utama .pb_dok_grid>a{
+  display:flex;flex-direction:column;justify-content:flex-start;gap:6px;
+  min-width:0;min-height:94px;padding:13px;border:1px solid #dce6f0;
+  border-radius:9px;background:#fff;text-decoration:none;overflow-wrap:anywhere;
+}
+main.utama .pb_dok_grid>a:hover{border-color:#a9c8e8;background:#f8fbff;box-shadow:0 4px 12px rgba(28,70,116,.045)}
+main.utama .pb_dok_grid>a b{color:#234765;font-size:12px;line-height:1.45}
+main.utama .pb_dok_grid>a span{color:#60758c;font-size:10px;line-height:1.6}
+main.utama .pb_status_grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+main.utama .pb_status_grid>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px;border:1px solid #dce6f0;border-radius:9px;background:#fbfdff}
+main.utama .pb_status_grid small{color:#52708c;font-size:9px;font-weight:850;letter-spacing:.07em}
+main.utama .pb_status_grid b{color:#234765;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+main.utama .pb_status_grid span{color:#60758c;font-size:10px;line-height:1.6}
+main.utama .pb_domain{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid #dce6f0;border-radius:8px;background:#f8fbff}
+main.utama .pb_domain code{color:#1769b2;font-size:12px;font-weight:750;overflow-wrap:anywhere}
+main.utama .pb_url_daftar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+main.utama .pb_url_daftar>b{grid-column:1/-1;color:#234765;font-size:12px}
+main.utama .pb_url_daftar>a{min-width:0;padding:9px 11px;border:1px solid #dce6f0;border-radius:7px;background:#fff;color:#24649e;font-size:11px;overflow-wrap:anywhere}
+main.utama .pb_catatan{margin-top:13px;padding:11px 13px;border:1px solid #e0e8f1;border-left:3px solid #8eabc8;border-radius:7px;background:#f8fafd;color:#5b7086;font-size:10px;line-height:1.7}
+main.utama .pb_bingkai_repositori{display:block;width:100%;height:600px;border:1px solid #dce6f0;border-radius:9px;background:#fff}
+main.utama .pb_peluncur_repositori{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 0 10px}
+main.utama .pb_peluncur_repositori>div{display:flex;flex-direction:column;gap:3px}
+main.utama .pb_peluncur_repositori b{font-size:12px;color:#234765}
+main.utama .pb_peluncur_repositori span{font-size:10px;color:#60758c}
+main.utama .susunan{display:block;width:100%;margin:0 0 18px}
+main.utama .susunan>.sisi{display:none}
+main.utama .susunan>.konten{display:block;width:100%;min-width:0}
+main.utama .konten>.ringkasan{padding:20px;border:1px solid #dce6f0;border-radius:11px;background:#fff;box-shadow:0 5px 18px rgba(28,70,116,.04)}
+main.utama .konten>.baris{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0 9px}
+main.utama .konten>.baris h2{margin:0;color:#234765;font-size:17px}
+main.utama .konten .masukan{min-height:40px;padding:9px 12px;border:1px solid #cbd9e8;border-radius:7px;background:#fff;color:#183653}
+main.utama .konten .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+main.utama .konten .grid>*{min-width:0;overflow-wrap:anywhere}
+main.utama #dokumentasi,main.utama #daftar_dokumen,main.utama #pages_pb,main.utama #pantauan_pb{scroll-margin-top:125px}
+main.utama #daftar_dokumen_repositori{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+main.utama #daftar_dokumen_repositori>a{min-height:90px;padding:11px;border:1px solid #dce6f0;border-radius:8px;background:#fff}
+main.utama #daftar_dokumen_repositori>a b{font-size:11px;line-height:1.45}
+main.utama #daftar_dokumen_repositori>a span{font-size:10px;line-height:1.5}
+main.utama .kendali_dokumen_pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,260px);gap:9px;margin:13px 0}
+main.utama .kendali_dokumen_pb>*{width:100%;min-width:0}
+.kaki{margin-top:0;padding:22px 16px;border-top:1px solid #dce6f0;background:#fff;color:#60758c;text-align:center;font-size:10px;letter-spacing:.04em}
+@media(max-width:1100px){
+  main.utama .kelompok_grid_pb{grid-template-columns:repeat(3,minmax(0,1fr))}
+  main.utama .kelompok_kartu_pb p{min-height:0}
+  main.utama #daftar_dokumen_repositori{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .kepala{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 12px}
+  .kepala .merek{font-size:11px}
+  .kepala .cari{grid-column:1/-1;grid-row:2;max-width:none}
+  .kepala .pb_akun_utama{grid-column:2;grid-row:1}
+  .kepala .pb_akun_utama .tombol_akun{min-width:68px;height:35px;min-height:35px;padding:5px 8px;font-size:11px}
+  .kepala .pb_akun_utama .avatar{flex-basis:30px;width:30px;height:30px}
+  .navigasi_pb{min-height:46px;top:0;padding:6px 9px!important;gap:4px!important}
+  .navigasi_pb>a{min-height:34px;padding:7px 9px!important;font-size:10px!important}
+  main.utama{width:calc(100% - 24px)!important;padding:15px 0 32px!important}
+  main.utama>.judul{min-height:0;align-items:flex-start;flex-direction:column;gap:12px;padding:22px 18px!important}
+  main.utama>.judul h1{font-size:31px}
+  main.utama>.judul p:not(.label){font-size:12px;line-height:1.7}
+  main.utama>.pusat_pb,main.utama>section.pusat_pb{padding:15px!important;margin-bottom:13px!important}
+  main.utama .pusat_pb_kepala{flex-direction:column;gap:8px}
+  main.utama .kelompok_grid_pb{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  main.utama .kelompok_kartu_pb{padding:12px}
+  main.utama .kelompok_kartu_pb p{font-size:10px}
+  main.utama .pb_dok_grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main.utama .pb_status_grid{grid-template-columns:1fr}
+  main.utama #daftar_dokumen_repositori{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main.utama .pb_bingkai_repositori{height:480px}
+  main.utama .konten .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main.utama .kendali_dokumen_pb{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  main.utama{width:calc(100% - 18px)!important}
+  main.utama>.judul{padding:19px 15px!important}
+  main.utama>.judul h1{font-size:28px}
+  main.utama .kelompok_grid_pb{grid-template-columns:1fr}
+  main.utama .kelompok_kartu_pb p{min-height:0}
+  main.utama .pb_dok_grid{grid-template-columns:1fr}
+  main.utama #daftar_dokumen_repositori{grid-template-columns:1fr}
+  main.utama .pb_url_daftar{grid-template-columns:1fr}
+  main.utama .pb_url_daftar>b{grid-column:auto}
+  main.utama .konten .grid{grid-template-columns:1fr}
+  main.utama .pb_bingkai_repositori{height:420px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
