@@ -1,4 +1,3 @@
-@import url("../../../aset/aksen_visual_planetbintang.css");
 :root{color-scheme:light;--teks:#1f2328;--redup:#656d76;--garis:#d1d9e0;--latar:#f6f8fa;--biru:#0969da;--hijau:#1f883d;--putih:#fff}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--teks);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:var(--biru);text-decoration:none}a:hover{text-decoration:underline}
 .bilah_global{height:64px;padding:0 30px;display:flex;align-items:center;gap:17px;background:#f6f8fa;border-bottom:1px solid var(--garis)}
@@ -108,4 +107,94 @@ a{color:#075fc4}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(9,105,218,.2);outline-offset:2px}
 @media(max-width:760px){.bilah_global{padding:0 14px}.bungkus{padding:0 16px}.kepala_repo{padding:15px 0;align-items:flex-start;flex-direction:column}.aksi_repo{flex-wrap:wrap}.isi_repo{width:100%;padding:18px 0 32px}.sisi_repo{position:static;width:100%;margin:0;padding:0 0 20px}.judul_tabel,.baris_berkas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.judul_tabel span:last-child,.baris_berkas .waktu_komit{display:none}}
 @media(max-width:520px){.bilah_global{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 12px}.global_kiri{flex:1;min-width:0;flex-wrap:wrap;font-size:11px}.global_kanan{gap:8px}.bungkus{padding:0 12px}.pemilik_repo{font-size:16px;flex-wrap:wrap}.tab_repo a{padding:11px 9px;font-size:11px}.alat_berkas{flex-wrap:wrap}.cari_berkas{flex-basis:100%;max-width:none}.alat_berkas .tombol_hijau{margin-left:0}.isi_baca{padding:16px}.isi_baca h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Standar keterbacaan dan konsistensi halaman pusat sistem */
+:root{
+ --teks:#17365d;
+ --redup:#53677f;
+ --garis:#d9e4f0;
+ --latar:#f5f8fd;
+ --biru:#0969da;
+ --biru_tua:#0756b3;
+ --biru_pucat:#edf5ff;
+}
+html{scroll-padding-top:76px}
+body{background:#f5f8fd!important;color:#17365d!important;font-size:14px;line-height:1.6}
+body :where(p,li,label,input,select,textarea,button){font-size:14px}
+body :where(small,.catatan_direktori,.direktori_kepala p,.beranda_kepala p,.kartu_utama span,.peta_teks small,.peta_kaki,.pesan_komit,.waktu_komit){font-size:12px}
+body :where(h1){font-size:clamp(26px,3.2vw,36px);line-height:1.2}
+body :where(h2){font-size:clamp(18px,2vw,23px);line-height:1.3}
+body :where(h3){font-size:16px;line-height:1.35}
+.bilah_global{background:rgba(255,255,255,.98)!important;border-color:#d9e4f0!important}
+.logo,.avatar,.ikon_repo,.ikon_tab,.ikon_kartu,.peta_ikon{color:#0969da!important}
+.logo{background:#edf5ff!important;border-color:#cbdcf0!important}
+.bungkus{max-width:1580px;width:100%}
+.beranda_utama,.direktori_repositori_sistem,.peta_navigasi,.tentang,.rilis,.bahasa,.tautan_samping,.tabel_berkas{
+ background:#fff!important;border:1px solid #d9e4f0!important;box-shadow:0 5px 18px rgba(23,54,93,.045)!important
+}
+.beranda_utama{padding:clamp(18px,2.6vw,30px);border-radius:12px}
+.beranda_kepala h1{font-size:clamp(27px,3.4vw,38px);color:#17365d}
+.label_utama{font-size:11px;letter-spacing:.1em}
+.status_utama{font-size:11px}
+.beranda_kepala p,.direktori_kepala p{font-size:14px;line-height:1.7}
+.beranda_aksi a{font-size:13px;min-height:40px}
+.kartu_utama{gap:11px}
+.kartu_utama a{min-height:94px;padding:15px;border-radius:9px}
+.kartu_utama b{font-size:14px}
+.kartu_utama span{font-size:12px;line-height:1.55}
+.peta_navigasi{padding:clamp(14px,2vw,20px);border-radius:12px}
+.peta_kepala strong{font-size:17px}
+.peta_kepala>div span,.peta_teks small,.peta_kaki{font-size:12px}
+.peta_item{border-radius:9px;border-color:#d9e4f0}
+.peta_item summary{min-height:58px}
+.peta_teks strong{font-size:14px}
+.peta_submenu a{font-size:13px;padding:8px 3px}
+.peta_submenu .peta_buka{font-size:13px}
+.direktori_kepala h2{font-size:clamp(20px,2.2vw,26px)}
+.direktori_kepala p{font-size:14px}
+.kendali_direktori input,.kendali_direktori select,.kendali_direktori button{min-height:42px;font-size:13px}
+.daftar_direktori{grid-template-columns:repeat(3,minmax(0,1fr))}
+.daftar_direktori .kartu_repositori_pb{border-radius:9px}
+.isi_repo{min-width:0}
+.sisi_repo{min-width:0}
+.judul_tabel,.baris_berkas{font-size:13px}
+.nama_berkas a,.pesan_komit,.waktu_komit{font-size:13px}
+.kaki_global{font-size:12px}
+:where(a,button,input,select,textarea){-webkit-tap-highlight-color:transparent}
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid rgba(9,105,218,.25);outline-offset:2px}
+@media(max-width:980px){
+ .isi_repo{width:100%;padding-right:0}
+ .sisi_repo{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0 0 24px}
+ .sisi_repo>section{min-width:0}
+ .daftar_direktori{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .bungkus{padding:0 12px}
+ .bilah_global{gap:10px}
+ .global_kiri{font-size:12px;gap:5px}
+ .global_kiri strong{overflow-wrap:anywhere}
+ .global_kanan{gap:8px}
+ .global_kanan a{font-size:12px}
+ .kepala_repo{gap:12px}
+ .pemilik_repo{font-size:15px}
+ .tab_repo.terbuka{display:flex;flex-wrap:wrap;white-space:normal;overflow:visible}
+ .tab_repo.terbuka a{flex:1 1 42%;min-width:130px}
+ .beranda_utama{padding:17px}
+ .kartu_utama{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .peta_kisi{grid-template-columns:1fr}
+ .peta_submenu{grid-template-columns:1fr}
+ .sisi_repo{grid-template-columns:1fr}
+ .daftar_direktori{grid-template-columns:1fr}
+ .alat_berkas>*{min-width:0}
+ .cari_berkas{flex:1 1 100%;max-width:none}
+ .judul_tabel,.baris_berkas{min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:380px){
+ .kartu_utama{grid-template-columns:1fr}
+ .global_kanan{margin-left:0}
+ .global_kiri{flex:1 1 100%;order:3}
+ .peta_submenu{padding-inline:8px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
