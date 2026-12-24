@@ -3,7 +3,7 @@ const express=require("express"),helmet=require("helmet"),Database=require("bett
 const env=(n,d="")=>process.env[n]||d,PORT=Number(env("PORT","8787")),API="/api/reic/v1",dbPath=path.resolve(env("REIC_DATABASE","./data/reic.sqlite"));
 fs.mkdirSync(path.dirname(dbPath),{recursive:true});const db=new Database(dbPath);db.pragma("journal_mode = WAL");db.pragma("foreign_keys = ON");db.exec(fs.readFileSync(path.join(__dirname,"skema_basis_data.sql"),"utf8"));
 
-for (const kolom of ["nama_tampilan TEXT","biografi TEXT NOT NULL DEFAULT ''","situs TEXT NOT NULL DEFAULT ''","preferensi TEXT NOT NULL DEFAULT '{}']) {
+for (const kolom of ["nama_tampilan TEXT","biografi TEXT NOT NULL DEFAULT ''","situs TEXT NOT NULL DEFAULT ''","preferensi TEXT NOT NULL DEFAULT '{}'"]) {
   try { db.exec("ALTER TABLE pengguna ADD COLUMN " + kolom); } catch (galat) { if (!String(galat.message).includes("duplicate column")) throw galat; }
 }
 const app=express();app.disable("x-powered-by");app.use(helmet());app.use(express.json({limit:"256kb"}));app.use((req,res,next)=>{res.setHeader("Cache-Control","no-store");next()});
