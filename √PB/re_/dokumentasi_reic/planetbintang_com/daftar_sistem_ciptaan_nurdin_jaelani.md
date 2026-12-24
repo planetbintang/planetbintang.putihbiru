@@ -86,7 +86,7 @@ ROOT BUS AEEA tidak digunakan sebagai sistem inti maupun sebagai induk arsitektu
 
 **Status dokumentasi:** bukan bagian dari susunan inti yang berlaku.
 
-### 2.7 √ OS
+### 2.7 √OS
 
 Lingkungan operasi terpadu yang dirancang sebagai ruang kerja dan pengelolaan layanan PlanetBintang.
 
