@@ -44,3 +44,13 @@
 body.tema_gelap{background:#101e30;color:#e7eef7}body.tema_gelap .bilah_atas,body.tema_gelap .bilah_samping,body.tema_gelap .ringkasan_sistem>div,body.tema_gelap .kartu_menu,body.tema_gelap .bilah_pencarian,body.tema_gelap .kaki_os,body.tema_gelap .panel_pengaturan,body.tema_gelap .bagian_menu{background:#172a40;border-color:#29425e;color:#e7eef7}body.tema_gelap .isi_utama h1,body.tema_gelap .isi_utama h2,body.tema_gelap .ringkasan_sistem strong,body.tema_gelap .nama_menu,body.tema_gelap .identitas_jendela{color:#d9eaff}body.tema_gelap .bilah_pencarian input{color:#fff}body.tema_gelap .buka_menu{color:#e7eef7}body.tema_gelap .jenis_menu{color:#a8bdd4}body.ringkas .kartu_menu{min-height:58px;padding-top:8px;padding-bottom:8px}
 @media(max-width:850px){.ruang_kerja{grid-template-columns:68px minmax(0,1fr)}.bilah_samping{padding:18px 8px}.menu_samping{justify-content:center;padding:0}.menu_samping b{display:none}.menu_samping span{font-size:22px}.isi_utama{padding:28px 20px}.ringkasan_sistem{grid-template-columns:1fr}.ringkasan_sistem>div{padding:12px}}
 @media(max-width:560px){.bilah_atas{height:65px;padding:0 14px}.jalur_sistem{display:none}.sambutan{align-items:flex-start}.jam_sistem strong{font-size:20px}.jam_sistem span{max-width:110px;font-size:9px}.judul_bagian{align-items:flex-start;flex-direction:column}.judul_bagian select{max-width:none;width:100%}.kisi_menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kartu_menu{gap:8px;min-height:68px;padding:10px 29px 10px 9px}.ikon_menu{flex-basis:34px;height:34px;font-size:16px}.nama_menu{font-size:10px}.jenis_menu{font-size:9px}.bilah_pencarian kbd{display:none}.kaki_os{padding:14px;flex-direction:column}.jendela{width:100vw;height:94vh;border-radius:10px}}
+
+/* Penyempurnaan penjelajahan seluruh halaman bertingkat √OS. */
+.kendali_daftar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tombol_ringan[hidden]{display:none}
+.kartu_menu .buka_menu{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.kartu_menu .buka_menu:focus-visible,.aksi_favorit:focus-visible{outline:3px solid #8dbcf0;outline-offset:3px;border-radius:6px}
+.kartu_menu .isi_kartu_menu{display:block;min-width:0;overflow:hidden}
+.kartu_menu .nama_menu{overflow-wrap:anywhere}
+.kartu_menu .jenis_menu{overflow-wrap:anywhere}
+@media(max-width:560px){.kendali_daftar{width:100%}.kendali_daftar button{flex:1}}
