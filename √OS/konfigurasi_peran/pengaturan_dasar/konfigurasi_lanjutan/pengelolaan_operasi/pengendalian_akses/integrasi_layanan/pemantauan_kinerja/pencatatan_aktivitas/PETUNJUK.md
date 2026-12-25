@@ -1,0 +1,3 @@
+# pencatatan aktivitas
+
+Submenu konfigurasi peran. Tingkat hierarki 7 dari 9.

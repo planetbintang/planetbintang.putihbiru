@@ -1,0 +1,3 @@
+# pemantauan kinerja
+
+Submenu konfigurasi bahasa. Tingkat hierarki 6 dari 9.

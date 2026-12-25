@@ -1,0 +1,3 @@
+# pencatatan aktivitas
+
+Submenu penyusunan bahasa. Tingkat hierarki 7 dari 9.

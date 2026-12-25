@@ -1,0 +1,3 @@
+# pelaporan kunci digital
+
+Folder menu utama √OS untuk pelaporan kunci digital. Fungsi operasional akan diimplementasikan pada layanan terkait.
