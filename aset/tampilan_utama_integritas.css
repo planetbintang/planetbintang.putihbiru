@@ -50,3 +50,27 @@ body.pb_tampilkan_sistem #pb_beranda_integritas{display:none}
 /* Dialog tetap berada di atas halaman meskipun isi sistem disembunyikan. */
 .pb_lapisan_menu{display:grid!important}
 .pb_lapisan_menu[hidden]{display:none!important}
+
+/* Keterbacaan ikon dan teks menu utama */
+.pb_rel_navigasi{width:100%;min-width:0}
+.pb_rel_navigasi button{width:100%;min-width:0;min-height:100px;padding:13px 7px;gap:10px;border:1px solid #78b9f4;background:linear-gradient(155deg,#087df5 0%,#0755c9 100%);color:#fff;text-align:center;text-shadow:0 1px 1px rgba(0,34,90,.25)}
+.pb_rel_navigasi button:focus-visible{outline:3px solid #ffdf70;outline-offset:3px}
+.pb_rel_navigasi .pb_simbol{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:12px;background:rgba(255,255,255,.17);color:#fff;font-size:0;line-height:1}
+.pb_rel_navigasi .pb_simbol svg{display:block;width:27px;height:27px;overflow:visible}
+.pb_rel_navigasi .pb_label_menu{display:block;max-width:100%;color:#fff;font-size:12px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}
+.pb_beranda_konten .pb_label_atas{color:#06478f;text-shadow:0 1px 0 #fff}
+.pb_beranda_konten h1{color:#064da8;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.pb_beranda_konten .pb_slogan{color:#073f83;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.pb_pencarian{border-color:#0757b8}
+.pb_pencarian input{color:#123d68}
+.pb_pencarian input::placeholder{color:#66819d;opacity:1}
+.pb_cermin{padding:10px 14px;border:1px solid #a8cbed;border-radius:22px;background:#fff;color:#064c9c;box-shadow:0 4px 14px rgba(5,56,112,.13)}
+.pb_aksi_bawah button{font-size:14px}
+.pb_panel_kepala h2{color:#0a3f78}
+.pb_panel_kepala p{color:#405f7e}
+.pb_kartu_menu a,.pb_kartu_menu button{color:#103c66}
+.pb_kartu_menu strong{color:#103c66;font-size:14px;font-weight:800}
+.pb_kartu_menu small{color:#405b76;font-size:12px}
+.pb_tutup_menu{display:grid;place-items:center;flex:0 0 40px;color:#123e67;font-weight:800}
+@media(max-width:760px){.pb_rel_navigasi button{min-height:82px}.pb_rel_navigasi .pb_simbol{width:36px;height:36px;flex-basis:36px}.pb_rel_navigasi .pb_simbol svg{width:23px;height:23px}.pb_rel_navigasi .pb_label_menu{font-size:10px}}
+@media(max-width:520px){.pb_rel_navigasi button{min-height:75px;padding:8px 3px;gap:7px}.pb_rel_navigasi .pb_simbol{width:32px;height:32px;flex-basis:32px;border-radius:9px}.pb_rel_navigasi .pb_simbol svg{width:21px;height:21px}.pb_rel_navigasi .pb_label_menu{font-size:9px;line-height:1.25}.pb_cermin{font-size:12px}}
