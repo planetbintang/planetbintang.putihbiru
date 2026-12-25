@@ -138,7 +138,13 @@ const muatMenu = async () => {
   const jawaban=await fetch(akar+'DAFTAR_MENU_1500.md',{cache:'no-store'});
   if(!jawaban.ok)throw new Error('Indeks hierarki menu tidak dapat dimuat ('+jawaban.status+').');
   const isi=await jawaban.text();
-  const folder=[...isi.matchAll(/^\\d+\\. `(√OS\\/[^\`]+)` — tingkat \\d+$/gm)].map(x=>x[1]);
+  const folder=isi.split('\n').flatMap(baris=>{
+   const awal=baris.indexOf('`√OS/');
+   if(awal<0)return [];
+   const akhir=baris.indexOf('`',awal+1);
+   if(akhir<0||!baris.slice(akhir+1).trim().startsWith('— tingkat '))return [];
+   return [baris.slice(awal+1,akhir)];
+  });
   const unik=[...new Set(folder)];
   const utama=unik.filter(jalur=>jalur.split('/').length===2);
   if(unik.length!==1500||utama.length!==12)throw new Error('Indeks harus memuat 1.500 folder dalam 12 menu utama.');
