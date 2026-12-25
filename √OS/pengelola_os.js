@@ -70,7 +70,8 @@ const muatMenu=async()=>{
   const jawaban=await fetch(akar+'DAFTAR_MENU_UTAMA_1500.md',{cache:'no-store'});
   if(!jawaban.ok)throw new Error('Indeks menu tidak dapat dimuat ('+jawaban.status+').');
   const isi=await jawaban.text();
-  menu=[...isi.matchAll(/^\d+\.\s+`([^`]+)`/gm)].map(x=>x[1]);
+  const bagianUtama=isi.split('## Sembilan tingkat submenu')[0];
+  menu=[...bagianUtama.matchAll(/^\d+\.\s+`([^`]+)`/gm)].map(x=>x[1]);
   if(!menu.length)throw new Error('Daftar menu utama kosong.');
   judulBagian();daftarTampil();status('Terhubung · '+menu.length.toLocaleString('id')+' menu utama');
  }catch(e){status(aman(e.message));const kisi=$('kisi_menu');if(kisi){kisi.replaceChildren();const pesan=document.createElement('div');pesan.className='keadaan_kosong';pesan.textContent=aman(e.message);kisi.append(pesan);}}
