@@ -1,44 +1,56 @@
 # Petunjuk Hierarki Menu √OS
 
-## Susunan direktori
+## Susunan direktori utama
 
-Direktori √OS menggunakan 12 folder menu utama sebagai akar navigasi. Seluruh folder turunan ditempatkan di dalam folder menu utama yang sesuai dan mengikuti jalur induk hingga tingkat submenu terdalam.
+Direktori `√OS/` secara langsung menaungi 1.500 folder menu utama. Tidak ada 12 folder pengelompokan di atas menu utama. Setiap menu utama menjadi induk bagi seluruh submenu dan sub-submenu miliknya.
 
-Indeks `DAFTAR_MENU_1500.md` menjadi acuan jalur folder dan halaman yang ditampilkan oleh pengelola √OS. Setiap jalur folder memiliki halaman HTML dengan nama yang mengikuti nama folder.
+Indeks `DAFTAR_MENU_UTAMA_1500.md` menetapkan nama 1.500 menu utama. Indeks `DAFTAR_MENU_1500.md` memetakan seluruh jalur folder dan halaman, termasuk tingkat submenu. Pengelola √OS membaca indeks tersebut untuk membangun navigasi.
 
-## Aturan nama berkas
+## Kedalaman dan penamaan
 
-Untuk folder bernama `nama_submenu`, berkas halaman adalah `.nama_submenu.html` dan berkas tampilannya adalah `.nama_submenu.css`. Berkas petunjuk folder tetap bernama `PETUNJUK.md`.
+Setiap menu utama memiliki sembilan tingkat submenu baku. Folder tambahan yang tercantum dalam indeks tetap ditempatkan di bawah menu utama yang sesuai. Nama folder dan nama berkas mengikuti nama fungsi menu, menggunakan Bahasa Indonesia dan garis bawah sebagai pemisah kata.
 
-Contoh susunan:
+Untuk folder bernama `nama_menu`, berkas yang berada di dalam folder tersebut adalah:
+- `.nama_menu.html` untuk halaman menu.
+- `.nama_menu.css` untuk tampilan halaman.
+- `PETUNJUK.md` untuk keterangan fungsi folder.
+
+## Contoh susunan
 
 ```text
 √OS/
-  pusat_kendali/
-    .pusat_kendali.html
-    .pusat_kendali.css
+  pusat_akun/
+    .pusat_akun.html
+    .pusat_akun.css
     PETUNJUK.md
-    pembatalan_riwayat/
-      .pembatalan_riwayat.html
-      .pembatalan_riwayat.css
+    pengaturan_dasar/
+      .pengaturan_dasar.html
+      .pengaturan_dasar.css
       PETUNJUK.md
-      pemisahan_notifikasi/
-        .pemisahan_notifikasi.html
-        .pemisahan_notifikasi.css
+      konfigurasi_lanjutan/
+        .konfigurasi_lanjutan.html
+        .konfigurasi_lanjutan.css
         PETUNJUK.md
+        pengelolaan_operasi/
+          .pengelolaan_operasi.html
+          .pengelolaan_operasi.css
+          PETUNJUK.md
 ```
 
 ## Integrasi navigasi
 
-Pengelola membaca indeks hierarki, mengelompokkan jalur berdasarkan folder menu utama, lalu membangun submenu bertingkat mengikuti urutan direktori. Setiap simpul folder menyediakan tindakan untuk membuka halaman HTML dengan nama yang sama. Berkas CSS yang namanya sepadan dimuat bersama halaman tersebut.
+Pengelola menampilkan 1.500 menu utama sebagai kelompok tingkat teratas. Setiap kelompok menyediakan tombol untuk membuka halaman menu utamanya dan pohon navigasi untuk membuka seluruh submenu. Setiap simpul folder membuka halaman HTML dengan nama yang sama dan memuat berkas CSS yang sepadan.
 
-Menu utama dan seluruh submenu dibuka dalam jendela aplikasi √OS. Pencarian, favorit, riwayat, dan ruang kerja kontekstual tetap menggunakan pengelola yang sama.
+Pencarian, favorit, riwayat, jendela aplikasi, dan ruang kerja kontekstual tetap dikelola oleh pengelola √OS yang sama.
 
 ## Pemeliharaan
 
-- Pertahankan nama folder dan nama berkas dalam Bahasa Indonesia.
+- Pertahankan tepat 1.500 folder menu utama langsung di bawah `√OS/`.
+- Jangan membuat folder pengelompokan tambahan yang menaungi menu utama.
+- Tempatkan setiap submenu di dalam folder menu utama yang menjadi induknya.
+- Pertahankan nama folder dan berkas dalam Bahasa Indonesia.
 - Gunakan garis bawah untuk pemisah kata.
 - Jangan menambahkan angka atau tanda hubung pada nama folder dan berkas baru.
 - Setiap folder harus memiliki sekurang-kurangnya satu berkas.
-- Jangan menghapus halaman, gaya, atau petunjuk lama saat menambahkan submenu.
-- Setelah menambah folder, perbarui indeks hierarki agar menu dapat ditemukan dan dibuka.
+- Pertahankan halaman, gaya, dan petunjuk lama saat menambahkan submenu.
+- Perbarui indeks hierarki setelah menambah atau memindahkan folder.
