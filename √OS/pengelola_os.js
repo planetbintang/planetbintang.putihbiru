@@ -11,7 +11,7 @@ if(!Array.isArray(riwayat))riwayat=[];
 const aman = nilai => String(nilai??'').replace(/[<>]/g,'');
 const namaBerkas = jalur => String(jalur).split('/').pop().replace(/^\./,'').replace(/\.html$/i,'');
 const namaTampil = jalur => namaBerkas(jalur).replaceAll('_',' ').replace(/\b\p{L}/gu,h=>h.toLocaleUpperCase('id'));
-const kelompok = jalur => String(jalur).split('/')[0].split('_')[0];
+const kelompok = jalur => String(jalur).split('/')[1]?.split('_')[0]||'lainnya';
 const urlMenu = jalur => akar+String(jalur).split('/').map(encodeURIComponent).join('/');
 const status = teks => { if($('status_daftar'))$('status_daftar').textContent=teks; if($('status_sistem'))$('status_sistem').textContent=teks; };
 const simpanRiwayat = jalur => {
@@ -47,14 +47,14 @@ const buatKartuKelompok = (namaAkar, halaman) => {
  const judul=document.createElement('strong'); judul.className='nama_menu'; judul.textContent=namaTampil(namaAkar);
  const jumlah=document.createElement('small'); jumlah.className='jumlah_tingkat'; jumlah.textContent=halaman.length.toLocaleString('id')+' halaman · folder dan berkas terkait';
  kepala.append(judul,jumlah); kartu.append(kepala);
- const akarPohon={nama:namaAkar,jalur:namaAkar,anak:new Map(),halaman:null};
+ const akarPohon={nama:namaAkar,jalur:'√OS/'+namaAkar,anak:new Map(),halaman:null};
  halaman.forEach(jalur=>{
-  const bagianJalur=jalur.split('/');
+  const bagianJalur=jalur.split('/').slice(2);
   const namaFile=bagianJalur.pop()||'';
   const namaFolder=namaFile.replace(/^\./,'').replace(/\.html$/i,'');
   let simpul=akarPohon;
   bagianJalur.forEach((nama,index)=>{
-   if(!simpul.anak.has(nama))simpul.anak.set(nama,{nama,jalur:bagianJalur.slice(0,index+1).join('/'),anak:new Map(),halaman:null});
+   if(!simpul.anak.has(nama))simpul.anak.set(nama,{nama,jalur:'√OS/'+namaAkar+'/'+bagianJalur.slice(0,index+1).join('/'),anak:new Map(),halaman:null});
    simpul=simpul.anak.get(nama);
   });
   simpul.halaman=jalur;
@@ -92,7 +92,7 @@ const daftarTampil = () => {
  if(saring!=='semua'&&saring!=='favorit')hasil=hasil.filter(x=>kelompok(x)===saring);
  if(saring==='favorit')hasil=hasil.filter(x=>favorit.includes(x));
  const kelompokMenu=new Map();
- hasil.forEach(jalur=>{const namaAkar=jalur.split('/')[0];if(!kelompokMenu.has(namaAkar))kelompokMenu.set(namaAkar,[]);kelompokMenu.get(namaAkar).push(jalur);});
+ hasil.forEach(jalur=>{const namaAkar=jalur.split('/')[1]||'lainnya';if(!kelompokMenu.has(namaAkar))kelompokMenu.set(namaAkar,[]);kelompokMenu.get(namaAkar).push(jalur);});
  const semuaKelompok=[...kelompokMenu.entries()];
  const tampil=semuaKelompok.slice(0,batas);
  kisi.replaceChildren();
