@@ -270,7 +270,7 @@
 @media(max-width:560px){.pb_aksi_bawah{gap:8px}.pb_aksi_bawah .pb_tombol_os{width:76px;height:76px;min-height:76px;flex-basis:76px}}
 @media(prefers-reduced-motion:reduce){.pb_aksi_bawah .pb_tombol_os{transition:none}}
 </style>
-</head><body data-dasar="./"><header class="kepala"><a class="merek" href="./">√ <span>PLANETBINTANG PUTIHBIRU</span></a><div class="cari"><input id="cariHalaman" type="search" placeholder="Cari halaman, menu, dan fungsi..."></div><div class="akun pb_akun_utama"><button class="tombol_akun" id="buka_masuk" type="button">Masuk</button><button class="tombol_akun utama" id="buka_daftar" type="button">Registrasi</button><span class="avatar" id="avatar_pengguna" aria-label="Akun pengguna">√</span></div></header><section class="lapisan_akun" id="lapisan_akun" hidden aria-hidden="true">
+<link rel="stylesheet" href="aset/integrasi_os_tampilan_utama.css"></head><body data-dasar="./"><header class="kepala"><a class="merek" href="./">√ <span>PLANETBINTANG PUTIHBIRU</span></a><div class="cari"><input id="cariHalaman" type="search" placeholder="Cari halaman, menu, dan fungsi..."></div><div class="akun pb_akun_utama"><button class="tombol_akun" id="buka_masuk" type="button">Masuk</button><button class="tombol_akun utama" id="buka_daftar" type="button">Registrasi</button><span class="avatar" id="avatar_pengguna" aria-label="Akun pengguna">√</span></div></header><section class="lapisan_akun" id="lapisan_akun" hidden aria-hidden="true">
  <div class="panel_akun" role="dialog" aria-modal="true" aria-labelledby="judul_akun">
   <button class="tutup_akun" id="tutup_akun" type="button" aria-label="Tutup">×</button>
   <p class="label_akun">PLANETBINTANG · REIC</p>
@@ -522,4 +522,4 @@ aksi.append(buka,tutup);kepala.append(judul,aksi);
 const bingkai=document.createElement('iframe');bingkai.title='Berkas sistem √OS';bingkai.src=aman.split('/').map(encodeURIComponent).join('/');bingkai.style.cssText='flex:1;width:100%;border:0;background:#fff';
 lapisan.append(kepala,bingkai);document.body.append(lapisan);
 })();
-</script></body></html>
+</script><script src="aset/integrasi_os_tampilan_utama.js" defer></script></body></html>
