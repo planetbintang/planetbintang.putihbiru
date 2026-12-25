@@ -52,6 +52,24 @@ test("uji integrasi layanan REIC",async t=>{
   assert.equal(r.status,200);
   const masuk=await r.json(),otorisasi={Authorization:"Bearer "+masuk.token};
   assert.equal(masuk.pengguna.peran,"pengguna");
+
+  r=await kirim("/data",{method:"POST",headers:otorisasi,body:JSON.stringify({koleksi:"prompt",data:{judul:"Prompt uji",isi:"Simpan permanen"}})});
+  assert.equal(r.status,201);
+  const catatan=await r.json();
+  r=await kirim("/data?koleksi=prompt",{headers:otorisasi});
+  assert.equal(r.status,200);
+  assert.equal((await r.json()).data[0].data.isi,"Simpan permanen");
+  r=await kirim("/data/"+catatan.id,{method:"PUT",headers:otorisasi,body:JSON.stringify({data:{judul:"Prompt diperbarui",isi:"PUT"}})});
+  assert.equal(r.status,200);
+  assert.equal((await r.json()).versi,2);
+  r=await kirim("/data/"+catatan.id,{method:"PATCH",headers:otorisasi,body:JSON.stringify({data:{status:"aktif"}})});
+  assert.equal(r.status,200);
+  assert.equal((await r.json()).data.isi,"PUT");
+  r=await kirim("/data/"+catatan.id,{method:"DELETE",headers:otorisasi});
+  assert.equal(r.status,200);
+  r=await kirim("/data/"+catatan.id,{headers:otorisasi});
+  assert.equal(r.status,404);
+
   r=await kirim("/profil",{headers:otorisasi});
   assert.equal(r.status,200);
   r=await kirim("/profil",{method:"PATCH",headers:otorisasi,body:JSON.stringify({nama:"Nama Uji Diperbarui",biografi:"Pemeriksaan integrasi"})});
