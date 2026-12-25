@@ -58,6 +58,17 @@ jobs:
             done <<< "$files"
           fi
 
+
+      - name: Periksa sintaks Python yang berubah
+        shell: bash
+        run: |
+          files="$(git diff --name-only -- '*.py')"
+          if [ -n "$files" ]; then
+            while IFS= read -r file; do
+              [ -f "$file" ] && python -m py_compile "$file"
+            done <<< "$files"
+          fi
+
       - name: Jalankan pengujian Node.js
         shell: bash
         run: |
