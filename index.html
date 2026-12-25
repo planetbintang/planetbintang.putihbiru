@@ -416,14 +416,6 @@
 (()=>{"use strict";
 const utama=document.querySelector("main.utama");
 if(!utama)return;
-const judul=utama.querySelector(".judul");
-if(judul&&!document.querySelector(".integritas_pb")){
- const p=document.createElement("aside");
- p.className="integritas_pb";
- p.setAttribute("role","note");
- p.innerHTML='<span class="tanda" aria-hidden="true">√</span><div><strong>Integritas dan transparansi sistem</strong><span>Pemeriksaan struktur cabang io menemukan seluruh tautan lokal yang dirujuk halaman utama. Data trafik global, kesehatan server, dan operasi tulis hanya dinyatakan tersedia jika sumber layanan terkait benar-benar terhubung.</span></div>';
- judul.insertAdjacentElement("afterend",p);
-}
 /* Dokumentasi ditempatkan langsung setelah pengantar utama dan sebelum PB:// PUSAT PAGES. */
 const halamanPages=document.getElementById("pages_pb");
 const bagianDokumentasi=document.getElementById("dokumentasi");
