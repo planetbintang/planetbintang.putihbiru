@@ -1,16 +1,26 @@
 # Petunjuk Hierarki Menu √OS
 
-## Susunan direktori
+## Susunan utama
 
-`√OS/` memiliki tepat 1.500 direktori menu utama yang berdiri sejajar. Tidak ada 12 folder pengelompokan yang menaungi menu utama. Nama menu utama mengacu pada `DAFTAR_MENU_UTAMA_1500.md`.
+Direktori √OS memiliki tepat 1.500 folder menu utama pada tingkat akar. Setiap folder menu utama berdiri sejajar dan tidak dinaungi oleh kelompok menu perantara.
 
-Setiap menu utama menjadi induk langsung bagi seluruh folder submenu dan subsubmenu yang berkaitan. Susunan anak mengikuti hierarki direktori, bukan diletakkan di bawah kelompok menu tambahan.
+Setiap menu utama memiliki sembilan tingkat submenu dengan urutan yang sama:
 
-## Aturan nama berkas
+1. `pengaturan_dasar`
+2. `konfigurasi_lanjutan`
+3. `pengelolaan_operasi`
+4. `pengendalian_akses`
+5. `integrasi_layanan`
+6. `pemantauan_kinerja`
+7. `pencatatan_aktivitas`
+8. `pemulihan_layanan`
+9. `administrasi_menu`
 
-Untuk folder bernama `nama_menu`, berkas halaman adalah `.nama_menu.html`, berkas tampilan adalah `.nama_menu.css`, dan berkas petunjuk adalah `PETUNJUK.md`. Aturan yang sama berlaku pada setiap folder submenu.
+Dengan demikian, direktori menyediakan 1.500 menu utama dan 13.500 simpul submenu, atau 15.000 halaman menu.
 
-Contoh susunan:
+Indeks resmi adalah `DAFTAR_MENU_UTAMA_1500.md`. Setiap folder memiliki halaman HTML, lembar gaya CSS, dan PETUNJUK.md dengan nama yang mengikuti foldernya.
+
+## Contoh susunan
 
 ```text
 √OS/
@@ -26,23 +36,17 @@ Contoh susunan:
         .konfigurasi_lanjutan.html
         .konfigurasi_lanjutan.css
         PETUNJUK.md
-  pusat_pengguna/
-    .pusat_pengguna.html
-    .pusat_pengguna.css
-    PETUNJUK.md
 ```
 
 ## Integrasi navigasi
 
-Pengelola √OS membaca daftar 1.500 nama menu utama dari `DAFTAR_MENU_UTAMA_1500.md`. Setiap menu dibuka dari folder akarnya. Seluruh submenu harus tetap berada di dalam folder induk menu yang sesuai dan memakai nama berkas yang mengikuti nama folder.
+Pengelola membaca indeks resmi, menampilkan 1.500 folder akar sebagai menu utama, dan menyusun sembilan tingkat submenu di bawah menu induknya. Setiap halaman dibuka dalam jendela aplikasi √OS. Pencarian, favorit, riwayat, dan ruang kerja tetap menggunakan pengelola yang sama.
 
-Pencarian, favorit, riwayat, jendela aplikasi, dan ruang kerja kontekstual tetap menggunakan pengelola yang sama.
+## Ketentuan pemeliharaan
 
-## Pemeliharaan
-
-- Pertahankan nama folder dan berkas dalam Bahasa Indonesia.
+- Semua nama folder dan berkas menggunakan Bahasa Indonesia.
 - Gunakan garis bawah sebagai pemisah kata.
-- Jangan gunakan angka atau tanda hubung pada nama folder dan berkas baru.
-- Setiap folder harus memiliki sekurang-kurangnya satu berkas.
-- Pertahankan halaman, gaya, dan petunjuk lama.
-- Perbarui indeks menu utama setelah perubahan struktur.
+- Jangan menggunakan angka atau tanda hubung dalam nama folder dan berkas.
+- Jangan membuat direktori kosong.
+- Pertahankan berkas dan fungsi lama pada menu yang sudah tersedia.
+- Folder kelompok perantara dari susunan lama tidak digunakan lagi sebagai menu utama.
