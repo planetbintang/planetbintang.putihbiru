@@ -105,7 +105,7 @@ const daftarTampil = () => {
   tampil.forEach(([namaAkar,halaman])=>frag.append(buatKartuKelompok(namaAkar,halaman)));
   kisi.append(frag);
  }
- if($('jumlah_menu'))$('jumlah_menu').textContent=Math.floor(menu.length/10).toLocaleString('id')+' folder menu utama';
+ if($('jumlah_menu'))$('jumlah_menu').textContent=new Set(menu.map(jalur=>jalur.split('/')[1])).size.toLocaleString('id')+' menu utama';
  if($('jumlah_favorit'))$('jumlah_favorit').textContent=favorit.length.toLocaleString('id');
  if($('status_daftar'))$('status_daftar').textContent='Menampilkan '+tampil.length.toLocaleString('id')+' kelompok dari '+semuaKelompok.length.toLocaleString('id')+' menu utama · '+hasil.length.toLocaleString('id')+' halaman cocok';
  if($('tombol_lanjut'))$('tombol_lanjut').hidden=tampil.length>=semuaKelompok.length;
