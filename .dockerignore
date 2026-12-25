@@ -1,0 +1,12 @@
+.git
+**/.git
+**/node_modules
+**/.env
+**/.env.*
+**/.env.penerapan
+**/*.sqlite
+**/*.sqlite-shm
+**/*.sqlite-wal
+**/data
+**/cadangan
+**/*.log
