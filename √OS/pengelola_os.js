@@ -154,21 +154,15 @@ const tutupJendela = () => {
 const muatMenu = async () => {
  status('Memindai seluruh berkas bertitik di dalam √OS…');
  try {
-  const alamatPohon='https://api.github.com/repos/planetbintang/planetbintang.putihbiru/git/trees/io?recursive=1';
-  const jawaban=await fetch(alamatPohon,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-  if(!jawaban.ok)throw new Error('Pohon berkas repositori tidak dapat dibaca ('+jawaban.status+').');
-  const pohon=await jawaban.json();
-  if(!Array.isArray(pohon.tree)||pohon.truncated)throw new Error('Pohon berkas tidak lengkap; gunakan indeks menu cadangan.');
-  const berkas=pohon.tree.filter(item=>{
-   if(item.type!=='blob'||typeof item.path!=='string'||!item.path.startsWith('√OS/'))return false;
-   const nama=item.path.split('/').at(-1);
-   return nama.startsWith('.')&&nama.length>1;
-  }).map(item=>item.path).sort((a,b)=>a.localeCompare(b,'id'));
-  if(!berkas.length)throw new Error('Tidak ditemukan berkas bertitik di dalam √OS.');
+   const jawaban=await fetch(new URL('indeks_berkas.json',pusatPenyimpanan),{cache:'no-store'});
+  if(!jawaban.ok)throw new Error('Indeks berkas √OS tidak dapat dibaca ('+jawaban.status+').');
+  const indeks=await jawaban.json();
+  const berkas=(Array.isArray(indeks.berkas)?indeks.berkas:[]).filter(path=>typeof path==='string'&&path.startsWith('√OS/')&&path.split('/').at(-1).startsWith('.')&&path.endsWith('.html')).sort((a,b)=>a.localeCompare(b,'id'));
+  if(!berkas.length)throw new Error('Tidak ditemukan halaman HTML berawalan titik di dalam √OS.');
   menu=berkas;
   tingkatMenu=[];
   batas=120;judulBagian();daftarTampil();
-  status('√OS terhubung · '+menu.length.toLocaleString('id')+' berkas bertitik ditemukan dan dapat dibuka.');
+  status('√OS terhubung · '+menu.length.toLocaleString('id')+' halaman HTML terindeks; lembar CSS pasangannya dimuat oleh setiap halaman.');
  }catch(e){
   try{
    const jawabanCadangan=await fetch(new URL('DAFTAR_MENU_UTAMA_1500.md',pusatPenyimpanan),{cache:'no-store'});
