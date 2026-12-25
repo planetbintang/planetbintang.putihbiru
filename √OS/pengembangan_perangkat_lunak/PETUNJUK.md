@@ -1,3 +1,3 @@
-# pengembangan perangkat lunak
+# administrasi aksesibilitas
 
-Folder menu utama √OS untuk pengembangan perangkat lunak. Fungsi operasional akan diimplementasikan pada layanan terkait.
+Folder menu utama √OS untuk administrasi aksesibilitas. Fungsi operasional akan diimplementasikan pada layanan terkait.
