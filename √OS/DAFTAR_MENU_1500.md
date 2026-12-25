@@ -4,7 +4,7 @@ Repositori: planetbintang/planetbintang.putihbiru
 Cabang: io
 Jumlah menu utama: 1.500
 Setiap menu utama memiliki sembilan tingkat submenu baku.
-Folder lama yang sebelumnya berdiri sendiri telah ditempatkan sebagai submenu pada menu utama yang sesuai.
+Direktori √OS langsung menaungi 1.500 folder menu utama. Tidak ada 12 folder pengelompokan yang menaungi menu utama tersebut.
 Setiap folder memiliki berkas HTML, CSS, dan PETUNJUK dengan nama yang mengikuti foldernya.
 
 ## Seluruh folder menu dan submenu
