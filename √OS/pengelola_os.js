@@ -147,7 +147,7 @@ const muatMenu = async () => {
   });
   const unik=[...new Set(folder)];
   const utama=unik.filter(jalur=>jalur.split('/').length===2);
-  if(unik.length!==1500||utama.length!==12)throw new Error('Indeks harus memuat 1.500 folder dalam 12 menu utama.');
+  if(unik.length<15000||utama.length!==1500)throw new Error('Indeks harus memuat sekurang-kurangnya 15.000 folder dalam 1.500 menu utama.');
   menu=unik.map(jalur=>{
    const nama=jalur.split('/').pop();
    return jalur+'/.'+nama+'.html';
