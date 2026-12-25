@@ -47,6 +47,11 @@ const buatKartuKelompok = (namaAkar, halaman) => {
  const judul=document.createElement('strong'); judul.className='nama_menu'; judul.textContent=namaTampil(namaAkar);
  const jumlah=document.createElement('small'); jumlah.className='jumlah_tingkat'; jumlah.textContent=halaman.length.toLocaleString('id')+' halaman · folder dan berkas terkait';
  kepala.append(judul,jumlah); kartu.append(kepala);
+ const jalurUtama='√OS/'+namaAkar+'/.'+namaAkar+'.html';
+ const aksiUtama=document.createElement('div');aksiUtama.className='baris_berkas_menu';
+ const bukaUtama=document.createElement('button');bukaUtama.type='button';bukaUtama.className='buka_berkas_menu';bukaUtama.dataset.buka=jalurUtama;bukaUtama.textContent='Buka menu utama · '+namaTampil(namaAkar);
+ const favoritUtama=document.createElement('button');favoritUtama.type='button';favoritUtama.className='favorit_berkas_menu';favoritUtama.dataset.favorit=jalurUtama;favoritUtama.textContent=favorit.includes(jalurUtama)?'★':'☆';favoritUtama.setAttribute('aria-label',favorit.includes(jalurUtama)?'Hapus dari favorit':'Tambahkan ke favorit');favoritUtama.setAttribute('aria-pressed',String(favorit.includes(jalurUtama)));
+ aksiUtama.append(bukaUtama,favoritUtama);kartu.append(aksiUtama);
  const akarPohon={nama:namaAkar,jalur:'√OS/'+namaAkar,anak:new Map(),halaman:null};
  halaman.forEach(jalur=>{
   const bagianJalur=jalur.split('/').slice(2);
