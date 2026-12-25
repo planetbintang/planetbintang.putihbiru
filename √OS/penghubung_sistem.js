@@ -102,4 +102,73 @@
   pasangPanel();
   pasangAlamatBerkas();
   window.addEventListener('pageshow', pasangPanel);
+
+  const basisDataNama = 'planetbintang_os';
+  const tabelNama = 'data_utama';
+  const bukaBasisData = () => new Promise((selesai, gagal) => {
+    if (!('indexedDB' in window)) { gagal(new Error('Penyimpanan lokal tidak didukung.')); return; }
+    const permintaan = indexedDB.open(basisDataNama, 1);
+    permintaan.onupgradeneeded = () => {
+      const db = permintaan.result;
+      if (!db.objectStoreNames.contains(tabelNama)) db.createObjectStore(tabelNama, {keyPath:'id'});
+    };
+    permintaan.onsuccess = () => selesai(permintaan.result);
+    permintaan.onerror = () => gagal(permintaan.error);
+  });
+  const basisDataSiap = bukaBasisData().catch(() => null);
+  const kunciData = nilai => String(nilai || '').trim().replace(/[\\u0000-\\u001f]/g, '').slice(0, 240);
+  const siarkan = (nama, data = {}) => {
+    const peristiwa = {nama, data, waktu:new Date().toISOString()};
+    window.dispatchEvent(new CustomEvent('pb:os', {detail:peristiwa}));
+    if ('BroadcastChannel' in window) {
+      const saluran = new BroadcastChannel('pb_os_siaran');
+      saluran.postMessage(peristiwa);
+      saluran.close();
+    }
+  };
+  const penyimpanan = Object.freeze({
+    async simpan(kunci, nilai) {
+      const id = kunciData(kunci), db = await basisDataSiap;
+      if (!id || !db) throw new Error('Penyimpanan utama tidak tersedia atau kunci tidak sah.');
+      return new Promise((selesai, gagal) => {
+        const tx = db.transaction(tabelNama, 'readwrite');
+        tx.objectStore(tabelNama).put({id, nilai, diubah:new Date().toISOString()});
+        tx.oncomplete = () => { siarkan('data_disimpan', {kunci:id}); selesai(true); };
+        tx.onerror = () => gagal(tx.error || new Error('Penyimpanan gagal.'));
+      });
+    },
+    async baca(kunci) {
+      const id = kunciData(kunci), db = await basisDataSiap;
+      if (!id || !db) return null;
+      return new Promise((selesai, gagal) => {
+        const req = db.transaction(tabelNama).objectStore(tabelNama).get(id);
+        req.onsuccess = () => selesai(req.result ? req.result.nilai : null);
+        req.onerror = () => gagal(req.error);
+      });
+    },
+    async daftar(awalan = '') {
+      const db = await basisDataSiap;
+      if (!db) return [];
+      return new Promise((selesai, gagal) => {
+        const req = db.transaction(tabelNama).objectStore(tabelNama).getAll();
+        req.onsuccess = () => selesai(req.result.filter(x => x.id.startsWith(String(awalan))).sort((a,b) => a.id.localeCompare(b.id, 'id')));
+        req.onerror = () => gagal(req.error);
+      });
+    },
+    async hapus(kunci) {
+      const id = kunciData(kunci), db = await basisDataSiap;
+      if (!id || !db) throw new Error('Penyimpanan utama tidak tersedia.');
+      return new Promise((selesai, gagal) => {
+        const tx = db.transaction(tabelNama, 'readwrite');
+        tx.objectStore(tabelNama).delete(id);
+        tx.oncomplete = () => { siarkan('data_dihapus', {kunci:id}); selesai(true); };
+        tx.onerror = () => gagal(tx.error || new Error('Penghapusan gagal.'));
+      });
+    },
+    async status() {
+      const db = await basisDataSiap;
+      return {nama:'PlanetBintang √OS', status:db ? 'siap' : 'tidak_tersedia', penyimpanan:'IndexedDB', lingkungan:'peramban', daring:navigator.onLine, waktu:new Date().toISOString()};
+    }
+  });
+  window.PBOS = Object.freeze({versi:'1.0.0', akar:new URL('./', location.href).href, penyimpanan, siarkan});
 })();
