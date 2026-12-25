@@ -12,6 +12,12 @@
 - Pengelola antarmuka √OS menggunakan direktori tempat berkas pengelola berada sebagai akar relatif penyimpanan (`./`).
 - Berkas halaman, gaya tampilan, petunjuk, dan seluruh subfolder menu tetap berada dalam pohon direktori √OS.
 
+## Pusat penyimpanan utama
+
+Direktori `√OS/` pada akar repositori merupakan pusat penyimpanan utama untuk seluruh 1.500 folder menu. Setiap folder menu utama ditempatkan langsung di dalam `√OS/`, bukan di direktori luar atau repositori lain. Sembilan tingkat submenu tetap berada di dalam folder menu induknya. Indeks `DAFTAR_MENU_UTAMA_1500.md` menjadi sumber nama dan urutan menu, sedangkan `pengelola_os.js` menggunakan lokasi direktori `√OS/` sebagai akar pembacaan indeks dan pembentukan alamat halaman.
+
+Pemeriksaan pohon Git pada cabang `io` menunjukkan tepat 1.500 direktori tingkat pertama di dalam `√OS/`. Berkas sistem inti tetap berada di akar `√OS/` bersama folder-folder tersebut.
+
 ## Tujuan
 
 - Menjadi pusat penyimpanan dan pengelolaan seluruh menu √OS.
