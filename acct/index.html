@@ -1,3 +1,26 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>acct · Sistem Akun √PB</title></head>
-<body><main><h1>acct · Sistem Akun</h1><p>Direktori tingkat repositori yang sejajar dengan √PB. Pengelolaan identitas, organisasi, akun, peran, autentikasi, otorisasi, dan jejak perubahan.</p><p><a href="../√PB/acct/identitas_inti.json">Buka definisi inti acct</a></p><p><a href="../√PB/index.html">Kembali ke pusat √PB</a></p></main></body></html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>ACCT · Sistem Akun · PLANETBINTANG</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#183653;background:#f3f7fc}*{box-sizing:border-box}body{margin:0;padding:24px;background:#f3f7fc}main{width:min(920px,100%);margin:24px auto;padding:clamp(20px,4vw,38px);border:1px solid #dce6f2;border-radius:12px;background:#fff}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid #e3ebf4}.merek{display:flex;align-items:center;gap:10px;color:#1558a6;text-decoration:none;font-weight:800}.logo{display:grid;place-items:center;width:38px;height:38px;border:1px solid #bfd5ed;border-radius:8px;background:#edf5ff;font-size:22px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}nav a,.tautan{display:inline-flex;padding:9px 12px;border:1px solid #cbdced;border-radius:7px;background:#f5f9ff;color:#1558a6;text-decoration:none;font-size:12px;font-weight:700}h1{margin:26px 0 8px;color:#153f70;font-size:clamp(24px,4vw,32px)}p{color:#667c95;line-height:1.65}.daftar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}.item{padding:14px;border:1px solid #dce6f2;border-radius:8px;background:#fbfdff;font-size:13px}.status{padding:13px;border-radius:8px;background:#edf5ff;color:#1558a6;font-size:12px}.tautan_inti{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}@media(max-width:520px){body{padding:10px}main{margin:8px auto;padding:17px}.daftar{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<header><a class="merek" href="../√OS/"><span class="logo">√</span><span>PLANETBINTANG<br><small>√OS · PUSAT SISTEM</small></span></a><span id="status_koneksi">Memeriksa sistem…</span></header>
+<nav aria-label="Navigasi sistem"><a href="../√OS/">Menu √OS</a><a href="../acct/">ACCT</a><a href="../sys/">SYS</a><a href="../storage/">STORAGE</a><a href="../">Beranda PlanetBintang</a></nav>
+<h1>ACCT · Sistem Akun</h1>
+<p>Pengelolaan identitas organisasi, akun pengguna, peran, hak akses, autentikasi, otorisasi, dan jejak perubahan.</p>
+<section class="daftar"><div class="item">√ Identitas organisasi dan pengguna</div><div class="item">√ Peran serta hak akses minimum</div><div class="item">√ Autentikasi dan otorisasi</div><div class="item">√ Pencatatan perubahan dan audit</div></section>
+<div class="status" id="status_konfigurasi">Konfigurasi sistem sedang diperiksa.</div>
+<div class="tautan_inti"><a class="tautan" href="../%E2%88%9APB/acct/identitas_inti.json" target="_blank" rel="noopener noreferrer">Buka definisi inti</a><a class="tautan" href="../√OS/">Kembali ke √OS</a></div>
+</main>
+<script>
+(async()=>{const tujuan=document.getElementById('status_konfigurasi');const koneksi=document.getElementById('status_koneksi');try{const jawaban=await fetch('konfigurasi.json',{cache:'no-store'});if(!jawaban.ok)throw new Error('HTTP '+jawaban.status);const data=await jawaban.json();tujuan.textContent='Konfigurasi '+(data.nama||'acct')+' berhasil dibaca dari direktori sistem.';koneksi.textContent='Sistem terhubung'}catch(galat){tujuan.textContent='Halaman tersedia. Pembacaan konfigurasi gagal: '+galat.message;koneksi.textContent='Perlu pemeriksaan'}})();
+</script>
+</body>
+</html>
