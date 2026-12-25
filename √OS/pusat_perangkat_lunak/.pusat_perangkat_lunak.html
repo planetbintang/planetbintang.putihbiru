@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlanetBintang √OS</title>
+<meta name="description" content="Antarmuka menu PlanetBintang √OS">
+<meta name="theme-color" content="#1558a6">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<header class="kepala">
+<a href="https://planetbintang.github.io/planetbintang.putihbiru/√OS/">PLANETBINTANG √OS</a>
+<nav>
+<a href="https://planetbintang.github.io/planetbintang.putihbiru/√OS/">Beranda</a>
+<a href="https://planetbintang.github.io/planetbintang.putihbiru/√OS/DAFTAR_MENU_UTAMA_1500.md">Daftar menu</a>
+<a href="https://planetbintang.github.io/planetbintang.putihbiru/√OS/./√/">Direktori √</a>
+</nav>
+</header>
+<main>
+<section class="pengenal">
+<p id="jalur">SISTEM OPERASI / MENU</p>
+<h1 id="judul">Memuat menu</h1>
+<p id="uraian">Ruang kerja menu PlanetBintang √OS.</p>
+<p id="status">Menyiapkan indeks menu…</p>
+</section>
+<section class="panel">
+<h2>Fungsi ruang menu</h2>
+<p>Halaman ini menampilkan fungsi dan navigasi berdasarkan direktori aktif.</p>
+<ul>
+<li>Identitas menu dibaca dari nama berkas.</li>
+<li>Lokasi menu mengikuti jalur direktori.</li>
+<li>Daftar menu utama bersumber dari manifest.</li>
+<li>Sembilan tingkat submenu ditampilkan sesuai struktur.</li>
+<li>Setiap direktori memiliki berkas HTML dan CSS.</li>
+</ul>
+</section>
+<section class="panel">
+<h2>Daftar seluruh folder dan berkas</h2>
+<label for="cari">Cari menu atau berkas</label>
+<input id="cari" type="search" placeholder="Ketik nama menu atau berkas">
+<p id="jumlah">Memuat daftar…</p>
+<ul id="daftar" class="daftar"></ul>
+</section>
+<section class="panel">
+<h2>Alamat sistem</h2>
+<p><a href="https://planetbintang.github.io/planetbintang.putihbiru/√OS/./√/">https://planetbintang.github.io/planetbintang.putihbiru/√OS/./√/</a></p>
+<p><a href="https://planetbintang.github.io/planetbintang.putihbiru/√OS/">Akar √OS</a></p>
+</section>
+<section class="panel">
+<h2>Kendali halaman</h2>
+<button id="muat" type="button">Muat ulang daftar</button>
+<button id="atas" type="button">Kembali ke atas</button>
+</section>
+</main>
+<footer>PLANETBINTANG √OS · Antarmuka berbahasa Indonesia</footer>
+<script>
+const MANIFEST="https://planetbintang.github.io/planetbintang.putihbiru/√OS/DAFTAR_MENU_UTAMA_1500.md";
+const namaBerkas=decodeURIComponent(location.pathname.split("/").pop()||"");
+const namaMenu=namaBerkas.startsWith(".")?namaBerkas.slice(1).replace(/\.html$/,""):"direktori";
+const judul=namaMenu.replaceAll("_"," ");
+document.title=`${judul} | PlanetBintang √OS`;
+document.getElementById("judul").textContent=judul;
+document.getElementById("jalur").textContent=location.pathname;
+document.getElementById("uraian").textContent=`Ruang kerja ${judul} pada PlanetBintang √OS.`;
+document.querySelector("link[rel=stylesheet]").href=location.pathname.replace(/\.html$/, ".css");
+const daftar=document.getElementById("daftar");
+const kolom=document.getElementById("cari");
+let semua=[];
+function tautan(jalur){return "https://planetbintang.github.io/planetbintang.putihbiru/√OS/"+jalur.replace(/^√OS\//,"").split("/").map(encodeURIComponent).join("/");}
+function render(kata=""){
+ daftar.replaceChildren();
+ const hasil=semua.filter(x=>x.toLocaleLowerCase("id").includes(kata.toLocaleLowerCase("id")));
+ const fragmen=document.createDocumentFragment();
+ for(const jalur of hasil.slice(0,3000)){
+  const item=document.createElement("li");
+  const link=document.createElement("a");
+  link.href=tautan(jalur);
+  link.textContent=jalur;
+  item.append(link);
+  fragmen.append(item);
+ }
+ daftar.append(fragmen);
+ document.getElementById("jumlah").textContent=`${hasil.length} berkas ditemukan; maksimal 3.000 tautan ditampilkan.`;
+}
+async function muatManifest(){
+ document.getElementById("status").textContent="Menghubungkan manifest…";
+ try{
+  const jawaban=await fetch(MANIFEST,{cache:"no-store"});
+  if(!jawaban.ok)throw new Error(`HTTP ${jawaban.status}`);
+  const isi=await jawaban.text();
+  const nama=[...isi.matchAll(/^\d+\.\s+`([^`]+)`/gm)].map(x=>x[1]);
+  const utama=nama.slice(0,1500);
+  const tingkat=nama.slice(1500,1509);
+  semua=[];
+  for(const akar of utama){
+   for(let i=0;i<=9;i++){
+    const anak=i===0?[]:tingkat.slice(0,i);
+    const menu=i===0?akar:tingkat[i-1];
+    const folder=`√OS/${[akar,...anak].join("/")}`;
