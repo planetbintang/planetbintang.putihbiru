@@ -12,7 +12,7 @@ const aman = nilai => String(nilai??'').replace(/[<>]/g,'');
 const namaBerkas = jalur => String(jalur).split('/').pop().replace(/^\./,'').replace(/\.html$/i,'');
 const namaTampil = jalur => namaBerkas(jalur).replaceAll('_',' ').replace(/\b\p{L}/gu,h=>h.toLocaleUpperCase('id'));
 const kelompok = jalur => String(jalur).split('/')[1]?.split('_')[0]||'lainnya';
-const urlMenu = jalur => akar+String(jalur).split('/').map(encodeURIComponent).join('/');
+const urlMenu = jalur => akar+String(jalur).replace(/^√OS\//,'').split('/').map(encodeURIComponent).join('/');
 const status = teks => { if($('status_daftar'))$('status_daftar').textContent=teks; if($('status_sistem'))$('status_sistem').textContent=teks; };
 const simpanRiwayat = jalur => {
  riwayat=[jalur,...riwayat.filter(x=>x!==jalur)].slice(0,100);
