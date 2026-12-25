@@ -1,7 +1,8 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const pusatPenyimpanan = './';
+const alamatPengelola = document.currentScript?.src || new URL('pengelola_os.js', location.href).href;
+const pusatPenyimpanan = new URL('./', alamatPengelola).href;
 const akar = pusatPenyimpanan;
 const kunci = {favorit:'pb_os_favorit',riwayat:'pb_os_riwayat',ringkas:'pb_os_ringkas',tema:'pb_os_tema'};
 const baca = (nome, inicial) => { try { const valor=localStorage.getItem(kunci[nome]); return valor===null?inicial:JSON.parse(valor); } catch { return inicial; } };
@@ -122,7 +123,7 @@ const tutupJendela = () => {
 const muatMenu = async () => {
  status('Menghubungkan 1.500 menu utama dan seluruh tingkat submenu √OS…');
  try {
-  const jawaban=await fetch(pusatPenyimpanan+'DAFTAR_MENU_UTAMA_1500.md',{cache:'no-store'});
+  const jawaban=await fetch(new URL('DAFTAR_MENU_UTAMA_1500.md',pusatPenyimpanan),{cache:'no-store'});
   if(!jawaban.ok)throw new Error('Indeks 1.500 menu utama tidak dapat dimuat ('+jawaban.status+').');
   const isi=await jawaban.text();
   const bagianUtama=isi.split('## Sembilan tingkat submenu')[0]||'';
