@@ -42,9 +42,10 @@ def daftar_tugas():
         (folder / "daftar_100_pembangunan.md").read_text(encoding="utf-8"),
         (folder / "daftar_100_pembangunan_lanjutan.md").read_text(encoding="utf-8"),
         (folder / "daftar_100_pembangunan_tahap_ketiga.md").read_text(encoding="utf-8"),
+        (folder / "daftar_100_pembangunan_tahap_keempat.md").read_text(encoding="utf-8"),
     ]
     kelompok = [re.findall(r"^(\d+)\. (.+)$", bagian, flags=re.MULTILINE) for bagian in teks]
-    rentang = [range(1, 101), range(101, 201), range(201, 301)]
+    rentang = [range(1, 101), range(101, 201), range(201, 301), range(301, 401)]
     for indeks, hasil in enumerate(kelompok):
         nomor = [int(nilai) for nilai, _ in hasil]
         if nomor != list(rentang[indeks]):
