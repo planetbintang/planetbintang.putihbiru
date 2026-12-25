@@ -49,6 +49,64 @@ app.post(API+"/pembangunan/pemindaian",auth,role("pemilik","administrator"),(q,s
 app.get(API+"/pembangunan",auth,role("pemilik","administrator"),(q,s)=>s.json({pekerjaan:db.prepare("SELECT * FROM pekerjaan ORDER BY dibuat_pada DESC LIMIT 100").all()}));
 app.get(API+"/pembangunan/:id",auth,role("pemilik","administrator"),(q,s)=>{const p=db.prepare("SELECT * FROM pekerjaan WHERE id=?").get(q.params.id);p?s.json({pekerjaan:p}):s.status(404).json({pesan:"Pekerjaan tidak ditemukan."})});
 app.post(API+"/pembangunan/:id/hentikan",auth,role("pemilik","administrator"),(q,s)=>{const p=db.prepare("SELECT * FROM pekerjaan WHERE id=?").get(q.params.id);if(!p)return s.status(404).json({pesan:"Pekerjaan tidak ditemukan."});if(["selesai","gagal","dihentikan"].includes(p.status))return s.status(409).json({pesan:"Pekerjaan sudah berakhir."});dibatalkan.add(p.id);db.prepare("UPDATE pekerjaan SET status='dihentikan',selesai_pada=CURRENT_TIMESTAMP WHERE id=?").run(p.id);audit(q,"pekerjaan_dihentikan",{id:p.id});s.json({id:p.id,status:"dihentikan"})});
+
+/* Penyimpanan data umum milik pengguna: seluruh operasi dibatasi oleh identitas sesi. */
+const koleksiSah=x=>/^[a-zA-Z][a-zA-Z0-9_]{1,63}$/.test(String(x||""));
+const dataSah=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).every(k=>!["__proto__","prototype","constructor"].includes(k));
+const bacaData=x=>{try{return JSON.parse(x)}catch{return {}}};
+const ukuranData=x=>Buffer.byteLength(JSON.stringify(x),"utf8");
+app.get(API+"/data",auth,(q,s)=>{
+  const koleksi=String(q.query.koleksi||"");
+  if(!koleksiSah(koleksi))return s.status(400).json({pesan:"Nama koleksi tidak sah."});
+  const batas=Math.min(200,Math.max(1,Number(q.query.batas)||50));
+  const daftar=db.prepare("SELECT id,koleksi,data,versi,dibuat_pada,diperbarui_pada FROM data_pengguna WHERE pengguna_id=? AND koleksi=? ORDER BY diperbarui_pada DESC LIMIT ?").all(q.user.id,koleksi,batas);
+  s.json({data:daftar.map(x=>({...x,data:bacaData(x.data)}))});
+});
+app.post(API+"/data",auth,(q,s)=>{
+  const koleksi=String(q.body.koleksi||""),isi=q.body.data;
+  if(!koleksiSah(koleksi)||!dataSah(isi))return s.status(400).json({pesan:"Koleksi atau bentuk data tidak sah."});
+  if(ukuranData(isi)>65536)return s.status(413).json({pesan:"Satu catatan dibatasi 64 KB."});
+  const id=crypto.randomUUID();
+  db.prepare("INSERT INTO data_pengguna(id,pengguna_id,koleksi,data) VALUES(?,?,?,?)").run(id,q.user.id,koleksi,JSON.stringify(isi));
+  audit(q,"data_dibuat",{id,koleksi});
+  s.status(201).json({id,koleksi,data:isi,versi:1,tersimpan:true});
+});
+app.get(API+"/data/:id",auth,(q,s)=>{
+  const x=db.prepare("SELECT id,koleksi,data,versi,dibuat_pada,diperbarui_pada FROM data_pengguna WHERE id=? AND pengguna_id=?").get(q.params.id,q.user.id);
+  if(!x)return s.status(404).json({pesan:"Data tidak ditemukan."});
+  s.json({...x,data:bacaData(x.data)});
+});
+app.put(API+"/data/:id",auth,(q,s)=>{
+  const isi=q.body.data;
+  if(!dataSah(isi))return s.status(400).json({pesan:"Data pengganti harus berupa objek."});
+  if(ukuranData(isi)>65536)return s.status(413).json({pesan:"Satu catatan dibatasi 64 KB."});
+  const x=db.prepare("SELECT koleksi,versi FROM data_pengguna WHERE id=? AND pengguna_id=?").get(q.params.id,q.user.id);
+  if(!x)return s.status(404).json({pesan:"Data tidak ditemukan."});
+  if(q.body.versi!==undefined&&Number(q.body.versi)!==x.versi)return s.status(409).json({pesan:"Data telah berubah. Muat ulang sebelum menyimpan."});
+  db.prepare("UPDATE data_pengguna SET data=?,versi=versi+1,diperbarui_pada=CURRENT_TIMESTAMP WHERE id=? AND pengguna_id=?").run(JSON.stringify(isi),q.params.id,q.user.id);
+  audit(q,"data_diganti",{id:q.params.id,koleksi:x.koleksi});
+  s.json({id:q.params.id,koleksi:x.koleksi,data:isi,versi:x.versi+1,tersimpan:true});
+});
+app.patch(API+"/data/:id",auth,(q,s)=>{
+  const perubahan=q.body.data;
+  if(!dataSah(perubahan))return s.status(400).json({pesan:"Perubahan harus berupa objek."});
+  const x=db.prepare("SELECT koleksi,data,versi FROM data_pengguna WHERE id=? AND pengguna_id=?").get(q.params.id,q.user.id);
+  if(!x)return s.status(404).json({pesan:"Data tidak ditemukan."});
+  if(q.body.versi!==undefined&&Number(q.body.versi)!==x.versi)return s.status(409).json({pesan:"Data telah berubah. Muat ulang sebelum menyimpan."});
+  const gabungan={...bacaData(x.data),...perubahan};
+  if(ukuranData(gabungan)>65536)return s.status(413).json({pesan:"Satu catatan dibatasi 64 KB."});
+  db.prepare("UPDATE data_pengguna SET data=?,versi=versi+1,diperbarui_pada=CURRENT_TIMESTAMP WHERE id=? AND pengguna_id=?").run(JSON.stringify(gabungan),q.params.id,q.user.id);
+  audit(q,"data_diperbarui",{id:q.params.id,koleksi:x.koleksi});
+  s.json({id:q.params.id,koleksi:x.koleksi,data:gabungan,versi:x.versi+1,tersimpan:true});
+});
+app.delete(API+"/data/:id",auth,(q,s)=>{
+  const x=db.prepare("SELECT koleksi FROM data_pengguna WHERE id=? AND pengguna_id=?").get(q.params.id,q.user.id);
+  if(!x)return s.status(404).json({pesan:"Data tidak ditemukan."});
+  db.prepare("DELETE FROM data_pengguna WHERE id=? AND pengguna_id=?").run(q.params.id,q.user.id);
+  audit(q,"data_dihapus",{id:q.params.id,koleksi:x.koleksi});
+  s.json({id:q.params.id,dihapus:true});
+});
+
 const ownerEmail=env("REIC_PEMILIK_EMAIL").trim().toLowerCase(),ownerPw=env("REIC_PEMILIK_KATA_SANDI");
 if((ownerEmail&&!ownerPw)||(!ownerEmail&&ownerPw)){console.error("REIC_PEMILIK_EMAIL dan REIC_PEMILIK_KATA_SANDI harus diatur bersama.");process.exit(1)}
 if(ownerEmail&&(!emailOK(ownerEmail)||ownerPw.length<12||ownerPw.length>256)){console.error("Konfigurasi akun pemilik tidak sah; periksa email dan kata sandi 12 sampai 256 karakter.");process.exit(1)}
