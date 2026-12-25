@@ -138,24 +138,34 @@ const tutupJendela = () => {
  document.body.classList.remove('jendela_terbuka');
 };
 const muatMenu = async () => {
- status('Menghubungkan susunan menu utama dan seluruh submenu √OS…');
+ status('Menghubungkan 1.500 menu utama dan seluruh tingkat submenu √OS…');
  try {
   const jawaban=await fetch(akar+'DAFTAR_MENU_UTAMA_1500.md',{cache:'no-store'});
   if(!jawaban.ok)throw new Error('Indeks 1.500 menu utama tidak dapat dimuat ('+jawaban.status+').');
   const isi=await jawaban.text();
-  const awalMenu=isi.indexOf('## Menu utama');
-  const akhirMenu=isi.indexOf('## Sembilan tingkat submenu',awalMenu);
-  if(awalMenu<0||akhirMenu<0)throw new Error('Bagian daftar menu utama tidak ditemukan.');
-  const bagianMenu=isi.slice(awalMenu,akhirMenu);
-  const utama=bagianMenu.split('\n').flatMap(baris=>{
+  const utama=isi.split('\n').flatMap(baris=>{
+   const cocok=baris.match(/^\s*\d+\.\s+`([a-z0-9_]+)`\s*$/);
+   return cocok?[cocok[1]]:[];
+  });
+  const bagianSubmenu=isi.split('## Sembilan tingkat submenu')[1]||'';
+  const submenu=bagianSubmenu.split('\n').flatMap(baris=>{
    const cocok=baris.match(/^\s*\d+\.\s+`([a-z0-9_]+)`\s*$/);
    return cocok?[cocok[1]]:[];
   });
   const unik=[...new Set(utama)];
   if(unik.length!==1500)throw new Error('Indeks harus memuat tepat 1.500 nama menu utama yang unik.');
-  menu=unik.map(nama=>'√OS/'+nama+'/.'+nama+'.html');
+  if(submenu.length!==9||new Set(submenu).size!==9)throw new Error('Indeks harus memuat tepat sembilan nama tingkat submenu yang unik.');
+  menu=unik.flatMap(nama=>{
+   const halaman=['√OS/'+nama+'/.'+nama+'.html'];
+   let jalur='√OS/'+nama;
+   submenu.forEach(turunan=>{
+    jalur+='/'+turunan;
+    halaman.push(jalur+'/.'+turunan+'.html');
+   });
+   return halaman;
+  });
   batas=120; judulBagian(); daftarTampil();
-  status('√OS terhubung · '+menu.length.toLocaleString('id')+' menu utama mandiri · submenu berada di dalam folder masing-masing');
+  status('√OS terhubung · 1.500 menu utama · 13.500 submenu bertingkat · 15.000 halaman menu');
  }catch(e){
   status(aman(e.message));
   const kisi=$('kisi_menu');
