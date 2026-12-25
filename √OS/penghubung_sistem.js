@@ -68,7 +68,7 @@
     tombol.type = 'button';
     tombol.addEventListener('click', () => {
       const nilai = masukan.value.trim().replace(/^\/+/, '');
-      if (!nilai.startsWith('√OS/') || !/(^|\/)\.[^/]+\.html?$/i.test(nilai)) {
+      if (!nilai.startsWith('√OS/') || !/(^|\/)\.[^/]+\.(?:html?|css)$/i.test(nilai)) {
         masukan.setCustomValidity('Masukkan jalur berkas HTML yang diawali titik di dalam √OS.');
         masukan.reportValidity();
         return;
@@ -87,7 +87,7 @@
       try {
         const alamat = new URL(bingkai.src);
         const jalur = decodeURIComponent(alamat.pathname.replace(/^\//, ''));
-        if (!jalur.startsWith('√OS/') || !/(^|\/)\.[^/]+\.html?$/i.test(jalur)) return;
+        if (!jalur.startsWith('√OS/') || !/(^|\/)\.[^/]+\.(?:html?|css)$/i.test(jalur)) return;
         const bilah = bingkai.contentDocument?.getElementById('pb_os_bilah_navigasi');
         if (!bilah || bilah.querySelector('[data-pb-alamat-titik]')) return;
         const tautan = document.createElement('a');
