@@ -133,25 +133,21 @@ const tutupJendela = () => {
  document.body.classList.remove('jendela_terbuka');
 };
 const muatMenu = async () => {
- status('Menghubungkan seluruh direktori dan halaman √OS…');
+ status('Menghubungkan susunan menu utama dan seluruh submenu √OS…');
  try {
-  const jawaban=await fetch(akar+'DAFTAR_MENU_UTAMA_1500.md',{cache:'no-store'});
-  if(!jawaban.ok)throw new Error('Indeks menu tidak dapat dimuat ('+jawaban.status+').');
+  const jawaban=await fetch(akar+'DAFTAR_MENU_1500.md',{cache:'no-store'});
+  if(!jawaban.ok)throw new Error('Indeks hierarki menu tidak dapat dimuat ('+jawaban.status+').');
   const isi=await jawaban.text();
-  const nama=[...isi.matchAll(/^\d+\.\s+`([^`]+)`/gm)].map(x=>x[1]);
-  const utama=nama.slice(0,1500), tingkat=nama.slice(1500,1509);
-  if(utama.length!==1500||tingkat.length!==9)throw new Error('Manifest tidak memuat 1.500 menu dan sembilan tingkat submenu secara lengkap.');
-  menu=[];
-  utama.forEach(akarMenu=>{
-   let folder=akarMenu;
-   for(let tingkatMenu=0;tingkatMenu<=9;tingkatMenu++){
-    const namaHalaman=tingkatMenu===0?akarMenu:tingkat[tingkatMenu-1];
-    menu.push(folder+'/.'+namaHalaman+'.html');
-    if(tingkatMenu<9)folder+='/'+tingkat[tingkatMenu];
-   }
+  const folder=[...isi.matchAll(/^\\d+\\. `(√OS\\/[^\`]+)` — tingkat \\d+$/gm)].map(x=>x[1]);
+  const unik=[...new Set(folder)];
+  const utama=unik.filter(jalur=>jalur.split('/').length===2);
+  if(unik.length!==1500||utama.length!==12)throw new Error('Indeks harus memuat 1.500 folder dalam 12 menu utama.');
+  menu=unik.map(jalur=>{
+   const nama=jalur.split('/').pop();
+   return jalur+'/.'+nama+'.html';
   });
   batas=120; judulBagian(); daftarTampil();
-  status('√OS terhubung · '+utama.length.toLocaleString('id')+' menu utama · '+menu.length.toLocaleString('id')+' halaman HTML');
+  status('√OS terhubung · '+utama.length.toLocaleString('id')+' menu utama · '+(menu.length-utama.length).toLocaleString('id')+' submenu · '+menu.length.toLocaleString('id')+' halaman');
  }catch(e){
   status(aman(e.message));
   const kisi=$('kisi_menu');
