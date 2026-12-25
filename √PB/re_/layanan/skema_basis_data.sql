@@ -8,3 +8,14 @@ CREATE TABLE IF NOT EXISTS pekerjaan(id TEXT PRIMARY KEY,pengguna_id INTEGER NOT
 CREATE INDEX IF NOT EXISTS indeks_pekerjaan_status ON pekerjaan(status,dibuat_pada);
 CREATE TABLE IF NOT EXISTS sesi(id TEXT PRIMARY KEY,pengguna_id INTEGER NOT NULL REFERENCES pengguna(id),kadaluarsa INTEGER NOT NULL,dicabut INTEGER NOT NULL DEFAULT 0,dibuat_pada TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS indeks_sesi_pengguna ON sesi(pengguna_id,kadaluarsa);
+
+CREATE TABLE IF NOT EXISTS data_pengguna(
+ id TEXT PRIMARY KEY,
+ pengguna_id INTEGER NOT NULL REFERENCES pengguna(id) ON DELETE CASCADE,
+ koleksi TEXT NOT NULL,
+ data TEXT NOT NULL CHECK(json_valid(data)),
+ versi INTEGER NOT NULL DEFAULT 1,
+ dibuat_pada TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ diperbarui_pada TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS indeks_data_pengguna_koleksi ON data_pengguna(pengguna_id,koleksi,diperbarui_pada);
