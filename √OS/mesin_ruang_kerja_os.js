@@ -6,7 +6,7 @@ const gaya='.pb_ruang_os{margin:18px auto 22px;width:min(1160px,calc(100% - 24px
 window.PBOSBangunRuangKerja=(d)=>{
  if(!d||!d.body||d.getElementById('pb_ruang_os'))return;
  const w=d.defaultView,jalur=decodeURIComponent(w.location.pathname).replace(/^\/+/,'');
- const akarSitus=new URL('../'.repeat(w.location.pathname.split('/').filter(Boolean).length),w.location.href);
+ const jalurDekode=decodeURIComponent(w.location.pathname),posisiOs=jalurDekode.indexOf('/√OS/'),akarSitus=new URL(posisiOs>=0?jalurDekode.slice(0,posisiOs+1):'/',w.location.origin);
  const nama=(jalur.split('/').pop()||'Sistem').replace(/^\./,'').replace(/\.html?$/i,'').replaceAll('_',' ');
  const judul=nama.replace(/\b\p{L}/gu,x=>x.toLocaleUpperCase('id')),k='pb_os_ruang:'+jalur;
  const konten=baca(w,k+':konten',[]),tugas=baca(w,k+':tugas',[]),log=baca(w,k+':log',[]);
