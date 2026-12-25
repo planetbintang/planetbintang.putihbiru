@@ -35,55 +35,53 @@ const buatKartu = jalur => {
  bintang.setAttribute('aria-pressed',String(favorit.includes(jalur)));
  kartu.append(buka,bintang); return kartu;
 };
-const buatKartuKelompok = (namaAkar, halaman) => {
- const kartu=document.createElement('article'); kartu.className='kartu_menu kartu_kelompok';
- const gayaId='gaya_hierarki_direktori_os';
- if(!document.getElementById(gayaId)){
-  const gaya=document.createElement('style');gaya.id=gayaId;
-  gaya.textContent='.pohon_menu{display:grid;gap:7px;margin-top:12px}.simpul_menu{min-width:0;border:1px solid #d7e4f2;border-radius:9px;background:#fff}.simpul_menu>summary{display:flex;align-items:center;gap:9px;padding:10px 12px;color:#174d86;font-weight:700;cursor:pointer;list-style:none}.simpul_menu>summary::-webkit-details-marker{display:none}.simpul_menu>summary:before{content:"▸";color:#4b78a8}.simpul_menu[open]>summary:before{content:"▾"}.simpul_menu .isi_simpul{display:grid;gap:7px;padding:0 10px 10px 22px}.baris_berkas_menu{display:flex;align-items:center;gap:8px;min-width:0}.buka_berkas_menu{flex:1;min-width:0;text-align:left;padding:9px 11px;border:1px solid #e1eaf4;border-radius:7px;background:#f7faff;color:#174d86;font:600 13px Arial,sans-serif;cursor:pointer;overflow-wrap:anywhere}.buka_berkas_menu:hover{background:#eaf3ff;border-color:#aac9e9}.favorit_berkas_menu{width:34px;min-width:34px;height:34px;border:1px solid #d7e4f2;border-radius:7px;background:#fff;color:#1558a6;cursor:pointer}.jalur_simpul_menu{display:block;padding:0 12px 8px;color:#6b819b;font-size:11px;overflow-wrap:anywhere}';
-  document.head.append(gaya);
- }
- const kepala=document.createElement('div'); kepala.className='kepala_kelompok';
- const judul=document.createElement('strong'); judul.className='nama_menu'; judul.textContent=namaTampil(namaAkar);
- const jumlah=document.createElement('small'); jumlah.className='jumlah_tingkat'; jumlah.textContent=halaman.length.toLocaleString('id')+' halaman · folder dan berkas terkait';
- kepala.append(judul,jumlah); kartu.append(kepala);
- const jalurUtama='√OS/'+namaAkar+'/.'+namaAkar+'.html';
- const aksiUtama=document.createElement('div');aksiUtama.className='baris_berkas_menu';
- const bukaUtama=document.createElement('button');bukaUtama.type='button';bukaUtama.className='buka_berkas_menu';bukaUtama.dataset.buka=jalurUtama;bukaUtama.textContent='Buka menu utama · '+namaTampil(namaAkar);
- const favoritUtama=document.createElement('button');favoritUtama.type='button';favoritUtama.className='favorit_berkas_menu';favoritUtama.dataset.favorit=jalurUtama;favoritUtama.textContent=favorit.includes(jalurUtama)?'★':'☆';favoritUtama.setAttribute('aria-label',favorit.includes(jalurUtama)?'Hapus dari favorit':'Tambahkan ke favorit');favoritUtama.setAttribute('aria-pressed',String(favorit.includes(jalurUtama)));
- aksiUtama.append(bukaUtama,favoritUtama);kartu.append(aksiUtama);
- const akarPohon={nama:namaAkar,jalur:'√OS/'+namaAkar,anak:new Map(),halaman:null};
- halaman.forEach(jalur=>{
-  const bagianJalur=jalur.split('/').slice(2);
-  const namaFile=bagianJalur.pop()||'';
-  const namaFolder=namaFile.replace(/^\./,'').replace(/\.html$/i,'');
-  let simpul=akarPohon;
-  bagianJalur.forEach((nama,index)=>{
-   if(!simpul.anak.has(nama))simpul.anak.set(nama,{nama,jalur:'√OS/'+namaAkar+'/'+bagianJalur.slice(0,index+1).join('/'),anak:new Map(),halaman:null});
-   simpul=simpul.anak.get(nama);
+const alamatApiFolder = jalur => 'https://api.github.com/repos/planetbintang/planetbintang.putihbiru/contents/'+jalur.split('/').map(encodeURIComponent).join('/')+'?ref=io';
+const namaDariJalur = jalur => jalur.split('/').pop();
+const buatTombolBerkas = (jalur,nama) => {
+ const baris=document.createElement('div');baris.className='baris_berkas_menu';
+ const buka=document.createElement('button');buka.type='button';buka.className='buka_berkas_menu';buka.dataset.buka=jalur+'/.'+nama+'.html';buka.textContent='Buka · '+namaTampil(nama);
+ const bintang=document.createElement('button');bintang.type='button';bintang.className='favorit_berkas_menu';bintang.dataset.favorit=jalur+'/.'+nama+'.html';bintang.textContent=favorit.includes(bintang.dataset.favorit)?'★':'☆';bintang.setAttribute('aria-label',favorit.includes(bintang.dataset.favorit)?'Hapus dari favorit':'Tambahkan ke favorit');bintang.setAttribute('aria-pressed',String(favorit.includes(bintang.dataset.favorit)));
+ baris.append(buka,bintang);return baris;
+};
+const isiSubmenu = async (jalur,wadah) => {
+ if(wadah.dataset.dimuat==='ya')return;
+ wadah.dataset.dimuat='memuat';
+ const statusLama=document.createElement('small');statusLama.className='jalur_simpul_menu';statusLama.textContent='Memuat submenu…';wadah.replaceChildren(statusLama);
+ try{
+  const jawaban=await fetch(alamatApiFolder(jalur),{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+  if(!jawaban.ok)throw new Error('Daftar folder tidak tersedia ('+jawaban.status+').');
+  const daftar=await jawaban.json();
+  const anak=daftar.filter(x=>x.type==='dir').sort((x,y)=>x.name.localeCompare(y.name,'id'));
+  wadah.replaceChildren();
+  if(!anak.length){const kosong=document.createElement('small');kosong.className='jalur_simpul_menu';kosong.textContent='Belum ada folder submenu.';wadah.append(kosong);}
+  anak.forEach(item=>{
+   const jalurAnak=jalur+'/'+item.name;
+   const simpul=document.createElement('details');simpul.className='simpul_menu';
+   const ringkas=document.createElement('summary');ringkas.textContent=namaTampil(item.name);
+   const isi=document.createElement('div');isi.className='isi_simpul';
+   isi.append(buatTombolBerkas(jalurAnak,item.name));
+   simpul.append(ringkas,isi);
+   simpul.addEventListener('toggle',()=>{if(simpul.open)isiSubmenu(jalurAnak,isi);});
+   wadah.append(simpul);
   });
-  simpul.halaman=jalur;
- });
- const buatSimpul=(simpul,akar=false)=>{
-  const wadah=document.createElement(akar?'div':'details');
-  wadah.className=akar?'pohon_menu':'simpul_menu';
-  if(akar){
-   const ringkas=document.createElement('div');ringkas.className='jalur_simpul_menu';ringkas.textContent='Folder utama: '+simpul.jalur;wadah.append(ringkas);
-  }else{
-   const ringkas=document.createElement('summary');ringkas.textContent=namaTampil(simpul.nama);wadah.append(ringkas);
-  }
-  const isi=document.createElement('div');isi.className='isi_simpul';
-  if(simpul.halaman){
-   const baris=document.createElement('div');baris.className='baris_berkas_menu';
-   const buka=document.createElement('button');buka.type='button';buka.className='buka_berkas_menu';buka.dataset.buka=simpul.halaman;buka.textContent='Buka menu · '+namaTampil(simpul.nama)+' (.'+simpul.nama+'.html)';
-   const bintang=document.createElement('button');bintang.type='button';bintang.className='favorit_berkas_menu';bintang.dataset.favorit=simpul.halaman;bintang.textContent=favorit.includes(simpul.halaman)?'★':'☆';bintang.setAttribute('aria-label',favorit.includes(simpul.halaman)?'Hapus dari favorit':'Tambahkan ke favorit');bintang.setAttribute('aria-pressed',String(favorit.includes(simpul.halaman)));
-   baris.append(buka,bintang);isi.append(baris);
-  }
-  for(const anak of simpul.anak.values())isi.append(buatSimpul(anak));
-  if(akar)wadah.append(isi);else wadah.append(isi);
-  return wadah;
- };
- kartu.append(buatSimpul(akarPohon,true));
+  wadah.dataset.dimuat='ya';
+ }catch(e){
+  wadah.dataset.dimuat='gagal';wadah.replaceChildren();
+  const pesan=document.createElement('small');pesan.className='jalur_simpul_menu';pesan.textContent=aman(e.message)+' · buka kembali untuk mencoba lagi.';wadah.append(pesan);
+ }
+};
+const buatKartuKelompok = (namaAkar, halaman) => {
+ const kartu=document.createElement('article');kartu.className='kartu_menu kartu_kelompok';
+ const kepala=document.createElement('div');kepala.className='kepala_kelompok';
+ const judul=document.createElement('strong');judul.className='nama_menu';judul.textContent=namaTampil(namaAkar);
+ const jumlah=document.createElement('small');jumlah.className='jumlah_tingkat';jumlah.textContent='Menu utama · submenu berada di dalam folder ini';
+ kepala.append(judul,jumlah);kartu.append(kepala);
+ kartu.append(buatTombolBerkas('√OS/'+namaAkar,namaAkar));
+ const simpul=document.createElement('details');simpul.className='simpul_menu';
+ const ringkas=document.createElement('summary');ringkas.textContent='Buka seluruh submenu';
+ const isi=document.createElement('div');isi.className='isi_simpul';
+ simpul.append(ringkas,isi);simpul.addEventListener('toggle',()=>{if(simpul.open)isiSubmenu('√OS/'+namaAkar,isi);});
+ kartu.append(simpul);
  return kartu;
 };
 const daftarTampil = () => {
@@ -123,7 +121,7 @@ const judulBagian = () => {
  if($('bagian_menu'))$('bagian_menu').hidden=bagian==='pengaturan';
 };
 const bukaMenu = jalur => {
- if(!menu.includes(jalur))return;
+ if(!menu.includes(jalur)&&!/^√OS\/(?:[a-z0-9_]+\/)*\.[a-z0-9_]+\.html$/.test(jalur))return;
  simpanRiwayat(jalur);
  const alamat=urlMenu(jalur);
  if($('judul_jendela'))$('judul_jendela').textContent=namaTampil(jalur);
