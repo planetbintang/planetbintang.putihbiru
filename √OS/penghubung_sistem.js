@@ -74,7 +74,7 @@
         return;
       }
       masukan.setCustomValidity('');
-      location.href = new URL('/?pb_titik=' + encodeURIComponent(nilai), location.origin).href;
+      location.href = new URL('?pb_titik=' + encodeURIComponent(nilai), akar).href;
     });
     jalur.append(label, masukan, tombol);
     panel.append(jalur);
@@ -94,7 +94,7 @@
         tautan.className = 'pb_os_tombol';
         tautan.dataset.pbAlamatTitik = 'aktif';
         tautan.textContent = 'Alamat domain';
-        tautan.href = new URL('/?pb_titik=' + encodeURIComponent(jalur), location.origin).href;
+        tautan.href = new URL('?pb_titik=' + encodeURIComponent(jalur), akar).href;
         bilah.querySelector('.pb_os_aksi')?.append(tautan);
       } catch {}
     });
