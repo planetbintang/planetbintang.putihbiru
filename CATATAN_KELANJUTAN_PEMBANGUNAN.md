@@ -50,3 +50,9 @@ Meningkatkan kelengkapan kode pada repositori yang sudah ada, dengan fokus pada 
 
 ## Status
 Berjalan — mesin validasi PEBE dan antarmukanya telah ditambahkan; pengujian lokal dan integrasi backend masih tertunda.
+
+
+## Otomatisasi pembangunan 30 menit
+Pembaruan konfigurasi berikutnya mengaktifkan GitHub Actions atas persetujuan pengguna. Workflow pembangunan otomatis berjalan setiap 30 menit dan dapat dipicu manual. Agen mengerjakan antrean 100 sasaran satu per putaran, lalu menjalankan pemeriksaan sebelum commit ke cabang io. Pernyataan pada catatan historis bahwa Actions tidak digunakan berlaku untuk sesi sebelumnya dan telah digantikan oleh konfigurasi baru ini.
+
+Sebelum eksekusi pertama, pengelola repositori wajib menambahkan rahasia OPENAI_API_KEY dan variabel OPENAI_MODEL melalui Settings → Secrets and variables → Actions. Tanpa keduanya, agen berhenti dengan pesan konfigurasi dan tidak membuat perubahan. Rincian tersedia di dokumentasi_otomatisasi_agen.md.
