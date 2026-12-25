@@ -40,3 +40,22 @@ Pemeriksaan pohon Git pada cabang `io` menunjukkan tepat 1.500 direktori tingkat
 ## Status penyimpanan
 
 Direktori akar √OS telah diverifikasi memiliki tepat 1.500 direktori menu utama langsung. Akar relatif pengelola menu diarahkan ke direktori √OS itu sendiri.
+
+## Lingkungan eksekusi dan layanan inti
+
+√OS berjalan sebagai lingkungan sistem operasi berbasis web di dalam peramban. Antarmuka ini bukan kernel sistem operasi perangkat dan tidak memperoleh hak istimewa untuk mengendalikan perangkat keras, proses sistem, atau berkas di luar izin peramban.
+
+- index.html menjadi titik masuk ruang kerja.
+- tampilan_os.css mengatur tampilan ruang kerja.
+- pengelola_os.js mengelola indeks 1.500 menu, pencarian, penyaringan, favorit, riwayat, dan jendela aplikasi.
+- mesin_ruang_kerja_os.js membangun ruang kerja kontekstual untuk halaman menu.
+- penghubung_sistem.js menghubungkan panel sistem inti dan menyediakan antarmuka CRUD penyimpanan bersama berbasis IndexedDB.
+- manifest_os.webmanifest menyediakan metadata pemasangan aplikasi web.
+- pekerja_luring.js menyimpan berkas inti dan halaman yang pernah dibuka agar dapat digunakan kembali saat jaringan terputus.
+- Data ruang kerja menu tetap memiliki salinan lokal pada penyimpanan peramban; perubahan juga dicerminkan ke penyimpanan bersama apabila tersedia.
+- Data akun, sinkronisasi antarpengguna, dan transaksi lintas perangkat memerlukan layanan peladen dengan autentikasi serta kebijakan keamanan tersendiri.
+- Kunci API tidak boleh ditanam di kode publik atau berkas repositori.
+
+## Pemeriksaan integrasi
+
+Pemeriksaan direktori √OS/ pada cabang io memastikan terdapat 1.500 folder menu utama langsung. Berkas titik masuk, gaya tampilan, pengelola menu, mesin ruang kerja, penghubung sistem, metadata pemasangan, dan pekerja luring berada pada akar √OS/.
