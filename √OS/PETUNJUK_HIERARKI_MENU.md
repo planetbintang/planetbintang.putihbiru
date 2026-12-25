@@ -1,5 +1,13 @@
-# Hierarki Direktori √OS
+# Hierarki dan Pusat Penyimpanan √OS
 
-√OS memiliki tepat 1.500 direktori menu utama langsung pada tingkat akar. Tidak ada 12 direktori kategori perantara.
+√OS merupakan direktori akar sekaligus pusat penyimpanan utama untuk tepat 1.500 folder menu utama.
 
-Setiap menu utama memiliki sembilan tingkat submenu bertingkat. Setiap folder memiliki berkas halaman `.nama_folder.html`, tampilan `.nama_folder.css`, dan petunjuk `PETUNJUK.md`. Berkas dan fungsi lama dipertahankan.
+- Direktori induk: `√OS/`.
+- Jumlah folder menu utama langsung: 1.500.
+- Tidak ada direktori kategori perantara.
+- Setiap folder menu utama menampung sembilan tingkat submenu.
+- Berkas halaman, tampilan, petunjuk, dan subfolder disimpan di dalam pohon folder menu masing-masing.
+- Indeks resmi menu: `DAFTAR_MENU_UTAMA_1500.md`.
+- Pengelola menu menggunakan jalur relatif `./` sebagai akar penyimpanan, sehingga seluruh rujukan menu dimulai dari direktori √OS.
+
+Folder menu utama dan seluruh isinya dipertahankan. Pemindahan, penghapusan, atau penimpaan berkas hanya dilakukan setelah pemeriksaan jalur dan konflik.
