@@ -1,0 +1,15 @@
+/* Lapisan √OS yang menyatu dengan tampilan utama PlanetBintang */
+#pb_os_utama_lapisan{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;background:#f4f8fd;color:#173b60}
+#pb_os_utama_lapisan[hidden]{display:none}
+#pb_os_utama_kepala{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:9px 18px;border-bottom:1px solid #d5e3f1;background:#fff}
+#pb_os_utama_merek{display:flex;align-items:center;gap:10px;min-width:0}
+#pb_os_utama_logo{display:grid;place-items:center;width:36px;height:36px;border:1px solid #c6d9ed;border-radius:7px;background:#edf5ff;color:#1558a6;font-size:23px;font-weight:800}
+#pb_os_utama_merek strong,#pb_os_utama_merek small{display:block}
+#pb_os_utama_merek strong{font-size:13px;letter-spacing:.04em}
+#pb_os_utama_merek small{margin-top:2px;color:#6c8098;font-size:10px}
+#pb_os_utama_aksi{display:flex;align-items:center;gap:8px}
+#pb_os_utama_aksi button{min-height:34px;padding:7px 13px;border:1px solid #c5d8ec;border-radius:7px;background:#f5f9ff;color:#1558a6;font:700 12px Arial,sans-serif;cursor:pointer}
+#pb_os_utama_aksi button:hover{border-color:#8db8e2;background:#eaf3ff}
+#pb_os_utama_bingkai{display:block;flex:1;width:100%;min-height:0;border:0;background:#f4f8fd}
+body.pb_os_utama_terbuka{overflow:hidden}
+@media(max-width:520px){#pb_os_utama_kepala{min-height:52px;padding:7px 9px;gap:7px}#pb_os_utama_logo{width:31px;height:31px;font-size:20px}#pb_os_utama_merek strong{font-size:11px}#pb_os_utama_merek small{font-size:9px}#pb_os_utama_aksi{gap:5px}#pb_os_utama_aksi button{min-height:32px;padding:6px 9px;font-size:11px}}
