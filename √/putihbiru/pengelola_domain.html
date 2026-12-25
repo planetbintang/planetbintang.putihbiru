@@ -28,7 +28,10 @@ const kunci="pb_domain_putihbiru_v1",rekamanKunci="pb_dns_putihbiru_v1";
 const $=id=>document.getElementById(id);
 let domain=[],dns=[];
 try{domain=JSON.parse(localStorage.getItem(kunci)||"[]");dns=JSON.parse(localStorage.getItem(rekamanKunci)||"[]");if(!Array.isArray(domain))domain=[];if(!Array.isArray(dns))dns=[]}catch{domain=[];dns=[]}
-const simpan=()=>{localStorage.setItem(kunci,JSON.stringify(domain));localStorage.setItem(rekamanKunci,JSON.stringify(dns));$("status").textContent="Tersimpan pada perangkat ini"};
+let idPenyimpanan=null,versiPenyimpanan=undefined,sinkronSiap=false,antreanSimpan=null;
+const simpan=()=>{localStorage.setItem(kunci,JSON.stringify(domain));localStorage.setItem(rekamanKunci,JSON.stringify(dns));$("status").textContent="Cadangan perangkat diperbarui";jadwalkanSimpan()};
+function jadwalkanSimpan(){if(!sinkronSiap||!window.PB_DATA_REIC)return;clearTimeout(antreanSimpan);antreanSimpan=setTimeout(async()=>{try{const isi={domain,dns};const x=idPenyimpanan?await PB_DATA_REIC.ganti(idPenyimpanan,isi,versiPenyimpanan):await PB_DATA_REIC.buat("domain_putihbiru",isi);idPenyimpanan=x.id;versiPenyimpanan=x.versi;$("status").textContent="Data domain tersimpan pada STORAGE REIC"}catch(e){$("status").textContent="Server belum menyimpan perubahan: "+e.message}},400)}
+async function sinkronkan(){if(!window.PB_DATA_REIC)return;try{const x=await PB_DATA_REIC.ambil("domain_putihbiru",5);if(x.data.length){const r=x.data[0];idPenyimpanan=r.id;versiPenyimpanan=r.versi;domain=Array.isArray(r.data.domain)?r.data.domain:[];dns=Array.isArray(r.data.dns)?r.data.dns:[]}sinkronSiap=true;if(!x.data.length)jadwalkanSimpan();gambar();$("status").textContent="Data domain tersinkron dengan STORAGE REIC"}catch(e){$("status").textContent="Masuk untuk mengaktifkan penyimpanan akun; cadangan perangkat dipertahankan."}}
 const slug=v=>String(v||"").trim().toLowerCase().normalize("NFKD").replace(/[^a-z0-9-]/g,"").replace(/^-+|-+$/g,"");
 const valid=v=>v.length>0&&v.length<=48&&/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(v)&&!v.includes("--");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -41,6 +44,7 @@ $("ekspor").onclick=()=>unduh("data_domain_putihbiru.json",JSON.stringify({versi
 $("eksporZona").onclick=()=>{const teks="; Rancangan zona PUTIHBIRU\n$TTL 3600\n"+dns.map(x=>x.nama+" "+x.ttl+" IN "+x.tipe+" "+x.nilai).join("\n")+"\n";unduh("zona_putihbiru.txt",teks,"text/plain")};
 $("impor").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.domain)||!Array.isArray(d.dns))throw Error("Struktur data tidak sesuai.");domain=d.domain.filter(x=>x&&valid(x.nama)&&Array.isArray(x.subdomain));dns=d.dns.filter(x=>x&&typeof x.nama==="string"&&typeof x.nilai==="string");simpan();gambar();alert("Data domain berhasil dimuat pada perangkat ini.")}catch(err){alert("Impor gagal: "+err.message)}e.target.value=""};
 gambar();
+document.addEventListener("DOMContentLoaded",sinkronkan);
 const params=new URLSearchParams(location.search),pb=params.get("pb");if(pb&&pb.startsWith("pb://"))$("status").textContent="Alamat protokol diterima: "+pb;
 })();
-</script></body></html>
+</script><script src="../../%E2%88%9APB/re_/integrasi_data_reic.js" defer></script></body></html>
