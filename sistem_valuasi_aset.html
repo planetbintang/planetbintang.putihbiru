@@ -122,7 +122,45 @@ const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',m
 const angka=n=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(n);
 function muat(){try{const x=JSON.parse(localStorage.getItem(KUNCI));return Array.isArray(x)?x:salinAwal()}catch(e){return salinAwal()}}
 function salinAwal(){return awal.map(x=>({...x}))}
-function simpan(){try{localStorage.setItem(KUNCI,JSON.stringify(data));el('pesanSistem').textContent='Data tersimpan pada penyimpanan lokal peramban ini.'}catch(e){el('pesanSistem').textContent='Penyimpanan lokal tidak tersedia atau penuh. Segera ekspor cadangan.'}}
+let idPenyimpanan=null,versiPenyimpanan=undefined,siapPenyimpanan=false,antreanPenyimpanan=null;
+function simpan(){
+try{localStorage.setItem(KUNCI,JSON.stringify(data));el('pesanSistem').textContent='Perubahan dicadangkan pada perangkat.'}
+catch(e){el('pesanSistem').textContent='Penyimpanan perangkat tidak tersedia. Ekspor cadangan.'}
+jadwalkanPenyimpanan();
+}
+function jadwalkanPenyimpanan(){
+if(!siapPenyimpanan||!window.PB_DATA_REIC)return;
+clearTimeout(antreanPenyimpanan);
+antreanPenyimpanan=setTimeout(async()=>{
+try{
+const isi={catatan:data,harga};
+const hasil=idPenyimpanan?await PB_DATA_REIC.ganti(idPenyimpanan,isi,versiPenyimpanan):await PB_DATA_REIC.buat('valuasi_aset',isi);
+idPenyimpanan=hasil.id;versiPenyimpanan=hasil.versi;
+el('pesanSistem').textContent='Data tersimpan pada STORAGE REIC dan dicadangkan pada perangkat.';
+}catch(g){el('pesanSistem').textContent='Penyimpanan server gagal: '+g.message+'. Cadangan perangkat tetap tersedia.'}
+},450);
+}
+async function sinkronkanPenyimpanan(){
+if(!window.PB_DATA_REIC)return;
+try{
+const hasil=await PB_DATA_REIC.ambil('valuasi_aset',5);
+if(hasil.data.length){
+const catatan=hasil.data[0];idPenyimpanan=catatan.id;versiPenyimpanan=catatan.versi;
+if(Array.isArray(catatan.data.catatan))data=catatan.data.catatan;
+if(catatan.data.harga&&typeof catatan.data.harga==='object')harga={...harga,...catatan.data.harga};
+try{localStorage.setItem(KUNCI,JSON.stringify(data));localStorage.setItem(KUNCI_HARGA,JSON.stringify(harga))}catch(e){}
+el('faktorBawah').value=harga.bawah??1.5;el('faktorAtas').value=harga.atas??2;
+el('nilaiKasTambahan').value=harga.asetLain??'';el('nilaiKewajiban').value=harga.kewajiban??'';
+}else{
+siapPenyimpanan=true;jadwalkanPenyimpanan();return;
+}
+siapPenyimpanan=true;render();
+el('pesanSistem').textContent='Data akun berhasil disinkronkan dengan STORAGE REIC.';
+}catch(g){
+siapPenyimpanan=false;
+el('pesanSistem').textContent='STORAGE REIC belum tersambung: '+g.message+'. Data perangkat tidak dihapus.';
+}
+}
 function jumlah(filter){return data.filter(x=>x.jenis===filter)}
 function total(list,k){return list.reduce((s,x)=>s+(Number.isFinite(Number(x[k]))?Number(x[k]):0),0)}
 const KUNCI_HARGA='pb_harga_portofolio_sistem_v1';
@@ -144,7 +182,7 @@ el('nilaiPerusahaanMaks').textContent=asetLain===null||kewajiban===null?'Belum l
 el('statusValuasiPerusahaan').textContent='Portofolio sistem dihitung dari '+sistem.length+' catatan sistem bernilai. '+belumDinilai+' catatan sistem belum memiliki nilai dan tidak dihitung. Faktor harga '+fb.toLocaleString('id-ID')+'× sampai '+fa.toLocaleString('id-ID')+'×. '+(asetLain===null||kewajiban===null?'Lengkapi aset lain dan kewajiban terverifikasi untuk memperoleh indikasi nilai bersih.':'Hasil telah memasukkan aset lain dan kewajiban yang Anda masukkan; verifikasi bukti dan hindari penghitungan ganda.');
 el('rincianHargaSistem').innerHTML=sistem.map(x=>'<tr><td><b>'+aman(x.nama)+'</b><br><small>'+aman(x.catatan||'')+'</small></td><td>'+aman(x.entitas)+'</td><td class="nilai">'+rupiah(Number(x.min)||0)+'</td><td class="nilai">'+rupiah(Number(x.maks)||0)+'</td><td class="nilai">'+rupiah((Number(x.min)||0)*fb)+'</td><td class="nilai">'+rupiah((Number(x.maks)||0)*fa)+'</td></tr>').join('');
 harga={bawah:fb,atas:fa,asetLain:el('nilaiKasTambahan').value,kewajiban:el('nilaiKewajiban').value};
-try{localStorage.setItem(KUNCI_HARGA,JSON.stringify(harga))}catch(e){}
+try{localStorage.setItem(KUNCI_HARGA,JSON.stringify(harga))}catch(e){}jadwalkanPenyimpanan();
 }
 function hitungTargetMiliar(){
 const pendapatan=el('pendapatanTahunanUsd').value===''?null:Number(el('pendapatanTahunanUsd').value);
@@ -227,4 +265,4 @@ el('pulihkanAwal').addEventListener('click',()=>{if(confirm('Pulihkan tujuh cata
 if(!localStorage.getItem(KUNCI))simpan();el('tanggal').value='2026-12-25';el('faktorBawah').value=harga.bawah;el('faktorAtas').value=harga.atas;el('nilaiKasTambahan').value=harga.asetLain??'';el('nilaiKewajiban').value=harga.kewajiban??'';['faktorBawah','faktorAtas','nilaiKasTambahan','nilaiKewajiban'].forEach(id=>el(id).addEventListener('input',hitungValuasiPerusahaan));render();['pendapatanTahunanUsd','kelipatanEv','kursUsd'].forEach(id=>el(id).addEventListener('input',hitungTargetMiliar));hitungTargetMiliar();el('aiPindaiUlang').addEventListener('click',pindaiPenilaianOtomatis);pindaiPenilaianOtomatis();
 })();
 </script>
-</body></html>
+<script src="./%E2%88%9APB/re_/integrasi_data_reic.js" defer></script></body></html>
