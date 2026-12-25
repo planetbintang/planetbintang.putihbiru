@@ -140,10 +140,11 @@ bingkaiMenu.addEventListener("load",()=>{
   bilah.id="pb_os_bilah_navigasi";
   const merek=doc.createElement("a");
   merek.className="pb_os_merek";
-  merek.href=new URL("./",bingkaiMenu.src).href;
+  const alamatMenuUtama=new URL(akar,location.href).href;
+  merek.href=alamatMenuUtama;
   merek.innerHTML='<span class="pb_os_logo">√</span><span class="pb_os_label">PLANETBINTANG √OS</span>';
   const aksi=doc.createElement("div");aksi.className="pb_os_aksi";
-  const beranda=doc.createElement("a");beranda.className="pb_os_tombol";beranda.href=new URL("./",bingkaiMenu.src).href;beranda.textContent="Menu √OS";
+  const beranda=doc.createElement("a");beranda.className="pb_os_tombol";beranda.href=alamatMenuUtama;beranda.textContent="Menu √OS";
   const kembali=doc.createElement("button");kembali.type="button";kembali.textContent="Kembali";kembali.addEventListener("click",()=>{try{if(doc.defaultView.history.length>1)doc.defaultView.history.back();else merek.click();}catch{merek.click();}});
   const tutup=doc.createElement("button");tutup.type="button";tutup.textContent="Tutup";tutup.addEventListener("click",()=>doc.defaultView.parent.document.getElementById("tutup_jendela")?.click());
   aksi.append(beranda,kembali,tutup);bilah.append(merek,aksi);doc.body.prepend(bilah);
