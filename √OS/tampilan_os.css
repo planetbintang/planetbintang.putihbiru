@@ -134,3 +134,10 @@ body.tema_gelap .baris_tingkat:hover{background:#20364e;border-color:#365575}
 #pb_os_desktop.gelap .pb_os_ikon_nama,#pb_os_desktop.gelap .pb_os_status,#pb_os_desktop.gelap .pb_os_jam,#pb_os_desktop.gelap .pb_os_tanda{color:#d3e4f7}
 #pb_os_desktop.gelap .pb_os_isi{background:#172a40;color:#e7f0fb}
 @media(max-width:600px){.pb_os_area{padding:12px}.pb_os_ikon{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.pb_os_ikon_aplikasi{min-height:84px}.pb_os_tanda{display:none}.pb_os_dok{padding:6px 8px}.pb_os_peluncur{left:7px;bottom:70px;width:calc(100vw - 14px)}.pb_os_jendela{width:96vw!important;height:84vh!important}.pb_os_baris{flex-wrap:wrap}.pb_os_baris small{display:none}}
+
+
+/* Tombol utama √OS berada di sisi kiri, tepat di tengah tinggi layar. */
+#pb_os_desktop>.pb_os_mulai{position:absolute;z-index:100003;left:14px;top:50%;transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;border:1px solid #a9c8e8;border-radius:9px;background:#fff;color:#1558a6;font-size:27px;font-weight:800;box-shadow:0 5px 18px rgba(21,88,166,.14);cursor:pointer}
+#pb_os_desktop>.pb_os_mulai:hover{background:#edf5ff;border-color:#78a9dc}
+#pb_os_desktop.gelap>.pb_os_mulai{background:#203a57;border-color:#426487;color:#e5f1ff}
+@media(max-width:600px){#pb_os_desktop>.pb_os_mulai{left:7px;width:42px;height:42px}}
