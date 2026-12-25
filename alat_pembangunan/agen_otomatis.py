@@ -123,8 +123,9 @@ def validasi_jalur(nama):
 
 def utama():
     if not KUNCI or not MODEL:
-        print("Tambahkan rahasia OPENAI_API_KEY dan variabel OPENAI_MODEL.")
-        return 2
+        print("MODE LOKAL: tidak ada kunci API atau variabel model. Agen menjalankan pemeriksaan repositori melalui langkah workflow, tetapi tidak menghasilkan kode dengan AI dan tidak memajukan nomor pembangunan.")
+        print("Nomor pembangunan yang menunggu:", muat_status()["nomor_aktif"])
+        return 0
     tugas = daftar_tugas()
     status = muat_status()
     nomor = status["nomor_aktif"]
