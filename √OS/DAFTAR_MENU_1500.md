@@ -6006,43 +6006,7 @@ Setiap nama pada indeks menu utama merupakan direktori akar mandiri di dalam `�
    - Halaman: `√OS/layanan_bahasa/.layanan_bahasa.html`
    - Tampilan: `√OS/layanan_bahasa/.layanan_bahasa.css`
    - Petunjuk: `√OS/layanan_bahasa/PETUNJUK.md`
-1501. `√OS/pengaturan_dasar/`
-   - Halaman: `√OS/pengaturan_dasar/.pengaturan_dasar.html`
-   - Tampilan: `√OS/pengaturan_dasar/.pengaturan_dasar.css`
-   - Petunjuk: `√OS/pengaturan_dasar/PETUNJUK.md`
-1502. `√OS/konfigurasi_lanjutan/`
-   - Halaman: `√OS/konfigurasi_lanjutan/.konfigurasi_lanjutan.html`
-   - Tampilan: `√OS/konfigurasi_lanjutan/.konfigurasi_lanjutan.css`
-   - Petunjuk: `√OS/konfigurasi_lanjutan/PETUNJUK.md`
-1503. `√OS/pengelolaan_operasi/`
-   - Halaman: `√OS/pengelolaan_operasi/.pengelolaan_operasi.html`
-   - Tampilan: `√OS/pengelolaan_operasi/.pengelolaan_operasi.css`
-   - Petunjuk: `√OS/pengelolaan_operasi/PETUNJUK.md`
-1504. `√OS/pengendalian_akses/`
-   - Halaman: `√OS/pengendalian_akses/.pengendalian_akses.html`
-   - Tampilan: `√OS/pengendalian_akses/.pengendalian_akses.css`
-   - Petunjuk: `√OS/pengendalian_akses/PETUNJUK.md`
-1505. `√OS/integrasi_layanan/`
-   - Halaman: `√OS/integrasi_layanan/.integrasi_layanan.html`
-   - Tampilan: `√OS/integrasi_layanan/.integrasi_layanan.css`
-   - Petunjuk: `√OS/integrasi_layanan/PETUNJUK.md`
-1506. `√OS/pemantauan_kinerja/`
-   - Halaman: `√OS/pemantauan_kinerja/.pemantauan_kinerja.html`
-   - Tampilan: `√OS/pemantauan_kinerja/.pemantauan_kinerja.css`
-   - Petunjuk: `√OS/pemantauan_kinerja/PETUNJUK.md`
-1507. `√OS/pencatatan_aktivitas/`
-   - Halaman: `√OS/pencatatan_aktivitas/.pencatatan_aktivitas.html`
-   - Tampilan: `√OS/pencatatan_aktivitas/.pencatatan_aktivitas.css`
-   - Petunjuk: `√OS/pencatatan_aktivitas/PETUNJUK.md`
-1508. `√OS/pemulihan_layanan/`
-   - Halaman: `√OS/pemulihan_layanan/.pemulihan_layanan.html`
-   - Tampilan: `√OS/pemulihan_layanan/.pemulihan_layanan.css`
-   - Petunjuk: `√OS/pemulihan_layanan/PETUNJUK.md`
-1509. `√OS/administrasi_menu/`
-   - Halaman: `√OS/administrasi_menu/.administrasi_menu.html`
-   - Tampilan: `√OS/administrasi_menu/.administrasi_menu.css`
-   - Petunjuk: `√OS/administrasi_menu/PETUNJUK.md`
 
 ## Aturan submenu
 
-Seluruh folder submenu dan subsubmenu ditempatkan langsung di bawah direktori menu utama yang sesuai, lalu dilanjutkan secara bertingkat sesuai hubungan induk dan anak. Setiap folder submenu menggunakan berkas halaman dan tampilan dengan nama yang sama dengan foldernya: `.nama_submenu.html` dan `.nama_submenu.css`. Berkas `PETUNJUK.md` dipertahankan. Tidak ada folder pengelompokan 12 menu di atas direktori menu utama.
+Seluruh folder submenu dan subsubmenu ditempatkan di dalam direktori menu utama yang sesuai, lalu dilanjutkan secara bertingkat mengikuti hubungan induk dan anak. Setiap folder submenu menggunakan berkas halaman dan tampilan dengan nama yang sama dengan nama foldernya: `.nama_submenu.html` dan `.nama_submenu.css`. Berkas `PETUNJUK.md` dipertahankan. Tidak ada folder pengelompokan 12 menu di atas direktori menu utama.
