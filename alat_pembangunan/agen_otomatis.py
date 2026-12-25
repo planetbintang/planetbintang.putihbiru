@@ -37,18 +37,21 @@ def muat_status():
     return {"nomor_aktif": 1, "selesai": [], "riwayat": []}
 
 def daftar_tugas():
-    daftar_lanjutan = AKAR / "alat_pembangunan" / "daftar_100_pembangunan_lanjutan.md"
-    teks_awal = DAFTAR.read_text(encoding="utf-8")
-    teks_lanjutan = daftar_lanjutan.read_text(encoding="utf-8")
-    hasil_awal = re.findall(r"^(\d+)\. (.+)$", teks_awal, flags=re.MULTILINE)
-    hasil_lanjutan = re.findall(r"^(\d+)\. (.+)$", teks_lanjutan, flags=re.MULTILINE)
-    nomor_awal = [int(nomor) for nomor, _ in hasil_awal]
-    nomor_lanjutan = [int(nomor) for nomor, _ in hasil_lanjutan]
-    if nomor_awal != list(range(1, 101)):
-        raise RuntimeError("Daftar pembangunan awal harus berurutan dari 1 sampai 100.")
-    if nomor_lanjutan != list(range(101, 201)):
-        raise RuntimeError("Daftar pembangunan lanjutan harus berurutan dari 101 sampai 200.")
-    return [judul for _, judul in hasil_awal + hasil_lanjutan]
+    folder = AKAR / "alat_pembangunan"
+    teks = [
+        (folder / "daftar_100_pembangunan.md").read_text(encoding="utf-8"),
+        (folder / "daftar_100_pembangunan_lanjutan.md").read_text(encoding="utf-8"),
+        (folder / "daftar_100_pembangunan_tahap_ketiga.md").read_text(encoding="utf-8"),
+    ]
+    kelompok = [re.findall(r"^(\d+)\. (.+)$", bagian, flags=re.MULTILINE) for bagian in teks]
+    rentang = [range(1, 101), range(101, 201), range(201, 301)]
+    for indeks, hasil in enumerate(kelompok):
+        nomor = [int(nilai) for nilai, _ in hasil]
+        if nomor != list(rentang[indeks]):
+            awal = rentang[indeks].start
+            akhir = rentang[indeks].stop - 1
+            raise RuntimeError("Daftar pembangunan harus berurutan dari " + str(awal) + " sampai " + str(akhir) + ".")
+    return [judul for hasil in kelompok for _, judul in hasil]
 
 def ambil_konteks():
     terpilih = []
@@ -136,14 +139,14 @@ def utama():
     status = muat_status()
     nomor = status["nomor_aktif"]
     if nomor > len(tugas):
-        print("Seluruh 100 pembangunan telah ditandai selesai.")
+        print("Seluruh " + str(len(tugas)) + " sasaran pembangunan telah ditandai selesai.")
         return 0
 
     konteks = ambil_konteks()
     berkas = jalankan(["git", "ls-files"]).splitlines()
     prompt = (
         "Repositori: planetbintang/planetbintang.putihbiru\nCabang: io\n"
-        "Nomor sasaran: " + str(nomor) + " dari 100\nSasaran: " + tugas[nomor - 1] + "\n\n"
+        "Nomor sasaran: " + str(nomor) + " dari " + str(len(tugas)) + "\nSasaran: " + tugas[nomor - 1] + "\n\n"
         "Status terdahulu:\n" + json.dumps(status, ensure_ascii=False) + "\n\n"
         "Daftar berkas:\n" + "\n".join(berkas[:700]) + "\n\n"
         "Isi kode:\n" + konteks + "\n\n"
