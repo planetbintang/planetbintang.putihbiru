@@ -140,25 +140,18 @@ const tutupJendela = () => {
 const muatMenu = async () => {
  status('Menghubungkan susunan menu utama dan seluruh submenu √OS…');
  try {
-  const jawaban=await fetch(akar+'DAFTAR_MENU_1500.md',{cache:'no-store'});
-  if(!jawaban.ok)throw new Error('Indeks hierarki menu tidak dapat dimuat ('+jawaban.status+').');
+  const jawaban=await fetch(akar+'DAFTAR_MENU_UTAMA_1500.md',{cache:'no-store'});
+  if(!jawaban.ok)throw new Error('Indeks 1.500 menu utama tidak dapat dimuat ('+jawaban.status+').');
   const isi=await jawaban.text();
-  const folder=isi.split('\n').flatMap(baris=>{
-   const awal=baris.indexOf('`√OS/');
-   if(awal<0)return [];
-   const akhir=baris.indexOf('`',awal+1);
-   if(akhir<0||!baris.slice(akhir+1).trim().startsWith('— tingkat '))return [];
-   return [baris.slice(awal+1,akhir)];
+  const utama=isi.split('\n').flatMap(baris=>{
+   const cocok=baris.match(/^\s*\d+\.\s+`([a-z0-9_]+)`\s*$/);
+   return cocok?[cocok[1]]:[];
   });
-  const unik=[...new Set(folder)];
-  const utama=unik.filter(jalur=>jalur.split('/').length===2);
-  if(unik.length<15000||utama.length!==1500)throw new Error('Indeks harus memuat sekurang-kurangnya 15.000 folder dalam 1.500 menu utama.');
-  menu=unik.map(jalur=>{
-   const nama=jalur.split('/').pop();
-   return jalur+'/.'+nama+'.html';
-  });
+  const unik=[...new Set(utama)];
+  if(unik.length!==1500)throw new Error('Indeks harus memuat tepat 1.500 nama menu utama yang unik.');
+  menu=unik.map(nama=>'√OS/'+nama+'/.'+nama+'.html');
   batas=120; judulBagian(); daftarTampil();
-  status('√OS terhubung · '+utama.length.toLocaleString('id')+' menu utama · '+(menu.length-utama.length).toLocaleString('id')+' submenu · '+menu.length.toLocaleString('id')+' halaman');
+  status('√OS terhubung · '+menu.length.toLocaleString('id')+' menu utama mandiri · submenu berada di dalam folder masing-masing');
  }catch(e){
   status(aman(e.message));
   const kisi=$('kisi_menu');
