@@ -117,4 +117,36 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('online',()=>status('Koneksi tersedia'));
 window.addEventListener('offline',()=>status('Koneksi terputus · menu tersimpan tetap dapat dicari'));
 muatMenu();
+
+/* Bilah navigasi bersama untuk setiap halaman menu yang dibuka di ruang kerja √OS. */
+const bingkaiMenu=$("bingkai_aplikasi");
+bingkaiMenu.addEventListener("load",()=>{
+ try{
+  const doc=bingkaiMenu.contentDocument;
+  if(!doc||!doc.body||doc.getElementById("pb_os_bilah_navigasi"))return;
+  doc.querySelectorAll('link[rel="stylesheet"]').forEach(link=>{
+   if(!link.sheet){
+    const nama=decodeURIComponent(location.pathname.split("/").pop()||"");
+    const halaman=decodeURIComponent(new URL(bingkaiMenu.src).pathname.split("/").pop()||"");
+    const pasangan=halaman.replace(/\\.html$/i,".css");
+    if(pasangan!==halaman)link.href=new URL(pasangan,bingkaiMenu.src).href;
+   }
+  });
+  const gaya=doc.createElement("style");
+  gaya.id="pb_os_gaya_navigasi";
+  gaya.textContent="#pb_os_bilah_navigasi{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:7px 14px;background:#fff;border-bottom:1px solid #d7e4f2;box-shadow:0 2px 8px #153f7010;font:13px Arial,sans-serif;color:#153f70}#pb_os_bilah_navigasi .pb_os_merek{display:flex;align-items:center;gap:9px;color:#1558a6;text-decoration:none;font-weight:800}#pb_os_bilah_navigasi .pb_os_logo{display:grid;place-items:center;width:30px;height:30px;border:1px solid #b9d2ed;border-radius:7px;background:#edf5ff;font-size:20px}#pb_os_bilah_navigasi .pb_os_aksi{display:flex;gap:7px}#pb_os_bilah_navigasi a.pb_os_tombol,#pb_os_bilah_navigasi button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 11px;border:1px solid #cbdced;border-radius:7px;background:#f5f9ff;color:#1558a6;text-decoration:none;font:700 12px Arial,sans-serif;cursor:pointer}#pb_os_bilah_navigasi a.pb_os_tombol:hover,#pb_os_bilah_navigasi button:hover{background:#e8f2ff;border-color:#8fb6df}@media(max-width:520px){#pb_os_bilah_navigasi{padding:6px 8px;gap:6px}#pb_os_bilah_navigasi .pb_os_label{font-size:11px}#pb_os_bilah_navigasi a.pb_os_tombol,#pb_os_bilah_navigasi button{padding:6px 8px;font-size:11px}}";
+  doc.head.append(gaya);
+  const bilah=doc.createElement("div");
+  bilah.id="pb_os_bilah_navigasi";
+  const merek=doc.createElement("a");
+  merek.className="pb_os_merek";
+  merek.href=new URL("./",bingkaiMenu.src).href;
+  merek.innerHTML='<span class="pb_os_logo">√</span><span class="pb_os_label">PLANETBINTANG √OS</span>';
+  const aksi=doc.createElement("div");aksi.className="pb_os_aksi";
+  const beranda=doc.createElement("a");beranda.className="pb_os_tombol";beranda.href=new URL("./",bingkaiMenu.src).href;beranda.textContent="Menu √OS";
+  const kembali=doc.createElement("button");kembali.type="button";kembali.textContent="Kembali";kembali.addEventListener("click",()=>{try{if(doc.defaultView.history.length>1)doc.defaultView.history.back();else merek.click();}catch{merek.click();}});
+  const tutup=doc.createElement("button");tutup.type="button";tutup.textContent="Tutup";tutup.addEventListener("click",()=>doc.defaultView.parent.document.getElementById("tutup_jendela")?.click());
+  aksi.append(beranda,kembali,tutup);bilah.append(merek,aksi);doc.body.prepend(bilah);
+ }catch(e){$("status_sistem").textContent="Menu dibuka; bilah navigasi tambahan tidak dapat dimuat pada halaman ini.";}
+});
 })();
