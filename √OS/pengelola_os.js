@@ -143,21 +143,37 @@ const muatMenu = async () => {
   const jawaban=await fetch(alamatPohon,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
   if(!jawaban.ok)throw new Error('Pohon berkas repositori tidak dapat dibaca ('+jawaban.status+').');
   const pohon=await jawaban.json();
-  if(!Array.isArray(pohon.tree))throw new Error('Daftar pohon berkas tidak sah.');
+  if(!Array.isArray(pohon.tree)||pohon.truncated)throw new Error('Pohon berkas tidak lengkap; gunakan indeks menu cadangan.');
   const berkas=pohon.tree.filter(item=>{
    if(item.type!=='blob'||typeof item.path!=='string'||!item.path.startsWith('√OS/'))return false;
    const nama=item.path.split('/').at(-1);
    return nama.startsWith('.')&&nama.length>1;
   }).map(item=>item.path).sort((a,b)=>a.localeCompare(b,'id'));
   if(!berkas.length)throw new Error('Tidak ditemukan berkas bertitik di dalam √OS.');
-  menu=berkas.map(jalur=>'√OS/'+jalur.slice('√OS/'.length));
+  menu=berkas;
   tingkatMenu=[];
   batas=120;judulBagian();daftarTampil();
   status('√OS terhubung · '+menu.length.toLocaleString('id')+' berkas bertitik ditemukan dan dapat dibuka.');
  }catch(e){
-  status(aman(e.message));
-  const kisi=$('kisi_menu');
-  if(kisi){kisi.replaceChildren();const pesan=document.createElement('div');pesan.className='keadaan_kosong';pesan.textContent=aman(e.message);kisi.append(pesan);}
+  try{
+   const jawabanCadangan=await fetch(new URL('DAFTAR_MENU_UTAMA_1500.md',pusatPenyimpanan),{cache:'no-store'});
+   if(!jawabanCadangan.ok)throw e;
+   const isi=await jawabanCadangan.text();
+   const bagianUtama=isi.split('## Sembilan tingkat submenu')[0]||'';
+   const utama=bagianUtama.split('\n').flatMap(baris=>{const cocok=baris.match(/^\s*\d+\.\s+`([a-z0-9_]+)`\s*$/);return cocok?[cocok[1]]:[];});
+   const bagianSubmenu=isi.split('## Sembilan tingkat submenu')[1]||'';
+   const submenu=bagianSubmenu.split('\n').flatMap(baris=>{const cocok=baris.match(/^\s*\d+\.\s+`([a-z0-9_]+)`\s*$/);return cocok?[cocok[1]]:[];});
+   const unik=[...new Set(utama)];
+   if(unik.length!==1500||submenu.length!==9)throw e;
+   tingkatMenu=submenu;
+   menu=unik.flatMap(nama=>{const halaman=['√OS/'+nama+'/.'+nama+'.html'];let jalur='√OS/'+nama;submenu.forEach(turunan=>{jalur+='/'+turunan;halaman.push(jalur+'/.'+turunan+'.html');});return halaman;});
+   batas=120;judulBagian();daftarTampil();
+   status('Indeks cadangan aktif · '+menu.length.toLocaleString('id')+' alamat menu tersedia. Pemindaian fisik berkas belum tersedia.');
+  }catch(gagal){
+   status(aman(gagal.message||e.message));
+   const kisi=$('kisi_menu');
+   if(kisi){kisi.replaceChildren();const pesan=document.createElement('div');pesan.className='keadaan_kosong';pesan.textContent=aman(gagal.message||e.message);kisi.append(pesan);}
+  }
  }
 };
 document.querySelectorAll('.menu_samping[data-bagian]').forEach(t=>{
