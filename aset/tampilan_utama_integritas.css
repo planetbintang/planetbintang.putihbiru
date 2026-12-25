@@ -46,3 +46,7 @@ body.pb_tampilkan_sistem #pb_beranda_integritas{display:none}
 .pb_kembali_beranda[hidden]{display:none}
 @media(max-width:760px){#pb_beranda_integritas{grid-template-columns:76px minmax(0,1fr);gap:13px;min-height:calc(100vh - 90px)}.pb_rel_navigasi{gap:9px}.pb_rel_navigasi button{min-height:74px;padding:8px 4px;font-size:10px}.pb_rel_navigasi .pb_simbol{font-size:25px}.pb_pencarian button{min-width:86px}.pb_pencarian input{padding:15px 14px}.pb_cermin{position:static;display:block;margin:0 0 12px auto}}
 @media(max-width:520px){.kepala{flex-wrap:wrap}.kepala .cari{order:3;flex-basis:100%;max-width:none}.kepala .merek span{font-size:14px}#pb_beranda_integritas{grid-template-columns:64px minmax(0,1fr);gap:10px;padding-top:12px}.pb_rel_navigasi button{min-height:68px;border-radius:9px}.pb_rel_navigasi .pb_simbol{font-size:22px}.pb_beranda_konten h1{font-size:32px}.pb_beranda_konten .pb_slogan{font-size:12px;margin-bottom:22px}.pb_pencarian{border-radius:18px}.pb_pencarian input{font-size:15px;padding:13px 11px}.pb_pencarian button{min-width:65px;font-size:13px}.pb_aksi_bawah{margin-top:35px}.pb_aksi_bawah button{min-width:90px;padding:10px 13px}.pb_kartu_menu{grid-template-columns:1fr}.pb_panel_kepala{padding:15px}.pb_panel_isi{padding:14px}.pb_panel_kepala h2{font-size:18px}}
+
+/* Dialog tetap berada di atas halaman meskipun isi sistem disembunyikan. */
+.pb_lapisan_menu{display:grid!important}
+.pb_lapisan_menu[hidden]{display:none!important}
