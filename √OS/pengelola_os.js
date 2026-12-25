@@ -70,7 +70,7 @@ const buatKartuKelompok = (namaAkar, halaman) => {
   const isi=document.createElement('div');isi.className='isi_simpul';
   if(simpul.halaman){
    const baris=document.createElement('div');baris.className='baris_berkas_menu';
-   const buka=document.createElement('button');buka.type='button';buka.className='buka_berkas_menu';buka.dataset.buka=simpul.halaman;buka.textContent='Buka berkas · '+'.'+simpul.nama+'.html';
+   const buka=document.createElement('button');buka.type='button';buka.className='buka_berkas_menu';buka.dataset.buka=simpul.halaman;buka.textContent='Buka menu · '+namaTampil(simpul.nama)+' (.'+simpul.nama+'.html)';
    const bintang=document.createElement('button');bintang.type='button';bintang.className='favorit_berkas_menu';bintang.dataset.favorit=simpul.halaman;bintang.textContent=favorit.includes(simpul.halaman)?'★':'☆';bintang.setAttribute('aria-label',favorit.includes(simpul.halaman)?'Hapus dari favorit':'Tambahkan ke favorit');bintang.setAttribute('aria-pressed',String(favorit.includes(simpul.halaman)));
    baris.append(buka,bintang);isi.append(baris);
   }
