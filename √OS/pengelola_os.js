@@ -35,8 +35,6 @@ const buatKartu = jalur => {
  bintang.setAttribute('aria-pressed',String(favorit.includes(jalur)));
  kartu.append(buka,bintang); return kartu;
 };
-const alamatApiFolder = jalur => 'https://api.github.com/repos/planetbintang/planetbintang.putihbiru/contents/'+jalur.split('/').map(encodeURIComponent).join('/')+'?ref=io';
-const namaDariJalur = jalur => jalur.split('/').pop();
 const buatTombolBerkas = (jalur,nama) => {
  const baris=document.createElement('div');baris.className='baris_berkas_menu';
  const buka=document.createElement('button');buka.type='button';buka.className='buka_berkas_menu';buka.dataset.buka=jalur+'/.'+nama+'.html';buka.textContent='Buka · '+namaTampil(nama);
@@ -126,7 +124,8 @@ const muatMenu = async () => {
   const jawaban=await fetch(akar+'DAFTAR_MENU_UTAMA_1500.md',{cache:'no-store'});
   if(!jawaban.ok)throw new Error('Indeks 1.500 menu utama tidak dapat dimuat ('+jawaban.status+').');
   const isi=await jawaban.text();
-  const utama=isi.split('\n').flatMap(baris=>{
+  const bagianUtama=isi.split('## Sembilan tingkat submenu')[0]||'';
+  const utama=bagianUtama.split('\n').flatMap(baris=>{
    const cocok=baris.match(/^\s*\d+\.\s+`([a-z0-9_]+)`\s*$/);
    return cocok?[cocok[1]]:[];
   });
