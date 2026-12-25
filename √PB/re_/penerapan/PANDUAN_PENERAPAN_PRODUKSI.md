@@ -38,7 +38,19 @@ Masukkan isi proksi_nginx.conf ke dalam server HTTPS domain situs. Pastikan sert
 - Uji integrasi dijalankan pada server pembangunan dengan npm test.
 
 ## Cadangan dan pemulihan
-Gunakan docker volume inspect planetbintang_penyimpanan_reic untuk memeriksa lokasi volume. Cadangkan SQLite dengan mekanisme konsisten SQLite, bukan menyalin berkas aktif secara sembarang. Simpan cadangan terenkripsi di lokasi terpisah. Uji pemulihan pada lingkungan terpisah.
+- Jalankan pencadangan konsisten melalui docker exec planetbintang_reic npm run backup.
+- Berkas cadangan dibuat pada /data/cadangan di volume persisten dan diberi izin baca terbatas.
+- Salin cadangan ke lokasi terpisah yang terenkripsi; volume yang sama bukan cadangan bencana.
+- Tetapkan jadwal pencadangan dari penjadwal server yang sudah dikelola administrator. Jangan menambahkan GitHub Actions.
+- Uji pemulihan pada layanan terpisah sebelum mengganti basis data produksi.
+- Gunakan docker volume inspect planetbintang_penyimpanan_reic untuk memeriksa lokasi volume.
+
+## Alamat proksi tepercaya
+- Proksi Nginx pada host yang meneruskan ke port loopback Docker biasanya terlihat oleh kontainer sebagai alamat gerbang jaringan Docker, bukan 127.0.0.1.
+- Periksa alamat gerbang dengan docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'.
+- Atur REIC_PROXY_TRUST pada .env.penerapan ke alamat gerbang aktual dengan akhiran /32, misalnya 172.17.0.1/32 hanya jika itu hasil pemeriksaan server tersebut.
+- Jangan memakai contoh alamat tanpa verifikasi dan jangan mengatur nilai ke 0.0.0.0/0 atau true.
+- Mulai ulang layanan setelah perubahan konfigurasi proksi.
 
 ## Batas
 Berkas ini menyiapkan konfigurasi penerapan. Pembuatan berkas di GitHub tidak memasang Docker, DNS, TLS, atau server. Layanan hanya dinyatakan aktif setelah healthcheck lokal dan endpoint HTTPS publik berhasil diperiksa.
