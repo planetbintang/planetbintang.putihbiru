@@ -59,6 +59,17 @@ test("uji integrasi layanan REIC",async t=>{
   r=await kirim("/data?koleksi=prompt",{headers:otorisasi});
   assert.equal(r.status,200);
   assert.equal((await r.json()).data[0].data.isi,"Simpan permanen");
+  r=await kirim("/registrasi",{method:"POST",body:JSON.stringify({nama:"Pengguna Kedua",email:"kedua@planetbintang.test",kata_sandi:"KataSandiKedua2026"})});
+  assert.equal(r.status,201);
+  r=await kirim("/masuk",{method:"POST",body:JSON.stringify({email:"kedua@planetbintang.test",kata_sandi:"KataSandiKedua2026"})});
+  assert.equal(r.status,200);
+  const masukKedua=await r.json(),otorisasiKedua={Authorization:"Bearer "+masukKedua.token};
+  r=await kirim("/data/"+catatan.id,{headers:otorisasiKedua});
+  assert.equal(r.status,404,"Akun lain tidak boleh membaca catatan pengguna");
+  r=await kirim("/data/"+catatan.id,{method:"PUT",headers:otorisasiKedua,body:JSON.stringify({data:{isi:"diubah akun lain"}})});
+  assert.equal(r.status,404,"Akun lain tidak boleh mengganti catatan pengguna");
+  r=await kirim("/data/"+catatan.id,{method:"DELETE",headers:otorisasiKedua});
+  assert.equal(r.status,404,"Akun lain tidak boleh menghapus catatan pengguna");
   r=await kirim("/data/"+catatan.id,{method:"PUT",headers:otorisasi,body:JSON.stringify({data:{judul:"Prompt diperbarui",isi:"PUT"}})});
   assert.equal(r.status,200);
   assert.equal((await r.json()).versi,2);
