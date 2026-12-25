@@ -1,0 +1,12 @@
+{
+  "name": "PlanetBintang √OS",
+  "short_name": "√OS",
+  "description": "Lingkungan kerja sistem operasi web PlanetBintang.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7fc",
+  "theme_color": "#1558a6",
+  "orientation": "any"
+}
