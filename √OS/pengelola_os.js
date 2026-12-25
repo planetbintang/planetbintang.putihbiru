@@ -35,6 +35,28 @@ const buatKartu = jalur => {
  bintang.setAttribute('aria-pressed',String(favorit.includes(jalur)));
  kartu.append(buka,bintang); return kartu;
 };
+const buatKartuKelompok = (namaAkar, halaman) => {
+ const kartu=document.createElement('article'); kartu.className='kartu_menu kartu_kelompok';
+ const kepala=document.createElement('div'); kepala.className='kepala_kelompok';
+ const judul=document.createElement('strong'); judul.className='nama_menu'; judul.textContent=namaTampil(namaAkar);
+ const jumlah=document.createElement('small'); jumlah.className='jumlah_tingkat'; jumlah.textContent=halaman.length.toLocaleString('id')+' berkas terhubung';
+ kepala.append(judul,jumlah); kartu.append(kepala);
+ const daftar=document.createElement('div'); daftar.className='daftar_tingkat';
+ halaman.forEach(jalur=>{
+  const baris=document.createElement('div'); baris.className='baris_tingkat';
+  const buka=document.createElement('button'); buka.type='button'; buka.className='buka_menu'; buka.dataset.buka=jalur;
+  const tingkat=Math.max(0,jalur.split('/').length-2);
+  const label=document.createElement('span'); label.className='label_tingkat'; label.textContent=tingkat===0?'UTAMA':'SUBMENU '+tingkat;
+  const nama=document.createElement('span'); nama.className='nama_tingkat'; nama.textContent=namaTampil(jalur);
+  buka.append(label,nama);
+  const bintang=document.createElement('button'); bintang.type='button'; bintang.className='aksi_favorit';
+  bintang.dataset.favorit=jalur; bintang.textContent=favorit.includes(jalur)?'★':'☆';
+  bintang.setAttribute('aria-label',favorit.includes(jalur)?'Hapus dari favorit':'Tambahkan ke favorit');
+  bintang.setAttribute('aria-pressed',String(favorit.includes(jalur)));
+  baris.append(buka,bintang); daftar.append(baris);
+ });
+ kartu.append(daftar); return kartu;
+};
 const daftarTampil = () => {
  const kisi=$('kisi_menu'); if(!kisi)return;
  const kata=($('pencarian_menu')?.value||'').trim().toLocaleLowerCase('id');
@@ -45,19 +67,24 @@ const daftarTampil = () => {
  if(kata)hasil=hasil.filter(x=>(namaTampil(x)+' '+x).toLocaleLowerCase('id').includes(kata));
  if(saring!=='semua'&&saring!=='favorit')hasil=hasil.filter(x=>kelompok(x)===saring);
  if(saring==='favorit')hasil=hasil.filter(x=>favorit.includes(x));
- const tampil=hasil.slice(0,batas);
+ const kelompokMenu=new Map();
+ hasil.forEach(jalur=>{const namaAkar=jalur.split('/')[0];if(!kelompokMenu.has(namaAkar))kelompokMenu.set(namaAkar,[]);kelompokMenu.get(namaAkar).push(jalur);});
+ const semuaKelompok=[...kelompokMenu.entries()];
+ const tampil=semuaKelompok.slice(0,batas);
  kisi.replaceChildren();
  if(!tampil.length){
   const kosong=document.createElement('div'); kosong.className='keadaan_kosong';
   kosong.textContent=bagian==='riwayat'?'Belum ada halaman yang dibuka.':'Tidak ada menu yang sesuai dengan pencarian.';
   kisi.append(kosong);
  }else{
-  const frag=document.createDocumentFragment(); tampil.forEach(x=>frag.append(buatKartu(x))); kisi.append(frag);
+  const frag=document.createDocumentFragment();
+  tampil.forEach(([namaAkar,halaman])=>frag.append(buatKartuKelompok(namaAkar,halaman)));
+  kisi.append(frag);
  }
- if($('jumlah_menu'))$('jumlah_menu').textContent=menu.length.toLocaleString('id');
+ if($('jumlah_menu'))$('jumlah_menu').textContent=Math.floor(menu.length/10).toLocaleString('id')+' menu';
  if($('jumlah_favorit'))$('jumlah_favorit').textContent=favorit.length.toLocaleString('id');
- if($('status_daftar'))$('status_daftar').textContent='Menampilkan '+tampil.length.toLocaleString('id')+' dari '+hasil.length.toLocaleString('id')+' halaman';
- if($('tombol_lanjut'))$('tombol_lanjut').hidden=tampil.length>=hasil.length;
+ if($('status_daftar'))$('status_daftar').textContent='Menampilkan '+tampil.length.toLocaleString('id')+' kelompok dari '+semuaKelompok.length.toLocaleString('id')+' menu utama · '+hasil.length.toLocaleString('id')+' halaman cocok';
+ if($('tombol_lanjut'))$('tombol_lanjut').hidden=tampil.length>=semuaKelompok.length;
 };
 const judulBagian = () => {
  const judul={beranda:'Sistem Operasi √OS',aplikasi:'Semua menu dan aplikasi',favorit:'Menu favorit',riwayat:'Riwayat halaman',pengaturan:'Pengaturan ruang kerja'};
