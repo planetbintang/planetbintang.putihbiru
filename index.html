@@ -507,7 +507,7 @@ const jalur=new URLSearchParams(location.search).get('pb_titik');
 if(!jalur)return;
 const aman=jalur.split('/').filter(Boolean).join('/');
 const nama=aman.split('/').pop()||'';
-if(!aman.startsWith('√OS/')||aman.includes('..')||!nama.startsWith('.')||!(/\.html?$/i.test(nama)))return;
+if(!aman.startsWith('√OS/')||aman.includes('..')||!nama.startsWith('.')||!(/\.(?:html?|css)$/i.test(nama)))return;
 const lapisan=document.createElement('div');
 lapisan.id='pb_pembuka_berkas_titik';
 lapisan.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#f3f7fc';
