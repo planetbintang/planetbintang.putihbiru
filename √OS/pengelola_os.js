@@ -143,7 +143,11 @@ const muatMenu = async () => {
   const jawaban=await fetch(akar+'DAFTAR_MENU_UTAMA_1500.md',{cache:'no-store'});
   if(!jawaban.ok)throw new Error('Indeks 1.500 menu utama tidak dapat dimuat ('+jawaban.status+').');
   const isi=await jawaban.text();
-  const utama=isi.split('\n').flatMap(baris=>{
+  const awalMenu=isi.indexOf('## Menu utama');
+  const akhirMenu=isi.indexOf('## Sembilan tingkat submenu',awalMenu);
+  if(awalMenu<0||akhirMenu<0)throw new Error('Bagian daftar menu utama tidak ditemukan.');
+  const bagianMenu=isi.slice(awalMenu,akhirMenu);
+  const utama=bagianMenu.split('\n').flatMap(baris=>{
    const cocok=baris.match(/^\s*\d+\.\s+`([a-z0-9_]+)`\s*$/);
    return cocok?[cocok[1]]:[];
   });
