@@ -1,1 +1,120 @@
-(()=>{"use strict";const $=x=>document.getElementById(x),save=(k,v)=>{try{localStorage.setItem("pb_os_"+k,JSON.stringify(v))}catch{}},read=(k,d)=>{try{return JSON.parse(localStorage.getItem("pb_os_"+k))??d}catch{return d}};let menus=[],section="beranda",page=0,active="",favs=new Set(read("favorit",[])),history=read("riwayat",[]);const size=120,kind=n=>["pusat","pengelolaan","pengaturan","administrasi","pemantauan","pengawasan"].find(x=>n.startsWith(x))||"lainnya",label=n=>n.replaceAll("_"," ");function summary(){$("jumlah_menu").textContent=menus.length.toLocaleString("id-ID");$("jumlah_favorit").textContent=favs.size.toLocaleString("id-ID");$("terakhir_dibuka").textContent=history[0]?label(history[0]):"Belum ada"}function filtered(){let q=$("pencarian_menu").value.toLocaleLowerCase("id"),f=$("penyaring_menu").value;return menus.filter(n=>label(n).toLocaleLowerCase("id").includes(q)&&(f==="semua"||kind(n)===f||f==="favorit"&&favs.has(n))&&(section!=="favorit"||favs.has(n))&&(section!=="riwayat"||history.includes(n)))}function openApp(n){active="./"+encodeURIComponent(n)+"/."+encodeURIComponent(n)+".html";$("judul_jendela").textContent=label(n);$("bingkai_aplikasi").src=active;$("jendela_aplikasi").hidden=false;document.body.style.overflow="hidden";history=[n,...history.filter(x=>x!==n)].slice(0,30);save("riwayat",history);summary();$("status_sistem").textContent="Membuka "+label(n)}function closeApp(){$("jendela_aplikasi").hidden=true;$("bingkai_aplikasi").src="about:blank";document.body.style.overflow="";$("status_sistem").textContent="Sistem siap"}function draw(){let list=filtered(),pages=Math.max(1,Math.ceil(list.length/size));page=Math.min(page,pages-1);let grid=$("kisi_menu");grid.replaceChildren();if(!list.length){let e=document.createElement("div");e.className="keadaan_kosong";e.textContent="Tidak ada menu yang sesuai.";grid.append(e)}else list.slice(page*size,(page+1)*size).forEach(n=>{let b=document.createElement("button");b.type="button";b.className="kartu_menu";let i=document.createElement("span");i.className="ikon_menu";i.textContent="√";let t=document.createElement("span"),nm=document.createElement("span"),ty=document.createElement("span");nm.className="nama_menu";nm.textContent=label(n);ty.className="jenis_menu";ty.textContent=kind(n).toLocaleUpperCase("id");t.append(nm,ty);let star=document.createElement("span");star.className="tombol_favorit"+(favs.has(n)?" terpilih":"");star.textContent=favs.has(n)?"★":"☆";star.addEventListener("click",e=>{e.stopPropagation();favs.has(n)?favs.delete(n):favs.add(n);save("favorit",[...favs]);summary();draw()});b.append(i,t,star);b.addEventListener("click",()=>openApp(n));grid.append(b)});$("status_daftar").textContent=list.length.toLocaleString("id-ID")+" menu · Halaman "+(page+1)+" dari "+pages;let nav=$("navigasi_halaman");if(!nav){nav=document.createElement("div");nav.id="navigasi_halaman";nav.className="bawah_daftar";grid.after(nav)}nav.replaceChildren();if(pages>1){let prev=document.createElement("button"),next=document.createElement("button");prev.className=next.className="tombol_ringan";prev.textContent="Sebelumnya";next.textContent="Berikutnya";prev.disabled=page===0;next.disabled=page===pages-1;prev.onclick=()=>{page--;draw()};next.onclick=()=>{page++;draw()};nav.append(prev,next)}}function sectionTo(n){section=n;page=0;document.querySelectorAll("[data-bagian]").forEach(b=>b.classList.toggle("aktif",b.dataset.bagian===n));$("panel_pengaturan").hidden=n!=="pengaturan";$("bagian_menu").hidden=n==="pengaturan";let names={beranda:"Sistem Operasi √OS",aplikasi:"Semua aplikasi",favorit:"Menu favorit",riwayat:"Riwayat aplikasi",pengaturan:"Pengaturan ruang kerja"};$("judul_bagian").textContent=names[n];$("judul_daftar").textContent=names[n];$("penyaring_menu").value=n==="favorit"?"favorit":"semua";draw()}async function load(){ $("status_sistem").textContent="Menghubungkan direktori…";try{let r=await fetch("./DAFTAR_MENU_UTAMA_1500.md",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let s=await r.text();menus=[...s.matchAll(/^\s*\d+\.\s+`([^\`]+)`/gm)].map(x=>x[1]);if(!menus.length)throw Error("Daftar menu tidak ditemukan");summary();draw();$("status_sistem").textContent="√OS aktif · "+menus.length+" menu terhubung"}catch(e){$("kisi_menu").textContent="Gagal memuat daftar menu: "+e.message;$("status_sistem").textContent="Direktori tidak terhubung"}}$("pencarian_menu").addEventListener("input",()=>{page=0;draw()});$("penyaring_menu").addEventListener("change",()=>{page=0;draw()});document.querySelectorAll("[data-bagian]").forEach(b=>b.addEventListener("click",()=>sectionTo(b.dataset.bagian)));$("tombol_muat").addEventListener("click",load);$("tombol_tema").addEventListener("click",()=>{document.body.classList.toggle("tema_gelap");save("tema",document.body.classList.contains("tema_gelap"))});$("tombol_tampilan").addEventListener("click",()=>document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.());$("tutup_jendela").addEventListener("click",closeApp);$("jendela_aplikasi").addEventListener("click",e=>{if(e.target===$("jendela_aplikasi"))closeApp()});$("buka_tab").addEventListener("click",()=>active&&window.open(active,"_blank","noopener"));$("atur_ringkas").addEventListener("change",e=>{document.body.classList.toggle("ringkas",e.target.checked);save("ringkas",e.target.checked)});$("hapus_riwayat").addEventListener("click",()=>{history=[];save("riwayat",history);summary();if(section==="riwayat")draw()});document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("pencarian_menu").focus()}if(e.key==="Escape"&&!$("jendela_aplikasi").hidden)closeApp()});if(read("tema",false))document.body.classList.add("tema_gelap");$("atur_ringkas").checked=read("ringkas",false);document.body.classList.toggle("ringkas",$("atur_ringkas").checked);function clock(){let d=new Date();$("jam").textContent=d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});$("tanggal").textContent=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}clock();setInterval(clock,30000);summary();load()})();
+(() => {
+'use strict';
+const $=(id)=>document.getElementById(id);
+const akar='./';
+const kunci={favorit:'pb_os_favorit',riwayat:'pb_os_riwayat',ringkas:'pb_os_ringkas',tema:'pb_os_tema'};
+const baca=(nama,awal)=>{try{const v=localStorage.getItem(kunci[nama]);return v===null?awal:JSON.parse(v);}catch{return awal;}};
+const simpan=(nama,nilai)=>{try{localStorage.setItem(kunci[nama],JSON.stringify(nilai));return true;}catch{return false;}};
+let menu=[],favorit=baca('favorit',[]),riwayat=baca('riwayat',[]),bagian='beranda',menuAktif=null;
+const aman=(nilai)=>String(nilai??'').replace(/[<>]/g,'');
+const namaTampil=(nilai)=>nilai.replaceAll('_',' ').replace(/\b\p{L}/gu,h=>h.toLocaleUpperCase('id'));
+const kelompok=(nilai)=>nilai.split('_')[0];
+const urlMenu=(nilai)=>akar+encodeURIComponent(nilai)+'/.'+encodeURIComponent(nilai)+'.html';
+const status=(teks)=>{if($('status_daftar'))$('status_daftar').textContent=teks;if($('status_sistem'))$('status_sistem').textContent=teks;};
+const simpanRiwayat=(nama)=>{
+ riwayat=[nama,...riwayat.filter(x=>x!==nama)].slice(0,60);
+ simpan('riwayat',riwayat);
+ if($('terakhir_dibuka'))$('terakhir_dibuka').textContent=namaTampil(nama);
+};
+const buatKartu=(nama)=>{
+ const kartu=document.createElement('article');kartu.className='kartu_menu';
+ const buka=document.createElement('button');buka.type='button';buka.className='buka_menu';buka.dataset.buka=nama;
+ const ikon=document.createElement('span');ikon.className='ikon_menu';ikon.textContent='√';
+ const isi=document.createElement('span');isi.className='isi_kartu_menu';
+ const judul=document.createElement('strong');judul.className='nama_menu';judul.textContent=namaTampil(nama);
+ const jenis=document.createElement('small');jenis.className='jenis_menu';jenis.textContent='Menu '+namaTampil(kelompok(nama));
+ isi.append(judul,jenis);buka.append(ikon,isi);
+ const bintang=document.createElement('button');bintang.type='button';bintang.className='aksi_favorit';bintang.dataset.favorit=nama;bintang.textContent=favorit.includes(nama)?'★':'☆';bintang.setAttribute('aria-label',favorit.includes(nama)?'Hapus dari favorit':'Tambahkan ke favorit');bintang.setAttribute('aria-pressed',String(favorit.includes(nama)));
+ kartu.append(buka,bintang);return kartu;
+};
+const daftarTampil=()=>{
+ const kisi=$('kisi_menu');if(!kisi)return;
+ const kata=($('pencarian_menu')?.value||'').trim().toLocaleLowerCase('id');
+ const saring=$('penyaring_menu')?.value||'semua';
+ let hasil=[...menu];
+ if(bagian==='favorit')hasil=hasil.filter(x=>favorit.includes(x));
+ if(bagian==='riwayat')hasil=riwayat.map(x=>x).filter(x=>menu.includes(x));
+ if(kata)hasil=hasil.filter(x=>namaTampil(x).toLocaleLowerCase('id').includes(kata));
+ if(saring!=='semua'&&saring!=='favorit')hasil=hasil.filter(x=>kelompok(x)===saring);
+ if(saring==='favorit')hasil=hasil.filter(x=>favorit.includes(x));
+ kisi.replaceChildren();
+ if(!hasil.length){const kosong=document.createElement('div');kosong.className='keadaan_kosong';kosong.textContent=bagian==='riwayat'?'Belum ada menu yang dibuka.':'Tidak ada menu yang sesuai dengan pencarian.';kisi.append(kosong);}
+ else{const frag=document.createDocumentFragment();hasil.forEach(x=>frag.append(buatKartu(x)));kisi.append(frag);}
+ if($('jumlah_menu'))$('jumlah_menu').textContent=menu.length.toLocaleString('id');
+ if($('jumlah_favorit'))$('jumlah_favorit').textContent=favorit.length.toLocaleString('id');
+ if($('status_daftar'))$('status_daftar').textContent=hasil.length.toLocaleString('id')+' menu ditampilkan';
+};
+const judulBagian=()=>{
+ const judul={beranda:'Sistem Operasi √OS',aplikasi:'Semua aplikasi',favorit:'Menu favorit',riwayat:'Riwayat menu',pengaturan:'Pengaturan ruang kerja'};
+ if($('judul_bagian'))$('judul_bagian').textContent=judul[bagian]||judul.beranda;
+ if($('judul_daftar'))$('judul_daftar').textContent=bagian==='riwayat'?'Terakhir dibuka':bagian==='favorit'?'Menu favorit':'Menu utama';
+ if($('panel_pengaturan'))$('panel_pengaturan').hidden=bagian!=='pengaturan';
+};
+const bukaMenu=(nama)=>{
+ if(!menu.includes(nama))return;
+ menuAktif=nama;simpanRiwayat(nama);
+ if($('judul_jendela'))$('judul_jendela').textContent=namaTampil(nama);
+ if($('bingkai_aplikasi'))$('bingkai_aplikasi').src=urlMenu(nama);
+ if($('buka_tab'))$('buka_tab').dataset.url=urlMenu(nama);
+ if($('jendela_aplikasi'))$('jendela_aplikasi').hidden=false;
+ document.body.classList.add('jendela_terbuka');
+};
+const tutupJendela=()=>{
+ if($('jendela_aplikasi'))$('jendela_aplikasi').hidden=true;
+ if($('bingkai_aplikasi'))$('bingkai_aplikasi').src='about:blank';
+ document.body.classList.remove('jendela_terbuka');
+};
+const muatMenu=async()=>{
+ status('Menghubungkan indeks menu √OS…');
+ try{
+  const jawaban=await fetch(akar+'DAFTAR_MENU_UTAMA_1500.md',{cache:'no-store'});
+  if(!jawaban.ok)throw new Error('Indeks menu tidak dapat dimuat ('+jawaban.status+').');
+  const isi=await jawaban.text();
+  menu=[...isi.matchAll(/^\d+\.\s+`([^`]+)`/gm)].map(x=>x[1]);
+  if(!menu.length)throw new Error('Daftar menu utama kosong.');
+  judulBagian();daftarTampil();status('Terhubung · '+menu.length.toLocaleString('id')+' menu utama');
+ }catch(e){status(aman(e.message));const kisi=$('kisi_menu');if(kisi){kisi.replaceChildren();const pesan=document.createElement('div');pesan.className='keadaan_kosong';pesan.textContent=aman(e.message);kisi.append(pesan);}}
+};
+document.querySelectorAll('.menu_samping[data-bagian]').forEach(tombol=>tombol.addEventListener('click',()=>{
+ bagian=tombol.dataset.bagian;
+ document.querySelectorAll('.menu_samping[data-bagian]').forEach(x=>x.classList.toggle('aktif',x===tombol));
+ judulBagian();daftarTampil();
+}));
+$('pencarian_menu')?.addEventListener('input',()=>{bagian='aplikasi';judulBagian();daftarTampil();});
+$('penyaring_menu')?.addEventListener('change',daftarTampil);
+$('kisi_menu')?.addEventListener('click',e=>{
+ const bintang=e.target.closest('[data-favorit]');
+ if(bintang){const nama=bintang.dataset.favorit;favorit=favorit.includes(nama)?favorit.filter(x=>x!==nama):[...favorit,nama];simpan('favorit',favorit);daftarTampil();return;}
+ const buka=e.target.closest('[data-buka]');if(buka)bukaMenu(buka.dataset.buka);
+});
+$('tombol_muat')?.addEventListener('click',muatMenu);
+$('tombol_tema')?.addEventListener('click',()=>{
+ const gelap=!document.body.classList.contains('tema_gelap');
+ document.body.classList.toggle('tema_gelap',gelap);simpan('tema',gelap?'gelap':'terang');
+});
+$('tombol_tampilan')?.addEventListener('click',async()=>{
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch{status('Mode layar penuh tidak didukung peramban ini.');}
+});
+$('tutup_jendela')?.addEventListener('click',tutupJendela);
+$('jendela_aplikasi')?.addEventListener('click',e=>{if(e.target===$('jendela_aplikasi'))tutupJendela();});
+$('buka_tab')?.addEventListener('click',()=>{const url=$('buka_tab').dataset.url;if(url)window.open(url,'_blank','noopener,noreferrer');});
+$('hapus_riwayat')?.addEventListener('click',()=>{riwayat=[];simpan('riwayat',riwayat);if($('terakhir_dibuka'))$('terakhir_dibuka').textContent='Belum ada';daftarTampil();});
+$('atur_ringkas')?.addEventListener('change',e=>{document.body.classList.toggle('ringkas',e.target.checked);simpan('ringkas',e.target.checked);});
+const tema=baca('tema','terang');document.body.classList.toggle('tema_gelap',tema==='gelap');
+const ringkas=baca('ringkas',false);document.body.classList.toggle('ringkas',ringkas);if($('atur_ringkas'))$('atur_ringkas').checked=ringkas;
+if($('jumlah_favorit'))$('jumlah_favorit').textContent=favorit.length.toLocaleString('id');
+if($('terakhir_dibuka')&&riwayat[0])$('terakhir_dibuka').textContent=namaTampil(riwayat[0]);
+const perbaruiWaktu=()=>{
+ const sekarang=new Date();
+ if($('jam'))$('jam').textContent=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit'}).format(sekarang);
+ if($('tanggal'))$('tanggal').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(sekarang);
+};
+perbaruiWaktu();setInterval(perbaruiWaktu,30000);
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('pencarian_menu')?.focus();}
+ if(e.key==='Escape'&&!$('jendela_aplikasi')?.hidden)tutupJendela();
+});
+window.addEventListener('online',()=>status('Koneksi tersedia'));
+window.addEventListener('offline',()=>status('Koneksi terputus · menu tersimpan tetap dapat dicari'));
+muatMenu();
+})();
