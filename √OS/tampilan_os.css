@@ -54,3 +54,23 @@ body.tema_gelap{background:#101e30;color:#e7eef7}body.tema_gelap .bilah_atas,bod
 .kartu_menu .nama_menu{overflow-wrap:anywhere}
 .kartu_menu .jenis_menu{overflow-wrap:anywhere}
 @media(max-width:560px){.kendali_daftar{width:100%}.kendali_daftar button{flex:1}}
+
+
+/* Hierarki menu utama dan sembilan tingkat submenu √OS. */
+.kisi_menu{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));align-items:start}
+.kartu_menu.kartu_kelompok{display:block;min-width:0;min-height:0;padding:14px;background:#fff}
+.kepala_kelompok{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 10px;border-bottom:1px solid #e5edf5}
+.kepala_kelompok .nama_menu{color:#153f70;font-size:13px;font-weight:800}
+.jumlah_tingkat{color:#8292a6;font-size:9px;white-space:nowrap}
+.daftar_tingkat{display:grid;gap:4px;margin-top:8px}
+.baris_tingkat{display:flex;align-items:center;gap:3px;min-width:0;border:1px solid transparent;border-radius:6px}
+.baris_tingkat:hover{border-color:#d8e7f5;background:#f5f9ff}
+.baris_tingkat .buka_menu{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:7px 5px;border:0;background:transparent;text-align:left;cursor:pointer}
+.label_tingkat{flex:0 0 62px;color:#8a9db1;font-size:8px;font-weight:800;letter-spacing:.04em}
+.nama_tingkat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#315574;font-size:10px}
+.baris_tingkat .aksi_favorit{flex:0 0 25px;width:25px;height:27px;font-size:15px}
+body.tema_gelap .kartu_menu.kartu_kelompok{background:#172a40;border-color:#29425e}
+body.tema_gelap .kepala_kelompok{border-color:#29425e}
+body.tema_gelap .kepala_kelompok .nama_menu,body.tema_gelap .nama_tingkat{color:#d9eaff}
+body.tema_gelap .baris_tingkat:hover{background:#20364e;border-color:#365575}
+@media(max-width:560px){.kisi_menu{grid-template-columns:1fr}.kartu_menu.kartu_kelompok{padding:12px}.label_tingkat{flex-basis:58px}.nama_tingkat{font-size:10px}}
