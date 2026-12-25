@@ -120,7 +120,9 @@ const judulBagian = () => {
  if($('bagian_menu'))$('bagian_menu').hidden=bagian==='pengaturan';
 };
 const bukaMenu = jalur => {
- if(!menu.includes(jalur)&&!/^√OS\/(?:[a-z0-9_]+\/)*\.[a-z0-9_]+\.html$/.test(jalur))return;
+ const bagianJalur=String(jalur).split('/');
+ const berkas=bagianJalur.at(-1)||'';
+ if(!jalur.startsWith('√OS/')||bagianJalur.some(x=>!x||x==='.'||x==='..')||!berkas.startsWith('.')||!menu.includes(jalur))return;
  simpanRiwayat(jalur);
  const alamat=urlMenu(jalur);
  if($('judul_jendela'))$('judul_jendela').textContent=namaTampil(jalur);
@@ -135,36 +137,23 @@ const tutupJendela = () => {
  document.body.classList.remove('jendela_terbuka');
 };
 const muatMenu = async () => {
- status('Menghubungkan 1.500 menu utama dan seluruh tingkat submenu √OS…');
+ status('Memindai seluruh berkas bertitik di dalam √OS…');
  try {
-  const jawaban=await fetch(new URL('DAFTAR_MENU_UTAMA_1500.md',pusatPenyimpanan),{cache:'no-store'});
-  if(!jawaban.ok)throw new Error('Indeks 1.500 menu utama tidak dapat dimuat ('+jawaban.status+').');
-  const isi=await jawaban.text();
-  const bagianUtama=isi.split('## Sembilan tingkat submenu')[0]||'';
-  const utama=bagianUtama.split('\n').flatMap(baris=>{
-   const cocok=baris.match(/^\s*\d+\.\s+`([a-z0-9_]+)`\s*$/);
-   return cocok?[cocok[1]]:[];
-  });
-  const bagianSubmenu=isi.split('## Sembilan tingkat submenu')[1]||'';
-  const submenu=bagianSubmenu.split('\n').flatMap(baris=>{
-   const cocok=baris.match(/^\s*\d+\.\s+`([a-z0-9_]+)`\s*$/);
-   return cocok?[cocok[1]]:[];
-  });
-  const unik=[...new Set(utama)];
-  tingkatMenu=submenu;
-  if(unik.length!==1500)throw new Error('Indeks harus memuat tepat 1.500 nama menu utama yang unik.');
-  if(submenu.length!==9||new Set(submenu).size!==9)throw new Error('Indeks harus memuat tepat sembilan nama tingkat submenu yang unik.');
-  menu=unik.flatMap(nama=>{
-   const halaman=['√OS/'+nama+'/.'+nama+'.html'];
-   let jalur='√OS/'+nama;
-   submenu.forEach(turunan=>{
-    jalur+='/'+turunan;
-    halaman.push(jalur+'/.'+turunan+'.html');
-   });
-   return halaman;
-  });
-  batas=120; judulBagian(); daftarTampil();
-  status('√OS terhubung · 1.500 menu utama · 13.500 submenu bertingkat · 15.000 halaman menu');
+  const alamatPohon='https://api.github.com/repos/planetbintang/planetbintang.putihbiru/git/trees/io?recursive=1';
+  const jawaban=await fetch(alamatPohon,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+  if(!jawaban.ok)throw new Error('Pohon berkas repositori tidak dapat dibaca ('+jawaban.status+').');
+  const pohon=await jawaban.json();
+  if(!Array.isArray(pohon.tree))throw new Error('Daftar pohon berkas tidak sah.');
+  const berkas=pohon.tree.filter(item=>{
+   if(item.type!=='blob'||typeof item.path!=='string'||!item.path.startsWith('√OS/'))return false;
+   const nama=item.path.split('/').at(-1);
+   return nama.startsWith('.')&&nama.length>1;
+  }).map(item=>item.path).sort((a,b)=>a.localeCompare(b,'id'));
+  if(!berkas.length)throw new Error('Tidak ditemukan berkas bertitik di dalam √OS.');
+  menu=berkas.map(jalur=>'√OS/'+jalur.slice('√OS/'.length));
+  tingkatMenu=[];
+  batas=120;judulBagian();daftarTampil();
+  status('√OS terhubung · '+menu.length.toLocaleString('id')+' berkas bertitik ditemukan dan dapat dibuka.');
  }catch(e){
   status(aman(e.message));
   const kisi=$('kisi_menu');
