@@ -1,0 +1,4 @@
+.env.penerapan
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
