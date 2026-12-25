@@ -1,0 +1,79 @@
+name: Pembangunan otomatis PlanetBintang
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pembangunan-otomatis-planetbintang-io
+  cancel-in-progress: false
+
+jobs:
+  pembangunan:
+    name: Satu tahap pembangunan setiap 30 menit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Ambil repositori cabang io
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 0
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Jalankan agen pembangunan
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+        run: python alat_pembangunan/agen_otomatis.py
+
+      - name: Jalankan pemeriksaan struktur situs
+        run: |
+          if [ -f tests/validate_site.py ]; then
+            python tests/validate_site.py
+          else
+            echo "Pemeriksaan struktur belum tersedia; langkah dilewati."
+          fi
+
+      - name: Periksa sintaks JavaScript yang berubah
+        shell: bash
+        run: |
+          files="$(git diff --name-only -- '*.js' '*.mjs' '*.cjs')"
+          if [ -n "$files" ]; then
+            while IFS= read -r file; do
+              [ -f "$file" ] && node --check "$file"
+            done <<< "$files"
+          fi
+
+      - name: Jalankan pengujian Node.js
+        shell: bash
+        run: |
+          if compgen -G "tests/*.mjs" > /dev/null; then
+            node --test tests/*.mjs
+          fi
+
+      - name: Simpan perubahan yang lolos pemeriksaan
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Tidak ada perubahan untuk disimpan."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- .
+          git commit -m "Pembangunan otomatis tahap berikutnya"
+          git push origin HEAD:io
