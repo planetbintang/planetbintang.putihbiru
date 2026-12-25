@@ -1,10 +1,5 @@
-# Petunjuk Menu √OS
+# Ruang Penyimpanan Menu √OS
 
-Direktori ini merupakan menu utama atau submenu dalam sistem operasi √OS.
+Direktori ini merupakan ruang penyimpanan menu utama √OS. Nama menu mengikuti nama folder induk. Berkas antarmuka, konfigurasi, data, dan submenu terkait ditempatkan di dalam direktori menu ini.
 
-- Nama direktori menjadi nama menu.
-- Berkas halaman menggunakan nama direktori dengan awalan titik dan akhiran .html.
-- Berkas gaya menggunakan nama direktori dengan awalan titik dan akhiran .css.
-- Folder di bawah direktori ini menjadi submenu dan sub-submenu.
-- Berkas dan fungsi lama dipertahankan.
-- Antarmuka dan dokumentasi menggunakan Bahasa Indonesia.
+Seluruh perubahan wajib mempertahankan berkas dan fungsi yang sudah ada.

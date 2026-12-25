@@ -1,5 +1,5 @@
-# Menu folder √OS
+# Ruang Penyimpanan Menu √OS
 
-Direktori ini merupakan ruang pengembangan sistem operasi PlanetBintang. Setiap folder disiapkan sebagai ruang fungsi yang dapat diisi implementasi nyata setelah dependensi dan batas aksesnya ditetapkan.
+Direktori ini merupakan ruang penyimpanan menu utama √OS. Nama menu mengikuti nama folder induk. Berkas antarmuka, konfigurasi, data, dan submenu terkait ditempatkan di dalam direktori menu ini.
 
-Ketentuan: pertahankan kode lama, gunakan Bahasa Indonesia, validasi masukan, catat kegagalan, lindungi rahasia, dan jangan menghubungkan fungsi yang belum diuji ke sistem utama.
+Seluruh perubahan wajib mempertahankan berkas dan fungsi yang sudah ada.
