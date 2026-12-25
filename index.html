@@ -501,4 +501,26 @@ document.querySelectorAll("a[target='_blank']").forEach(a=>{
 const tahun=document.querySelector("[data-tahun]");
 if(tahun)tahun.textContent=String(new Date().getFullYear());
 })();
-</script><script src="./%E2%88%9APB/re_/halaman/daftar_dokumentasi_lintas_repositori.js" defer></script><script src="aset/studio_kode_pb.js" defer></script><script src="./%E2%88%9APB/re_/autentikasi_reic.js" defer></script><script src="./%E2%88%9APB/re_/integrasi_data_reic.js" defer></script><button type="button" class="pb_kembali_beranda" id="pb_kembali_sistem" hidden>Kembali ke tampilan utama</button><script src="aset/pusat_menu_integritas.js" defer></script></body></html>
+</script><script src="./%E2%88%9APB/re_/halaman/daftar_dokumentasi_lintas_repositori.js" defer></script><script src="aset/studio_kode_pb.js" defer></script><script src="./%E2%88%9APB/re_/autentikasi_reic.js" defer></script><script src="./%E2%88%9APB/re_/integrasi_data_reic.js" defer></script><button type="button" class="pb_kembali_beranda" id="pb_kembali_sistem" hidden>Kembali ke tampilan utama</button><script src="aset/pusat_menu_integritas.js" defer></script><script>
+(()=>{'use strict';
+const parameter=new URLSearchParams(location.search);
+const jalur=parameter.get('pb_titik');
+if(!jalur)return;
+let aman;
+try{aman=decodeURIComponent(jalur).replace(/^\\/+/, '')}catch{return}
+if(!aman.startsWith('√OS/')||!/(^|\\/)\\.[^/]+\\.html?$/i.test(aman)||aman.includes('..'))return;
+const lapisan=document.createElement('div');
+lapisan.id='pb_pembuka_berkas_titik';
+lapisan.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#f3f7fc';
+const kepala=document.createElement('header');
+kepala.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #dce6f2;font:13px Arial;color:#153f70';
+const nama=document.createElement('strong');nama.textContent='√OS · '+aman.split('/').pop();
+const aksi=document.createElement('div');aksi.style.cssText='display:flex;gap:8px';
+const buka=document.createElement('a');buka.textContent='Buka berkas';buka.href=aman.split('/').map(encodeURIComponent).join('/');buka.target='_blank';buka.rel='noopener noreferrer';buka.style.cssText='padding:8px 11px;border:1px solid #b9d2ed;border-radius:7px;color:#1558a6;text-decoration:none;font-weight:700';
+const tutup=document.createElement('button');tutup.type='button';tutup.textContent='Tutup';tutup.style.cssText='padding:8px 11px;border:1px solid #b9d2ed;border-radius:7px;background:#f2f7ff;color:#1558a6;font-weight:700';
+tutup.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);lapisan.remove()});
+aksi.append(buka,tutup);kepala.append(nama,aksi);
+const bingkai=document.createElement('iframe');bingkai.title='Berkas sistem √OS';bingkai.src=aman.split('/').map(encodeURIComponent).join('/');bingkai.style.cssText='flex:1;width:100%;border:0;background:#fff';
+lapisan.append(kepala,bingkai);document.body.append(lapisan);
+})();
+</script></body></html>
