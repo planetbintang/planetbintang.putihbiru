@@ -185,7 +185,7 @@ bingkaiMenu?.addEventListener('load',()=>{
   const beranda=doc.createElement('a');beranda.className='pb_os_tombol';beranda.href=new URL('./',location.href).href;beranda.textContent='Menu √OS';
   const kembali=doc.createElement('button');kembali.type='button';kembali.textContent='Kembali';kembali.addEventListener('click',()=>{try{if(doc.defaultView.history.length>1)doc.defaultView.history.back();else doc.defaultView.location.href=new URL('./',location.href).href;}catch{doc.defaultView.location.href=new URL('./',location.href).href;}});
   const tutup=doc.createElement('button');tutup.type='button';tutup.textContent='Tutup';tutup.addEventListener('click',()=>document.getElementById('tutup_jendela')?.click());
-  aksi.append(beranda,kembali,tutup);bilah.append(merek,aksi);doc.body.prepend(bilah);
+  aksi.append(beranda,kembali,tutup);bilah.append(merek,aksi);doc.body.prepend(bilah);window.PBOSBangunRuangKerja?.(doc,halaman.pathname);
  }catch{status('Halaman dimuat; beberapa kendali tambahan dibatasi oleh peramban.');}
 });
 muatMenu();
