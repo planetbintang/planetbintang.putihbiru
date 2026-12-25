@@ -13,7 +13,21 @@ if(!Array.isArray(riwayat))riwayat=[];
 const aman = nilai => String(nilai??'').replace(/[<>]/g,'');
 const namaBerkas = jalur => String(jalur).split('/').pop().replace(/^\./,'').replace(/\.html$/i,'');
 const namaTampil = jalur => namaBerkas(jalur).replaceAll('_',' ').replace(/\b\p{L}/gu,h=>h.toLocaleUpperCase('id'));
-const kelompok = jalur => String(jalur).split('/')[1]?.split('_')[0]||'lainnya';
+const kelompok = jalur => {
+ const nama=String(jalur).split('/')[1]||'';
+ if(/aksesibilitas|bahasa/.test(nama))return 'aksesibilitas';
+ if(/pengguna|akun|identitas|profil|peran/.test(nama))return 'pengguna';
+ if(/jaringan|internet|koneksi|protokol/.test(nama))return 'jaringan';
+ if(/keamanan|privasi|sertifikat|kunci_digital|autentikasi|otorisasi|hak_akses/.test(nama))return 'keamanan';
+ if(/berkas|dokumen|penyimpanan|basis_data|cadangan|arsip/.test(nama))return 'berkas';
+ if(/pengembangan|kode|pembangunan/.test(nama))return 'pengembangan';
+ if(/perangkat|penggerak/.test(nama))return 'perangkat';
+ if(/pemantauan|pengawasan|diagnostik|pemeriksaan/.test(nama))return 'pemantauan';
+ if(/pemulihan|bantuan|dukungan/.test(nama))return 'bantuan';
+ if(/pengaturan|konfigurasi/.test(nama))return 'pengaturan';
+ if(/aplikasi|layanan|proses|integrasi|pengelolaan|pengelompokan/.test(nama))return 'pengelolaan';
+ return 'pusat';
+};
 const urlMenu = jalur => akar+String(jalur).replace(/^√OS\//,'').split('/').map(encodeURIComponent).join('/');
 const status = teks => { if($('status_daftar'))$('status_daftar').textContent=teks; if($('status_sistem'))$('status_sistem').textContent=teks; };
 const simpanRiwayat = jalur => {
