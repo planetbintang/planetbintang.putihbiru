@@ -71,15 +71,30 @@ const buatKartuKelompok = (namaAkar, halaman) => {
  const kartu=document.createElement('article');kartu.className='kartu_menu kartu_kelompok';
  const kepala=document.createElement('div');kepala.className='kepala_kelompok';
  const judul=document.createElement('strong');judul.className='nama_menu';judul.textContent=namaTampil(namaAkar);
- const jumlah=document.createElement('small');jumlah.className='jumlah_tingkat';jumlah.textContent='Menu utama · '+tingkatMenu.length+' tingkat submenu';
+ const jumlah=document.createElement('small');jumlah.className='jumlah_tingkat';jumlah.textContent='Berkas bertitik · '+halaman.length.toLocaleString('id')+' berkas';
  kepala.append(judul,jumlah);kartu.append(kepala);
- kartu.append(buatTombolBerkas('√OS/'+namaAkar,namaAkar));
+ const berkasUtama='√OS/'+namaAkar+'/.'+namaAkar+'.html';
+ if(menu.includes(berkasUtama))kartu.append(buatTombolBerkas('√OS/'+namaAkar,namaAkar));
  if(tingkatMenu.length){
   const simpul=document.createElement('details');simpul.className='simpul_menu';
   const ringkas=document.createElement('summary');ringkas.textContent='Buka seluruh tingkat submenu';
   const isi=document.createElement('div');isi.className='isi_simpul';
   isi.append(buatCabangSubmenu('√OS/'+namaAkar,tingkatMenu[0],0));
   simpul.append(ringkas,isi);kartu.append(simpul);
+ }else{
+  const turunan=halaman.filter(jalur=>jalur!==berkasUtama);
+  if(turunan.length){
+   const simpul=document.createElement('details');simpul.className='simpul_menu';
+   const ringkas=document.createElement('summary');ringkas.textContent='Buka seluruh berkas dan submenu · '+turunan.length.toLocaleString('id');
+   const isi=document.createElement('div');isi.className='isi_simpul';
+   turunan.forEach(jalur=>{
+    const baris=document.createElement('div');baris.className='baris_berkas_menu';
+    const buka=document.createElement('button');buka.type='button';buka.className='buka_berkas_menu';buka.dataset.buka=jalur;buka.textContent='Buka · '+namaTampil(jalur);
+    const bintang=document.createElement('button');bintang.type='button';bintang.className='favorit_berkas_menu';bintang.dataset.favorit=jalur;bintang.textContent=favorit.includes(jalur)?'★':'☆';bintang.setAttribute('aria-label',favorit.includes(jalur)?'Hapus dari favorit':'Tambahkan ke favorit');bintang.setAttribute('aria-pressed',String(favorit.includes(jalur)));
+    baris.append(buka,bintang);isi.append(baris);
+   });
+   simpul.append(ringkas,isi);kartu.append(simpul);
+  }
  }
  return kartu;
 };
