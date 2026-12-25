@@ -1,6 +1,8 @@
 name: Pembangunan otomatis PlanetBintang
 
 on:
+  push:
+    branches: [io]
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
