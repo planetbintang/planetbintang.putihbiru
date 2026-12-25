@@ -1,0 +1,39 @@
+services:
+  reic:
+    build:
+      context: ../../..
+      dockerfile: √PB/re_/penerapan/Wadah
+    image: planetbintang-reic:1.0.0
+    container_name: planetbintang_reic
+    restart: unless-stopped
+    env_file:
+      - .env.penerapan
+    environment:
+      NODE_ENV: production
+      PORT: "8787"
+      REIC_DATABASE: /data/reic.sqlite
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - penyimpanan_reic:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/api/reic/v1/kesehatan').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  penyimpanan_reic:
+    name: planetbintang_penyimpanan_reic
